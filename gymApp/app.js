@@ -640,19 +640,31 @@
 
   function renderDrawer() {
     const root = document.getElementById('drawer');
-    /* Area switch lives in the header now — drawer only for rare overflow. */
+    /* Side drawer: Friends lives here as a dedicated section, not buried in sheets. */
     if (!state.menu) {
       root.innerHTML = '';
       return;
     }
-    root.innerHTML = '<div class="drawer-backdrop" data-action="close-menu"></div><aside class="drawer" role="dialog" aria-label="More">' +
+    const friendRows = state.friends.length
+      ? state.friends.slice(0, 5).map(function (friend) {
+        return '<button type="button" class="menu-row drawer-friend" data-action="open-friends">' +
+          '<span class="drawer-friend-mark" aria-hidden="true">' + esc((friend.name || '?').slice(0, 1).toUpperCase()) + '</span>' +
+          '<span class="choice-copy"><strong>' + esc(friend.name) + '</strong><small>' + friend.streak + '-day streak · best ' + friend.best + '</small></span>' +
+          '</button>';
+      }).join('')
+      : '<p class="drawer-empty">Nobody on your list yet. Invite someone with a share code.</p>';
+    root.innerHTML = '<div class="drawer-backdrop" data-action="close-menu"></div><aside class="drawer" role="dialog" aria-label="Menu">' +
       '<p class="brand">StrongLean</p>' +
-      '<p class="lede" style="margin:4px 8px 12px">Quick links. Lift · Mobility · Cardio switch at the top of Today and Train.</p>' +
-      '<button class="menu-row" data-action="open-friends"><strong>Friends</strong><small>' + (state.friends.length ? state.friends.length + ' on your list' : 'Share a code') + '</small></button>' +
-      '<button class="menu-row" data-action="open-streak"><strong>Streak</strong><small>Shields and this week</small></button>' +
-      '<button class="menu-row" data-action="open-schedule"><strong>Training days</strong><small>' + esc(weekdaySummary()) + '</small></button>' +
-      '<button class="menu-row" data-action="edit-setup"><strong>Your details</strong><small>Goal and routine</small></button>' +
-      '<button class="menu-row" data-action="nav" data-section="you"><strong>Settings</strong><small>Units, theme, backup</small></button>' +
+      '<p class="drawer-section">Friends</p>' +
+      '<div class="drawer-friends">' + friendRows + '</div>' +
+      '<button type="button" class="menu-row drawer-friends-cta" data-action="open-friends"><strong>' +
+      (state.friends.length ? 'Invite or manage' : 'Add friends') +
+      '</strong><small>' + (state.friends.length ? state.friends.length + ' friend' + (state.friends.length === 1 ? '' : 's') : 'Copy your code · paste theirs') + '</small></button>' +
+      '<p class="drawer-section">More</p>' +
+      '<button type="button" class="menu-row" data-action="open-streak"><strong>Streak</strong><small>Shields and this week</small></button>' +
+      '<button type="button" class="menu-row" data-action="open-schedule"><strong>Training days</strong><small>' + esc(weekdaySummary()) + '</small></button>' +
+      '<button type="button" class="menu-row" data-action="edit-setup"><strong>Your details</strong><small>Goal and routine</small></button>' +
+      '<button type="button" class="menu-row" data-action="nav" data-section="you"><strong>Settings</strong><small>Units, theme, backup</small></button>' +
       '</aside>';
   }
 
@@ -1060,7 +1072,6 @@
       '<p class="session-meta">' + esc(sessionMeta(built)) + '</p>' +
       start + '</div>' +
       planEntry +
-      friendsHome() +
       renderWeekStrip() + '</section>';
   }
 
@@ -1356,19 +1367,13 @@
       if (day.future) cls.push('future');
       return '<span class="' + cls.join(' ') + '"><i></i><small>' + esc(day.label) + '</small></span>';
     }).join('');
-    const friends = state.friends.slice(0, 3).map(function (friend) {
-      return '<div class="friend-row static"><span class="choice-copy"><strong>' + esc(friend.name) + '</strong><small>' + friend.streak + '-day streak · best ' + friend.best + '</small></span></div>';
-    }).join('');
     return '<div class="streak-sheet-hero"><p class="eyebrow">Showing up</p><p class="streak-big">' + snap.current + '</p><p class="lede">day streak · best ' + snap.best + '</p></div>' +
       '<div class="streak-week large" aria-label="This week">' + week + '</div>' +
       '<div class="group" style="margin-top:16px">' +
       '<div class="log-row static"><span class="choice-copy"><strong>Streak shields</strong><small>Earn 1 every 7 sessions. Caps at 2. Auto-covers one missed day.</small></span><span class="chevron">' + snap.freezes + '</span></div>' +
       (snap.atRisk ? '<p class="banner banner-ok">Train today to keep this streak alive.</p>' : '') +
       '</div>' +
-      (friends
-        ? '<div class="section-label">Friends</div><div class="group">' + friends + '<button type="button" class="add-row" data-action="open-friends">Open friends</button></div>'
-        : '<button type="button" class="btn btn-primary" style="margin-top:14px" data-action="open-friends">Add friends</button>') +
-      '<p class="footnote tight">Streaks count calendar days with a finished session. Shields keep a one-day miss from resetting you.</p>';
+      '<p class="footnote tight">Streaks count calendar days with a finished session. Shields keep a one-day miss from resetting you. Friends live in the side menu (⋯).</p>';
   }
 
   function friendsSheet() {
@@ -1395,34 +1400,14 @@
       '<p class="footnote tight">After they finish a workout, ask for a fresh code so their streak updates here.</p>';
   }
 
-  function friendsPreview() {
-    const count = state.friends.length;
-    const top = state.friends.slice(0, 2).map(function (f) { return f.name + ' ' + f.streak + 'd'; }).join(' · ');
-    return '<button type="button" class="log-row" data-action="open-friends"><span class="choice-copy"><strong>Friends</strong><small>' +
-      (count ? count + ' friend' + (count === 1 ? '' : 's') + (top ? ' · ' + esc(top) : '') : 'Share a code and train together') +
-      '</small></span><span class="chevron">›</span></button>';
-  }
-
-  function friendsHome() {
-    const count = state.friends.length;
-    const rows = state.friends.slice(0, 3).map(function (friend) {
-      return '<button type="button" class="log-row" data-action="open-friends"><span class="choice-copy"><strong>' + esc(friend.name) + '</strong><small>' + friend.streak + '-day streak · best ' + friend.best + '</small></span><span class="chevron">›</span></button>';
-    }).join('');
-    return '<div class="section-label">Friends</div><div class="group">' +
-      (rows || friendsPreview()) +
-      (count ? '<button type="button" class="add-row" data-action="open-friends">Invite or manage</button>' : '') +
-      '</div>';
-  }
-
   function renderYou() {
     const theme = themePreference();
     const one = calculatorValue();
     const notify = notificationsActive();
     const snap = liveStreak();
-    return '<section class="page">' + pageChrome({ switcher: false, more: false }) +
-      '<header class="page-head"><div><h1>You</h1><p class="lede">Streaks, friends, plan, and backups.</p></div></header>' +
+    return '<section class="page">' + pageChrome({ switcher: false }) +
+      '<header class="page-head"><div><h1>You</h1><p class="lede">Streaks, plan, and backups. Friends are in the side menu.</p></div></header>' +
       streakRail() +
-      friendsHome() +
       '<div class="section-label">Plan</div><div class="group">' +
       '<button type="button" class="log-row" data-action="edit-setup"><span class="choice-copy"><strong>' + esc(state.plan.name || 'Your details') + '</strong><small>' + esc(L.goalLabel(state.plan.goal)) + ' · ' + esc(L.splitLabel(state.plan.split)) + ' · ' + state.plan.days + ' days</small></span><span class="chevron">›</span></button>' +
       '<button type="button" class="log-row" data-action="open-schedule"><span class="choice-copy"><strong>Training days</strong><small>' + esc(weekdaySummary()) + '</small></span><span class="chevron">›</span></button>' +

@@ -1150,9 +1150,43 @@ body.resting .toast { bottom: calc(var(--tabh) + 92px); }
   border-radius: 14px;
   transition: background 0.16s ease;
 }
+.menu-row .choice-copy { flex: 1; min-width: 0; }
+.menu-row strong { display: block; }
 .menu-row small { color: var(--secondary); font-size: 13px; }
 .menu-row[aria-current="true"] { background: var(--accent-soft); }
 .drawer .eyebrow { margin: 18px 8px 6px; }
+.drawer-section {
+  margin: 18px 10px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+.drawer-section:first-of-type { margin-top: 14px; }
+.drawer-friends { display: flex; flex-direction: column; gap: 2px; }
+.drawer-empty {
+  margin: 4px 10px 8px;
+  color: var(--secondary);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.drawer-friend-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  background: var(--accent-soft);
+  color: var(--accent-ink, var(--accent));
+}
+.drawer-friends-cta {
+  margin-top: 4px;
+  background: color-mix(in srgb, var(--accent-soft) 70%, transparent);
+}
 .session-hero {
   position: relative;
   padding: 24px 20px 20px;
