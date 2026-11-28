@@ -64,11 +64,18 @@
     }).length;
   }
 
-  function streak(workouts, now) {
+  function trainingDaySet(workouts, protectedDays) {
     const days = new Set();
+    (protectedDays || []).forEach(function (key) {
+      if (key) days.add(String(key));
+    });
     (workouts || []).forEach(function (w) {
       if (w && w.date) days.add(dayKey(w.date));
     });
+    return days;
+  }
+
+  function streakFromDays(days, now) {
     const cursor = new Date(now || new Date());
     cursor.setHours(0, 0, 0, 0);
     const today = dayKey(cursor);
@@ -83,6 +90,221 @@
       cursor.setDate(cursor.getDate() - 1);
     }
     return count;
+  }
+
+  function streak(workouts, now, protectedDays) {
+    return streakFromDays(trainingDaySet(workouts, protectedDays), now);
+  }
+
+  function bestStreak(workouts, protectedDays) {
+    const days = trainingDaySet(workouts, protectedDays);
+    if (!days.size) return 0;
+    const sorted = Array.from(days).map(function (key) {
+      const parts = String(key).split('-').map(Number);
+      return new Date(parts[0], parts[1], parts[2]);
+    }).filter(function (d) { return !isNaN(d.getTime()); }).sort(function (a, b) { return a - b; });
+    let best = 1;
+    let run = 1;
+    for (let i = 1; i < sorted.length; i += 1) {
+      const gap = Math.round((sorted[i] - sorted[i - 1]) / 86400000);
+      if (gap === 0) continue;
+      if (gap === 1) {
+        run += 1;
+        if (run > best) best = run;
+      } else {
+        run = 1;
+      }
+    }
+    return best;
+  }
+
+  function weekStreakStrip(workouts, now, protectedDays) {
+    const days = trainingDaySet(workouts, protectedDays);
+    const cursor = new Date(now || new Date());
+    cursor.setHours(0, 0, 0, 0);
+    const start = startOfWeek(cursor);
+    const labels = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+    const todayKey = dayKey(cursor);
+    const items = [];
+    for (let i = 0; i < 7; i += 1) {
+      const d = new Date(start);
+      d.setDate(start.getDate() + i);
+      const key = dayKey(d);
+      items.push({
+        label: labels[i],
+        key: key,
+        trained: days.has(key),
+        today: key === todayKey,
+        future: d > cursor
+      });
+    }
+    return items;
+  }
+
+  function normalizeStreakMeta(raw) {
+    const source = raw && typeof raw === 'object' ? raw : {};
+    const protectedDays = Array.isArray(source.protectedDays)
+      ? source.protectedDays.map(String).filter(Boolean)
+      : [];
+    let freezes = Number(source.freezes);
+    if (!Number.isFinite(freezes) || freezes < 0) freezes = 0;
+    freezes = Math.min(2, Math.floor(freezes));
+    let earnedFrom = Number(source.earnedFromSessions);
+    if (!Number.isFinite(earnedFrom) || earnedFrom < 0) earnedFrom = 0;
+    return {
+      freezes: freezes,
+      earnedFromSessions: Math.floor(earnedFrom),
+      protectedDays: protectedDays
+    };
+  }
+
+  /* Earn a streak shield every 7 finished sessions (cap 2). Auto-spend one if a single day was missed. */
+  function reconcileStreakMeta(workouts, meta, now) {
+    const next = normalizeStreakMeta(meta);
+    const sessions = (workouts || []).filter(function (w) { return w && w.date; }).length;
+    while (sessions >= next.earnedFromSessions + 7 && next.freezes < 2) {
+      next.freezes += 1;
+      next.earnedFromSessions += 7;
+    }
+    const days = trainingDaySet(workouts, next.protectedDays);
+    const cursor = new Date(now || new Date());
+    cursor.setHours(0, 0, 0, 0);
+    const today = dayKey(cursor);
+    const y = new Date(cursor);
+    y.setDate(y.getDate() - 1);
+    const yesterday = dayKey(y);
+    const y2 = new Date(cursor);
+    y2.setDate(y2.getDate() - 2);
+    const twoAgo = dayKey(y2);
+    const current = streakFromDays(days, cursor);
+    if (current === 0 && next.freezes > 0 && !days.has(today) && !days.has(yesterday) && days.has(twoAgo)) {
+      next.protectedDays.push(yesterday);
+      next.freezes -= 1;
+    }
+    return next;
+  }
+
+  function streakSnapshot(workouts, meta, now) {
+    const ready = reconcileStreakMeta(workouts, meta, now);
+    const current = streak(workouts, now, ready.protectedDays);
+    const best = Math.max(current, bestStreak(workouts, ready.protectedDays));
+    const days = trainingDaySet(workouts, ready.protectedDays);
+    const cursor = new Date(now || new Date());
+    cursor.setHours(0, 0, 0, 0);
+    const trainedToday = days.has(dayKey(cursor));
+    return {
+      current: current,
+      best: best,
+      freezes: ready.freezes,
+      atRisk: current > 0 && !trainedToday,
+      trainedToday: trainedToday,
+      week: weekStreakStrip(workouts, now, ready.protectedDays),
+      meta: ready
+    };
+  }
+
+  function newBuddyId() {
+    return 'sl_' + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+  }
+
+  function normalizeProfile(raw, planName) {
+    const source = raw && typeof raw === 'object' ? raw : {};
+    const id = typeof source.id === 'string' && source.id ? source.id : newBuddyId();
+    const name = String(source.name || planName || 'Athlete').trim().slice(0, 24) || 'Athlete';
+    return { id: id, name: name };
+  }
+
+  function bytesToBase64(str) {
+    if (typeof btoa === 'function') return btoa(unescape(encodeURIComponent(str)));
+    if (typeof Buffer !== 'undefined') return Buffer.from(str, 'utf8').toString('base64');
+    return '';
+  }
+
+  function base64ToBytes(b64) {
+    if (typeof atob === 'function') return decodeURIComponent(escape(atob(b64)));
+    if (typeof Buffer !== 'undefined') return Buffer.from(b64, 'base64').toString('utf8');
+    return '';
+  }
+
+  function encodeBuddyCard(card) {
+    const payload = {
+      v: 1,
+      id: card.id,
+      name: String(card.name || 'Athlete').slice(0, 24),
+      streak: Number(card.streak) || 0,
+      best: Number(card.best) || 0,
+      sessions: Number(card.sessions) || 0,
+      updated: card.updated || new Date().toISOString()
+    };
+    try {
+      const encoded = bytesToBase64(JSON.stringify(payload));
+      return encoded ? 'SL1.' + encoded : '';
+    } catch (err) {
+      return '';
+    }
+  }
+
+  function decodeBuddyCard(text) {
+    const raw = String(text || '').trim();
+    if (!raw) return null;
+    let json = raw;
+    if (raw.indexOf('SL1.') === 0) {
+      try {
+        json = base64ToBytes(raw.slice(4));
+        if (!json) return null;
+      } catch (err) {
+        return null;
+      }
+    }
+    try {
+      const data = JSON.parse(json);
+      if (!data || data.v !== 1 || !data.id || !data.name) return null;
+      return {
+        id: String(data.id).slice(0, 40),
+        name: String(data.name).slice(0, 24),
+        streak: Math.max(0, Number(data.streak) || 0),
+        best: Math.max(0, Number(data.best) || 0),
+        sessions: Math.max(0, Number(data.sessions) || 0),
+        updated: data.updated || new Date().toISOString()
+      };
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function normalizeFriends(list) {
+    const out = [];
+    const seen = {};
+    (Array.isArray(list) ? list : []).forEach(function (item) {
+      if (!item || !item.id || seen[item.id]) return;
+      seen[item.id] = true;
+      out.push({
+        id: String(item.id).slice(0, 40),
+        name: String(item.name || 'Friend').slice(0, 24),
+        streak: Math.max(0, Number(item.streak) || 0),
+        best: Math.max(0, Number(item.best) || 0),
+        sessions: Math.max(0, Number(item.sessions) || 0),
+        updated: item.updated || null,
+        nudgedAt: item.nudgedAt || null
+      });
+    });
+    return out;
+  }
+
+  function upsertFriend(list, card) {
+    const friends = normalizeFriends(list);
+    if (!card || !card.id) return friends;
+    const next = friends.filter(function (item) { return item.id !== card.id; });
+    next.unshift({
+      id: card.id,
+      name: card.name,
+      streak: card.streak,
+      best: card.best,
+      sessions: card.sessions,
+      updated: card.updated || new Date().toISOString(),
+      nudgedAt: null
+    });
+    return next.slice(0, 20);
   }
 
   function avgDuration(workouts) {
@@ -186,19 +408,40 @@
     return mins + ':' + (secs < 10 ? '0' : '') + secs;
   }
 
+  const MILESTONE_GROUPS = [
+    { id: 'sessions', title: 'Sessions' },
+    { id: 'streaks', title: 'Streaks' },
+    { id: 'modes', title: 'Modes' },
+    { id: 'strength', title: 'Strength marks' },
+    { id: 'comebacks', title: 'Comebacks' }
+  ];
+
   const MILESTONES = [
-    { id: 'first', title: 'First session', line: 'You showed up. That is the habit.', need: 'Finish 1 workout' },
-    { id: 'five', title: '5 sessions', line: 'Keep it up. Five times you chose this.', need: 'Finish 5 workouts' },
-    { id: 'ten', title: '10 sessions', line: 'Double digits. This is part of the week now.', need: 'Finish 10 workouts' },
-    { id: 'twentyfive', title: '25 sessions', line: 'A real body of work. Be proud of the count.', need: 'Finish 25 workouts' },
-    { id: 'streak3', title: '3-day streak', line: 'Three days in a row. Keep it up.', need: 'Train 3 days running' },
-    { id: 'streak7', title: '7-day streak', line: 'A full week of showing up.', need: 'Train 7 days running' },
-    { id: 'week', title: 'Full week', line: 'Three sessions in one week. That is a trophy.', need: '3 sessions in one week' },
-    { id: 'pr', title: 'New best', line: 'You lifted more than you ever have on that movement.', need: 'Beat an old weight' },
-    { id: 'strength', title: 'Strength', line: 'The heavy work has a first day.', need: 'Finish a strength session' },
-    { id: 'mobility', title: 'Mobility', line: 'You gave the slow work its own session.', need: 'Finish a mobility session' },
-    { id: 'cardio', title: 'Cardio', line: 'Heart and lungs got a turn of their own.', need: 'Finish a cardio session' },
-    { id: 'back', title: 'You came back', line: 'A quiet week, then you returned. That counts.', need: 'Train again after 7 days off' }
+    { id: 'first', group: 'sessions', title: 'First session', line: 'You showed up. That is the habit.', need: 'Finish 1 workout' },
+    { id: 'five', group: 'sessions', title: '5 sessions', line: 'Keep it up. Five times you chose this.', need: 'Finish 5 workouts' },
+    { id: 'ten', group: 'sessions', title: '10 sessions', line: 'Double digits. This is part of the week now.', need: 'Finish 10 workouts' },
+    { id: 'twentyfive', group: 'sessions', title: '25 sessions', line: 'A real body of work. Be proud of the count.', need: 'Finish 25 workouts' },
+    { id: 'fifty', group: 'sessions', title: '50 sessions', line: 'Half a hundred. The habit is you now.', need: 'Finish 50 workouts' },
+    { id: 'hundred', group: 'sessions', title: '100 sessions', line: 'A hundred finishes. That is a chapter.', need: 'Finish 100 workouts' },
+    { id: 'streak3', group: 'streaks', title: '3-day streak', line: 'Three days in a row. Keep it up.', need: 'Train 3 days running' },
+    { id: 'streak7', group: 'streaks', title: '7-day streak', line: 'A full week of showing up.', need: 'Train 7 days running' },
+    { id: 'streak14', group: 'streaks', title: '14-day streak', line: 'Two weeks locked in. That is rare.', need: 'Train 14 days running' },
+    { id: 'streak30', group: 'streaks', title: '30-day streak', line: 'A whole month of consecutive days.', need: 'Train 30 days running' },
+    { id: 'streak50', group: 'streaks', title: '50-day streak', line: 'Fifty days. The streak is a lifestyle.', need: 'Train 50 days running' },
+    { id: 'streak100', group: 'streaks', title: '100-day streak', line: 'One hundred days. Legendary showing up.', need: 'Train 100 days running' },
+    { id: 'week', group: 'streaks', title: 'Busy week', line: 'Three sessions in one week. That is a trophy.', need: '3 sessions in one week' },
+    { id: 'weekFive', group: 'streaks', title: 'Packed week', line: 'Five sessions in seven days. Serious pace.', need: '5 sessions in one week' },
+    { id: 'strength', group: 'modes', title: 'Strength', line: 'The heavy work has a first day.', need: 'Finish a strength session' },
+    { id: 'mobility', group: 'modes', title: 'Mobility', line: 'You gave the slow work its own session.', need: 'Finish a mobility session' },
+    { id: 'cardio', group: 'modes', title: 'Cardio', line: 'Heart and lungs got a turn of their own.', need: 'Finish a cardio session' },
+    { id: 'allmodes', group: 'modes', title: 'Full stack', line: 'Lift, mobility, and cardio — all on the board.', need: 'Finish all three modes' },
+    { id: 'trioWeek', group: 'modes', title: 'Trio week', line: 'All three modes in the same week.', need: 'Lift + mobility + cardio in one week' },
+    { id: 'pr', group: 'strength', title: 'New best', line: 'You lifted more than you ever have on that movement.', need: 'Beat an old weight' },
+    { id: 'volume10k', group: 'strength', title: '10k volume', line: 'Ten thousand kilos moved across sessions.', need: 'Reach 10,000 kg total volume' },
+    { id: 'volume50k', group: 'strength', title: '50k volume', line: 'Fifty thousand kilos. Quiet power.', need: 'Reach 50,000 kg total volume' },
+    { id: 'longSession', group: 'strength', title: 'Hour mark', line: 'A full hour in. Patience pays.', need: 'Finish a 60+ minute session' },
+    { id: 'back', group: 'comebacks', title: 'You came back', line: 'A quiet week, then you returned. That counts.', need: 'Train again after 7 days off' },
+    { id: 'back30', group: 'comebacks', title: 'Long return', line: 'A month away, then you walked back in.', need: 'Train again after 30 days off' }
   ];
 
   function modeOfWorkout(workout) {
@@ -206,34 +449,58 @@
     return 'strength';
   }
 
-  function earnedMilestoneIds(workouts, now) {
+  function totalLoggedVolume(workouts) {
+    return (workouts || []).reduce(function (sum, workout) {
+      if (!workout) return sum;
+      if (typeof workout.totalVolume === 'number' && workout.totalVolume > 0) return sum + workout.totalVolume;
+      return sum + volumeOf(workout);
+    }, 0);
+  }
+
+  function earnedMilestoneIds(workouts, now, streakMeta) {
     const list = (workouts || []).filter(function (workout) { return workout && workout.date; });
     const ids = [];
     if (list.length >= 1) ids.push('first');
     if (list.length >= 5) ids.push('five');
     if (list.length >= 10) ids.push('ten');
     if (list.length >= 25) ids.push('twentyfive');
-    const run = streak(list, now);
+    if (list.length >= 50) ids.push('fifty');
+    if (list.length >= 100) ids.push('hundred');
+    const protectedDays = streakMeta && streakMeta.protectedDays ? streakMeta.protectedDays : [];
+    const run = Math.max(streak(list, now, protectedDays), bestStreak(list, protectedDays));
     if (run >= 3) ids.push('streak3');
     if (run >= 7) ids.push('streak7');
+    if (run >= 14) ids.push('streak14');
+    if (run >= 30) ids.push('streak30');
+    if (run >= 50) ids.push('streak50');
+    if (run >= 100) ids.push('streak100');
     const modes = {};
     list.forEach(function (workout) { modes[modeOfWorkout(workout)] = true; });
     if (modes.strength) ids.push('strength');
     if (modes.mobility) ids.push('mobility');
     if (modes.cardio) ids.push('cardio');
+    if (modes.strength && modes.mobility && modes.cardio) ids.push('allmodes');
     const weeks = {};
+    const weekModes = {};
     list.forEach(function (workout) {
       const key = startOfWeek(workout.date).getTime();
       weeks[key] = (weeks[key] || 0) + 1;
+      if (!weekModes[key]) weekModes[key] = {};
+      weekModes[key][modeOfWorkout(workout)] = true;
     });
     const busiest = Object.keys(weeks).reduce(function (max, key) { return Math.max(max, weeks[key]); }, 0);
     if (busiest >= 3) ids.push('week');
+    if (busiest >= 5) ids.push('weekFive');
+    const trio = Object.keys(weekModes).some(function (key) {
+      const m = weekModes[key];
+      return m.strength && m.mobility && m.cardio;
+    });
+    if (trio) ids.push('trioWeek');
     const times = list.map(function (workout) { return new Date(workout.date).getTime(); }).filter(function (t) { return t; }).sort(function (a, b) { return a - b; });
     for (let i = 1; i < times.length; i += 1) {
-      if (times[i] - times[i - 1] >= 7 * 86400000) {
-        ids.push('back');
-        break;
-      }
+      const gap = times[i] - times[i - 1];
+      if (gap >= 7 * 86400000) ids.push('back');
+      if (gap >= 30 * 86400000) ids.push('back30');
     }
     const chrono = list.slice().sort(function (a, b) { return new Date(a.date) - new Date(b.date); });
     for (let i = 1; i < chrono.length; i += 1) {
@@ -242,29 +509,47 @@
         break;
       }
     }
-    return ids;
+    const volume = totalLoggedVolume(list);
+    if (volume >= 10000) ids.push('volume10k');
+    if (volume >= 50000) ids.push('volume50k');
+    if (list.some(function (workout) { return Number(workout.durationMin) >= 60; })) ids.push('longSession');
+    return Array.from(new Set(ids));
   }
 
-  function freshMilestones(workouts, seen, now) {
+  function freshMilestones(workouts, seen, now, streakMeta) {
     const have = {};
     (seen || []).forEach(function (id) { have[id] = true; });
     const earned = {};
-    earnedMilestoneIds(workouts, now).forEach(function (id) { earned[id] = true; });
+    earnedMilestoneIds(workouts, now, streakMeta).forEach(function (id) { earned[id] = true; });
     return MILESTONES.filter(function (item) { return earned[item.id] && !have[item.id]; });
   }
 
-  function milestoneBoard(workouts, now) {
+  function milestoneBoard(workouts, now, streakMeta) {
     const earned = {};
-    earnedMilestoneIds(workouts, now).forEach(function (id) { earned[id] = true; });
+    earnedMilestoneIds(workouts, now, streakMeta).forEach(function (id) { earned[id] = true; });
     return MILESTONES.map(function (item) {
       return {
         id: item.id,
+        group: item.group,
         title: item.title,
         line: item.line,
         need: item.need,
         earned: !!earned[item.id]
       };
     });
+  }
+
+  function milestoneGroups(board) {
+    return MILESTONE_GROUPS.map(function (group) {
+      const items = (board || []).filter(function (item) { return item.group === group.id; });
+      return {
+        id: group.id,
+        title: group.title,
+        items: items,
+        earned: items.filter(function (item) { return item.earned; }).length,
+        total: items.length
+      };
+    }).filter(function (group) { return group.total > 0; });
   }
 
   function personalRecords(workout, history, nameOf) {
@@ -443,17 +728,25 @@
     return {
       workouts: data.workouts,
       settings: data.settings || {},
-      templates: Array.isArray(data.templates) ? data.templates : null
+      templates: Array.isArray(data.templates) ? data.templates : null,
+      seen: Array.isArray(data.seen) ? data.seen : null,
+      streakMeta: data.streakMeta || null,
+      profile: data.profile || null,
+      friends: Array.isArray(data.friends) ? data.friends : null
     };
   }
 
   function buildBackup(payload) {
     return {
       app: 'StrongLean',
-      version: '2.0',
+      version: '2.1',
       date: new Date().toISOString(),
       workouts: payload.workouts || [],
       templates: payload.templates || [],
+      seen: payload.seen || [],
+      streakMeta: payload.streakMeta || null,
+      profile: payload.profile || null,
+      friends: payload.friends || [],
       settings: {
         unit: payload.unit || 'kg',
         weight: payload.weight != null ? String(payload.weight) : '65',
@@ -1460,6 +1753,17 @@
     startOfWeek: startOfWeek,
     weekCount: weekCount,
     streak: streak,
+    bestStreak: bestStreak,
+    weekStreakStrip: weekStreakStrip,
+    normalizeStreakMeta: normalizeStreakMeta,
+    reconcileStreakMeta: reconcileStreakMeta,
+    streakSnapshot: streakSnapshot,
+    normalizeProfile: normalizeProfile,
+    encodeBuddyCard: encodeBuddyCard,
+    decodeBuddyCard: decodeBuddyCard,
+    normalizeFriends: normalizeFriends,
+    upsertFriend: upsertFriend,
+    milestoneGroups: milestoneGroups,
     avgDuration: avgDuration,
     volumeOf: volumeOf,
     formatVolume: formatVolume,
