@@ -648,6 +648,8 @@
     root.innerHTML = '<div class="drawer-backdrop" data-action="close-menu"></div><aside class="drawer" role="dialog" aria-label="More">' +
       '<p class="brand">StrongLean</p>' +
       '<p class="lede" style="margin:4px 8px 12px">Quick links. Lift · Mobility · Cardio switch at the top of Today and Train.</p>' +
+      '<button class="menu-row" data-action="open-friends"><strong>Friends</strong><small>' + (state.friends.length ? state.friends.length + ' on your list' : 'Share a code') + '</small></button>' +
+      '<button class="menu-row" data-action="open-streak"><strong>Streak</strong><small>Shields and this week</small></button>' +
       '<button class="menu-row" data-action="open-schedule"><strong>Training days</strong><small>' + esc(weekdaySummary()) + '</small></button>' +
       '<button class="menu-row" data-action="edit-setup"><strong>Your details</strong><small>Goal and routine</small></button>' +
       '<button class="menu-row" data-action="nav" data-section="you"><strong>Settings</strong><small>Units, theme, backup</small></button>' +
@@ -1058,6 +1060,7 @@
       '<p class="session-meta">' + esc(sessionMeta(built)) + '</p>' +
       start + '</div>' +
       planEntry +
+      friendsHome() +
       renderWeekStrip() + '</section>';
   }
 
@@ -1362,7 +1365,9 @@
       '<div class="log-row static"><span class="choice-copy"><strong>Streak shields</strong><small>Earn 1 every 7 sessions. Caps at 2. Auto-covers one missed day.</small></span><span class="chevron">' + snap.freezes + '</span></div>' +
       (snap.atRisk ? '<p class="banner banner-ok">Train today to keep this streak alive.</p>' : '') +
       '</div>' +
-      (friends ? '<div class="section-label">Friends</div><div class="group">' + friends + '<button class="add-row" data-action="open-friends">All friends</button></div>' : '<button class="btn btn-quiet" style="margin-top:12px" data-action="open-friends">Add friends</button>') +
+      (friends
+        ? '<div class="section-label">Friends</div><div class="group">' + friends + '<button type="button" class="add-row" data-action="open-friends">Open friends</button></div>'
+        : '<button type="button" class="btn btn-primary" style="margin-top:14px" data-action="open-friends">Add friends</button>') +
       '<p class="footnote tight">Streaks count calendar days with a finished session. Shields keep a one-day miss from resetting you.</p>';
   }
 
@@ -1377,25 +1382,36 @@
           '<button type="button" class="tiny" data-action="remove-friend" data-id="' + esc(friend.id) + '" aria-label="Remove">×</button>' +
           '</div>';
       }).join('')
-      : '<p class="empty">No friends yet. Share your code, or paste theirs.</p>';
-    return '<p class="lede">Stay fit together. Codes are snapshots you paste — no accounts, everything stays on-device.</p>' +
-      '<div class="section-label">Your code</div>' +
+      : '<p class="empty">Nobody here yet. Copy your code, send it, then paste theirs below.</p>';
+    return '<p class="lede">Train together with share codes. No accounts — paste a friend’s code to see their streak on this device.</p>' +
+      '<div class="section-label">1 · Your invite code</div>' +
       '<div class="buddy-code">' + esc(code) + '</div>' +
-      '<div class="buddy-actions"><button type="button" class="btn btn-secondary" data-action="copy-buddy-code">Copy code</button>' +
+      '<div class="buddy-actions"><button type="button" class="btn btn-primary" data-action="copy-buddy-code">Copy my code</button>' +
       '<button type="button" class="btn btn-quiet" data-action="refresh-buddy-card">Refresh stats</button></div>' +
-      '<div class="section-label">Add a friend</div>' +
-      '<label class="field"><span class="label">Their code</span><input id="friend-code" value="' + esc(state.friendDraft || '') + '" placeholder="SL1...." autocomplete="off"></label>' +
-      '<button type="button" class="btn btn-primary" data-action="add-friend" style="margin-top:10px">Add friend</button>' +
-      '<div class="section-label" style="margin-top:18px">Crew</div><div class="group">' + rows + '</div>' +
-      '<p class="footnote tight">Ask them to copy a fresh code after workouts so their streak stays current on your list.</p>';
+      '<div class="section-label">2 · Add their code</div>' +
+      '<label class="field"><span class="label">Friend code</span><input id="friend-code" value="' + esc(state.friendDraft || '') + '" placeholder="Paste SL1… code" autocomplete="off"></label>' +
+      '<button type="button" class="btn btn-secondary" data-action="add-friend" style="margin-top:10px">Add friend</button>' +
+      '<div class="section-label" style="margin-top:18px">Your crew</div><div class="group">' + rows + '</div>' +
+      '<p class="footnote tight">After they finish a workout, ask for a fresh code so their streak updates here.</p>';
   }
 
   function friendsPreview() {
     const count = state.friends.length;
     const top = state.friends.slice(0, 2).map(function (f) { return f.name + ' ' + f.streak + 'd'; }).join(' · ');
-    return '<button class="log-row" data-action="open-friends"><span class="choice-copy"><strong>Friends</strong><small>' +
+    return '<button type="button" class="log-row" data-action="open-friends"><span class="choice-copy"><strong>Friends</strong><small>' +
       (count ? count + ' friend' + (count === 1 ? '' : 's') + (top ? ' · ' + esc(top) : '') : 'Share a code and train together') +
       '</small></span><span class="chevron">›</span></button>';
+  }
+
+  function friendsHome() {
+    const count = state.friends.length;
+    const rows = state.friends.slice(0, 3).map(function (friend) {
+      return '<button type="button" class="log-row" data-action="open-friends"><span class="choice-copy"><strong>' + esc(friend.name) + '</strong><small>' + friend.streak + '-day streak · best ' + friend.best + '</small></span><span class="chevron">›</span></button>';
+    }).join('');
+    return '<div class="section-label">Friends</div><div class="group">' +
+      (rows || friendsPreview()) +
+      (count ? '<button type="button" class="add-row" data-action="open-friends">Invite or manage</button>' : '') +
+      '</div>';
   }
 
   function renderYou() {
@@ -1406,11 +1422,11 @@
     return '<section class="page">' + pageChrome({ switcher: false, more: false }) +
       '<header class="page-head"><div><h1>You</h1><p class="lede">Streaks, friends, plan, and backups.</p></div></header>' +
       streakRail() +
-      '<div class="group">' +
-      '<button class="log-row" data-action="edit-setup"><span class="choice-copy"><strong>' + esc(state.plan.name || 'Your details') + '</strong><small>' + esc(L.goalLabel(state.plan.goal)) + ' · ' + esc(L.splitLabel(state.plan.split)) + ' · ' + state.plan.days + ' days</small></span><span class="chevron">›</span></button>' +
-      '<button class="log-row" data-action="open-schedule"><span class="choice-copy"><strong>Training days</strong><small>' + esc(weekdaySummary()) + '</small></span><span class="chevron">›</span></button>' +
-      friendsPreview() +
-      '<button class="log-row" data-action="open-streak"><span class="choice-copy"><strong>Streak</strong><small>' + snap.current + ' current · best ' + snap.best + ' · ' + snap.freezes + ' shield' + (snap.freezes === 1 ? '' : 's') + '</small></span><span class="chevron">›</span></button>' +
+      friendsHome() +
+      '<div class="section-label">Plan</div><div class="group">' +
+      '<button type="button" class="log-row" data-action="edit-setup"><span class="choice-copy"><strong>' + esc(state.plan.name || 'Your details') + '</strong><small>' + esc(L.goalLabel(state.plan.goal)) + ' · ' + esc(L.splitLabel(state.plan.split)) + ' · ' + state.plan.days + ' days</small></span><span class="chevron">›</span></button>' +
+      '<button type="button" class="log-row" data-action="open-schedule"><span class="choice-copy"><strong>Training days</strong><small>' + esc(weekdaySummary()) + '</small></span><span class="chevron">›</span></button>' +
+      '<button type="button" class="log-row" data-action="open-streak"><span class="choice-copy"><strong>Streak</strong><small>' + snap.current + ' current · best ' + snap.best + ' · ' + snap.freezes + ' shield' + (snap.freezes === 1 ? '' : 's') + '</small></span><span class="chevron">›</span></button>' +
       '</div>' +
       trophyCase() +
       '<div class="group"><label class="field"><span class="label">Body weight</span><input id="body-weight" inputmode="decimal" value="' + esc(displayWeight(state.weight)) + '"><span class="suffix">' + esc(state.unit) + '</span></label>' +
