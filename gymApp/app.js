@@ -57,6 +57,10 @@
     schedule: null,
     calendarCursor: null,
     seen: [],
+    streakMeta: { freezes: 0, earnedFromSessions: 0, protectedDays: [] },
+    profile: null,
+    friends: [],
+    friendDraft: '',
     area: 'strength',
     menu: false,
     setup: null,
@@ -323,6 +327,40 @@
     localStorage.setItem('stronglean_milestones', JSON.stringify(state.seen));
   }
 
+  function saveStreakMeta() {
+    localStorage.setItem('stronglean_streak', JSON.stringify(state.streakMeta));
+  }
+
+  function saveProfile() {
+    localStorage.setItem('stronglean_profile', JSON.stringify(state.profile));
+  }
+
+  function saveFriends() {
+    localStorage.setItem('stronglean_friends', JSON.stringify(state.friends));
+  }
+
+  function liveStreak() {
+    const snap = L.streakSnapshot(state.workouts, state.streakMeta, new Date());
+    if (JSON.stringify(snap.meta) !== JSON.stringify(state.streakMeta)) {
+      state.streakMeta = snap.meta;
+      saveStreakMeta();
+    }
+    return snap;
+  }
+
+  function myBuddyCard() {
+    const snap = liveStreak();
+    state.profile = L.normalizeProfile(state.profile, state.plan && state.plan.name);
+    return {
+      id: state.profile.id,
+      name: state.profile.name,
+      streak: snap.current,
+      best: snap.best,
+      sessions: state.workouts.length,
+      updated: new Date().toISOString()
+    };
+  }
+
   function syncPlan() {
     const result = L.advancePlan(state.plan, state.workouts, new Date(), Lib.library);
     state.plan = result.plan;
@@ -435,9 +473,15 @@
     if (!storedSchedule) saveSchedule();
     const nowCal = new Date();
     state.calendarCursor = { year: nowCal.getFullYear(), month: nowCal.getMonth() };
+    state.streakMeta = L.normalizeStreakMeta(readJSON('stronglean_streak', null));
+    state.streakMeta = L.reconcileStreakMeta(state.workouts, state.streakMeta, new Date());
+    saveStreakMeta();
+    state.profile = L.normalizeProfile(readJSON('stronglean_profile', null), state.plan && state.plan.name);
+    saveProfile();
+    state.friends = L.normalizeFriends(readJSON('stronglean_friends', []));
     const storedSeen = readJSON('stronglean_milestones', null);
     if (storedSeen == null) {
-      state.seen = L.milestoneBoard(state.workouts, new Date()).filter(function (item) { return item.earned; }).map(function (item) { return item.id; });
+      state.seen = L.milestoneBoard(state.workouts, new Date(), state.streakMeta).filter(function (item) { return item.earned; }).map(function (item) { return item.id; });
       localStorage.setItem('stronglean_milestones', JSON.stringify(state.seen));
     } else {
       state.seen = Array.isArray(storedSeen) ? storedSeen : [];
@@ -823,12 +867,32 @@
     if (view.slot.doneToday) return 'Done for today. Next session is ready when you are.';
     if (state.area === 'mobility') return 'Slow is the point. Keep it easy.';
     if (state.area === 'cardio') return 'Easy pace. You should still be able to talk.';
-    const streak = L.streak(state.workouts);
-    if (streak >= 3) return 'Keep it up. ' + streak + ' days in a row.';
+    const snap = liveStreak();
+    if (snap.atRisk && snap.current >= 1) return 'Train today to keep your ' + snap.current + '-day streak.';
+    if (snap.current >= 3) return 'Keep it up. ' + snap.current + ' days in a row.';
     if (view.built.week === 3) return 'Heavy week. You have got this.';
     if (view.built.week === 4) return 'Lighter sets this week. You earned them.';
     if (!state.workouts.length) return 'One session is a real start.';
     return 'Show up. The numbers can follow.';
+  }
+
+  function streakRail() {
+    const snap = liveStreak();
+    const week = snap.week.map(function (day) {
+      const cls = ['streak-day'];
+      if (day.trained) cls.push('on');
+      if (day.today) cls.push('today');
+      if (day.future) cls.push('future');
+      return '<span class="' + cls.join(' ') + '" title="' + esc(day.label) + '"><i></i><small>' + esc(day.label) + '</small></span>';
+    }).join('');
+    const shields = snap.freezes
+      ? '<span class="streak-shields">' + snap.freezes + ' shield' + (snap.freezes === 1 ? '' : 's') + '</span>'
+      : '';
+    const risk = snap.atRisk ? '<span class="streak-risk">At risk</span>' : '';
+    return '<button type="button" class="streak-rail" data-action="open-streak">' +
+      '<div class="streak-rail-top"><strong>' + snap.current + '</strong><span>day streak' + (snap.best > snap.current ? ' · best ' + snap.best : '') + '</span>' + risk + shields + '</div>' +
+      '<div class="streak-week" aria-hidden="true">' + week + '</div>' +
+      '</button>';
   }
 
   function weekDots(week) {
@@ -960,7 +1024,7 @@
   function renderToday() {
     const view = currentBuilt();
     const built = view.built;
-    const streak = L.streak(state.workouts);
+    const snap = liveStreak();
     const tip = view.suggestion;
     const doneToday = tip && tip.status === 'done';
     let start;
@@ -980,9 +1044,13 @@
     const kicker = state.area === 'strength'
       ? 'Week ' + built.week + ' of 4 · ' + built.weekName
       : areaTitle();
+    const lede = snap.current
+      ? snap.current + '-day streak' + (snap.atRisk ? ' · train today' : '')
+      : esc(state.area === 'strength' ? L.splitLabel(state.plan.split) : areaTitle());
     return '<section class="page">' +
       pageChrome() +
-      '<header class="page-head"><div><h1 class="today-greet">' + esc(greeting()) + '</h1><p class="lede">' + (streak ? streak + ' day streak' : esc(state.area === 'strength' ? L.splitLabel(state.plan.split) : areaTitle())) + '</p></div></header>' +
+      '<header class="page-head"><div><h1 class="today-greet">' + esc(greeting()) + '</h1><p class="lede">' + lede + '</p></div></header>' +
+      streakRail() +
       '<div class="session-hero">' + (state.area === 'strength' ? weekDots(built.week) : '') +
       '<p class="eyebrow">' + esc(kicker) + '</p>' +
       '<h2>' + esc(built.title) + '</h2>' +
@@ -1250,34 +1318,99 @@
   }
 
   function trophyCase() {
-    const board = L.milestoneBoard(state.workouts, new Date());
+    const board = L.milestoneBoard(state.workouts, new Date(), state.streakMeta);
+    const groups = L.milestoneGroups(board);
     const next = board.find(function (item) { return !item.earned; });
-    const cards = board.map(function (item) {
-      return '<article class="award' + (item.earned ? ' earned' : ' locked') + '"><strong>' + esc(item.title) + '</strong><span>' + esc(item.earned ? item.line : item.need) + '</span></article>';
+    const earnedCount = board.filter(function (item) { return item.earned; }).length;
+    const sections = groups.map(function (group) {
+      const cards = group.items.map(function (item) {
+        return '<article class="award' + (item.earned ? ' earned' : ' locked') + '"><strong>' + esc(item.title) + '</strong><span>' + esc(item.earned ? item.line : item.need) + '</span></article>';
+      }).join('');
+      return '<div class="award-group"><div class="award-group-head"><strong>' + esc(group.title) + '</strong><small>' + group.earned + '/' + group.total + '</small></div><div class="award-grid">' + cards + '</div></div>';
     }).join('');
     return '<div class="section-head"><h2>Milestones</h2></div>' +
-      (next ? '<p class="footnote tight">Next up · ' + esc(next.title) + '. ' + esc(next.need) + '.</p>' : '<p class="footnote tight">You have every milestone on this device.</p>') +
-      '<div class="award-grid">' + cards + '</div>';
+      '<p class="footnote tight">' + earnedCount + ' of ' + board.length + ' unlocked.' +
+      (next ? ' Next up · ' + esc(next.title) + '.' : ' You have every milestone on this device.') + '</p>' +
+      sections;
   }
 
   function cheersSheet() {
     const items = (state.sheet && state.sheet.items) || [];
-    return '<div class="cheer-hero"><p class="eyebrow">A new one</p><p>Keep it up. You earned this.</p></div>' +
+    const snap = liveStreak();
+    return '<div class="cheer-hero"><p class="eyebrow">Keep it up</p><h2>' + snap.current + '-day streak</h2><p>You earned this.</p></div>' +
       items.map(function (item) {
         return '<article class="award earned"><strong>' + esc(item.title) + '</strong><span>' + esc(item.line) + '</span></article>';
       }).join('') +
       '<button class="btn btn-primary" style="margin-top:16px" data-action="close-cheers">Continue</button>';
   }
 
+  function streakSheet() {
+    const snap = liveStreak();
+    const week = snap.week.map(function (day) {
+      const cls = ['streak-day'];
+      if (day.trained) cls.push('on');
+      if (day.today) cls.push('today');
+      if (day.future) cls.push('future');
+      return '<span class="' + cls.join(' ') + '"><i></i><small>' + esc(day.label) + '</small></span>';
+    }).join('');
+    const friends = state.friends.slice(0, 3).map(function (friend) {
+      return '<div class="friend-row static"><span class="choice-copy"><strong>' + esc(friend.name) + '</strong><small>' + friend.streak + '-day streak · best ' + friend.best + '</small></span></div>';
+    }).join('');
+    return '<div class="streak-sheet-hero"><p class="eyebrow">Showing up</p><p class="streak-big">' + snap.current + '</p><p class="lede">day streak · best ' + snap.best + '</p></div>' +
+      '<div class="streak-week large" aria-label="This week">' + week + '</div>' +
+      '<div class="group" style="margin-top:16px">' +
+      '<div class="log-row static"><span class="choice-copy"><strong>Streak shields</strong><small>Earn 1 every 7 sessions. Caps at 2. Auto-covers one missed day.</small></span><span class="chevron">' + snap.freezes + '</span></div>' +
+      (snap.atRisk ? '<p class="banner banner-ok">Train today to keep this streak alive.</p>' : '') +
+      '</div>' +
+      (friends ? '<div class="section-label">Friends</div><div class="group">' + friends + '<button class="add-row" data-action="open-friends">All friends</button></div>' : '<button class="btn btn-quiet" style="margin-top:12px" data-action="open-friends">Add friends</button>') +
+      '<p class="footnote tight">Streaks count calendar days with a finished session. Shields keep a one-day miss from resetting you.</p>';
+  }
+
+  function friendsSheet() {
+    const card = myBuddyCard();
+    const code = L.encodeBuddyCard(card);
+    const rows = state.friends.length
+      ? state.friends.map(function (friend) {
+        return '<div class="friend-row">' +
+          '<span class="choice-copy"><strong>' + esc(friend.name) + '</strong><small>' + friend.streak + '-day streak · best ' + friend.best + ' · ' + friend.sessions + ' sessions</small></span>' +
+          '<button type="button" class="tiny" data-action="nudge-friend" data-id="' + esc(friend.id) + '">Nudge</button>' +
+          '<button type="button" class="tiny" data-action="remove-friend" data-id="' + esc(friend.id) + '" aria-label="Remove">×</button>' +
+          '</div>';
+      }).join('')
+      : '<p class="empty">No friends yet. Share your code, or paste theirs.</p>';
+    return '<p class="lede">Stay fit together. Codes are snapshots you paste — no accounts, everything stays on-device.</p>' +
+      '<div class="section-label">Your code</div>' +
+      '<div class="buddy-code">' + esc(code) + '</div>' +
+      '<div class="buddy-actions"><button type="button" class="btn btn-secondary" data-action="copy-buddy-code">Copy code</button>' +
+      '<button type="button" class="btn btn-quiet" data-action="refresh-buddy-card">Refresh stats</button></div>' +
+      '<div class="section-label">Add a friend</div>' +
+      '<label class="field"><span class="label">Their code</span><input id="friend-code" value="' + esc(state.friendDraft || '') + '" placeholder="SL1...." autocomplete="off"></label>' +
+      '<button type="button" class="btn btn-primary" data-action="add-friend" style="margin-top:10px">Add friend</button>' +
+      '<div class="section-label" style="margin-top:18px">Crew</div><div class="group">' + rows + '</div>' +
+      '<p class="footnote tight">Ask them to copy a fresh code after workouts so their streak stays current on your list.</p>';
+  }
+
+  function friendsPreview() {
+    const count = state.friends.length;
+    const top = state.friends.slice(0, 2).map(function (f) { return f.name + ' ' + f.streak + 'd'; }).join(' · ');
+    return '<button class="log-row" data-action="open-friends"><span class="choice-copy"><strong>Friends</strong><small>' +
+      (count ? count + ' friend' + (count === 1 ? '' : 's') + (top ? ' · ' + esc(top) : '') : 'Share a code and train together') +
+      '</small></span><span class="chevron">›</span></button>';
+  }
+
   function renderYou() {
     const theme = themePreference();
     const one = calculatorValue();
     const notify = notificationsActive();
+    const snap = liveStreak();
     return '<section class="page">' + pageChrome({ switcher: false, more: false }) +
-      '<header class="page-head"><div><h1>You</h1><p class="lede">Plan, schedule, units, and backups.</p></div></header>' +
+      '<header class="page-head"><div><h1>You</h1><p class="lede">Streaks, friends, plan, and backups.</p></div></header>' +
+      streakRail() +
       '<div class="group">' +
       '<button class="log-row" data-action="edit-setup"><span class="choice-copy"><strong>' + esc(state.plan.name || 'Your details') + '</strong><small>' + esc(L.goalLabel(state.plan.goal)) + ' · ' + esc(L.splitLabel(state.plan.split)) + ' · ' + state.plan.days + ' days</small></span><span class="chevron">›</span></button>' +
       '<button class="log-row" data-action="open-schedule"><span class="choice-copy"><strong>Training days</strong><small>' + esc(weekdaySummary()) + '</small></span><span class="chevron">›</span></button>' +
+      friendsPreview() +
+      '<button class="log-row" data-action="open-streak"><span class="choice-copy"><strong>Streak</strong><small>' + snap.current + ' current · best ' + snap.best + ' · ' + snap.freezes + ' shield' + (snap.freezes === 1 ? '' : 's') + '</small></span><span class="chevron">›</span></button>' +
       '</div>' +
       trophyCase() +
       '<div class="group"><label class="field"><span class="label">Body weight</span><input id="body-weight" inputmode="decimal" value="' + esc(displayWeight(state.weight)) + '"><span class="suffix">' + esc(state.unit) + '</span></label>' +
@@ -1339,6 +1472,8 @@
     else if (sheet.type === 'progress') { title = 'Progress'; body = progressSheet(); }
     else if (sheet.type === 'cal-day') { title = 'Session day'; body = calDaySheet(); }
     else if (sheet.type === 'schedule') { title = 'Training days'; body = scheduleSheet(); }
+    else if (sheet.type === 'streak') { title = 'Streak'; body = streakSheet(); }
+    else if (sheet.type === 'friends') { title = 'Friends'; body = friendsSheet(); }
     return {
       type: sheet.type,
       title: title,
@@ -2139,7 +2274,11 @@
       unit: state.unit,
       weight: state.weight,
       plan: state.plan,
-      schedule: state.schedule
+      schedule: state.schedule,
+      seen: state.seen,
+      streakMeta: state.streakMeta,
+      profile: state.profile,
+      friends: state.friends
     });
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -2191,6 +2330,22 @@
             } else {
               state.schedule = L.normalizeSchedule(state.schedule, state.plan);
               saveSchedule();
+            }
+            if (parsed.seen) {
+              state.seen = parsed.seen;
+              saveSeen();
+            }
+            if (parsed.streakMeta) {
+              state.streakMeta = L.reconcileStreakMeta(state.workouts, parsed.streakMeta, new Date());
+              saveStreakMeta();
+            }
+            if (parsed.profile) {
+              state.profile = L.normalizeProfile(parsed.profile, state.plan && state.plan.name);
+              saveProfile();
+            }
+            if (parsed.friends) {
+              state.friends = L.normalizeFriends(parsed.friends);
+              saveFriends();
             }
             render();
             toast('Backup imported');
@@ -2293,6 +2448,8 @@
       state.plan.onboarded = true;
       state.plan.name = String(draft.name || '').trim();
       savePlan();
+      state.profile = L.normalizeProfile(Object.assign({}, state.profile || {}, { name: state.plan.name || (state.profile && state.profile.name) }), state.plan.name);
+      saveProfile();
       if (daysChanged || !state.schedule) {
         state.schedule = L.normalizeSchedule({
           weekdays: L.defaultWeekdays(state.plan.days),
@@ -2432,6 +2589,97 @@
       state.sheet = { type: 'schedule' };
       renderChrome();
       armHardwareBack();
+    },
+    'open-streak': function () {
+      state.menu = false;
+      state.sheet = { type: 'streak' };
+      renderChrome();
+      armHardwareBack();
+    },
+    'open-friends': function () {
+      state.menu = false;
+      state.friendDraft = '';
+      state.sheet = { type: 'friends' };
+      renderChrome();
+      armHardwareBack();
+    },
+    'copy-buddy-code': async function () {
+      const code = L.encodeBuddyCard(myBuddyCard());
+      if (!code) {
+        toast('Could not build a code.');
+        return;
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(code);
+        else {
+          const area = document.createElement('textarea');
+          area.value = code;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          area.remove();
+        }
+        toast('Code copied');
+      } catch (err) {
+        toast('Copy failed — select the code manually.');
+      }
+    },
+    'refresh-buddy-card': function () {
+      if (state.plan && state.plan.name) {
+        state.profile = L.normalizeProfile(Object.assign({}, state.profile, { name: state.plan.name }), state.plan.name);
+        saveProfile();
+      }
+      liveStreak();
+      renderChrome();
+      toast('Stats refreshed');
+    },
+    'add-friend': function () {
+      const input = document.getElementById('friend-code');
+      const raw = input ? input.value : state.friendDraft;
+      const card = L.decodeBuddyCard(raw);
+      if (!card) {
+        toast('That code does not look right.');
+        return;
+      }
+      if (state.profile && card.id === state.profile.id) {
+        toast('That is your own code.');
+        return;
+      }
+      state.friends = L.upsertFriend(state.friends, card);
+      saveFriends();
+      state.friendDraft = '';
+      renderChrome();
+      toast('Added ' + card.name);
+    },
+    'remove-friend': function (el) {
+      const id = el.dataset.id;
+      state.friends = state.friends.filter(function (friend) { return friend.id !== id; });
+      saveFriends();
+      renderChrome();
+      toast('Removed');
+    },
+    'nudge-friend': async function (el) {
+      const id = el.dataset.id;
+      const friend = state.friends.find(function (item) { return item.id === id; });
+      if (!friend) return;
+      const me = myBuddyCard();
+      const note = 'Hey ' + friend.name + ' — I am on a ' + me.streak + '-day StrongLean streak. Train with me today?';
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(note);
+        else {
+          const area = document.createElement('textarea');
+          area.value = note;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          area.remove();
+        }
+        friend.nudgedAt = new Date().toISOString();
+        saveFriends();
+        toast('Nudge copied');
+      } catch (err) {
+        toast('Could not copy nudge.');
+      }
     },
     'schedule-preset': function (el) {
       const preset = el.dataset.preset;
@@ -2833,7 +3081,9 @@
         clearInterval(elapsedTimer);
         elapsedTimer = null;
       }
-      const fresh = L.freshMilestones(state.workouts, state.seen, new Date());
+      state.streakMeta = L.reconcileStreakMeta(state.workouts, state.streakMeta, new Date());
+      saveStreakMeta();
+      const fresh = L.freshMilestones(state.workouts, state.seen, new Date(), state.streakMeta);
       state.seen = state.seen.concat(fresh.map(function (item) { return item.id; }));
       saveSeen();
       state.section = 'today';
@@ -3037,6 +3287,8 @@
         const len = input.value.length;
         input.setSelectionRange(len, len);
       }
+    } else if (target.id === 'friend-code' && state.sheet && state.sheet.type === 'friends') {
+      state.friendDraft = target.value;
     } else if (target.id === 'finish-notes') {
       state.notes = target.value;
     } else if (target.id === 'log-weight' && state.sheet) {

@@ -39,6 +39,52 @@ test('streak is current, and stops when a day is missed', function () {
   ], now), 1);
   assert.equal(L.streak([{ date: '2026-08-01T08:00:00' }], now), 0);
   assert.equal(L.streak([{ date: '2026-09-23T08:00:00' }], now), 1);
+  assert.equal(L.bestStreak([
+    { date: '2026-09-10T08:00:00' },
+    { date: '2026-09-11T08:00:00' },
+    { date: '2026-09-12T08:00:00' },
+    { date: '2026-09-13T08:00:00' },
+    { date: '2026-09-23T08:00:00' }
+  ], []), 4);
+});
+
+test('streak shields cover a one-day miss and buddy codes round-trip', function () {
+  const now = new Date('2026-09-24T18:00:00');
+  const workouts = [
+    { date: '2026-09-22T08:00:00' },
+    { date: '2026-09-21T08:00:00' },
+    { date: '2026-09-20T08:00:00' },
+    { date: '2026-09-19T08:00:00' },
+    { date: '2026-09-18T08:00:00' },
+    { date: '2026-09-17T08:00:00' },
+    { date: '2026-09-16T08:00:00' }
+  ];
+  assert.equal(L.streak(workouts, now), 0);
+  const meta = L.reconcileStreakMeta(workouts, { freezes: 0, earnedFromSessions: 0, protectedDays: [] }, now);
+  assert.equal(meta.freezes, 0);
+  assert.ok(meta.protectedDays.length === 1);
+  /* 7 trained days + the shielded miss = 8. */
+  assert.equal(L.streak(workouts, now, meta.protectedDays), 8);
+  const sevenMore = workouts.concat([
+    { date: '2026-09-15T08:00:00' },
+    { date: '2026-09-14T08:00:00' },
+    { date: '2026-09-13T08:00:00' },
+    { date: '2026-09-12T08:00:00' },
+    { date: '2026-09-11T08:00:00' },
+    { date: '2026-09-10T08:00:00' },
+    { date: '2026-09-09T08:00:00' }
+  ]);
+  const earned = L.reconcileStreakMeta(sevenMore, { freezes: 0, earnedFromSessions: 0, protectedDays: [] }, new Date('2026-09-09T18:00:00'));
+  assert.equal(earned.freezes, 2);
+  const code = L.encodeBuddyCard({ id: 'sl_test', name: 'Ada', streak: 5, best: 12, sessions: 20, updated: '2026-09-24T00:00:00.000Z' });
+  assert.ok(code.indexOf('SL1.') === 0);
+  const decoded = L.decodeBuddyCard(code);
+  assert.equal(decoded.name, 'Ada');
+  assert.equal(decoded.streak, 5);
+  assert.equal(decoded.best, 12);
+  const friends = L.upsertFriend([], decoded);
+  assert.equal(friends.length, 1);
+  assert.equal(friends[0].id, 'sl_test');
 });
 
 test('custom routines resolve their own exercises, not the push day', function () {
@@ -362,6 +408,12 @@ test('milestones celebrate firsts, streaks, records, and a return', function () 
   const board = L.milestoneBoard(first, now);
   assert.equal(board.find(function (item) { return item.id === 'ten'; }).earned, false);
   assert.equal(board.find(function (item) { return item.id === 'first'; }).earned, true);
+  assert.ok(board.some(function (item) { return item.id === 'streak14'; }));
+  assert.ok(board.some(function (item) { return item.id === 'fifty'; }));
+  assert.ok(board.some(function (item) { return item.group === 'comebacks'; }));
+  const groups = L.milestoneGroups(board);
+  assert.ok(groups.length >= 4);
+  assert.ok(groups.every(function (group) { return group.total > 0; }));
 });
 
 test('calendar ULU suggests Upper then Lower across scheduled days', function () {
