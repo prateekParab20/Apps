@@ -578,10 +578,40 @@
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
   }
 
-  function haptic(pattern) {
+  let lastHapticAt = 0;
+
+  function playHapticTick() {
     try {
-      if (navigator.vibrate) navigator.vibrate(pattern == null ? 14 : pattern);
+      unlockAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = 180;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
     } catch (err) {}
+  }
+
+  function haptic(pattern, opts) {
+    const force = opts && opts.force;
+    const now = Date.now();
+    if (!force && now - lastHapticAt < 45) return;
+    lastHapticAt = now;
+    let vibrated = false;
+    try {
+      if (navigator.vibrate) {
+        vibrated = !!navigator.vibrate(pattern == null ? 18 : pattern);
+      }
+    } catch (err) {}
+    /* iOS and many desktops have no Vibration API — soft tick still signals the drag. */
+    if (!vibrated || (opts && opts.tick)) playHapticTick();
   }
 
   function syncSessionExerciseOrder() {
@@ -607,17 +637,12 @@
     return true;
   }
 
-  function moveSessionExercise(index, dir) {
-    const to = index + dir;
-    if (!reorderSessionExercise(index, to)) return false;
-    haptic(10);
-    render({ keepScroll: true });
-    return true;
-  }
-
   function clearExDragMarks() {
     document.querySelectorAll('.ex.dragging, .ex.drag-over-before, .ex.drag-over-after').forEach(function (node) {
       node.classList.remove('dragging', 'drag-over-before', 'drag-over-after');
+      node.style.transform = '';
+      node.style.zIndex = '';
+      node.style.pointerEvents = '';
     });
   }
 
@@ -627,24 +652,35 @@
     const from = exDrag.from;
     const to = exDrag.to;
     const active = exDrag.active;
+    const card = exDrag.card;
     exDrag = null;
     document.body.classList.remove('ex-dragging');
+    if (card) {
+      card.style.transform = '';
+      card.style.zIndex = '';
+      card.style.pointerEvents = '';
+    }
     clearExDragMarks();
     if (active) suppressExToggle = true;
     if (commit && active && to != null && to !== from && reorderSessionExercise(from, to)) {
-      haptic(16);
+      haptic([12, 28, 22], { force: true, tick: true });
       render({ keepScroll: true });
       toast('Order updated');
+    } else if (active) {
+      haptic(10, { force: true });
     }
   }
 
   function startExDrag(index, card, pointerId) {
-    if (!card) return;
+    if (!card || !exDrag || exDrag.active) return;
     exDrag.active = true;
     exDrag.pointerId = pointerId;
+    exDrag.card = card;
     document.body.classList.add('ex-dragging');
     card.classList.add('dragging');
-    haptic([8, 30, 12]);
+    card.style.zIndex = '6';
+    card.style.pointerEvents = 'none';
+    haptic([14, 36, 18], { force: true, tick: true });
     try { card.setPointerCapture(pointerId); } catch (err) {}
   }
 
@@ -655,10 +691,11 @@
     let bestDist = Infinity;
     cards.forEach(function (card) {
       card.classList.remove('drag-over-before', 'drag-over-after');
+      if (card === exDrag.card) return;
       const rect = card.getBoundingClientRect();
       const mid = rect.top + rect.height / 2;
       const dist = Math.abs(clientY - mid);
-      if (clientY >= rect.top - 8 && clientY <= rect.bottom + 8) {
+      if (clientY >= rect.top - 12 && clientY <= rect.bottom + 12) {
         if (dist < bestDist) {
           bestDist = dist;
           target = card;
@@ -666,6 +703,7 @@
       }
     });
     if (!target) {
+      if (exDrag.to !== exDrag.from) haptic(10);
       exDrag.to = exDrag.from;
       return;
     }
@@ -676,9 +714,8 @@
     let insertAt = before ? to : to + 1;
     if (insertAt > exDrag.from) insertAt -= 1;
     insertAt = Math.max(0, Math.min(state.sessionExercises.length - 1, insertAt));
-    if (exDrag.to !== insertAt) haptic(8);
+    if (exDrag.to !== insertAt) haptic(12, { tick: true });
     exDrag.to = insertAt;
-    if (to === exDrag.from) return;
     target.classList.add(before ? 'drag-over-before' : 'drag-over-after');
   }
 
@@ -1320,7 +1357,7 @@
       blocks.push(exerciseCard(ex, index));
     });
     const hint = state.sessionExercises.length > 1
-      ? '<p class="ex-reorder-hint">Tap the side arrows to reorder, or drag the grip.</p>'
+      ? '<p class="ex-reorder-hint">Drag the grip to reorder. Tap a row to expand or collapse.</p>'
       : '';
     return '<section class="page">' +
       '<div class="nav-bar session-nav"><p class="brand-inline">In session</p><button class="text-btn strong" data-action="finish">Finish</button></div>' +
@@ -1370,18 +1407,13 @@
           '<button class="set-go quiet" data-action="open-log" data-id="' + esc(ex.id) + '" data-index="' + i + '" data-slot="' + index + '">' + (target ? 'Adjust' : 'Log') + '</button></div>');
       }
     }
-    const canMove = state.sessionExercises.length > 1;
-    const moveBtns = canMove
-      ? '<div class="ex-move" role="group" aria-label="Reorder">' +
-        '<button type="button" class="ex-move-btn" data-action="move-ex" data-index="' + index + '" data-dir="-1" aria-label="Move up"' + (index === 0 ? ' disabled' : '') + '>↑</button>' +
-        '<button type="button" class="ex-move-btn" data-action="move-ex" data-index="' + index + '" data-dir="1" aria-label="Move down"' + (index >= state.sessionExercises.length - 1 ? ' disabled' : '') + '>↓</button>' +
-        '</div>'
+    const grip = state.sessionExercises.length > 1
+      ? '<button type="button" class="ex-grip" data-drag-handle data-index="' + index + '" aria-label="Drag to reorder"><i></i><i></i><i></i></button>'
       : '';
     return '<article class="card ex' + (phase === 'warmup' ? ' ex-warmup' : '') + '" id="ex-' + esc(ex.id) + '" data-ex-index="' + index + '" data-phase="' + phase + '">' +
       '<div class="ex-head-row">' +
-      '<button type="button" class="ex-grip" data-drag-handle data-index="' + index + '" aria-label="Drag to reorder"><i></i><i></i><i></i></button>' +
-      '<button type="button" class="ex-head" data-action="toggle-ex" data-id="' + esc(ex.id) + '" data-index="' + index + '"><span class="set-num' + (complete ? ' done' : '') + (phase === 'warmup' && !complete ? ' warm' : '') + '">' + badge + '</span><span class="choice-copy"><strong class="clip">' + esc(ex.name) + '</strong>' + lastLine + '</span><span class="chevron' + (open ? ' open' : '') + '" aria-hidden="true"></span></button>' +
-      moveBtns +
+      grip +
+      '<button type="button" class="ex-head" data-action="toggle-ex" data-id="' + esc(ex.id) + '" data-index="' + index + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + (open ? 'Collapse' : 'Expand') + ' ' + esc(ex.name) + '"><span class="set-num' + (complete ? ' done' : '') + (phase === 'warmup' && !complete ? ' warm' : '') + '">' + badge + '</span><span class="choice-copy"><strong class="clip">' + esc(ex.name) + '</strong>' + lastLine + '</span><span class="chevron' + (open ? ' open' : '') + '" aria-hidden="true"></span></button>' +
       '</div>' +
       (open ? '<div class="ex-body">' + exerciseVisual(ex, 'md') +
         '<div class="ex-tools"><button data-action="open-howto" data-id="' + esc(ex.id) + '" data-slot="' + index + '">How to</button><button data-action="open-swap" data-id="' + esc(ex.id) + '" data-slot="' + index + '">Swap</button><button data-action="open-video" data-id="' + esc(ex.id) + '">Video</button></div>' +
@@ -3059,12 +3091,6 @@
       state.openId = sameId(state.openId, id) ? null : id;
       render({ keepScroll: true });
     },
-    'move-ex': function (el) {
-      const index = Number(el.dataset.index);
-      const dir = Number(el.dataset.dir);
-      if (!Number.isFinite(index) || !Number.isFinite(dir)) return;
-      moveSessionExercise(index, dir);
-    },
     'open-log': function (el) { openLog(idFrom(el), Number(el.dataset.index), el.dataset.slot == null ? null : Number(el.dataset.slot)); },
     'save-log': function () {
       readLogFields();
@@ -3451,7 +3477,7 @@
   document.addEventListener('pointerdown', function (event) {
     if (event.button != null && event.button !== 0) return;
     if (!state.session || state.sessionExercises.length < 2) return;
-    /* Drag only from the grip — tap the row to open, use ↑↓ for quick moves. */
+    /* Drag only from the hamburger grip — the row chevron expands/collapses. */
     const grip = event.target.closest('[data-drag-handle]');
     if (!grip) return;
     const card = grip.closest('article.ex');
@@ -3459,6 +3485,7 @@
     const index = Number(card.getAttribute('data-ex-index'));
     if (!Number.isFinite(index)) return;
     event.preventDefault();
+    unlockAudio();
     if (exDrag && exDrag.timer) clearTimeout(exDrag.timer);
     exDrag = {
       from: index,
@@ -3471,7 +3498,7 @@
       timer: setTimeout(function () {
         if (!exDrag || exDrag.pointerId !== event.pointerId || exDrag.active) return;
         startExDrag(index, card, event.pointerId);
-      }, 140)
+      }, 120)
     };
     try { grip.setPointerCapture(event.pointerId); } catch (err) {}
   });
@@ -3483,10 +3510,10 @@
     const dy = event.clientY - exDrag.startY;
     if (!exDrag.active) {
       /* Vertical drag from the grip starts immediately — no long-press required. */
-      if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx)) {
+      if (Math.abs(dy) > 6 && Math.abs(dy) >= Math.abs(dx) * 0.85) {
         if (exDrag.timer) clearTimeout(exDrag.timer);
         startExDrag(exDrag.from, exDrag.card, event.pointerId);
-      } else if (Math.abs(dx) > 22 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      } else if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy) * 1.5) {
         if (exDrag.timer) clearTimeout(exDrag.timer);
         exDrag = null;
         return;
@@ -3495,6 +3522,9 @@
       }
     }
     event.preventDefault();
+    if (exDrag.card) {
+      exDrag.card.style.transform = 'translateY(' + dy + 'px) scale(1.02)';
+    }
     updateExDragTarget(event.clientY);
   }, { passive: false });
 
