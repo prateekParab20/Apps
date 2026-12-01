@@ -77,6 +77,8 @@
   let elapsedTimer = null;
   let audioCtx = null;
   let toastTimer = null;
+  let exDrag = null;
+  let suppressExToggle = false;
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -540,12 +542,100 @@
     }
   }
 
+  function syncViewportChrome() {
+    const vv = window.visualViewport;
+    const layoutH = window.innerHeight || document.documentElement.clientHeight || 0;
+    let kb = 0;
+    if (vv) {
+      kb = Math.max(0, Math.round(layoutH - vv.height - vv.offsetTop));
+    }
+    document.documentElement.style.setProperty('--kb', kb + 'px');
+    document.body.classList.toggle('kb-open', kb > 80);
+  }
+
   function toast(message) {
+    syncViewportChrome();
     const el = document.getElementById('toast');
     el.textContent = message;
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  function reorderSessionExercise(from, to) {
+    if (!state.sessionExercises || from === to) return false;
+    if (from < 0 || to < 0 || from >= state.sessionExercises.length || to >= state.sessionExercises.length) return false;
+    const moved = state.sessionExercises.splice(from, 1)[0];
+    state.sessionExercises.splice(to, 0, moved);
+    if (state.session && Array.isArray(state.session.exercises)) {
+      const byId = {};
+      state.session.exercises.forEach(function (log) { byId[String(log.id)] = log; });
+      const ordered = state.sessionExercises.map(function (ex) {
+        return byId[String(ex.id)] || { id: ex.id, name: ex.name, completedSets: [] };
+      });
+      state.session.exercises.forEach(function (log) {
+        if (!state.sessionExercises.some(function (ex) { return sameId(ex.id, log.id); })) ordered.push(log);
+      });
+      state.session.exercises = ordered;
+    }
+    saveActive();
+    return true;
+  }
+
+  function clearExDragMarks() {
+    document.querySelectorAll('.ex.dragging, .ex.drag-over-before, .ex.drag-over-after').forEach(function (node) {
+      node.classList.remove('dragging', 'drag-over-before', 'drag-over-after');
+    });
+  }
+
+  function endExDrag(commit) {
+    if (!exDrag) return;
+    if (exDrag.timer) clearTimeout(exDrag.timer);
+    const from = exDrag.from;
+    const to = exDrag.to;
+    const active = exDrag.active;
+    exDrag = null;
+    document.body.classList.remove('ex-dragging');
+    clearExDragMarks();
+    if (active) suppressExToggle = true;
+    if (commit && active && to != null && to !== from && reorderSessionExercise(from, to)) {
+      render({ keepScroll: true });
+      toast('Order updated');
+    }
+  }
+
+  function startExDrag(index, card, pointerId) {
+    if (!card) return;
+    exDrag.active = true;
+    exDrag.pointerId = pointerId;
+    document.body.classList.add('ex-dragging');
+    card.classList.add('dragging');
+    try { card.setPointerCapture(pointerId); } catch (err) {}
+  }
+
+  function updateExDragTarget(clientY) {
+    if (!exDrag || !exDrag.active) return;
+    const cards = Array.prototype.slice.call(document.querySelectorAll('article.ex[data-ex-index]'));
+    let target = null;
+    cards.forEach(function (card) {
+      card.classList.remove('drag-over-before', 'drag-over-after');
+      const rect = card.getBoundingClientRect();
+      if (clientY >= rect.top && clientY <= rect.bottom) target = card;
+    });
+    if (!target) {
+      exDrag.to = exDrag.from;
+      return;
+    }
+    const to = Number(target.getAttribute('data-ex-index'));
+    if (!Number.isFinite(to)) return;
+    const rect = target.getBoundingClientRect();
+    const before = clientY < rect.top + rect.height / 2;
+    let insertAt = before ? to : to + 1;
+    if (insertAt > exDrag.from) insertAt -= 1;
+    insertAt = Math.max(0, Math.min(state.sessionExercises.length - 1, insertAt));
+    exDrag.to = insertAt;
+    if (to === exDrag.from) return;
+    target.classList.add(before ? 'drag-over-before' : 'drag-over-after');
   }
 
   function themePreference() {
@@ -1157,9 +1247,13 @@
   function renderSession() {
     const counts = progressCounts();
     const cards = state.sessionExercises.map(function (ex, index) { return exerciseCard(ex, index); }).join('');
+    const hint = state.sessionExercises.length > 1
+      ? '<p class="ex-reorder-hint">Hold and drag an exercise to reorder.</p>'
+      : '';
     return '<section class="page">' +
       '<div class="nav-bar session-nav"><p class="brand-inline">In session</p><button class="text-btn strong" data-action="finish">Finish</button></div>' +
       '<header class="page-head"><div class="titles"><h1>' + esc(routineTitle(state.dayType)) + '</h1><p class="lede"><span id="elapsed">' + esc(L.formatElapsed(Date.now() - state.startTime)) + '</span> · ' + counts.done + ' of ' + counts.total + ' sets</p></div></header>' +
+      hint +
       cards +
       '<div class="group"><button class="add-row" data-action="open-add">Add an exercise</button><button class="add-row" data-action="open-abs">Add core work</button></div>' +
       '<button class="btn btn-quiet danger-text" data-action="discard">Discard workout</button></section>';
@@ -1196,7 +1290,7 @@
           '<button class="set-go quiet" data-action="open-log" data-id="' + esc(ex.id) + '" data-index="' + i + '" data-slot="' + index + '">' + (target ? 'Adjust' : 'Log') + '</button></div>');
       }
     }
-    return '<article class="card ex" id="ex-' + esc(ex.id) + '"><button class="ex-head" data-action="toggle-ex" data-id="' + esc(ex.id) + '"><span class="set-num' + (complete ? ' done' : '') + '">' + badge + '</span><span class="choice-copy"><strong class="clip">' + esc(ex.name) + '</strong>' + lastLine + '</span><span class="chevron">' + (open ? '˅' : '›') + '</span></button>' +
+    return '<article class="card ex" id="ex-' + esc(ex.id) + '" data-ex-index="' + index + '"><button type="button" class="ex-head" data-action="toggle-ex" data-id="' + esc(ex.id) + '" data-index="' + index + '"><span class="ex-grip" aria-hidden="true"><i></i><i></i><i></i></span><span class="set-num' + (complete ? ' done' : '') + '">' + badge + '</span><span class="choice-copy"><strong class="clip">' + esc(ex.name) + '</strong>' + lastLine + '</span><span class="chevron">' + (open ? '˅' : '›') + '</span></button>' +
       (open ? '<div class="ex-body">' + exerciseVisual(ex, 'md') +
         '<div class="ex-tools"><button data-action="open-howto" data-id="' + esc(ex.id) + '" data-slot="' + index + '">How to</button><button data-action="open-swap" data-id="' + esc(ex.id) + '" data-slot="' + index + '">Swap</button><button data-action="open-video" data-id="' + esc(ex.id) + '">Video</button></div>' +
         rows.join('') +
@@ -2856,6 +2950,10 @@
       });
     },
     'toggle-ex': function (el) {
+      if (suppressExToggle) {
+        suppressExToggle = false;
+        return;
+      }
       const id = idFrom(el);
       state.openId = sameId(state.openId, id) ? null : id;
       render({ keepScroll: true });
@@ -3225,6 +3323,12 @@
   };
 
   document.addEventListener('click', function (event) {
+    if (suppressExToggle && event.target.closest('.ex-head')) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressExToggle = false;
+      return;
+    }
     const el = event.target.closest('[data-action]');
     if (!el || el.disabled) return;
     if (el.dataset.action === 'stop') {
@@ -3235,6 +3339,76 @@
     if (!action) return;
     unlockAudio();
     action(el, event);
+  });
+
+  document.addEventListener('pointerdown', function (event) {
+    if (event.button != null && event.button !== 0) return;
+    if (!state.session || state.sessionExercises.length < 2) return;
+    const head = event.target.closest('.ex-head');
+    if (!head) return;
+    const card = head.closest('article.ex');
+    if (!card) return;
+    const index = Number(card.getAttribute('data-ex-index'));
+    if (!Number.isFinite(index)) return;
+    if (exDrag && exDrag.timer) clearTimeout(exDrag.timer);
+    exDrag = {
+      from: index,
+      to: index,
+      active: false,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      timer: setTimeout(function () {
+        if (!exDrag || exDrag.pointerId !== event.pointerId) return;
+        startExDrag(index, card, event.pointerId);
+      }, 380)
+    };
+  });
+
+  document.addEventListener('pointermove', function (event) {
+    if (!exDrag) return;
+    if (exDrag.pointerId != null && event.pointerId !== exDrag.pointerId) return;
+    const dx = event.clientX - exDrag.startX;
+    const dy = event.clientY - exDrag.startY;
+    if (!exDrag.active) {
+      if (Math.abs(dx) > 10 || Math.abs(dy) > 10) {
+        clearTimeout(exDrag.timer);
+        exDrag = null;
+      }
+      return;
+    }
+    event.preventDefault();
+    updateExDragTarget(event.clientY);
+  }, { passive: false });
+
+  document.addEventListener('pointerup', function (event) {
+    if (!exDrag) return;
+    if (exDrag.pointerId != null && event.pointerId !== exDrag.pointerId) return;
+    endExDrag(true);
+  });
+
+  document.addEventListener('pointercancel', function (event) {
+    if (!exDrag) return;
+    if (exDrag.pointerId != null && event.pointerId !== exDrag.pointerId) return;
+    endExDrag(false);
+  });
+
+  document.addEventListener('focusin', function (event) {
+    if (event.target && (event.target.id === 'sheet-search' || event.target.id === 'log-weight' || event.target.id === 'log-reps' || event.target.id === 'finish-notes')) {
+      syncViewportChrome();
+      const sheet = event.target.closest('.sheet');
+      if (sheet) {
+        requestAnimationFrame(function () {
+          syncViewportChrome();
+          const body = sheet.querySelector('.sheet-body');
+          if (body && event.target.id === 'sheet-search') body.scrollTop = 0;
+        });
+      }
+    }
+  });
+
+  document.addEventListener('focusout', function () {
+    setTimeout(syncViewportChrome, 80);
   });
 
   document.addEventListener('input', function (event) {
@@ -3249,7 +3423,6 @@
       state.sheet.query = target.value;
       const body = target.closest('.sheet-body');
       if (body) {
-        const scroll = body.scrollTop;
         body.innerHTML = pickSheet();
         const again = document.getElementById('sheet-search');
         if (again) {
@@ -3257,7 +3430,9 @@
           const len = again.value.length;
           again.setSelectionRange(len, len);
         }
-        body.scrollTop = scroll;
+        /* Keep search sticky at top so results stay visible above the keyboard. */
+        body.scrollTop = 0;
+        syncViewportChrome();
       }
     } else if (target.id === 'draft-name' && state.draft) {
       state.draft.name = target.value;
@@ -3326,6 +3501,12 @@
 
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintThemeColor);
 
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncViewportChrome);
+    window.visualViewport.addEventListener('scroll', syncViewportChrome);
+  }
+  window.addEventListener('resize', syncViewportChrome);
+
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function () {});
   }
@@ -3341,6 +3522,7 @@
   load();
   syncThemeClass();
   paintThemeColor();
+  syncViewportChrome();
   render();
   armHardwareBack();
 })();

@@ -596,7 +596,7 @@ html.dark .brand-hero {
   box-shadow: var(--shadow);
 }
 .sheet {
-  max-height: min(92dvh, 760px);
+  max-height: min(92dvh, 760px, calc(100dvh - var(--kb, 0px) - 12px));
   border-radius: 22px 22px 0 0;
   border: 1px solid var(--separator);
   border-bottom: 0;
@@ -604,6 +604,18 @@ html.dark .brand-hero {
   background:
     radial-gradient(90% 50% at 50% 0%, var(--atmosphere-a), transparent 60%),
     var(--bg);
+}
+body.kb-open .sheet {
+  max-height: calc(100dvh - var(--kb, 0px) - 8px);
+}
+.sheet-body .search {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -4px;
+  padding: 4px 4px 10px;
+  background:
+    linear-gradient(180deg, var(--bg) 70%, color-mix(in srgb, var(--bg) 70%, transparent));
 }
 .grabber { width: 40px; height: 5px; border-radius: 99px; background: var(--tertiary); margin: 10px auto 0; }
 .sheet-head, .modal-bar {
@@ -697,7 +709,16 @@ html.dark .brand-hero {
 .trend circle { fill: currentColor; }
 .trend text { fill: var(--secondary); font-size: 11px; font-weight: 650; }
 
-.ex { margin-bottom: 14px; overflow: hidden; border-radius: 18px; border: 1px solid var(--separator); background: var(--card); box-shadow: var(--shadow-soft); }
+.ex {
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--separator);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  touch-action: pan-y;
+  transition: box-shadow 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
 .ex-head {
   width: 100%;
   display: flex;
@@ -708,8 +729,40 @@ html.dark .brand-hero {
   background: transparent;
   text-align: left;
   color: inherit;
+  touch-action: none;
+}
+.ex-grip {
+  width: 18px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  opacity: 0.35;
+}
+.ex-grip i {
+  display: block;
+  height: 2px;
+  border-radius: 99px;
+  background: var(--secondary);
+}
+.ex.dragging {
+  opacity: 0.72;
+  transform: scale(1.02);
+  box-shadow: var(--shadow);
+  z-index: 3;
+  position: relative;
+}
+.ex.drag-over-before { box-shadow: inset 0 3px 0 var(--accent); }
+.ex.drag-over-after { box-shadow: inset 0 -3px 0 var(--accent); }
+.ex-reorder-hint {
+  margin: 0 0 12px;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 650;
 }
 .ex-body { padding: 0 12px 14px; }
+body.ex-dragging { cursor: grabbing; user-select: none; }
+body.ex-dragging .ex-head { cursor: grabbing; }
 .ex-visual {
   width: 100%;
   overflow: hidden;
@@ -956,9 +1009,9 @@ html.dark .brand-hero {
 
 .toast {
   position: fixed;
-  z-index: 40;
+  z-index: 90;
   left: 50%;
-  bottom: calc(var(--tabh) + 16px);
+  bottom: calc(var(--kb, 0px) + var(--tabh) + 16px);
   transform: translateX(-50%) translateY(8px);
   background: var(--label);
   color: var(--bg);
@@ -969,10 +1022,12 @@ html.dark .brand-hero {
   max-width: min(360px, calc(100% - 32px));
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s var(--ease-out);
+  transition: opacity 0.22s ease, transform 0.22s var(--ease-out), bottom 0.18s ease;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-body.resting .toast { bottom: calc(var(--tabh) + 92px); }
+body.resting .toast { bottom: calc(var(--kb, 0px) + var(--tabh) + 92px); }
+body.kb-open .toast,
+body.kb-open.resting .toast { bottom: calc(var(--kb, 0px) + 16px); }
 
 .map-wrap { display: flex; justify-content: center; gap: 8px; padding: 8px 0 4px; }
 .map-wrap svg { width: min(100%, 420px); height: auto; }
