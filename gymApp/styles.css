@@ -420,7 +420,40 @@ html.dark .brand-hero {
 .choice-copy strong { font-size: 16px; font-weight: 650; }
 .choice-copy small, .muted { color: var(--secondary); font-size: 13px; }
 .choice-copy strong, .clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chevron { color: var(--tertiary); font-size: 22px; line-height: 1; }
+.chevron {
+  flex: 0 0 auto;
+  color: var(--tertiary);
+  font-size: 22px;
+  line-height: 1;
+}
+/* Exercise rows use a CSS caret so open/closed stay aligned. */
+.ex-head .chevron {
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+  font-size: 0;
+  position: relative;
+  flex: 0 0 auto;
+}
+.ex-head .chevron::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -5px 0 0 -6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  border-radius: 1px;
+  transition: transform 0.18s ease, margin 0.18s ease;
+}
+.ex-head .chevron.open::before {
+  transform: rotate(45deg);
+  margin: -7px 0 0 -4px;
+}
 .icon-btn {
   width: auto;
   min-width: 44px;
@@ -596,7 +629,7 @@ html.dark .brand-hero {
   box-shadow: var(--shadow);
 }
 .sheet {
-  max-height: min(92dvh, 760px);
+  max-height: min(92dvh, 760px, calc(100dvh - var(--kb, 0px) - 12px));
   border-radius: 22px 22px 0 0;
   border: 1px solid var(--separator);
   border-bottom: 0;
@@ -604,6 +637,18 @@ html.dark .brand-hero {
   background:
     radial-gradient(90% 50% at 50% 0%, var(--atmosphere-a), transparent 60%),
     var(--bg);
+}
+body.kb-open .sheet {
+  max-height: calc(100dvh - var(--kb, 0px) - 8px);
+}
+.sheet-body .search {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -4px;
+  padding: 4px 4px 10px;
+  background:
+    linear-gradient(180deg, var(--bg) 70%, color-mix(in srgb, var(--bg) 70%, transparent));
 }
 .grabber { width: 40px; height: 5px; border-radius: 99px; background: var(--tertiary); margin: 10px auto 0; }
 .sheet-head, .modal-bar {
@@ -697,19 +742,97 @@ html.dark .brand-hero {
 .trend circle { fill: currentColor; }
 .trend text { fill: var(--secondary); font-size: 11px; font-weight: 650; }
 
-.ex { margin-bottom: 14px; overflow: hidden; border-radius: 18px; border: 1px solid var(--separator); background: var(--card); box-shadow: var(--shadow-soft); }
-.ex-head {
+.ex {
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--separator);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  touch-action: pan-y;
+  transition: box-shadow 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+}
+.ex-warmup {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--accent-soft) 55%, var(--card)), var(--card));
+}
+.page-warmup .btn {
   width: 100%;
+  margin-top: 10px;
+}
+.page-warmup .btn[disabled] {
+  opacity: 0.45;
+}
+.ex-head-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-height: 56px;
+}
+.ex-head {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 14px;
+  padding: 14px 14px 14px 4px;
   border: 0;
   background: transparent;
   text-align: left;
   color: inherit;
 }
+.ex-grip {
+  width: 44px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.5px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  touch-action: none;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.ex-grip i {
+  display: block;
+  width: 16px;
+  height: 2.5px;
+  border-radius: 99px;
+  background: var(--secondary);
+  opacity: 0.65;
+}
+.ex-grip:active { cursor: grabbing; background: var(--accent-soft); }
+.ex-grip:active i { background: var(--accent-ink, var(--accent)); opacity: 0.9; }
+.set-num.warm {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent-ink, var(--accent));
+}
+.ex.dragging {
+  opacity: 0.92;
+  box-shadow: var(--shadow);
+  z-index: 6;
+  position: relative;
+  will-change: transform;
+}
+body.ex-dragging .ex:not(.dragging) {
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.ex.drag-over-before { box-shadow: inset 0 3px 0 var(--accent); }
+.ex.drag-over-after { box-shadow: inset 0 -3px 0 var(--accent); }
+.ex-reorder-hint {
+  margin: 0 0 12px;
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 650;
+}
 .ex-body { padding: 0 12px 14px; }
+body.ex-dragging { cursor: grabbing; user-select: none; }
+body.ex-dragging .ex-grip { cursor: grabbing; }
 .ex-visual {
   width: 100%;
   overflow: hidden;
@@ -956,9 +1079,9 @@ html.dark .brand-hero {
 
 .toast {
   position: fixed;
-  z-index: 40;
+  z-index: 90;
   left: 50%;
-  bottom: calc(var(--tabh) + 16px);
+  bottom: calc(var(--kb, 0px) + var(--tabh) + 16px);
   transform: translateX(-50%) translateY(8px);
   background: var(--label);
   color: var(--bg);
@@ -969,10 +1092,12 @@ html.dark .brand-hero {
   max-width: min(360px, calc(100% - 32px));
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s var(--ease-out);
+  transition: opacity 0.22s ease, transform 0.22s var(--ease-out), bottom 0.18s ease;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-body.resting .toast { bottom: calc(var(--tabh) + 92px); }
+body.resting .toast { bottom: calc(var(--kb, 0px) + var(--tabh) + 92px); }
+body.kb-open .toast,
+body.kb-open.resting .toast { bottom: calc(var(--kb, 0px) + 16px); }
 
 .map-wrap { display: flex; justify-content: center; gap: 8px; padding: 8px 0 4px; }
 .map-wrap svg { width: min(100%, 420px); height: auto; }

@@ -126,12 +126,14 @@
     {
       "file": "jumping-jacks.jpg",
       "exerciseIds": [
-        803
+        803,
+        891
       ],
-      "title": "US Navy sailors performing jumping jacks",
-      "license": "Public domain (US Navy)",
-      "source": "https://commons.wikimedia.org/wiki/File:US_Navy_101112-N-9132C-184_Sailors_from_the_engineering_repair_division_perform_jumping_jacks_during_group_physical_training_in_the_hangar_bay_of_t.jpg",
-      "author": "U.S. Navy photo by Mass Communication Specialist 3rd Class Oliver Cole"
+      "title": "Jumping Jacks exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://www.spotebi.com/exercise-guide/jumping-jacks/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Clear form illustration for warm-up demos; replaces prior Navy still."
     },
     {
       "file": "reverse-plank.jpg",
@@ -152,6 +154,86 @@
       "license": "Public domain (US Army / West Point)",
       "source": "https://commons.wikimedia.org/wiki/File:West_Point_male_gymnast_L-sit.jpg",
       "author": "Tommy Gilligan / West Point Public Affairs"
+    },
+    {
+      "file": "standing-side-stretch.jpg",
+      "exerciseIds": [
+        892
+      ],
+      "title": "Standing Side Bend / Side Stretch illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://www.spotebi.com/exercise-guide/standing-side-bend/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "arm-circles.jpg",
+      "exerciseIds": [
+        893
+      ],
+      "title": "Arm Circles exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://www.spotebi.com/exercise-guide/arm-circles/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "shoulder-rolls.jpg",
+      "exerciseIds": [
+        894
+      ],
+      "title": "Shoulder Rolls exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://www.spotebi.com/exercise-guide/shoulder-rolls/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "high-knees.jpg",
+      "exerciseIds": [
+        895
+      ],
+      "title": "High Knees exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://www.spotebi.com/exercise-guide/high-knees/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "torso-twists.jpg",
+      "exerciseIds": [
+        896
+      ],
+      "title": "Bent-Over Twist / Torso Twist illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://www.spotebi.com/exercise-guide/bent-over-twist/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "bodyweight-squats.jpg",
+      "exerciseIds": [
+        897
+      ],
+      "title": "Bodyweight Squat exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://www.spotebi.com/exercise-guide/squat/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "hip-circles.jpg",
+      "exerciseIds": [
+        898
+      ],
+      "title": "Hip Circles exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://www.spotebi.com/exercise-guide/hip-circles/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "inchworm.jpg",
+      "exerciseIds": [
+        899
+      ],
+      "title": "Inchworm exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://www.spotebi.com/exercise-guide/inchworm/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
     }
   ],
   "source": "free-exercise-db (Unlicense) https://github.com/yuhonas/free-exercise-db",
@@ -173,6 +255,15 @@
     "rower.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
     "dead-bug.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
     "plank.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "superman.jpg": "mirrored from free-exercise-db for reliable offline/demo display"
+    "superman.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
+    "standing-side-stretch.jpg": "exercise illustration via Crawl4AI from spotebi standing-side-bend guide",
+    "arm-circles.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/arm-circles",
+    "shoulder-rolls.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/shoulder-rolls",
+    "torso-twists.jpg": "exercise illustration via Crawl4AI from spotebi bent-over-twist guide",
+    "bodyweight-squats.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/squat",
+    "hip-circles.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/hip-circles",
+    "inchworm.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/inchworm",
+    "jumping-jacks.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/jumping-jacks",
+    "high-knees.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/high-knees"
   }
 }

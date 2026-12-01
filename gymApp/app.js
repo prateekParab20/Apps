@@ -46,6 +46,7 @@
     startTime: null,
     rest: null,
     openId: null,
+    sessionPhase: 'main',
     query: '',
     filter: 'all',
     sheet: null,
@@ -77,6 +78,8 @@
   let elapsedTimer = null;
   let audioCtx = null;
   let toastTimer = null;
+  let exDrag = null;
+  let suppressExToggle = false;
 
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -171,10 +174,21 @@
     }).length;
   }
 
+  function hasWarmupExercises() {
+    return state.sessionExercises.some(function (ex) { return ex.phase === 'warmup'; });
+  }
+
+  function inSessionPhase(ex) {
+    const phase = ex && ex.phase === 'warmup' ? 'warmup' : 'main';
+    if (state.sessionPhase === 'warmup') return phase === 'warmup';
+    return phase !== 'warmup';
+  }
+
   function progressCounts() {
     let done = 0;
     let total = 0;
     state.sessionExercises.forEach(function (ex) {
+      if (!inSessionPhase(ex)) return;
       const log = findLog(ex.id);
       const count = L.setCount(log, ex);
       total += count;
@@ -188,6 +202,7 @@
     const start = Math.max(0, list.findIndex(function (ex) { return sameId(ex.id, afterId); }));
     for (let step = 1; step <= list.length; step += 1) {
       const ex = list[(start + step) % list.length];
+      if (!inSessionPhase(ex)) continue;
       const log = findLog(ex.id);
       if (loggedSetCount(log) < L.setCount(log, ex)) return ex.id;
     }
@@ -451,7 +466,8 @@
       restName: state.rest ? state.rest.name : '',
       restTotal: state.rest ? state.rest.total : 0,
       activeSection: state.section,
-      openId: state.openId
+      openId: state.openId,
+      sessionPhase: state.sessionPhase
     }));
   }
 
@@ -492,6 +508,9 @@
       state.dayType = saved.currentDayType;
       state.startTime = saved.workoutStartTime || saved.currentWorkout.startTime || Date.now();
       state.openId = saved.openId;
+      state.sessionPhase = saved.sessionPhase === 'warmup' || (saved.currentWorkout && saved.currentWorkout.sessionPhase === 'warmup')
+        ? 'warmup'
+        : 'main';
       state.sessionExercises = L.resolveSessionExercises({
         dayType: state.dayType,
         workout: state.session,
@@ -502,7 +521,11 @@
       if (!state.sessionExercises.length) {
         state.sessionExercises = (state.session.exercises || []).map(function (log) {
           const known = Lib.byId[log.id];
-          if (known) return L.clone(known);
+          if (known) {
+            const copy = L.clone(known);
+            copy.phase = log.phase || 'main';
+            return copy;
+          }
           return {
             id: log.id,
             name: log.name || 'Exercise',
@@ -512,10 +535,25 @@
             rest: 90,
             description: '',
             cue: '',
-            alternatives: []
+            alternatives: [],
+            phase: log.phase || 'main'
           };
         });
+      } else {
+        const phaseById = {};
+        (state.session.exercises || []).forEach(function (log) {
+          if (log && log.phase) phaseById[String(log.id)] = log.phase;
+        });
+        (saved.sessionExercises || []).forEach(function (ex) {
+          if (ex && ex.phase) phaseById[String(ex.id)] = ex.phase;
+        });
+        state.sessionExercises.forEach(function (ex) {
+          if (!ex.phase) ex.phase = phaseById[String(ex.id)] || 'main';
+        });
       }
+      if (!hasWarmupExercises()) state.sessionPhase = 'main';
+      else if (state.sessionPhase === 'warmup' && warmupComplete()) state.sessionPhase = 'main';
+      if (state.session) state.session.sessionPhase = state.sessionPhase;
       if (saved.restEndsAt && saved.timerRemaining > 0) {
         if (saved.timerPaused) {
           state.rest = {
@@ -540,12 +578,201 @@
     }
   }
 
+  function syncViewportChrome() {
+    const vv = window.visualViewport;
+    const layoutH = window.innerHeight || document.documentElement.clientHeight || 0;
+    let kb = 0;
+    if (vv) {
+      kb = Math.max(0, Math.round(layoutH - vv.height - vv.offsetTop));
+    }
+    document.documentElement.style.setProperty('--kb', kb + 'px');
+    document.body.classList.toggle('kb-open', kb > 80);
+  }
+
   function toast(message) {
+    syncViewportChrome();
     const el = document.getElementById('toast');
     el.textContent = message;
     el.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  let lastHapticAt = 0;
+
+  function playHapticTick() {
+    try {
+      unlockAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = 180;
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    } catch (err) {}
+  }
+
+  function haptic(pattern, opts) {
+    const force = opts && opts.force;
+    const now = Date.now();
+    if (!force && now - lastHapticAt < 45) return;
+    lastHapticAt = now;
+    let vibrated = false;
+    try {
+      if (navigator.vibrate) {
+        vibrated = !!navigator.vibrate(pattern == null ? 18 : pattern);
+      }
+    } catch (err) {}
+    /* iOS and many desktops have no Vibration API — soft tick still signals the drag. */
+    if (!vibrated || (opts && opts.tick)) playHapticTick();
+  }
+
+  function syncSessionExerciseOrder() {
+    if (!state.session || !Array.isArray(state.session.exercises)) return;
+    const byId = {};
+    state.session.exercises.forEach(function (log) { byId[String(log.id)] = log; });
+    const ordered = state.sessionExercises.map(function (ex) {
+      return byId[String(ex.id)] || { id: ex.id, name: ex.name, phase: ex.phase, completedSets: [] };
+    });
+    state.session.exercises.forEach(function (log) {
+      if (!state.sessionExercises.some(function (ex) { return sameId(ex.id, log.id); })) ordered.push(log);
+    });
+    state.session.exercises = ordered;
+  }
+
+  function reorderSessionExercise(from, to) {
+    if (!state.sessionExercises || from === to) return false;
+    if (from < 0 || to < 0 || from >= state.sessionExercises.length || to >= state.sessionExercises.length) return false;
+    const moved = state.sessionExercises.splice(from, 1)[0];
+    state.sessionExercises.splice(to, 0, moved);
+    syncSessionExerciseOrder();
+    saveActive();
+    return true;
+  }
+
+  function clearExDragMarks() {
+    document.querySelectorAll('.ex.dragging, .ex.drag-over-before, .ex.drag-over-after').forEach(function (node) {
+      node.classList.remove('dragging', 'drag-over-before', 'drag-over-after');
+      node.style.transform = '';
+      node.style.zIndex = '';
+      node.style.pointerEvents = '';
+      node.style.transition = '';
+    });
+  }
+
+  function paintExDragCard(card, dy) {
+    if (!card) return;
+    card.classList.add('dragging');
+    card.style.zIndex = '6';
+    card.style.pointerEvents = 'none';
+    card.style.transition = 'none';
+    card.style.transform = 'translateY(' + (dy || 0) + 'px) scale(1.02)';
+  }
+
+  function attachExDragCard(card, pointerId, clientY) {
+    if (!exDrag || !card) return;
+    exDrag.card = card;
+    exDrag.startY = clientY;
+    paintExDragCard(card, 0);
+    try { card.setPointerCapture(pointerId); } catch (err) {}
+  }
+
+  /* While dragging, move the item in the list so neighbors slide into place. */
+  function liveReorderTo(insertAt, clientY) {
+    if (!exDrag || !exDrag.active) return;
+    if (insertAt === exDrag.from) return;
+    if (!reorderSessionExercise(exDrag.from, insertAt)) return;
+    haptic(12, { tick: true });
+    const dragId = exDrag.dragId;
+    const pointerId = exDrag.pointerId;
+    const startX = exDrag.startX;
+    const originIndex = exDrag.originIndex;
+    exDrag.reordering = true;
+    render({ keepScroll: true });
+    const card = document.querySelector('article.ex[data-ex-index="' + insertAt + '"]');
+    exDrag = {
+      from: insertAt,
+      to: insertAt,
+      originIndex: originIndex,
+      moved: insertAt !== originIndex,
+      active: true,
+      pointerId: pointerId,
+      startX: startX,
+      startY: clientY,
+      card: card,
+      dragId: dragId,
+      timer: null,
+      reordering: false
+    };
+    document.body.classList.add('ex-dragging');
+    attachExDragCard(card, pointerId, clientY);
+  }
+
+  function endExDrag(commit) {
+    if (!exDrag) return;
+    if (exDrag.timer) clearTimeout(exDrag.timer);
+    const active = exDrag.active;
+    const moved = !!exDrag.moved || (exDrag.originIndex != null && exDrag.from !== exDrag.originIndex);
+    const card = exDrag.card;
+    exDrag = null;
+    document.body.classList.remove('ex-dragging');
+    if (card) {
+      card.style.transform = '';
+      card.style.zIndex = '';
+      card.style.pointerEvents = '';
+      card.style.transition = '';
+    }
+    clearExDragMarks();
+    if (active) suppressExToggle = true;
+    if (commit && active && moved) {
+      haptic([12, 28, 22], { force: true, tick: true });
+      render({ keepScroll: true });
+      toast('Order updated');
+    } else if (active) {
+      haptic(10, { force: true });
+      if (card) card.classList.remove('dragging');
+    }
+  }
+
+  function startExDrag(index, card, pointerId) {
+    if (!card || !exDrag || exDrag.active) return;
+    const dragId = card.id && card.id.indexOf('ex-') === 0 ? card.id.slice(3) : String(state.sessionExercises[index] && state.sessionExercises[index].id);
+    exDrag.active = true;
+    exDrag.pointerId = pointerId;
+    exDrag.card = card;
+    exDrag.dragId = dragId;
+    exDrag.originIndex = index;
+    exDrag.from = index;
+    exDrag.to = index;
+    exDrag.moved = false;
+    document.body.classList.add('ex-dragging');
+    paintExDragCard(card, 0);
+    haptic([14, 36, 18], { force: true, tick: true });
+    try { card.setPointerCapture(pointerId); } catch (err) {}
+  }
+
+  function updateExDragTarget(clientY) {
+    if (!exDrag || !exDrag.active || exDrag.reordering) return;
+    const cards = Array.prototype.slice.call(document.querySelectorAll('article.ex[data-ex-index]'));
+    let newIndex = exDrag.from;
+    cards.forEach(function (card) {
+      if (card === exDrag.card) return;
+      const idx = Number(card.getAttribute('data-ex-index'));
+      if (!Number.isFinite(idx)) return;
+      const rect = card.getBoundingClientRect();
+      const mid = rect.top + rect.height / 2;
+      if (idx > exDrag.from && clientY >= mid) newIndex = idx;
+      if (idx < exDrag.from && clientY <= mid) newIndex = idx;
+    });
+    newIndex = Math.max(0, Math.min(state.sessionExercises.length - 1, newIndex));
+    if (newIndex !== exDrag.from) liveReorderTo(newIndex, clientY);
   }
 
   function themePreference() {
@@ -1154,15 +1381,86 @@
       routines + '</section>';
   }
 
+  function warmupComplete() {
+    const warm = state.sessionExercises.filter(function (ex) { return ex.phase === 'warmup'; });
+    if (!warm.length) return true;
+    return warm.every(function (ex) {
+      const log = findLog(ex.id);
+      return loggedSetCount(log) >= L.setCount(log, ex);
+    });
+  }
+
+  function enterMainWorkout(opts) {
+    const options = opts || {};
+    state.sessionPhase = 'main';
+    if (state.session) state.session.sessionPhase = 'main';
+    const firstMain = state.sessionExercises.find(function (ex) { return ex.phase !== 'warmup'; });
+    state.openId = firstMain ? firstMain.id : null;
+    state.scrollToId = state.openId;
+    saveActive();
+    if (!options.silent) {
+      haptic([12, 28, 22], { force: true, tick: true });
+      toast(options.skipped ? 'Skipped warm-up · main work' : 'Warm-up done · main work');
+    }
+    render();
+  }
+
+  function maybeAdvanceFromWarmup() {
+    if (state.sessionPhase !== 'warmup') return false;
+    if (!hasWarmupExercises() || !warmupComplete()) return false;
+    enterMainWorkout();
+    return true;
+  }
+
   function renderSession() {
     const counts = progressCounts();
-    const cards = state.sessionExercises.map(function (ex, index) { return exerciseCard(ex, index); }).join('');
-    return '<section class="page">' +
-      '<div class="nav-bar session-nav"><p class="brand-inline">In session</p><button class="text-btn strong" data-action="finish">Finish</button></div>' +
-      '<header class="page-head"><div class="titles"><h1>' + esc(routineTitle(state.dayType)) + '</h1><p class="lede"><span id="elapsed">' + esc(L.formatElapsed(Date.now() - state.startTime)) + '</span> · ' + counts.done + ' of ' + counts.total + ' sets</p></div></header>' +
-      cards +
-      '<div class="group"><button class="add-row" data-action="open-add">Add an exercise</button><button class="add-row" data-action="open-abs">Add core work</button></div>' +
-      '<button class="btn btn-quiet danger-text" data-action="discard">Discard workout</button></section>';
+    const onWarmup = state.sessionPhase === 'warmup' && hasWarmupExercises();
+    const visible = [];
+    state.sessionExercises.forEach(function (ex, index) {
+      if (inSessionPhase(ex)) visible.push({ ex: ex, index: index });
+    });
+    if (onWarmup && !visible.length) {
+      state.sessionPhase = 'main';
+      return renderSession();
+    }
+    const blocks = visible.map(function (item) {
+      return exerciseCard(item.ex, item.index);
+    });
+    const title = onWarmup
+      ? 'Warm-up'
+      : (routineTitle(state.dayType) || (state.session && state.session.typeName) || 'Workout');
+    const lede = onWarmup
+      ? '<span id="elapsed">' + esc(L.formatElapsed(Date.now() - state.startTime)) + '</span> · ' + counts.done + ' of ' + counts.total + ' warm-up sets'
+      : '<span id="elapsed">' + esc(L.formatElapsed(Date.now() - state.startTime)) + '</span> · ' + counts.done + ' of ' + counts.total + ' sets';
+    const hint = visible.length > 1
+      ? '<p class="ex-reorder-hint">Drag the grip to reorder. Tap a row to expand or collapse.</p>'
+      : '';
+    const intro = onWarmup
+      ? '<p class="ex-reorder-hint">Easy movers first. Main lifts open when you finish.</p>'
+      : (hasWarmupExercises() ? '<p class="ex-reorder-hint">Warm-up done. Dig into the main work.</p>' : '');
+    let footer = '';
+    if (onWarmup) {
+      if (warmupComplete()) {
+        footer = '<button class="btn btn-primary" data-action="start-main">Start main workout</button>' +
+          '<button class="btn btn-quiet danger-text" data-action="discard">Discard workout</button>';
+      } else {
+        footer = '<button class="btn btn-primary" data-action="start-main" disabled>Finish warm-up sets</button>' +
+          '<button class="btn btn-quiet" data-action="skip-warmup">Skip to main workout</button>' +
+          '<button class="btn btn-quiet danger-text" data-action="discard">Discard workout</button>';
+      }
+    } else {
+      footer = '<div class="group"><button class="add-row" data-action="open-add">Add an exercise</button><button class="add-row" data-action="open-abs">Add core work</button></div>' +
+        '<button class="btn btn-quiet danger-text" data-action="discard">Discard workout</button>';
+    }
+    const brand = onWarmup ? 'Warm-up' : 'In session';
+    return '<section class="page' + (onWarmup ? ' page-warmup' : '') + '">' +
+      '<div class="nav-bar session-nav"><p class="brand-inline">' + brand + '</p><button class="text-btn strong" data-action="finish">Finish</button></div>' +
+      '<header class="page-head"><div class="titles"><h1>' + esc(title) + '</h1><p class="lede">' + lede + '</p></div></header>' +
+      intro +
+      hint +
+      blocks.join('') +
+      footer +
+      '</section>';
   }
 
   function exerciseCard(ex, index) {
@@ -1170,12 +1468,19 @@
     const total = L.setCount(log, ex);
     const done = loggedSetCount(log);
     const complete = done >= total && total > 0;
-    const open = sameId(state.openId, ex.id) || (state.openId == null && index === 0 && !complete);
+    /* Only the selected row stays open — collapsing the first exercise must stick. */
+    const open = sameId(state.openId, ex.id);
     const nextTarget = targetForSet(ex, 0);
-    const lastLine = nextTarget
-      ? '<small>Next ' + esc(nextTarget.label) + '</small>'
-      : '<small>' + esc((ex.muscles || []).slice(0, 3).join(' · ')) + '</small>';
-    const badge = complete ? '✓' : String(index + 1);
+    const phase = ex.phase === 'warmup' ? 'warmup' : 'main';
+    const lastLine = phase === 'warmup'
+      ? '<small>Warm-up · ' + esc(ex.reps || 'easy') + '</small>'
+      : (nextTarget
+        ? '<small>Next ' + esc(nextTarget.label) + '</small>'
+        : '<small>' + esc((ex.muscles || []).slice(0, 3).join(' · ')) + '</small>');
+    const mainNumber = state.sessionExercises.slice(0, index + 1).filter(function (item) {
+      return item.phase !== 'warmup';
+    }).length;
+    const badge = complete ? '✓' : (phase === 'warmup' ? 'W' : String(mainNumber));
     let nextMarked = false;
     const rows = [];
     for (let i = 0; i < total; i += 1) {
@@ -1189,21 +1494,31 @@
         const pulse = state.pulseSet && sameId(state.pulseSet.id, ex.id) && state.pulseSet.index === i ? ' just-done' : '';
         rows.push('<div class="set-row done-row' + pulse + '"><span class="set-num done">✓</span><span class="set-copy"><strong>' + weightText + '</strong><small>Set ' + (i + 1) + record + '</small></span><button class="set-go quiet" data-action="open-log" data-id="' + esc(ex.id) + '" data-index="' + i + '" data-slot="' + index + '">Edit</button></div>');
       } else {
-        const target = targetForSet(ex, i);
-        const hint = target && target.kind === 'weight' ? 'Heavier than last time' : (target && target.kind === 'reps' ? 'One more rep' : (target ? 'Match the last set' : ex.reps));
-        rows.push('<div class="set-row' + (isNext ? ' next-set' : '') + '"><span class="set-num' + (isNext ? ' next' : '') + '">' + (i + 1) + '</span><span class="set-copy"><strong>' + (target ? esc(target.label) : 'Set ' + (i + 1)) + '</strong><small>' + esc(hint) + '</small></span>' +
+        const target = phase === 'warmup' ? null : targetForSet(ex, i);
+        const hint = phase === 'warmup'
+          ? 'Easy effort · ' + (ex.reps || '30-45 sec')
+          : (target && target.kind === 'weight' ? 'Heavier than last time' : (target && target.kind === 'reps' ? 'One more rep' : (target ? 'Match the last set' : ex.reps)));
+        rows.push('<div class="set-row' + (isNext ? ' next-set' : '') + '"><span class="set-num' + (isNext ? ' next' : '') + '">' + (i + 1) + '</span><span class="set-copy"><strong>' + (target ? esc(target.label) : (phase === 'warmup' ? 'Warm-up' : 'Set ' + (i + 1))) + '</strong><small>' + esc(hint) + '</small></span>' +
           (target ? '<button class="set-go" data-action="log-target" data-id="' + esc(ex.id) + '" data-index="' + i + '" data-slot="' + index + '">Log</button>' : '') +
           '<button class="set-go quiet" data-action="open-log" data-id="' + esc(ex.id) + '" data-index="' + i + '" data-slot="' + index + '">' + (target ? 'Adjust' : 'Log') + '</button></div>');
       }
     }
-    return '<article class="card ex" id="ex-' + esc(ex.id) + '"><button class="ex-head" data-action="toggle-ex" data-id="' + esc(ex.id) + '"><span class="set-num' + (complete ? ' done' : '') + '">' + badge + '</span><span class="choice-copy"><strong class="clip">' + esc(ex.name) + '</strong>' + lastLine + '</span><span class="chevron">' + (open ? '˅' : '›') + '</span></button>' +
+    const phaseCount = state.sessionExercises.filter(inSessionPhase).length;
+    const grip = phaseCount > 1
+      ? '<button type="button" class="ex-grip" data-drag-handle data-index="' + index + '" aria-label="Drag to reorder"><i></i><i></i><i></i></button>'
+      : '';
+    return '<article class="card ex' + (phase === 'warmup' ? ' ex-warmup' : '') + '" id="ex-' + esc(ex.id) + '" data-ex-index="' + index + '" data-phase="' + phase + '">' +
+      '<div class="ex-head-row">' +
+      grip +
+      '<button type="button" class="ex-head" data-action="toggle-ex" data-id="' + esc(ex.id) + '" data-index="' + index + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + (open ? 'Collapse' : 'Expand') + ' ' + esc(ex.name) + '"><span class="set-num' + (complete ? ' done' : '') + (phase === 'warmup' && !complete ? ' warm' : '') + '">' + badge + '</span><span class="choice-copy"><strong class="clip">' + esc(ex.name) + '</strong>' + lastLine + '</span><span class="chevron' + (open ? ' open' : '') + '" aria-hidden="true"></span></button>' +
+      '</div>' +
       (open ? '<div class="ex-body">' + exerciseVisual(ex, 'md') +
         '<div class="ex-tools"><button data-action="open-howto" data-id="' + esc(ex.id) + '" data-slot="' + index + '">How to</button><button data-action="open-swap" data-id="' + esc(ex.id) + '" data-slot="' + index + '">Swap</button><button data-action="open-video" data-id="' + esc(ex.id) + '">Video</button></div>' +
         rows.join('') +
         '<div class="ex-tools" style="margin-top:8px"><button data-action="add-set" data-id="' + esc(ex.id) + '">Add a set</button>' +
         (total > 1 ? '<button data-action="remove-set" data-id="' + esc(ex.id) + '">Remove set</button>' : '') +
         '</div>' +
-        (state.sessionExercises.length > 1 ? '<button class="btn btn-quiet danger-text" data-action="remove-ex" data-id="' + esc(ex.id) + '">Remove exercise</button>' : '') +
+        (phaseCount > 1 ? '<button class="btn btn-quiet danger-text" data-action="remove-ex" data-id="' + esc(ex.id) + '">Remove exercise</button>' : '') +
         '</div>' : '') +
       '</article>';
   }
@@ -1899,6 +2214,7 @@
     state.pulseTimer = setTimeout(function () {
       state.pulseSet = null;
     }, 900);
+    if (maybeAdvanceFromWarmup()) return;
     const restFor = ex && ex.rest != null ? Number(ex.rest) : 90;
     const cue = upcomingCue(exerciseId);
     if (restFor > 0) startRest(Math.max(10, restFor), ex ? ex.name : 'Rest', cue);
@@ -1915,6 +2231,7 @@
     const start = Math.max(0, list.findIndex(function (ex) { return sameId(ex.id, currentId); }));
     for (let step = 0; step < list.length; step += 1) {
       const ex = list[(start + step) % list.length];
+      if (!inSessionPhase(ex)) continue;
       const log = findLog(ex.id);
       const total = L.setCount(log, ex);
       const sets = (log && log.completedSets) || [];
@@ -1928,28 +2245,39 @@
   function beginSession(type, exercises, extra) {
     const meta = extra || {};
     if (state.rest) stopRest();
+    const mode = (meta.plan && meta.plan.mode) || meta.mode || (type === 'plan' ? state.area : 'strength');
+    const prepared = L.withWarmup(exercises, Lib.library, {
+      mode: mode,
+      day: meta.plan && meta.plan.day,
+      seed: (meta.plan && (meta.plan.week * 17 + meta.plan.slot * 5 + (meta.plan.blockIndex || 0))) || Date.now() % 997,
+      skipWarmup: !!meta.skipWarmup
+    });
+    const warmCount = prepared.filter(function (ex) { return ex.phase === 'warmup'; }).length;
     state.dayType = type;
-    state.sessionExercises = exercises;
+    state.sessionExercises = prepared;
     state.startTime = Date.now();
-    state.openId = exercises[0].id;
+    state.sessionPhase = warmCount ? 'warmup' : 'main';
+    state.openId = prepared[0] && prepared[0].id;
     state.session = {
       date: new Date().toISOString(),
       type: type,
       typeName: meta.typeName || routineTitle(type),
-      exercises: exercises.map(function (ex) {
-        return { id: ex.id, name: ex.name, muscles: ex.muscles || [], completedSets: [] };
+      exercises: prepared.map(function (ex) {
+        return { id: ex.id, name: ex.name, muscles: ex.muscles || [], phase: ex.phase || 'main', completedSets: [] };
       }),
       startTime: state.startTime,
       durationMin: 0,
       totalVolume: 0,
       notes: '',
-      extraExercises: []
+      extraExercises: [],
+      hasWarmup: warmCount > 0,
+      sessionPhase: state.sessionPhase
     };
     if (meta.plan) state.session.plan = meta.plan;
     state.section = 'train';
     saveActive();
     render();
-    toast(state.session.typeName + ' started');
+    toast(warmCount ? 'Warm-up first · ' + state.session.typeName : state.session.typeName + ' started');
   }
 
   function startWorkout(type) {
@@ -1963,7 +2291,7 @@
       toast('That routine has no exercises.');
       return;
     }
-    beginSession(type, exercises);
+    beginSession(type, exercises, { mode: 'strength' });
   }
 
   function startPlan() {
@@ -2092,6 +2420,7 @@
     state.dayType = null;
     state.startTime = null;
     state.openId = null;
+    state.sessionPhase = 'main';
     state.sheet = null;
     localStorage.removeItem('gymActiveState');
     if (elapsedTimer) {
@@ -2856,9 +3185,22 @@
       });
     },
     'toggle-ex': function (el) {
+      if (suppressExToggle) {
+        suppressExToggle = false;
+        return;
+      }
       const id = idFrom(el);
       state.openId = sameId(state.openId, id) ? null : id;
       render({ keepScroll: true });
+    },
+    'start-main': function () {
+      if (state.sessionPhase !== 'warmup') return;
+      if (!warmupComplete()) return;
+      enterMainWorkout();
+    },
+    'skip-warmup': function () {
+      if (state.sessionPhase !== 'warmup') return;
+      enterMainWorkout({ skipped: true });
     },
     'open-log': function (el) { openLog(idFrom(el), Number(el.dataset.index), el.dataset.slot == null ? null : Number(el.dataset.slot)); },
     'save-log': function () {
@@ -3075,6 +3417,7 @@
       state.sessionExercises = [];
       state.dayType = null;
       state.startTime = null;
+      state.sessionPhase = 'main';
       state.sheet = null;
       stopRest();
       localStorage.removeItem('gymActiveState');
@@ -3225,6 +3568,12 @@
   };
 
   document.addEventListener('click', function (event) {
+    if (suppressExToggle && event.target.closest('.ex-head')) {
+      event.preventDefault();
+      event.stopPropagation();
+      suppressExToggle = false;
+      return;
+    }
     const el = event.target.closest('[data-action]');
     if (!el || el.disabled) return;
     if (el.dataset.action === 'stop') {
@@ -3235,6 +3584,92 @@
     if (!action) return;
     unlockAudio();
     action(el, event);
+  });
+
+  document.addEventListener('pointerdown', function (event) {
+    if (event.button != null && event.button !== 0) return;
+    if (!state.session || state.sessionExercises.length < 2) return;
+    /* Drag only from the hamburger grip — the row chevron expands/collapses. */
+    const grip = event.target.closest('[data-drag-handle]');
+    if (!grip) return;
+    const card = grip.closest('article.ex');
+    if (!card) return;
+    const index = Number(card.getAttribute('data-ex-index'));
+    if (!Number.isFinite(index)) return;
+    event.preventDefault();
+    unlockAudio();
+    if (exDrag && exDrag.timer) clearTimeout(exDrag.timer);
+    exDrag = {
+      from: index,
+      to: index,
+      originIndex: index,
+      moved: false,
+      active: false,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      card: card,
+      timer: setTimeout(function () {
+        if (!exDrag || exDrag.pointerId !== event.pointerId || exDrag.active) return;
+        startExDrag(index, card, event.pointerId);
+      }, 120)
+    };
+    try { grip.setPointerCapture(event.pointerId); } catch (err) {}
+  });
+
+  document.addEventListener('pointermove', function (event) {
+    if (!exDrag) return;
+    if (exDrag.pointerId != null && event.pointerId !== exDrag.pointerId) return;
+    const dx = event.clientX - exDrag.startX;
+    const dy = event.clientY - exDrag.startY;
+    if (!exDrag.active) {
+      /* Vertical drag from the grip starts immediately — no long-press required. */
+      if (Math.abs(dy) > 6 && Math.abs(dy) >= Math.abs(dx) * 0.85) {
+        if (exDrag.timer) clearTimeout(exDrag.timer);
+        startExDrag(exDrag.from, exDrag.card, event.pointerId);
+      } else if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (exDrag.timer) clearTimeout(exDrag.timer);
+        exDrag = null;
+        return;
+      } else {
+        return;
+      }
+    }
+    event.preventDefault();
+    if (exDrag.card) {
+      exDrag.card.style.transform = 'translateY(' + dy + 'px) scale(1.02)';
+    }
+    updateExDragTarget(event.clientY);
+  }, { passive: false });
+
+  document.addEventListener('pointerup', function (event) {
+    if (!exDrag) return;
+    if (exDrag.pointerId != null && event.pointerId !== exDrag.pointerId) return;
+    endExDrag(true);
+  });
+
+  document.addEventListener('pointercancel', function (event) {
+    if (!exDrag) return;
+    if (exDrag.pointerId != null && event.pointerId !== exDrag.pointerId) return;
+    endExDrag(false);
+  });
+
+  document.addEventListener('focusin', function (event) {
+    if (event.target && (event.target.id === 'sheet-search' || event.target.id === 'log-weight' || event.target.id === 'log-reps' || event.target.id === 'finish-notes')) {
+      syncViewportChrome();
+      const sheet = event.target.closest('.sheet');
+      if (sheet) {
+        requestAnimationFrame(function () {
+          syncViewportChrome();
+          const body = sheet.querySelector('.sheet-body');
+          if (body && event.target.id === 'sheet-search') body.scrollTop = 0;
+        });
+      }
+    }
+  });
+
+  document.addEventListener('focusout', function () {
+    setTimeout(syncViewportChrome, 80);
   });
 
   document.addEventListener('input', function (event) {
@@ -3249,7 +3684,6 @@
       state.sheet.query = target.value;
       const body = target.closest('.sheet-body');
       if (body) {
-        const scroll = body.scrollTop;
         body.innerHTML = pickSheet();
         const again = document.getElementById('sheet-search');
         if (again) {
@@ -3257,7 +3691,9 @@
           const len = again.value.length;
           again.setSelectionRange(len, len);
         }
-        body.scrollTop = scroll;
+        /* Keep search sticky at top so results stay visible above the keyboard. */
+        body.scrollTop = 0;
+        syncViewportChrome();
       }
     } else if (target.id === 'draft-name' && state.draft) {
       state.draft.name = target.value;
@@ -3326,6 +3762,12 @@
 
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paintThemeColor);
 
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncViewportChrome);
+    window.visualViewport.addEventListener('scroll', syncViewportChrome);
+  }
+  window.addEventListener('resize', syncViewportChrome);
+
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function () {});
   }
@@ -3341,6 +3783,7 @@
   load();
   syncThemeClass();
   paintThemeColor();
+  syncViewportChrome();
   render();
   armHardwareBack();
 })();
