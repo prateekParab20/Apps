@@ -643,15 +643,63 @@
       node.style.transform = '';
       node.style.zIndex = '';
       node.style.pointerEvents = '';
+      node.style.transition = '';
     });
+  }
+
+  function paintExDragCard(card, dy) {
+    if (!card) return;
+    card.classList.add('dragging');
+    card.style.zIndex = '6';
+    card.style.pointerEvents = 'none';
+    card.style.transition = 'none';
+    card.style.transform = 'translateY(' + (dy || 0) + 'px) scale(1.02)';
+  }
+
+  function attachExDragCard(card, pointerId, clientY) {
+    if (!exDrag || !card) return;
+    exDrag.card = card;
+    exDrag.startY = clientY;
+    paintExDragCard(card, 0);
+    try { card.setPointerCapture(pointerId); } catch (err) {}
+  }
+
+  /* While dragging, move the item in the list so neighbors slide into place. */
+  function liveReorderTo(insertAt, clientY) {
+    if (!exDrag || !exDrag.active) return;
+    if (insertAt === exDrag.from) return;
+    if (!reorderSessionExercise(exDrag.from, insertAt)) return;
+    haptic(12, { tick: true });
+    const dragId = exDrag.dragId;
+    const pointerId = exDrag.pointerId;
+    const startX = exDrag.startX;
+    const originIndex = exDrag.originIndex;
+    exDrag.reordering = true;
+    render({ keepScroll: true });
+    const card = document.querySelector('article.ex[data-ex-index="' + insertAt + '"]');
+    exDrag = {
+      from: insertAt,
+      to: insertAt,
+      originIndex: originIndex,
+      moved: insertAt !== originIndex,
+      active: true,
+      pointerId: pointerId,
+      startX: startX,
+      startY: clientY,
+      card: card,
+      dragId: dragId,
+      timer: null,
+      reordering: false
+    };
+    document.body.classList.add('ex-dragging');
+    attachExDragCard(card, pointerId, clientY);
   }
 
   function endExDrag(commit) {
     if (!exDrag) return;
     if (exDrag.timer) clearTimeout(exDrag.timer);
-    const from = exDrag.from;
-    const to = exDrag.to;
     const active = exDrag.active;
+    const moved = !!exDrag.moved || (exDrag.originIndex != null && exDrag.from !== exDrag.originIndex);
     const card = exDrag.card;
     exDrag = null;
     document.body.classList.remove('ex-dragging');
@@ -659,64 +707,52 @@
       card.style.transform = '';
       card.style.zIndex = '';
       card.style.pointerEvents = '';
+      card.style.transition = '';
     }
     clearExDragMarks();
     if (active) suppressExToggle = true;
-    if (commit && active && to != null && to !== from && reorderSessionExercise(from, to)) {
+    if (commit && active && moved) {
       haptic([12, 28, 22], { force: true, tick: true });
       render({ keepScroll: true });
       toast('Order updated');
     } else if (active) {
       haptic(10, { force: true });
+      if (card) card.classList.remove('dragging');
     }
   }
 
   function startExDrag(index, card, pointerId) {
     if (!card || !exDrag || exDrag.active) return;
+    const dragId = card.id && card.id.indexOf('ex-') === 0 ? card.id.slice(3) : String(state.sessionExercises[index] && state.sessionExercises[index].id);
     exDrag.active = true;
     exDrag.pointerId = pointerId;
     exDrag.card = card;
+    exDrag.dragId = dragId;
+    exDrag.originIndex = index;
+    exDrag.from = index;
+    exDrag.to = index;
+    exDrag.moved = false;
     document.body.classList.add('ex-dragging');
-    card.classList.add('dragging');
-    card.style.zIndex = '6';
-    card.style.pointerEvents = 'none';
+    paintExDragCard(card, 0);
     haptic([14, 36, 18], { force: true, tick: true });
     try { card.setPointerCapture(pointerId); } catch (err) {}
   }
 
   function updateExDragTarget(clientY) {
-    if (!exDrag || !exDrag.active) return;
+    if (!exDrag || !exDrag.active || exDrag.reordering) return;
     const cards = Array.prototype.slice.call(document.querySelectorAll('article.ex[data-ex-index]'));
-    let target = null;
-    let bestDist = Infinity;
+    let newIndex = exDrag.from;
     cards.forEach(function (card) {
-      card.classList.remove('drag-over-before', 'drag-over-after');
       if (card === exDrag.card) return;
+      const idx = Number(card.getAttribute('data-ex-index'));
+      if (!Number.isFinite(idx)) return;
       const rect = card.getBoundingClientRect();
       const mid = rect.top + rect.height / 2;
-      const dist = Math.abs(clientY - mid);
-      if (clientY >= rect.top - 12 && clientY <= rect.bottom + 12) {
-        if (dist < bestDist) {
-          bestDist = dist;
-          target = card;
-        }
-      }
+      if (idx > exDrag.from && clientY >= mid) newIndex = idx;
+      if (idx < exDrag.from && clientY <= mid) newIndex = idx;
     });
-    if (!target) {
-      if (exDrag.to !== exDrag.from) haptic(10);
-      exDrag.to = exDrag.from;
-      return;
-    }
-    const to = Number(target.getAttribute('data-ex-index'));
-    if (!Number.isFinite(to)) return;
-    const rect = target.getBoundingClientRect();
-    const before = clientY < rect.top + rect.height / 2;
-    let insertAt = before ? to : to + 1;
-    if (insertAt > exDrag.from) insertAt -= 1;
-    insertAt = Math.max(0, Math.min(state.sessionExercises.length - 1, insertAt));
-    if (exDrag.to !== insertAt) haptic(12, { tick: true });
-    exDrag.to = insertAt;
-    target.classList.add(before ? 'drag-over-before' : 'drag-over-after');
+    newIndex = Math.max(0, Math.min(state.sessionExercises.length - 1, newIndex));
+    if (newIndex !== exDrag.from) liveReorderTo(newIndex, clientY);
   }
 
   function themePreference() {
@@ -1373,7 +1409,8 @@
     const total = L.setCount(log, ex);
     const done = loggedSetCount(log);
     const complete = done >= total && total > 0;
-    const open = sameId(state.openId, ex.id) || (state.openId == null && index === 0 && !complete);
+    /* Only the selected row stays open — collapsing the first exercise must stick. */
+    const open = sameId(state.openId, ex.id);
     const nextTarget = targetForSet(ex, 0);
     const phase = ex.phase === 'warmup' ? 'warmup' : 'main';
     const lastLine = phase === 'warmup'
@@ -3490,6 +3527,8 @@
     exDrag = {
       from: index,
       to: index,
+      originIndex: index,
+      moved: false,
       active: false,
       pointerId: event.pointerId,
       startX: event.clientX,
