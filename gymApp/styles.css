@@ -756,6 +756,13 @@ body.kb-open .sheet {
   background:
     linear-gradient(160deg, color-mix(in srgb, var(--accent-soft) 55%, var(--card)), var(--card));
 }
+.page-warmup .btn {
+  width: 100%;
+  margin-top: 10px;
+}
+.page-warmup .btn[disabled] {
+  opacity: 0.45;
+}
 .ex-head-row {
   display: flex;
   align-items: stretch;

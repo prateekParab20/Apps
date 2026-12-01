@@ -46,6 +46,7 @@
     startTime: null,
     rest: null,
     openId: null,
+    sessionPhase: 'main',
     query: '',
     filter: 'all',
     sheet: null,
@@ -173,10 +174,21 @@
     }).length;
   }
 
+  function hasWarmupExercises() {
+    return state.sessionExercises.some(function (ex) { return ex.phase === 'warmup'; });
+  }
+
+  function inSessionPhase(ex) {
+    const phase = ex && ex.phase === 'warmup' ? 'warmup' : 'main';
+    if (state.sessionPhase === 'warmup') return phase === 'warmup';
+    return phase !== 'warmup';
+  }
+
   function progressCounts() {
     let done = 0;
     let total = 0;
     state.sessionExercises.forEach(function (ex) {
+      if (!inSessionPhase(ex)) return;
       const log = findLog(ex.id);
       const count = L.setCount(log, ex);
       total += count;
@@ -190,6 +202,7 @@
     const start = Math.max(0, list.findIndex(function (ex) { return sameId(ex.id, afterId); }));
     for (let step = 1; step <= list.length; step += 1) {
       const ex = list[(start + step) % list.length];
+      if (!inSessionPhase(ex)) continue;
       const log = findLog(ex.id);
       if (loggedSetCount(log) < L.setCount(log, ex)) return ex.id;
     }
@@ -453,7 +466,8 @@
       restName: state.rest ? state.rest.name : '',
       restTotal: state.rest ? state.rest.total : 0,
       activeSection: state.section,
-      openId: state.openId
+      openId: state.openId,
+      sessionPhase: state.sessionPhase
     }));
   }
 
@@ -494,6 +508,9 @@
       state.dayType = saved.currentDayType;
       state.startTime = saved.workoutStartTime || saved.currentWorkout.startTime || Date.now();
       state.openId = saved.openId;
+      state.sessionPhase = saved.sessionPhase === 'warmup' || (saved.currentWorkout && saved.currentWorkout.sessionPhase === 'warmup')
+        ? 'warmup'
+        : 'main';
       state.sessionExercises = L.resolveSessionExercises({
         dayType: state.dayType,
         workout: state.session,
@@ -534,6 +551,9 @@
           if (!ex.phase) ex.phase = phaseById[String(ex.id)] || 'main';
         });
       }
+      if (!hasWarmupExercises()) state.sessionPhase = 'main';
+      else if (state.sessionPhase === 'warmup' && warmupComplete()) state.sessionPhase = 'main';
+      if (state.session) state.session.sessionPhase = state.sessionPhase;
       if (saved.restEndsAt && saved.timerRemaining > 0) {
         if (saved.timerPaused) {
           state.rest = {
@@ -1370,38 +1390,77 @@
     });
   }
 
+  function enterMainWorkout(opts) {
+    const options = opts || {};
+    state.sessionPhase = 'main';
+    if (state.session) state.session.sessionPhase = 'main';
+    const firstMain = state.sessionExercises.find(function (ex) { return ex.phase !== 'warmup'; });
+    state.openId = firstMain ? firstMain.id : null;
+    state.scrollToId = state.openId;
+    saveActive();
+    if (!options.silent) {
+      haptic([12, 28, 22], { force: true, tick: true });
+      toast(options.skipped ? 'Skipped warm-up · main work' : 'Warm-up done · main work');
+    }
+    render();
+  }
+
+  function maybeAdvanceFromWarmup() {
+    if (state.sessionPhase !== 'warmup') return false;
+    if (!hasWarmupExercises() || !warmupComplete()) return false;
+    enterMainWorkout();
+    return true;
+  }
+
   function renderSession() {
     const counts = progressCounts();
-    const hasWarmup = state.sessionExercises.some(function (ex) { return ex.phase === 'warmup'; });
-    let lastPhase = null;
-    const blocks = [];
+    const onWarmup = state.sessionPhase === 'warmup' && hasWarmupExercises();
+    const visible = [];
     state.sessionExercises.forEach(function (ex, index) {
-      const phase = ex.phase === 'warmup' ? 'warmup' : 'main';
-      if (phase !== lastPhase) {
-        if (phase === 'warmup') {
-          blocks.push('<div class="section-label">Warm-up</div><p class="ex-reorder-hint">Easy ranges first. Then the main lifts.</p>');
-        } else {
-          blocks.push('<div class="section-label" style="margin-top:8px">Main work</div>');
-          if (hasWarmup && !warmupComplete()) {
-            blocks.push('<p class="banner banner-ok">Finish warm-up sets, then dig into the main work.</p>');
-          } else if (hasWarmup) {
-            blocks.push('<p class="ex-reorder-hint">Warm-up done. Main work is up.</p>');
-          }
-        }
-        lastPhase = phase;
-      }
-      blocks.push(exerciseCard(ex, index));
+      if (inSessionPhase(ex)) visible.push({ ex: ex, index: index });
     });
-    const hint = state.sessionExercises.length > 1
+    if (onWarmup && !visible.length) {
+      state.sessionPhase = 'main';
+      return renderSession();
+    }
+    const blocks = visible.map(function (item) {
+      return exerciseCard(item.ex, item.index);
+    });
+    const title = onWarmup
+      ? 'Warm-up'
+      : (routineTitle(state.dayType) || (state.session && state.session.typeName) || 'Workout');
+    const lede = onWarmup
+      ? '<span id="elapsed">' + esc(L.formatElapsed(Date.now() - state.startTime)) + '</span> · ' + counts.done + ' of ' + counts.total + ' warm-up sets'
+      : '<span id="elapsed">' + esc(L.formatElapsed(Date.now() - state.startTime)) + '</span> · ' + counts.done + ' of ' + counts.total + ' sets';
+    const hint = visible.length > 1
       ? '<p class="ex-reorder-hint">Drag the grip to reorder. Tap a row to expand or collapse.</p>'
       : '';
-    return '<section class="page">' +
-      '<div class="nav-bar session-nav"><p class="brand-inline">In session</p><button class="text-btn strong" data-action="finish">Finish</button></div>' +
-      '<header class="page-head"><div class="titles"><h1>' + esc(routineTitle(state.dayType) || (state.session && state.session.typeName) || 'Workout') + '</h1><p class="lede"><span id="elapsed">' + esc(L.formatElapsed(Date.now() - state.startTime)) + '</span> · ' + counts.done + ' of ' + counts.total + ' sets</p></div></header>' +
+    const intro = onWarmup
+      ? '<p class="ex-reorder-hint">Easy movers first. Main lifts open when you finish.</p>'
+      : (hasWarmupExercises() ? '<p class="ex-reorder-hint">Warm-up done. Dig into the main work.</p>' : '');
+    let footer = '';
+    if (onWarmup) {
+      if (warmupComplete()) {
+        footer = '<button class="btn btn-primary" data-action="start-main">Start main workout</button>' +
+          '<button class="btn btn-quiet danger-text" data-action="discard">Discard workout</button>';
+      } else {
+        footer = '<button class="btn btn-primary" data-action="start-main" disabled>Finish warm-up sets</button>' +
+          '<button class="btn btn-quiet" data-action="skip-warmup">Skip to main workout</button>' +
+          '<button class="btn btn-quiet danger-text" data-action="discard">Discard workout</button>';
+      }
+    } else {
+      footer = '<div class="group"><button class="add-row" data-action="open-add">Add an exercise</button><button class="add-row" data-action="open-abs">Add core work</button></div>' +
+        '<button class="btn btn-quiet danger-text" data-action="discard">Discard workout</button>';
+    }
+    const brand = onWarmup ? 'Warm-up' : 'In session';
+    return '<section class="page' + (onWarmup ? ' page-warmup' : '') + '">' +
+      '<div class="nav-bar session-nav"><p class="brand-inline">' + brand + '</p><button class="text-btn strong" data-action="finish">Finish</button></div>' +
+      '<header class="page-head"><div class="titles"><h1>' + esc(title) + '</h1><p class="lede">' + lede + '</p></div></header>' +
+      intro +
       hint +
       blocks.join('') +
-      '<div class="group"><button class="add-row" data-action="open-add">Add an exercise</button><button class="add-row" data-action="open-abs">Add core work</button></div>' +
-      '<button class="btn btn-quiet danger-text" data-action="discard">Discard workout</button></section>';
+      footer +
+      '</section>';
   }
 
   function exerciseCard(ex, index) {
@@ -1444,7 +1503,8 @@
           '<button class="set-go quiet" data-action="open-log" data-id="' + esc(ex.id) + '" data-index="' + i + '" data-slot="' + index + '">' + (target ? 'Adjust' : 'Log') + '</button></div>');
       }
     }
-    const grip = state.sessionExercises.length > 1
+    const phaseCount = state.sessionExercises.filter(inSessionPhase).length;
+    const grip = phaseCount > 1
       ? '<button type="button" class="ex-grip" data-drag-handle data-index="' + index + '" aria-label="Drag to reorder"><i></i><i></i><i></i></button>'
       : '';
     return '<article class="card ex' + (phase === 'warmup' ? ' ex-warmup' : '') + '" id="ex-' + esc(ex.id) + '" data-ex-index="' + index + '" data-phase="' + phase + '">' +
@@ -1458,7 +1518,7 @@
         '<div class="ex-tools" style="margin-top:8px"><button data-action="add-set" data-id="' + esc(ex.id) + '">Add a set</button>' +
         (total > 1 ? '<button data-action="remove-set" data-id="' + esc(ex.id) + '">Remove set</button>' : '') +
         '</div>' +
-        (state.sessionExercises.length > 1 ? '<button class="btn btn-quiet danger-text" data-action="remove-ex" data-id="' + esc(ex.id) + '">Remove exercise</button>' : '') +
+        (phaseCount > 1 ? '<button class="btn btn-quiet danger-text" data-action="remove-ex" data-id="' + esc(ex.id) + '">Remove exercise</button>' : '') +
         '</div>' : '') +
       '</article>';
   }
@@ -2154,6 +2214,7 @@
     state.pulseTimer = setTimeout(function () {
       state.pulseSet = null;
     }, 900);
+    if (maybeAdvanceFromWarmup()) return;
     const restFor = ex && ex.rest != null ? Number(ex.rest) : 90;
     const cue = upcomingCue(exerciseId);
     if (restFor > 0) startRest(Math.max(10, restFor), ex ? ex.name : 'Rest', cue);
@@ -2170,6 +2231,7 @@
     const start = Math.max(0, list.findIndex(function (ex) { return sameId(ex.id, currentId); }));
     for (let step = 0; step < list.length; step += 1) {
       const ex = list[(start + step) % list.length];
+      if (!inSessionPhase(ex)) continue;
       const log = findLog(ex.id);
       const total = L.setCount(log, ex);
       const sets = (log && log.completedSets) || [];
@@ -2190,9 +2252,11 @@
       seed: (meta.plan && (meta.plan.week * 17 + meta.plan.slot * 5 + (meta.plan.blockIndex || 0))) || Date.now() % 997,
       skipWarmup: !!meta.skipWarmup
     });
+    const warmCount = prepared.filter(function (ex) { return ex.phase === 'warmup'; }).length;
     state.dayType = type;
     state.sessionExercises = prepared;
     state.startTime = Date.now();
+    state.sessionPhase = warmCount ? 'warmup' : 'main';
     state.openId = prepared[0] && prepared[0].id;
     state.session = {
       date: new Date().toISOString(),
@@ -2206,13 +2270,13 @@
       totalVolume: 0,
       notes: '',
       extraExercises: [],
-      hasWarmup: prepared.some(function (ex) { return ex.phase === 'warmup'; })
+      hasWarmup: warmCount > 0,
+      sessionPhase: state.sessionPhase
     };
     if (meta.plan) state.session.plan = meta.plan;
     state.section = 'train';
     saveActive();
     render();
-    const warmCount = prepared.filter(function (ex) { return ex.phase === 'warmup'; }).length;
     toast(warmCount ? 'Warm-up first · ' + state.session.typeName : state.session.typeName + ' started');
   }
 
@@ -2356,6 +2420,7 @@
     state.dayType = null;
     state.startTime = null;
     state.openId = null;
+    state.sessionPhase = 'main';
     state.sheet = null;
     localStorage.removeItem('gymActiveState');
     if (elapsedTimer) {
@@ -3128,6 +3193,15 @@
       state.openId = sameId(state.openId, id) ? null : id;
       render({ keepScroll: true });
     },
+    'start-main': function () {
+      if (state.sessionPhase !== 'warmup') return;
+      if (!warmupComplete()) return;
+      enterMainWorkout();
+    },
+    'skip-warmup': function () {
+      if (state.sessionPhase !== 'warmup') return;
+      enterMainWorkout({ skipped: true });
+    },
     'open-log': function (el) { openLog(idFrom(el), Number(el.dataset.index), el.dataset.slot == null ? null : Number(el.dataset.slot)); },
     'save-log': function () {
       readLogFields();
@@ -3343,6 +3417,7 @@
       state.sessionExercises = [];
       state.dayType = null;
       state.startTime = null;
+      state.sessionPhase = 'main';
       state.sheet = null;
       stopRest();
       localStorage.removeItem('gymActiveState');
