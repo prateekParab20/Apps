@@ -857,37 +857,80 @@
   }
 
   function isMobility(ex) {
-    return /stretch|pose|mobility|cat-cow|child|couch|chin tuck|open book|90\/90|pigeon|figure-4|ankle mobility|world's greatest/i.test(ex && ex.name || '');
+    return /stretch|pose|mobility|cat-cow|child|couch|chin tuck|open book|90\/90|pigeon|figure-4|ankle mobility|world's greatest|side stretch|hip circle|inchworm|arm circle|shoulder roll|torso twist/i.test(ex && ex.name || '');
+  }
+
+  function isDynamicWarmup(ex) {
+    return /jumping jack|high knee|arm circle|shoulder roll|torso twist|bodyweight squat|hip circle|inchworm|march in place|side stretch/i.test(ex && ex.name || '');
+  }
+
+  function isWarmupMove(ex) {
+    if (!ex) return false;
+    /* Skip long cardio blocks (e.g. 10–20 min jacks/march) — warm-up stays short. */
+    if (/min/i.test(String(ex.reps || ''))) return false;
+    return isMobility(ex) || isDynamicWarmup(ex);
   }
 
   function warmupBiasForDay(day) {
-    if (day === 'lower' || day === 'legs') return /hip|quad|pigeon|figure-4|couch|ankle|calf|world/i;
-    if (day === 'pull' || day === 'upper') return /chest|thoracic|open book|chin tuck|neck|child|cat-cow|doorway/i;
-    if (day === 'push') return /chest|doorway|thoracic|open book|shoulder|chin tuck|cat-cow/i;
-    return /stretch|pose|mobility|cat-cow|child|world|hip|open book/i;
+    if (day === 'lower' || day === 'legs') return /hip|quad|pigeon|figure-4|couch|ankle|calf|world|bodyweight squat|high knee|jumping jack|inchworm/i;
+    if (day === 'pull' || day === 'upper') return /chest|thoracic|open book|chin tuck|neck|child|cat-cow|doorway|arm circle|shoulder roll|side stretch|torso twist|jumping jack/i;
+    if (day === 'push') return /chest|doorway|thoracic|open book|shoulder|chin tuck|cat-cow|arm circle|shoulder roll|jumping jack|side stretch/i;
+    return /stretch|pose|mobility|cat-cow|child|world|hip|open book|jumping jack|arm circle|side stretch|torso twist/i;
   }
 
-  /* 2–4 easy mobility pieces before strength work. Tagged phase:'warmup'. */
+  /* Easy dynamic + mobility pieces before strength work. Tagged phase:'warmup'. */
   function buildWarmup(library, options) {
     const opts = options || {};
-    const count = Math.min(4, Math.max(2, Number(opts.count) || 3));
+    const count = Math.min(5, Math.max(3, Number(opts.count) || 4));
     const seed = Number(opts.seed) || 1;
     const avoid = {};
     (opts.avoidIds || []).forEach(function (id) { avoid[String(id)] = true; });
     const bias = warmupBiasForDay(opts.day);
     const pool = (library || []).filter(function (ex) {
-      return ex && isMobility(ex) && !avoid[String(ex.id)];
+      return ex && isWarmupMove(ex) && !avoid[String(ex.id)];
     });
     if (!pool.length) return [];
-    const preferred = pool.filter(function (ex) { return bias.test(ex.name || ''); });
-    const source = preferred.length >= count ? preferred : pool;
-    const picks = pickExercises(source, count, seed, Object.keys(avoid), 'core', 'mobility');
+    const dynamic = pool.filter(function (ex) { return isDynamicWarmup(ex); });
+    const mobility = pool.filter(function (ex) { return isMobility(ex) && !isDynamicWarmup(ex); });
+    const preferredDynamic = dynamic.filter(function (ex) { return bias.test(ex.name || ''); });
+    const preferredMobility = mobility.filter(function (ex) { return bias.test(ex.name || ''); });
+    const dynSource = preferredDynamic.length ? preferredDynamic : dynamic;
+    const mobSource = preferredMobility.length ? preferredMobility : (mobility.length ? mobility : pool);
+    const dynCount = Math.min(dynSource.length, Math.max(1, Math.round(count / 2)));
+    const dynPicks = dynSource.length
+      ? pickExercises(dynSource, dynCount, seed, Object.keys(avoid), 'core', 'mobility')
+      : [];
+    const used = dynPicks.map(function (ex) { return String(ex.id); });
+    const mobPicks = pickExercises(
+      mobSource.filter(function (ex) { return used.indexOf(String(ex.id)) < 0; }),
+      Math.max(0, count - dynPicks.length),
+      seed + 11,
+      used.concat(Object.keys(avoid)),
+      'core',
+      'mobility'
+    );
+    let picks = dynPicks.concat(mobPicks);
+    if (picks.length < count) {
+      const more = pickExercises(
+        pool.filter(function (ex) {
+          return picks.every(function (picked) { return String(picked.id) !== String(ex.id); });
+        }),
+        count - picks.length,
+        seed + 29,
+        picks.map(function (ex) { return String(ex.id); }).concat(Object.keys(avoid)),
+        'core',
+        'mobility'
+      );
+      picks = picks.concat(more);
+    }
     return picks.map(function (ex) {
       const copy = schemeFor(ex, 'mobility', 1, 'mobility');
       copy.phase = 'warmup';
       copy.sets = 1;
       copy.rest = 20;
-      if (!/sec|min/i.test(String(copy.reps))) copy.reps = '30-45 sec';
+      if (!/sec|min|\/\s*side|each way|\/\s*way/i.test(String(copy.reps))) {
+        copy.reps = isDynamicWarmup(ex) ? '30-45 sec' : '30-45 sec';
+      }
       return copy;
     });
   }
@@ -1851,6 +1894,8 @@
     buildWarmup: buildWarmup,
     withWarmup: withWarmup,
     isMobility: isMobility,
+    isDynamicWarmup: isDynamicWarmup,
+    isWarmupMove: isWarmupMove,
     goalLabel: goalLabel,
     splitLabel: splitLabel,
     dayTypeLabel: dayTypeLabel,
