@@ -860,6 +860,61 @@
     return /stretch|pose|mobility|cat-cow|child|couch|chin tuck|open book|90\/90|pigeon|figure-4|ankle mobility|world's greatest/i.test(ex && ex.name || '');
   }
 
+  function warmupBiasForDay(day) {
+    if (day === 'lower' || day === 'legs') return /hip|quad|pigeon|figure-4|couch|ankle|calf|world/i;
+    if (day === 'pull' || day === 'upper') return /chest|thoracic|open book|chin tuck|neck|child|cat-cow|doorway/i;
+    if (day === 'push') return /chest|doorway|thoracic|open book|shoulder|chin tuck|cat-cow/i;
+    return /stretch|pose|mobility|cat-cow|child|world|hip|open book/i;
+  }
+
+  /* 2–4 easy mobility pieces before strength work. Tagged phase:'warmup'. */
+  function buildWarmup(library, options) {
+    const opts = options || {};
+    const count = Math.min(4, Math.max(2, Number(opts.count) || 3));
+    const seed = Number(opts.seed) || 1;
+    const avoid = {};
+    (opts.avoidIds || []).forEach(function (id) { avoid[String(id)] = true; });
+    const bias = warmupBiasForDay(opts.day);
+    const pool = (library || []).filter(function (ex) {
+      return ex && isMobility(ex) && !avoid[String(ex.id)];
+    });
+    if (!pool.length) return [];
+    const preferred = pool.filter(function (ex) { return bias.test(ex.name || ''); });
+    const source = preferred.length >= count ? preferred : pool;
+    const picks = pickExercises(source, count, seed, Object.keys(avoid), 'core', 'mobility');
+    return picks.map(function (ex) {
+      const copy = schemeFor(ex, 'mobility', 1, 'mobility');
+      copy.phase = 'warmup';
+      copy.sets = 1;
+      copy.rest = 20;
+      if (!/sec|min/i.test(String(copy.reps))) copy.reps = '30-45 sec';
+      return copy;
+    });
+  }
+
+  function withWarmup(exercises, library, options) {
+    const opts = options || {};
+    if (opts.skipWarmup || opts.mode === 'mobility' || opts.mode === 'cardio') {
+      return (exercises || []).map(function (ex) {
+        const copy = clone(ex);
+        if (!copy.phase) copy.phase = 'main';
+        return copy;
+      });
+    }
+    const main = (exercises || []).map(function (ex) {
+      const copy = clone(ex);
+      copy.phase = copy.phase || 'main';
+      return copy;
+    });
+    const warm = buildWarmup(library, {
+      day: opts.day,
+      seed: opts.seed,
+      count: opts.count,
+      avoidIds: main.map(function (ex) { return ex.id; })
+    });
+    return warm.concat(main);
+  }
+
   function inGroup(ex, group) {
     const keys = GROUP_KEYS[group] || [];
     const muscles = (ex && ex.muscles ? ex.muscles : []).join(' ').toLowerCase();
@@ -1793,6 +1848,9 @@
     nextSlot: nextSlot,
     weekIds: weekIds,
     buildSession: buildSession,
+    buildWarmup: buildWarmup,
+    withWarmup: withWarmup,
+    isMobility: isMobility,
     goalLabel: goalLabel,
     splitLabel: splitLabel,
     dayTypeLabel: dayTypeLabel,

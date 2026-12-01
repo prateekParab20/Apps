@@ -420,7 +420,40 @@ html.dark .brand-hero {
 .choice-copy strong { font-size: 16px; font-weight: 650; }
 .choice-copy small, .muted { color: var(--secondary); font-size: 13px; }
 .choice-copy strong, .clip { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.chevron { color: var(--tertiary); font-size: 22px; line-height: 1; }
+.chevron {
+  flex: 0 0 auto;
+  color: var(--tertiary);
+  font-size: 22px;
+  line-height: 1;
+}
+/* Exercise rows use a CSS caret so open/closed stay aligned. */
+.ex-head .chevron {
+  width: 20px;
+  height: 20px;
+  margin-left: 2px;
+  font-size: 0;
+  position: relative;
+  flex: 0 0 auto;
+}
+.ex-head .chevron::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -5px 0 0 -6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transform-origin: center;
+  border-radius: 1px;
+  transition: transform 0.18s ease, margin 0.18s ease;
+}
+.ex-head .chevron.open::before {
+  transform: rotate(45deg);
+  margin: -7px 0 0 -4px;
+}
 .icon-btn {
   width: auto;
   min-width: 44px;
@@ -719,31 +752,96 @@ body.kb-open .sheet {
   touch-action: pan-y;
   transition: box-shadow 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
 }
+.ex-warmup {
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--accent-soft) 55%, var(--card)), var(--card));
+}
+.ex-head-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-height: 56px;
+}
 .ex-head {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 14px 14px;
+  padding: 14px 8px 14px 4px;
   border: 0;
   background: transparent;
   text-align: left;
   color: inherit;
-  touch-action: none;
 }
 .ex-grip {
-  width: 18px;
+  width: 40px;
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 3px;
-  opacity: 0.35;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  touch-action: none;
+  cursor: grab;
 }
 .ex-grip i {
   display: block;
+  width: 14px;
   height: 2px;
   border-radius: 99px;
   background: var(--secondary);
+  opacity: 0.55;
+}
+.ex-grip:active { cursor: grabbing; }
+.ex-move {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 auto;
+  width: 44px;
+  border-left: 1px solid var(--separator);
+  background: color-mix(in srgb, var(--fill) 70%, transparent);
+}
+.ex-move-btn {
+  flex: 1;
+  min-width: 44px;
+  min-height: 28px;
+  border: 0;
+  background: transparent;
+  color: var(--secondary);
+  font-size: 0;
+  line-height: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.ex-move-btn::before {
+  content: '';
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+}
+.ex-move-btn[data-dir="-1"]::before {
+  border-bottom: 7px solid currentColor;
+}
+.ex-move-btn[data-dir="1"]::before {
+  border-top: 7px solid currentColor;
+}
+.ex-move-btn + .ex-move-btn { border-top: 1px solid var(--separator); }
+.ex-move-btn:disabled { opacity: 0.28; }
+.ex-move-btn:not(:disabled):active {
+  background: var(--accent-soft);
+  color: var(--accent-ink, var(--accent));
+}
+.set-num.warm {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent-ink, var(--accent));
 }
 .ex.dragging {
   opacity: 0.72;
@@ -762,7 +860,7 @@ body.kb-open .sheet {
 }
 .ex-body { padding: 0 12px 14px; }
 body.ex-dragging { cursor: grabbing; user-select: none; }
-body.ex-dragging .ex-head { cursor: grabbing; }
+body.ex-dragging .ex-grip { cursor: grabbing; }
 .ex-visual {
   width: 100%;
   overflow: hidden;

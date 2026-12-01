@@ -385,6 +385,26 @@ test('the next session slot skips days already trained this week', function () {
   assert.equal(next.slot, 1);
 });
 
+test('strength sessions get a short mobility warm-up ahead of main lifts', function () {
+  const library = [
+    { id: 1, name: 'Cat-Cow', muscles: ['Spine'], sets: 2, reps: '8' },
+    { id: 2, name: 'World\'s Greatest Stretch', muscles: ['Hips'], sets: 2, reps: '5' },
+    { id: 3, name: 'Open Book Stretch', muscles: ['Spine'], sets: 2, reps: '8' },
+    { id: 4, name: '90/90 Hip Stretch', muscles: ['Hips'], sets: 2, reps: '30 sec' },
+    { id: 5, name: 'Bench Press', muscles: ['Chest'], sets: 3, reps: '5' },
+    { id: 6, name: 'Row', muscles: ['Back'], sets: 3, reps: '8' }
+  ];
+  const main = [library[4], library[5]];
+  const withWarm = L.withWarmup(main, library, { mode: 'strength', day: 'upper', seed: 3 });
+  assert.ok(withWarm.length >= 4);
+  assert.equal(withWarm[0].phase, 'warmup');
+  assert.equal(withWarm[withWarm.length - 1].phase, 'main');
+  assert.equal(withWarm[withWarm.length - 1].name, 'Row');
+  const mobilityOnly = L.withWarmup(main, library, { mode: 'mobility' });
+  assert.equal(mobilityOnly.length, 2);
+  assert.ok(mobilityOnly.every(function (ex) { return ex.phase === 'main'; }));
+});
+
 test('milestones celebrate firsts, streaks, records, and a return', function () {
   const now = new Date(2026, 10, 18, 12);
   assert.equal(L.freshMilestones([], [], now).length, 0);
