@@ -77,7 +77,6 @@ html, body {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  overflow-x: hidden;
   container-type: inline-size;
   container-name: main;
 }
@@ -152,7 +151,7 @@ html, body {
 
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
   gap: var(--space-2);
   margin-top: var(--space-3);
 }
@@ -241,7 +240,6 @@ html, body {
   width: 100%;
   max-width: 100%;
   min-width: 0;
-  overflow-x: hidden;
   background: linear-gradient(180deg, rgba(20, 17, 15, 0.97), rgba(20, 17, 15, 0.9) 70%, transparent);
   backdrop-filter: blur(10px);
 }
@@ -265,6 +263,7 @@ html, body {
 }
 
 .chips-scroller {
+  display: block;
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -273,18 +272,16 @@ html, body {
   overscroll-behavior-x: contain;
   touch-action: pan-x;
   -webkit-overflow-scrolling: touch;
-  contain: inline-size;
   scrollbar-width: none;
 }
 .chips-scroller::-webkit-scrollbar { display: none; }
 
 .chips {
-  display: flex;
+  display: inline-flex;
   flex-wrap: nowrap;
+  align-items: center;
   gap: 8px;
-  width: max-content;
-  max-width: none;
-  min-width: 100%;
+  vertical-align: top;
   padding-bottom: 2px;
 }
 
@@ -327,8 +324,8 @@ html, body {
 
 .recipe-grid {
   display: grid;
-  /* Columns appear/disappear purely from available width — no fixed counts */
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+  /* Fluid columns from container width — auto-fill avoids phantom 0px tracks */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
   gap: var(--space-2);
   width: 100%;
   max-width: 100%;
@@ -492,12 +489,16 @@ html, body {
 }
 
 .macro-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--macro-min)), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 18px;
   width: 100%;
   max-width: 520px;
+}
+.macro-row .macro-pill {
+  flex: 1 1 var(--macro-min);
+  min-width: min(100%, var(--macro-min));
 }
 .macro-pill {
   min-width: 0;
@@ -556,11 +557,12 @@ html, body {
 .sub-list .to { color: var(--veg); font-weight: 600; }
 
 .detail-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--panel-min)), 1fr));
+  /* Flex wrap: fluid 1→2 panels without auto-fit phantom columns */
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   width: 100%;
-  align-items: start;
+  align-items: stretch;
 }
 
 .panel {
@@ -568,9 +570,10 @@ html, body {
   border-radius: clamp(14px, 2vw, 20px);
   padding: clamp(14px, 2vw, 20px);
   background: rgba(28, 24, 21, 0.55);
-  width: 100%;
+  flex: 1 1 var(--panel-min);
+  min-width: min(100%, var(--panel-min));
   max-width: 100%;
-  min-width: 0;
+  box-sizing: border-box;
 }
 .panel-head {
   display: flex;
@@ -734,7 +737,7 @@ html, body {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Wider viewports: hero can use a wider aspect; grids stay auto-fit */
+/* Wider containers: hero can use a wider aspect */
 @container main (min-width: 40rem) {
   .detail-hero {
     aspect-ratio: 21 / 9;
