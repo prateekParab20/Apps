@@ -1,5 +1,5 @@
 /* Network-first cache so Cookbook opens offline after the first visit. */
-const CACHE = "cookbook-v1";
+const CACHE = "cookbook-v2-scan-sample";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,10 @@ const ASSETS = [
   "./app.js",
   "./lib/search.js",
   "./lib/render.js",
+  "./lib/pantry.js",
+  "./lib/nutrition.js",
+  "./lib/compare.js",
+  "./lib/scan.js",
   "./data/recipes.js",
   "./data/books.js",
   "./manifest.json",

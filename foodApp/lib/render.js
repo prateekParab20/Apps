@@ -38,13 +38,231 @@ window.CookbookRender = (() => {
     return items.length ? `<div class="social-links">${items.join("")}</div>` : "";
   }
 
-  function topbar({ title, showBack, meta }) {
+  function topbar({ title, showBack, meta, showMenu = true }) {
     const brand = title != null ? title : `Cook<span>book</span>`;
     return `
+      ${
+        showMenu
+          ? `<button type="button" class="menu-btn" data-action="open-drawer" aria-label="Open menu">☰</button>`
+          : ""
+      }
       ${showBack ? `<button class="back-btn" data-action="back" aria-label="Back">←</button>` : ""}
       <div class="brand">${brand}</div>
       <div class="topbar-spacer"></div>
       ${meta ? `<div class="topbar-meta">${esc(meta)}</div>` : ""}
+    `;
+  }
+
+  function drawer({ active }) {
+    const items = [
+      { id: "recipes", label: "Recipes", hash: "#/", hint: "Browse cookbooks" },
+      { id: "ingredients", label: "My Ingredients", hash: "#/ingredients", hint: "Scan & compare macros" },
+    ];
+    return `
+      <div class="drawer-backdrop" data-action="close-drawer" hidden></div>
+      <aside class="drawer" id="app-drawer" hidden aria-hidden="true">
+        <div class="drawer-head">
+          <div class="brand">Cook<span>book</span></div>
+          <button type="button" class="text-btn" data-action="close-drawer">Close</button>
+        </div>
+        <p class="drawer-eyebrow">Navigate</p>
+        <nav class="drawer-nav" aria-label="App sections">
+          ${items
+            .map(
+              (it) => `
+            <button type="button" class="drawer-link ${active === it.id ? "active" : ""}" data-action="nav" data-hash="${esc(it.hash)}">
+              <span class="drawer-link-title">${esc(it.label)}</span>
+              <span class="drawer-link-hint">${esc(it.hint)}</span>
+            </button>`
+            )
+            .join("")}
+        </nav>
+        <p class="drawer-foot">Macros via Open Food Facts (ODbL). Personal pantry stays on this device.</p>
+      </aside>
+    `;
+  }
+
+  function macroTable(title, m) {
+    if (!m) return `<div class="compare-col"><h4>${esc(title)}</h4><p class="lede">No data</p></div>`;
+    return `
+      <div class="compare-col">
+        <h4>${esc(title)}</h4>
+        <ul class="macro-stats">
+          <li><span>Calories</span><strong>${m.calories != null ? esc(m.calories) : "—"}</strong></li>
+          <li><span>Protein</span><strong>${m.protein != null ? `${esc(m.protein)}g` : "—"}</strong></li>
+          <li><span>Carbs</span><strong>${m.carbs != null ? `${esc(m.carbs)}g` : "—"}</strong></li>
+          <li><span>Fat</span><strong>${m.fat != null ? `${esc(m.fat)}g` : "—"}</strong></li>
+        </ul>
+      </div>`;
+  }
+
+  function ingredientsHome({ items, status, draft, recipes }) {
+    const list = (items || [])
+      .map((p) => {
+        const m = p.macrosPer100g || {};
+        return `
+        <article class="pantry-card" data-id="${esc(p.id)}">
+          <div class="pantry-card-main">
+            ${p.image ? `<img class="pantry-thumb" src="${esc(p.image)}" alt="">` : `<div class="pantry-thumb placeholder"></div>`}
+            <div>
+              <h3>${esc(p.name)}</h3>
+              <p class="pantry-meta">${esc(p.brand || "—")}${p.barcode ? ` · ${esc(p.barcode)}` : ""}</p>
+              <p class="macros">${esc(macrosLine(m))} <span class="per">/ 100g</span></p>
+            </div>
+          </div>
+          <div class="pantry-actions">
+            <button type="button" class="btn ghost" data-action="compare-item" data-id="${esc(p.id)}">Compare</button>
+            <button type="button" class="btn ghost danger" data-action="remove-item" data-id="${esc(p.id)}">Remove</button>
+          </div>
+        </article>`;
+      })
+      .join("");
+
+    const recipeOptions = (recipes || [])
+      .slice(0, 80)
+      .map((r) => `<option value="${esc(r.id)}">${esc(r.title)}</option>`)
+      .join("");
+
+    return `
+      <div class="view-ingredients" data-view="ingredients">
+        <header class="ing-hero">
+          <p class="eyebrow">My Ingredients</p>
+          <h1>Scan what you actually buy</h1>
+          <p class="lede">Barcode → Open Food Facts macros. Compare against the recipe’s assumed values for the same ingredient.</p>
+        </header>
+
+        <div class="ing-actions">
+          <button type="button" class="btn primary" data-action="open-scanner">Scan barcode</button>
+          <button type="button" class="btn ghost" data-action="toggle-manual-entry">Enter barcode</button>
+          <button type="button" class="btn ghost" data-action="toggle-ocr">OCR label photo</button>
+        </div>
+
+        <div class="panel manual-panel" id="manual-entry" hidden>
+          <label class="field">
+            <span>Barcode number</span>
+            <input type="text" inputmode="numeric" id="manual-barcode" placeholder="e.g. 3017620422003" autocomplete="off">
+          </label>
+          <button type="button" class="btn primary" data-action="lookup-barcode">Look up</button>
+          <p class="hint">Sample known in OFF: <button type="button" class="text-btn" data-action="fill-sample-barcode">3017620422003</button> (Nutella)</p>
+        </div>
+
+        <div class="panel ocr-panel" id="ocr-entry" hidden>
+          <label class="field">
+            <span>Nutrition facts photo</span>
+            <input type="file" accept="image/*" capture="environment" id="ocr-file">
+          </label>
+          <button type="button" class="btn primary" data-action="run-ocr">Read label with Tesseract</button>
+          <p class="hint">Confirm or edit macros before saving.</p>
+        </div>
+
+        <div class="panel scanner-panel" id="scanner-panel" hidden>
+          <div id="barcode-reader" class="barcode-reader"></div>
+          <div id="qr-file-helper" hidden></div>
+          <div class="scanner-toolbar">
+            <label class="btn ghost file-btn">Upload barcode image
+              <input type="file" accept="image/*" id="barcode-file" hidden>
+            </label>
+            <button type="button" class="btn ghost" data-action="close-scanner">Close camera</button>
+          </div>
+          <p class="hint">Uses open-source html5-qrcode. Needs camera permission on localhost/HTTPS.</p>
+        </div>
+
+        <div class="status-line" id="scan-status" role="status">${esc(status || "")}</div>
+
+        <div class="panel draft-panel" id="draft-panel" ${draft ? "" : "hidden"}>
+          ${
+            draft
+              ? `
+            <h2>${esc(draft.name || "Product")}</h2>
+            <p class="pantry-meta">${esc(draft.brand || "")}${draft.barcode ? ` · ${esc(draft.barcode)}` : ""} · ${esc(draft.source || "")}</p>
+            <div class="macro-row">
+              ${[
+                ["Cal/100g", draft.macrosPer100g?.calories],
+                ["P", draft.macrosPer100g?.protein != null ? `${draft.macrosPer100g.protein}g` : null],
+                ["C", draft.macrosPer100g?.carbs != null ? `${draft.macrosPer100g.carbs}g` : null],
+                ["F", draft.macrosPer100g?.fat != null ? `${draft.macrosPer100g.fat}g` : null],
+              ]
+                .filter(([, v]) => v != null)
+                .map(
+                  ([lbl, val]) =>
+                    `<div class="macro-pill"><div class="val">${esc(val)}</div><div class="lbl">${esc(lbl)}</div></div>`
+                )
+                .join("")}
+            </div>
+            <div class="draft-edit" ${draft.needsConfirm ? "" : "hidden"}>
+              <p class="hint">Edit OCR / manual macros (per 100g)</p>
+              <div class="macro-edit-grid">
+                <label>Cal <input type="number" data-draft-field="calories" value="${esc(draft.macrosPer100g?.calories ?? "")}"></label>
+                <label>Protein <input type="number" data-draft-field="protein" value="${esc(draft.macrosPer100g?.protein ?? "")}"></label>
+                <label>Carbs <input type="number" data-draft-field="carbs" value="${esc(draft.macrosPer100g?.carbs ?? "")}"></label>
+                <label>Fat <input type="number" data-draft-field="fat" value="${esc(draft.macrosPer100g?.fat ?? "")}"></label>
+              </div>
+              <label class="field">Name <input type="text" data-draft-field="name" value="${esc(draft.name || "")}"></label>
+            </div>
+            <div class="pantry-actions">
+              <button type="button" class="btn primary" data-action="save-draft">Save to My Ingredients</button>
+              <button type="button" class="btn ghost" data-action="dismiss-draft">Dismiss</button>
+            </div>`
+              : ""
+          }
+        </div>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Saved (${(items || []).length})</h2>
+            ${(items || []).length ? `<button type="button" class="text-btn" data-action="clear-pantry">Clear all</button>` : ""}
+          </div>
+          ${list || `<p class="lede">Nothing saved yet. Scan a barcode or enter one manually.</p>`}
+        </section>
+
+        <section class="panel" id="compare-panel">
+          <div class="panel-head"><h2>Compare to recipe</h2></div>
+          <p class="lede">Pick a saved product and a recipe ingredient line. Assumed = generic OFF match for that ingredient name; Actual = your scanned brand — both scaled to the recipe quantity when grams are present.</p>
+          <label class="field">Saved product
+            <select id="compare-product">
+              <option value="">Select…</option>
+              ${(items || [])
+                .map((p) => `<option value="${esc(p.id)}">${esc(p.name)}${p.brand ? ` (${esc(p.brand)})` : ""}</option>`)
+                .join("")}
+            </select>
+          </label>
+          <label class="field">Recipe
+            <select id="compare-recipe">
+              <option value="">Select…</option>
+              ${recipeOptions}
+            </select>
+          </label>
+          <label class="field">Ingredient line
+            <select id="compare-ingredient" disabled>
+              <option value="">Select a recipe first…</option>
+            </select>
+          </label>
+          <button type="button" class="btn primary" data-action="run-compare">Compare macros</button>
+          <div id="compare-result" class="compare-result" hidden></div>
+        </section>
+      </div>
+    `;
+  }
+
+  function compareResultHtml({ ingredientLine, grams, assumedScaled, actualScaled, delta, assumedName, actualName }) {
+    const Compare = window.CookbookCompare;
+    const d = delta || {};
+    return `
+      <div class="compare-grid">
+        ${macroTable(`Assumed (recipe ingredient)`, assumedScaled)}
+        ${macroTable(`Actual (your product)`, actualScaled)}
+      </div>
+      <p class="compare-context">
+        Line: <strong>${esc(ingredientLine)}</strong>
+        ${grams ? ` · scaled to <strong>${esc(Math.round(grams))}g</strong>` : " · no grams found; showing per-100g"}
+      </p>
+      <p class="compare-context">Assumed source: ${esc(assumedName || "—")} · Actual: ${esc(actualName || "—")}</p>
+      <ul class="delta-row">
+        <li>Δ Cal <strong>${esc(Compare.formatDelta(d.calories))}</strong></li>
+        <li>Δ P <strong>${esc(Compare.formatDelta(d.protein, "g"))}</strong></li>
+        <li>Δ C <strong>${esc(Compare.formatDelta(d.carbs, "g"))}</strong></li>
+        <li>Δ F <strong>${esc(Compare.formatDelta(d.fat, "g"))}</strong></li>
+      </ul>
     `;
   }
 
@@ -246,5 +464,5 @@ window.CookbookRender = (() => {
     `;
   }
 
-  return { topbar, browse, detail, bookLabel };
+  return { topbar, browse, detail, drawer, ingredientsHome, compareResultHtml, bookLabel, macrosLine };
 })();
