@@ -135,7 +135,7 @@ window.CookbookRender = (() => {
           ${dietChips
             .map(
               (c) => `
-            <button type="button" class="chip ${c.id === diet ? "active" : ""}" data-action="set-diet" data-diet="${c.id}">${esc(c.label)}</button>`
+            <button type="button" class="chip ${c.id === diet ? "active" : ""}" data-action="set-diet" data-diet="${c.id}" tabindex="0">${esc(c.label)}</button>`
             )
             .join("")}
         </div>
@@ -143,7 +143,7 @@ window.CookbookRender = (() => {
           ${sectionChips
             .map(
               (c) => `
-            <button type="button" class="chip ${c.name === section ? "active" : ""}" data-action="set-section" data-section="${esc(c.name)}">${esc(c.label)}</button>`
+            <button type="button" class="chip ${c.name === section ? "active" : ""}" data-action="set-section" data-section="${esc(c.name)}" tabindex="0">${esc(c.label)}</button>`
             )
             .join("")}
         </div>
@@ -219,11 +219,11 @@ window.CookbookRender = (() => {
       </div>`;
 
     return `
-      <article class="detail">
+      <article class="detail" data-screen="recipe-detail">
         <div class="detail-hero">
           ${
             recipe.image
-              ? `<img src="${esc(recipe.image)}" alt="${esc(recipe.title)}">`
+              ? `<img src="${esc(recipe.image)}" alt="${esc(recipe.title)}" width="800" height="500">`
               : `<div class="thumb placeholder"></div>`
           }
         </div>

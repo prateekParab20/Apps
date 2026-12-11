@@ -19,6 +19,9 @@
     useSubs: false,
     stepIndex: 0,
     openGroups: null,
+    // Only restore search focus after typing — never after diet/section chip taps
+    // (that was opening the mobile keyboard on every filter click).
+    keepSearchFocus: false,
   };
 
   function bookTitle(id) {
@@ -108,11 +111,12 @@
     });
 
     const input = main.querySelector(".search");
-    if (input) {
+    if (input && state.keepSearchFocus) {
       input.focus({ preventScroll: true });
       const val = input.value;
       input.setSelectionRange(val.length, val.length);
     }
+    state.keepSearchFocus = false;
   }
 
   function syncOpenGroupsFromDom() {
@@ -152,12 +156,21 @@
 
     if (action === "set-section") {
       state.section = el.dataset.section || "all";
+      state.keepSearchFocus = false;
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
       render();
       return;
     }
 
     if (action === "set-diet") {
       state.diet = el.dataset.diet || "all";
+      state.keepSearchFocus = false;
+      // Blur any focused field before re-render so the OS keyboard dismisses
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
       render();
       return;
     }
@@ -216,6 +229,7 @@
   document.addEventListener("input", (e) => {
     if (e.target.matches("[data-action='search']")) {
       state.query = e.target.value;
+      state.keepSearchFocus = true;
       render();
     }
   });

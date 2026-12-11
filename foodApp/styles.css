@@ -22,6 +22,8 @@
 
 html, body {
   min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
   background:
     radial-gradient(1200px 600px at 10% -10%, rgba(232, 163, 92, 0.14), transparent 55%),
     radial-gradient(900px 500px at 100% 0%, rgba(111, 158, 138, 0.12), transparent 50%),
@@ -34,10 +36,20 @@ html, body {
 .app {
   position: relative;
   z-index: 1;
-  max-width: 1100px;
+  /* Phone-app frame: centered column on all viewports */
+  width: 100%;
+  max-width: 430px;
   margin: 0 auto;
   min-height: 100vh;
-  padding: calc(16px + var(--safe-top)) 16px calc(28px + var(--safe-bottom));
+  min-height: 100dvh;
+  padding: calc(12px + var(--safe-top)) 14px calc(24px + var(--safe-bottom));
+  overflow-x: hidden;
+}
+
+.main {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 .topbar {
@@ -93,12 +105,9 @@ html, body {
 
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 28px;
-}
-@media (max-width: 640px) {
-  .book-grid { grid-template-columns: 1fr; }
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 22px;
 }
 
 .book-tile {
@@ -208,6 +217,8 @@ html, body {
 .chips::-webkit-scrollbar { display: none; }
 
 .chip {
+  appearance: none;
+  -webkit-appearance: none;
   flex: 0 0 auto;
   border: 1px solid var(--line);
   background: rgba(28, 24, 21, 0.7);
@@ -219,6 +230,9 @@ html, body {
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
 }
 .chip:hover { color: var(--ink); }
 .chip.active {
@@ -240,8 +254,8 @@ html, body {
 
 .recipe-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: 1fr;
+  gap: 14px;
 }
 
 .recipe-card {
@@ -319,18 +333,27 @@ html, body {
   border-radius: var(--radius);
 }
 
-.detail { animation: rise 0.4s ease both; }
+.detail {
+  animation: rise 0.4s ease both;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
 
 .detail-hero {
-  border-radius: 24px;
+  border-radius: 20px;
   overflow: hidden;
   border: 1px solid var(--line);
-  margin-bottom: 22px;
+  margin: 0 auto 18px;
   background: var(--bg-elevated);
   aspect-ratio: 16 / 10;
+  width: 100%;
+  max-width: 100%;
 }
 .detail-hero img {
   width: 100%;
+  max-width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center;
@@ -345,17 +368,19 @@ html, body {
 }
 .detail h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 5vw, 2.8rem);
-  line-height: 1.08;
+  font-size: clamp(1.55rem, 6vw, 1.95rem);
+  line-height: 1.12;
   letter-spacing: -0.03em;
   margin-bottom: 10px;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .detail .lede {
   color: var(--ink-muted);
-  font-size: 1.05rem;
+  font-size: 0.98rem;
   line-height: 1.45;
-  max-width: 54ch;
-  margin-bottom: 18px;
+  max-width: 100%;
+  margin-bottom: 16px;
 }
 
 .social-links {
@@ -380,17 +405,19 @@ html, body {
 }
 
 .macro-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 18px;
+  width: 100%;
 }
 .macro-pill {
-  min-width: 88px;
-  padding: 12px 14px;
+  min-width: 0;
+  padding: 10px 8px;
   border-radius: 14px;
   background: var(--bg-soft);
   border: 1px solid var(--line);
+  text-align: center;
 }
 .macro-pill .val {
   font-family: var(--font-display);
@@ -438,18 +465,19 @@ html, body {
 
 .detail-grid {
   display: grid;
-  grid-template-columns: 1fr 1.15fr;
-  gap: 22px;
-}
-@media (max-width: 800px) {
-  .detail-grid { grid-template-columns: 1fr; }
+  grid-template-columns: 1fr;
+  gap: 14px;
+  width: 100%;
 }
 
 .panel {
   border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 18px;
+  border-radius: 18px;
+  padding: 14px;
   background: rgba(28, 24, 21, 0.55);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 .panel-head {
   display: flex;
