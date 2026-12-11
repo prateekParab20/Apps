@@ -46,80 +46,35 @@
   }
 
   /**
-   * iPad Safari often keeps the old layout after rotate until a window resize.
-   * Recompute column CSS variables from the live viewport and force a reflow
-   * so grid/detail views adapt without manual resizing.
+   * iPad Safari can keep a stale layout after rotate until a reflow.
+   * Column counts are CSS auto-fit only — this just invalidates layout cache.
    */
-  function syncViewportLayout() {
+  function forceLayoutReflow() {
     const root = document.documentElement;
-    const vv = window.visualViewport;
-    const width = Math.round(
-      (vv && vv.width) || window.innerWidth || root.clientWidth || 0
-    );
-    const height = Math.round(
-      (vv && vv.height) || window.innerHeight || root.clientHeight || 0
-    );
-    const portrait = height >= width;
-
-    let gridCols = 1;
-    let detailGrid = "minmax(0, 1fr)";
-    let macroCols = 2;
-
-    if (width >= 560) {
-      gridCols = 2;
-      macroCols = 4;
-    }
-    if (width >= 820) {
-      gridCols = 3;
-      detailGrid = "minmax(0, 1fr) minmax(0, 1.15fr)";
-    }
-    if (width >= 1080) {
-      gridCols = 4;
-    }
-
-    // Orientation overrides for tablet-sized viewports (iPad class)
-    if (width >= 560 && width <= 1024 && portrait) {
-      gridCols = Math.min(gridCols, 2);
-      detailGrid = "minmax(0, 1fr)";
-    } else if (width >= 900 && width <= 1366 && !portrait) {
-      gridCols = Math.max(gridCols, 3);
-      if (width < 1100) gridCols = 3;
-      detailGrid = "minmax(0, 1fr) minmax(0, 1.15fr)";
-    }
-
-    root.style.setProperty("--vw", `${width}px`);
-    root.style.setProperty("--grid-cols", String(gridCols));
-    root.style.setProperty("--detail-grid", detailGrid);
-    root.style.setProperty("--macro-cols", String(macroCols));
-    root.dataset.orientation = portrait ? "portrait" : "landscape";
-    root.dataset.gridCols = String(gridCols);
-
-    // Bust Safari container-query / layout cache after orientation change
     const main = document.getElementById("main");
-    if (main) {
-      const prev = main.style.containerType;
-      main.style.containerType = "normal";
-      void main.offsetWidth;
-      main.style.containerType = prev;
-      void root.offsetWidth;
-    }
+    if (!main) return;
+    const prev = main.style.containerType;
+    main.style.containerType = "normal";
+    void main.offsetWidth;
+    main.style.containerType = prev;
+    void root.offsetWidth;
   }
 
   let layoutRaf = 0;
-  function scheduleViewportLayout() {
+  function scheduleLayoutReflow() {
     if (layoutRaf) cancelAnimationFrame(layoutRaf);
     layoutRaf = requestAnimationFrame(() => {
       layoutRaf = 0;
-      syncViewportLayout();
+      forceLayoutReflow();
     });
   }
 
   function onOrientationChange() {
     // iOS fires orientationchange before width/height settle
-    scheduleViewportLayout();
-    setTimeout(syncViewportLayout, 50);
-    setTimeout(syncViewportLayout, 150);
-    setTimeout(syncViewportLayout, 350);
+    scheduleLayoutReflow();
+    setTimeout(forceLayoutReflow, 50);
+    setTimeout(forceLayoutReflow, 150);
+    setTimeout(forceLayoutReflow, 350);
   }
 
   function render() {
@@ -301,14 +256,13 @@
       ensureBrowseHash();
     }
     render();
-    scheduleViewportLayout();
+    scheduleLayoutReflow();
   });
 
-  window.addEventListener("resize", scheduleViewportLayout);
+  window.addEventListener("resize", scheduleLayoutReflow);
   window.addEventListener("orientationchange", onOrientationChange);
   if (window.visualViewport) {
-    window.visualViewport.addEventListener("resize", scheduleViewportLayout);
-    window.visualViewport.addEventListener("scroll", scheduleViewportLayout);
+    window.visualViewport.addEventListener("resize", scheduleLayoutReflow);
   }
   if (window.screen?.orientation?.addEventListener) {
     window.screen.orientation.addEventListener("change", onOrientationChange);
@@ -321,7 +275,6 @@
   }
 
   ensureBrowseHash();
-  syncViewportLayout();
   render();
-  scheduleViewportLayout();
+  scheduleLayoutReflow();
 })();
