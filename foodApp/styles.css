@@ -33,11 +33,11 @@ html {
   height: 100%;
   /*
    * Layout contract (re-applied from scratch on every orientation/resize):
-   * --vvw / --shell-width are set in px from the live visualViewport.
-   * .app uses --shell-width only (not %), so it cannot stick to the
-   * startup orientation’s containing-block width after rotate.
-   * margin-inline:auto centers when shell < viewport (wide landscape);
-   * when shell == viewport (portrait / narrow landscape) it is full-bleed.
+   * JS sets html/body width to the live visualViewport width so the
+   * containing block cannot stick at the pre-rotate layout size.
+   * --shell-width is px from that same live width; .app uses it only.
+   * margin-inline:auto centers when shell < synced viewport (APP_MAX);
+   * when shell == viewport it is full-bleed (margins collapse to 0).
    */
   --vvw: 100vw;
   --shell-width: 100%;

@@ -46,51 +46,107 @@
   }
 
   const APP_MAX = 1120;
+  const VIEWPORT_META_BASE = "width=device-width, initial-scale=1, viewport-fit=cover";
+  let viewportMeta = document.querySelector('meta[name="viewport"]');
+  let lastNudgedWidth = 0;
+  let nudgeTimer = 0;
 
   function readViewport() {
     const root = document.documentElement;
     const vv = window.visualViewport;
-    return {
-      width: Math.max(
-        1,
-        Math.floor((vv && vv.width) || window.innerWidth || root.clientWidth || 0)
-      ),
-      height: Math.max(
-        1,
-        Math.floor((vv && vv.height) || window.innerHeight || root.clientHeight || 0)
-      ),
-    };
+    const layoutWidth = Math.max(
+      1,
+      Math.floor(window.innerWidth || root.clientWidth || 0)
+    );
+    const layoutHeight = Math.max(
+      1,
+      Math.floor(window.innerHeight || root.clientHeight || 0)
+    );
+
+    let width = layoutWidth;
+    let height = layoutHeight;
+    let offsetLeft = 0;
+    let scale = 1;
+
+    if (vv) {
+      scale = vv.scale || 1;
+      offsetLeft = vv.offsetLeft || 0;
+      if (Math.abs(scale - 1) < 0.02) {
+        // Unzoomed: visualViewport is the live CSS size even when the
+        // layout viewport (innerWidth) is stuck on the pre-rotate size.
+        width = Math.max(1, Math.floor(vv.width || layoutWidth));
+        height = Math.max(1, Math.floor(vv.height || layoutHeight));
+      } else {
+        // Pinch-zoom: layout CSS px ≈ visual * scale
+        width = Math.max(1, Math.floor((vv.width || 0) * scale) || layoutWidth);
+        height = Math.max(1, Math.floor((vv.height || 0) * scale) || layoutHeight);
+      }
+    }
+
+    return { width, height, layoutWidth, layoutHeight, offsetLeft, scale };
   }
 
   /**
-   * Re-evaluate the full layout contract from the live viewport.
-   * --shell-width is px (not %), so .app cannot stick to the startup
-   * orientation’s % containing block. Never set html/body width in px —
-   * that locks the layout viewport on iPad Chrome after rotate.
+   * Nudge WebKit/Blink to rebuild the layout viewport when it lags the
+   * visual viewport after orientation change (iPad Chrome classic).
+   */
+  function nudgeLayoutViewport(width) {
+    if (!viewportMeta) {
+      viewportMeta = document.querySelector('meta[name="viewport"]');
+    }
+    if (!viewportMeta || !width || width === lastNudgedWidth) return;
+    lastNudgedWidth = width;
+    // Explicit width forces a layout-viewport rebuild; restore device-width after.
+    viewportMeta.setAttribute(
+      "content",
+      `width=${width}, initial-scale=1, viewport-fit=cover`
+    );
+    void document.documentElement.offsetWidth;
+    viewportMeta.setAttribute("content", VIEWPORT_META_BASE);
+    void document.documentElement.offsetWidth;
+  }
+
+  /**
+   * Re-evaluate the full layout contract from the live visual viewport.
+   * Always sync html/body box to that live width so .app’s containing block
+   * cannot stay stuck at the pre-rotate layout size (which produced the
+   * spurious margin-left:128px / margin-right:-256px evidence diffs).
    * Does not rebuild the DOM (avoids flicker).
    */
-  function applyLayoutContract() {
+  function applyLayoutContract(options = {}) {
     const root = document.documentElement;
+    const body = document.body;
     const scrollY = window.scrollY || 0;
-    const { width, height } = readViewport();
+    const vp = readViewport();
+    const { width, height, layoutWidth, offsetLeft } = vp;
     const shell = Math.min(width, APP_MAX);
+    const stuck = Math.abs(layoutWidth - width) > 1;
 
     root.style.setProperty("--vvw", `${width}px`);
     root.style.setProperty("--vvh", `${height}px`);
     root.style.setProperty("--shell-width", `${shell}px`);
 
-    // Clear any legacy inline locks from earlier builds
-    root.style.removeProperty("width");
-    root.style.removeProperty("max-width");
-    document.body.style.removeProperty("width");
-    document.body.style.removeProperty("max-width");
+    // Sync document box to the live visual width on every pass. Updating
+    // (not one-shot locking) keeps the containing block matched after rotate.
+    root.style.width = `${width}px`;
+    root.style.maxWidth = `${width}px`;
+    root.style.minWidth = `${width}px`;
+    body.style.width = `${width}px`;
+    body.style.maxWidth = `${width}px`;
+    body.style.minWidth = `${width}px`;
 
-    root.scrollLeft = 0;
-    document.body.scrollLeft = 0;
-    window.scrollTo(0, scrollY);
+    if (stuck || options.forceNudge) {
+      nudgeLayoutViewport(width);
+    }
+
+    // Kill horizontal pan into a stale layout gutter
+    const x = Math.max(0, Math.floor(offsetLeft || 0));
+    root.scrollLeft = x;
+    body.scrollLeft = x;
+    window.scrollTo(x, scrollY);
 
     void document.getElementById("app")?.offsetWidth;
-    return { width, height, shell };
+    return { width, height, shell, layoutWidth, stuck, offsetLeft };
   }
 
   let layoutRaf = 0;
@@ -109,14 +165,19 @@
     const root = document.documentElement;
     root.classList.add("is-rotating");
     const before = readViewport();
+    lastNudgedWidth = 0; // allow a fresh meta nudge for this rotation
     if (orientRaf) cancelAnimationFrame(orientRaf);
     clearTimeout(orientTimer);
+    clearTimeout(nudgeTimer);
 
     let frames = 0;
     const settle = () => {
-      applyLayoutContract();
+      applyLayoutContract({ forceNudge: true });
       root.classList.remove("is-rotating");
       orientRaf = 0;
+      // Late chrome UI sometimes updates after the first settle
+      clearTimeout(nudgeTimer);
+      nudgeTimer = setTimeout(() => applyLayoutContract({ forceNudge: true }), 250);
     };
 
     const tick = () => {
@@ -326,6 +387,7 @@
   window.addEventListener("orientationchange", onOrientationChange);
   if (window.visualViewport) {
     window.visualViewport.addEventListener("resize", scheduleLayoutReflow);
+    window.visualViewport.addEventListener("scroll", scheduleLayoutReflow);
   }
   if (window.screen?.orientation?.addEventListener) {
     window.screen.orientation.addEventListener("change", onOrientationChange);
