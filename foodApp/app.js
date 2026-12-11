@@ -66,7 +66,7 @@
 
     const app = document.getElementById("app");
     if (app) {
-      app.style.width = "100%";
+      // Width only — centering stays in CSS (margin-inline: auto) to avoid flicker
       app.style.maxWidth = `min(100%, ${width}px, var(--app-max))`;
     }
 

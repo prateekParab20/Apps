@@ -66,10 +66,10 @@ html, body {
   position: relative;
   z-index: 1;
   width: 100%;
+  /* Cap to live visual viewport so we never overflow; center when viewport is wider */
   max-width: min(100%, var(--app-max), var(--vvw));
   min-width: 0;
-  /* Full-bleed in the live viewport — never center an oversized box (iPad shift) */
-  margin: 0;
+  margin-inline: auto;
   min-height: 100vh;
   min-height: 100dvh;
   padding-top: calc(var(--page-pad-y) + var(--safe-top));
@@ -158,9 +158,10 @@ html, body {
 
 .book-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
   gap: var(--space-2);
   margin-top: var(--space-3);
+  justify-content: center;
 }
 
 .book-tile {
@@ -331,12 +332,13 @@ html, body {
 
 .recipe-grid {
   display: grid;
-  /* Fluid columns from container width — auto-fill avoids phantom 0px tracks */
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min)), 1fr));
+  /* auto-fit collapses empty tracks so the card row stays centered in landscape */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
   gap: var(--space-2);
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  justify-content: center;
 }
 
 .recipe-card {
