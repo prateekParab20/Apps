@@ -944,6 +944,9 @@ html.is-rotating .book-tile {
   width: 100% !important;
   object-fit: cover;
 }
+.camera-picker {
+  margin-top: 10px;
+}
 .scanner-toolbar {
   display: flex;
   flex-wrap: wrap;

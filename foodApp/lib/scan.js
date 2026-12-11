@@ -1,12 +1,20 @@
 /**
- * Barcode scan via html5-qrcode + optional Tesseract OCR for nutrition labels.
- * Defaults to the rear (environment) camera and enables common 1D product formats.
+ * Barcode scan via html5-qrcode.
+ * Auto-start uses facingMode "environment" only (no deviceId).
+ * Manual camera picker lists devices when the browser ignores facingMode.
  */
 window.CookbookScan = (() => {
   let html5Qr = null;
   let lastCode = null;
   let lastAt = 0;
   let lastCameraInfo = null;
+  let onCodeHandler = null;
+  const CAMERA_CACHE_KEYS = [
+    "html5qrcode_camera_id",
+    "html5-qrcode-camera-id",
+    "Html5QrcodeCameraId",
+    "selectedCameraId",
+  ];
 
   async function ensureHtml5Qrcode() {
     if (window.Html5Qrcode) return window.Html5Qrcode;
@@ -32,31 +40,48 @@ window.CookbookScan = (() => {
     return window.Tesseract;
   }
 
+  /** Drop any previously persisted camera device IDs so start() cannot reuse front cam. */
+  function clearCachedCameraIds() {
+    try {
+      CAMERA_CACHE_KEYS.forEach((k) => {
+        localStorage.removeItem(k);
+        sessionStorage.removeItem(k);
+      });
+      for (let i = localStorage.length - 1; i >= 0; i--) {
+        const k = localStorage.key(i);
+        if (k && /html5.?qr|camera.?id|selectedCamera/i.test(k)) localStorage.removeItem(k);
+      }
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const k = sessionStorage.key(i);
+        if (k && /html5.?qr|camera.?id|selectedCamera/i.test(k)) sessionStorage.removeItem(k);
+      }
+    } catch {
+      /* private mode */
+    }
+  }
+
   function productBarcodeFormats() {
     const F = window.Html5QrcodeSupportedFormats;
     if (!F) return undefined;
-    return [
-      F.EAN_13,
-      F.EAN_8,
-      F.UPC_A,
-      F.UPC_E,
-      F.CODE_128,
-      F.CODE_39,
-      F.ITF,
-      F.CODABAR,
-      F.QR_CODE,
-    ].filter((x) => x != null);
+    // Grocery barcodes: EAN-13, UPC-A, Code-128 (+ close relatives).
+    return [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128].filter((x) => x != null);
   }
 
-  function scanConfig({ withVideoSize = true } = {}) {
+  function formatNames() {
+    const F = window.Html5QrcodeSupportedFormats;
+    if (!F) return [];
+    return productBarcodeFormats().map((id) => F[id] || String(id));
+  }
+
+  function scanConfig() {
     const formats = productBarcodeFormats();
     const config = {
-      fps: 12,
-      // Wide box for 1D grocery barcodes; scales with viewfinder.
+      fps: 10,
+      // Wide box so 1D barcodes fit inside the scan region.
       qrbox: (viewfinderWidth, viewfinderHeight) => {
-        const w = Math.floor(Math.min(viewfinderWidth * 0.92, 420));
-        const h = Math.floor(Math.min(viewfinderHeight * 0.35, Math.max(120, w * 0.38)));
-        return { width: Math.max(220, w), height: Math.max(100, h) };
+        const w = Math.floor(Math.min(viewfinderWidth * 0.94, 480));
+        const h = Math.floor(Math.min(viewfinderHeight * 0.4, Math.max(140, w * 0.42)));
+        return { width: Math.max(240, w), height: Math.max(120, h) };
       },
       aspectRatio: 1.777778,
       disableFlip: false,
@@ -65,52 +90,11 @@ window.CookbookScan = (() => {
       },
     };
     if (formats?.length) config.formatsToSupport = formats;
-    // Higher res helps 1D barcode decode; omit facingMode here so it
-    // doesn't fight the cameraIdOrConfig passed to start().
-    if (withVideoSize) {
-      config.videoConstraints = {
-        width: { min: 640, ideal: 1280, max: 1920 },
-        height: { min: 480, ideal: 720, max: 1080 },
-      };
-    }
     return config;
   }
 
-  function isFrontCameraLabel(label) {
-    return /(front|user|face|selfie|facing\s*front)/i.test(String(label || ""));
-  }
-
-  function isRearCameraLabel(label) {
-    const s = String(label || "").toLowerCase();
-    if (!s || isFrontCameraLabel(s)) return false;
-    return /(back|rear|environment|world|facing\s*back|facing\s*rear|external)/i.test(s);
-  }
-
-  function pickRearCameraId(cameras) {
-    const list = Array.isArray(cameras) ? cameras : [];
-    const rear = list.find((c) => isRearCameraLabel(c.label));
-    if (rear?.id) return { id: rear.id, label: rear.label || "rear" };
-    const nonFront = list.find((c) => c.label && !isFrontCameraLabel(c.label));
-    if (nonFront?.id) return { id: nonFront.id, label: nonFront.label || "camera" };
-    // Prefer last device when labels are empty — many phones list front first.
-    if (list.length > 1 && list[list.length - 1]?.id) {
-      return { id: list[list.length - 1].id, label: list[list.length - 1].label || "camera-1" };
-    }
-    return list[0]?.id ? { id: list[0].id, label: list[0].label || "camera-0" } : null;
-  }
-
-  async function freshScanner(elementId) {
-    await stop();
-    const Html5Qrcode = await ensureHtml5Qrcode();
-    html5Qr = new Html5Qrcode(elementId, /* verbose */ false);
-    return html5Qr;
-  }
-
-  async function startCamera(elementId, onCode) {
-    lastCode = null;
-    lastAt = 0;
-    lastCameraInfo = null;
-    const handler = (decoded) => {
+  function makeSuccessHandler(onCode) {
+    return (decoded) => {
       const code = String(decoded || "").replace(/\s/g, "");
       if (!code) return;
       const now = Date.now();
@@ -119,34 +103,40 @@ window.CookbookScan = (() => {
       lastAt = now;
       onCode(code);
     };
+  }
 
-    const attempts = [
-      {
-        camera: { facingMode: { exact: "environment" } },
-        info: "rear (environment exact)",
-        config: scanConfig(),
-      },
-      {
-        camera: { facingMode: "environment" },
-        info: "rear (environment)",
-        config: scanConfig(),
-      },
-      {
-        camera: {
-          facingMode: { ideal: "environment" },
-          width: { ideal: 1280 },
-          height: { ideal: 720 },
-        },
-        info: "rear (environment + HD)",
-        config: scanConfig({ withVideoSize: false }),
-      },
+  async function freshScanner(elementId) {
+    await stop();
+    clearCachedCameraIds();
+    const Html5Qrcode = await ensureHtml5Qrcode();
+    html5Qr = new Html5Qrcode(elementId, false);
+    return html5Qr;
+  }
+
+  /**
+   * Auto-start: facingMode environment only — never pass a deviceId.
+   * Returns camera info string for status UI.
+   */
+  async function startCamera(elementId, onCode) {
+    clearCachedCameraIds();
+    lastCode = null;
+    lastAt = 0;
+    onCodeHandler = onCode;
+    const handler = makeSuccessHandler(onCode);
+    const config = scanConfig();
+
+    const facingAttempts = [
+      { facingMode: { exact: "environment" }, info: "rear (environment exact)" },
+      { facingMode: "environment", info: "rear (environment)" },
+      { facingMode: { ideal: "environment" }, info: "rear (environment ideal)" },
     ];
 
     let lastErr = null;
-    for (const attempt of attempts) {
+    for (const attempt of facingAttempts) {
       try {
         await freshScanner(elementId);
-        await html5Qr.start(attempt.camera, attempt.config, handler);
+        // Camera arg is ONLY facingMode — no deviceId.
+        await html5Qr.start({ facingMode: attempt.facingMode }, config, handler);
         lastCameraInfo = attempt.info;
         return lastCameraInfo;
       } catch (err) {
@@ -154,17 +144,47 @@ window.CookbookScan = (() => {
       }
     }
 
-    // Device-id path for desktop / WebViews that ignore facingMode.
-    const Html5Qrcode = await ensureHtml5Qrcode();
-    const cameras = await Html5Qrcode.getCameras();
-    const picked = pickRearCameraId(cameras);
-    if (!picked) {
-      throw lastErr || new Error("No camera available");
-    }
+    lastCameraInfo = null;
+    throw lastErr || new Error("Rear camera (environment) unavailable — pick a camera below");
+  }
+
+  /** Start a specific device from the manual picker. */
+  async function startCameraById(elementId, deviceId, onCode, label = "") {
+    if (!deviceId) throw new Error("No camera selected");
+    clearCachedCameraIds();
+    lastCode = null;
+    lastAt = 0;
+    onCodeHandler = onCode || onCodeHandler;
+    const handler = makeSuccessHandler(onCodeHandler);
     await freshScanner(elementId);
-    await html5Qr.start(picked.id, scanConfig(), handler);
-    lastCameraInfo = `device: ${picked.label}`;
+    await html5Qr.start(deviceId, scanConfig(), handler);
+    lastCameraInfo = label ? `manual: ${label}` : `manual: ${deviceId.slice(0, 8)}…`;
     return lastCameraInfo;
+  }
+
+  async function listCameras() {
+    const Html5Qrcode = await ensureHtml5Qrcode();
+    // Permission nudge so labels are populated (not empty "camera 1").
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" } },
+        audio: false,
+      });
+      stream.getTracks().forEach((t) => t.stop());
+    } catch {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        stream.getTracks().forEach((t) => t.stop());
+      } catch {
+        /* labels may stay empty */
+      }
+    }
+    clearCachedCameraIds();
+    const cams = await Html5Qrcode.getCameras();
+    return (cams || []).map((c, i) => ({
+      id: c.id,
+      label: c.label || `Camera ${i + 1}`,
+    }));
   }
 
   function getCameraInfo() {
@@ -175,7 +195,6 @@ window.CookbookScan = (() => {
     if (!html5Qr) return;
     try {
       const state = html5Qr.getState?.();
-      // 2 = SCANNING in html5-qrcode
       if (state === 2 || html5Qr.isScanning) await html5Qr.stop();
       await html5Qr.clear();
     } catch {
@@ -234,12 +253,14 @@ window.CookbookScan = (() => {
 
   return {
     startCamera,
+    startCameraById,
+    listCameras,
     stop,
     scanFile,
     ocrLabelImage,
     parseNutritionText,
     getCameraInfo,
-    pickRearCameraId,
-    isRearCameraLabel,
+    formatNames,
+    clearCachedCameraIds,
   };
 })();

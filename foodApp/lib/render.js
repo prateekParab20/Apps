@@ -158,13 +158,19 @@ window.CookbookRender = (() => {
         <div class="panel scanner-panel" id="scanner-panel" hidden>
           <div id="barcode-reader" class="barcode-reader"></div>
           <div id="qr-file-helper" hidden></div>
+          <label class="field camera-picker" id="camera-picker-wrap">
+            <span>Camera</span>
+            <select id="camera-select">
+              <option value="">Loading cameras…</option>
+            </select>
+          </label>
           <div class="scanner-toolbar">
             <label class="btn ghost file-btn">Upload barcode image
               <input type="file" accept="image/*" id="barcode-file" hidden>
             </label>
             <button type="button" class="btn ghost" data-action="close-scanner">Close camera</button>
           </div>
-          <p class="hint">Uses open-source html5-qrcode with the rear camera (environment) by default. Needs camera permission on localhost/HTTPS. Hold the barcode inside the wide scan box.</p>
+          <p class="hint">Defaults to the rear camera (facingMode environment, HTTPS). If the wrong camera opens, pick the back/rear camera from the list. Hold the barcode in the wide scan box (EAN-13, UPC-A, Code-128).</p>
         </div>
 
         <div class="status-line" id="scan-status" role="status">${esc(status || "")}</div>
