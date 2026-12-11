@@ -947,6 +947,18 @@ html.is-rotating .book-tile {
 .camera-picker {
   margin-top: 10px;
 }
+.camera-error {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, #b42318 12%, var(--bg));
+  border: 1px solid color-mix(in srgb, #b42318 35%, var(--line));
+  color: #b42318;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
 .scanner-toolbar {
   display: flex;
   flex-wrap: wrap;

@@ -410,59 +410,80 @@
         `<option value="">Select camera…</option>` +
         cams
           .map((c) => {
-            const rear = /back|rear|environment|world/i.test(c.label);
-            const tag = rear ? " (rear?)" : /front|user|face|selfie/i.test(c.label) ? " (front)" : "";
-            return `<option value="${c.id.replace(/"/g, "")}">${c.label.replace(/</g, "&lt;")}${tag}</option>`;
+            const rear = c.rear || /back|rear|environment|world/i.test(c.label);
+            const tag = rear ? " (rear)" : /front|user|face|selfie/i.test(c.label) ? " (front)" : "";
+            return `<option value="${String(c.id).replace(/"/g, "")}">${String(c.label).replace(/</g, "&lt;")}${tag}</option>`;
           })
           .join("");
       if (preferRearLabel) {
-        const rearOpt = [...sel.options].find((o) => /rear\?/i.test(o.textContent || ""));
+        const rearOpt = [...sel.options].find((o) => /\(rear\)/i.test(o.textContent || ""));
         if (rearOpt) sel.value = rearOpt.value;
       }
       return cams;
-    } catch {
+    } catch (err) {
       sel.innerHTML = `<option value="">No cameras found</option>`;
+      setStatus(`Camera list failed: ${err.message || err}`);
       return [];
     }
   }
 
   async function openScanner() {
     const panel = document.getElementById("scanner-panel");
+    const errBox = document.getElementById("camera-error");
     if (!panel) return;
     panel.hidden = false;
+    if (errBox) {
+      errBox.hidden = true;
+      errBox.textContent = "";
+    }
     Scan.clearCachedCameraIds?.();
-    setStatus("Starting rear camera (environment only)…");
-    // Populate picker in parallel so user can switch if auto rear fails/wrong.
-    fillCameraSelect(true).catch(() => {});
+    setStatus("Starting rear camera…");
     try {
-      const camInfo = await Scan.startCamera("barcode-reader", onBarcodeScanned);
+      // Sequential: do NOT list cameras in parallel (that held a stream and
+      // caused NotReadableError / blank rear feed on many phones).
+      const result = await Scan.startCamera("barcode-reader", onBarcodeScanned, (msg) => {
+        setStatus(msg);
+      });
       state.scanning = true;
-      setStatus(
-        `Rear camera ready (${camInfo || "environment"}). Point at a barcode — if this is the front camera, pick Back/Rear from the Camera list.`
-      );
+      setStatus(`Rear camera ready (${result.info}). Point at a barcode…`);
+      await fillCameraSelect(true);
     } catch (err) {
       state.scanning = false;
-      setStatus(
-        `Could not force rear camera (${err.message || err}). Pick the back/rear camera from the Camera list.`
-      );
+      const detail = err.message || String(err);
+      setStatus(`Rear camera failed. Use the Camera list (front works as a fallback).`);
+      if (errBox) {
+        errBox.hidden = false;
+        errBox.textContent = `Rear camera error: ${detail}`;
+      }
       await fillCameraSelect(true);
     }
   }
 
   async function switchCameraFromSelect() {
     const sel = document.getElementById("camera-select");
+    const errBox = document.getElementById("camera-error");
     const deviceId = sel?.value;
     if (!deviceId) return;
     const label = sel.options[sel.selectedIndex]?.textContent || "";
     const panel = document.getElementById("scanner-panel");
     if (panel) panel.hidden = false;
+    if (errBox) {
+      errBox.hidden = true;
+      errBox.textContent = "";
+    }
     setStatus(`Switching to ${label}…`);
     try {
       const info = await Scan.startCameraById("barcode-reader", deviceId, onBarcodeScanned, label);
       state.scanning = true;
       setStatus(`Camera ready (${info}). Point at a barcode…`);
     } catch (err) {
-      setStatus(`Camera switch failed: ${err.message || err}`);
+      state.scanning = false;
+      const detail = err.message || String(err);
+      setStatus(`Camera switch failed.`);
+      if (errBox) {
+        errBox.hidden = false;
+        errBox.textContent = `Camera error: ${detail}`;
+      }
     }
   }
 

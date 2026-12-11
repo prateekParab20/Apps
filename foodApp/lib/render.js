@@ -161,16 +161,17 @@ window.CookbookRender = (() => {
           <label class="field camera-picker" id="camera-picker-wrap">
             <span>Camera</span>
             <select id="camera-select">
-              <option value="">Loading cameras…</option>
+              <option value="">Select camera…</option>
             </select>
           </label>
+          <p class="camera-error" id="camera-error" hidden></p>
           <div class="scanner-toolbar">
             <label class="btn ghost file-btn">Upload barcode image
               <input type="file" accept="image/*" id="barcode-file" hidden>
             </label>
             <button type="button" class="btn ghost" data-action="close-scanner">Close camera</button>
           </div>
-          <p class="hint">Defaults to the rear camera (facingMode environment, HTTPS). If the wrong camera opens, pick the back/rear camera from the list. Hold the barcode in the wide scan box (EAN-13, UPC-A, Code-128).</p>
+          <p class="hint">Tries the rear camera first (ideal environment, then back/rear deviceId). Camera list stays available if rear fails. Hold the barcode in the wide scan box (EAN-13, UPC-A, Code-128).</p>
         </div>
 
         <div class="status-line" id="scan-status" role="status">${esc(status || "")}</div>
