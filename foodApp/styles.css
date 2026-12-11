@@ -10,12 +10,21 @@
   --accent-soft: rgba(232, 163, 92, 0.16);
   --veg: #8fbf9a;
   --veg-soft: rgba(143, 191, 154, 0.18);
-  --radius: 18px;
+  --radius: clamp(14px, 2.2vw, 20px);
   --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
   --font-display: "Fraunces", Georgia, serif;
   --font-ui: "DM Sans", system-ui, sans-serif;
   --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --page-pad-x: clamp(12px, 3.5vw, 28px);
+  --page-pad-y: clamp(12px, 2.5vw, 24px);
+  --app-max: 1120px;
+  --touch: 44px;
+  --space-1: clamp(8px, 1.5vw, 12px);
+  --space-2: clamp(12px, 2vw, 18px);
+  --space-3: clamp(16px, 2.8vw, 28px);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -30,39 +39,51 @@ html, body {
     var(--bg);
   color: var(--ink);
   font-family: var(--font-ui);
+  font-size: clamp(15px, 0.35vw + 14px, 17px);
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .app {
   position: relative;
   z-index: 1;
-  /* Phone-app frame: centered column on all viewports */
   width: 100%;
-  max-width: 430px;
+  max-width: var(--app-max);
   margin: 0 auto;
   min-height: 100vh;
   min-height: 100dvh;
-  padding: calc(12px + var(--safe-top)) 14px calc(24px + var(--safe-bottom));
-  overflow-x: hidden;
+  padding:
+    calc(var(--page-pad-y) + var(--safe-top))
+    calc(var(--page-pad-x) + var(--safe-right))
+    calc(var(--page-pad-y) + var(--safe-bottom) + 8px)
+    calc(var(--page-pad-x) + var(--safe-left));
+  overflow-x: clip;
 }
 
 .main {
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  container-type: inline-size;
+  container-name: main;
+}
+
+.view-home,
+.view-browse,
+.view-detail {
+  width: 100%;
 }
 
 .topbar {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-  min-height: 44px;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+  min-height: var(--touch);
 }
 
 .brand {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.7rem);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1;
@@ -74,47 +95,58 @@ html, body {
   border: 1px solid var(--line);
   background: rgba(28, 24, 21, 0.8);
   color: var(--ink);
-  width: 42px;
-  height: 42px;
+  width: var(--touch);
+  height: var(--touch);
+  min-width: var(--touch);
   border-radius: 999px;
   display: grid;
   place-items: center;
   cursor: pointer;
   font-size: 1.1rem;
+  touch-action: manipulation;
 }
 .back-btn:hover { background: var(--bg-soft); }
 
 .topbar-spacer { flex: 1; }
-.topbar-meta { color: var(--ink-muted); font-size: 0.85rem; font-weight: 500; }
+.topbar-meta {
+  color: var(--ink-muted);
+  font-size: clamp(0.78rem, 1.5vw, 0.9rem);
+  font-weight: 500;
+  text-align: right;
+  max-width: 42%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-.hero { margin: 8px 0 28px; animation: rise 0.55s ease both; }
+.hero { margin: 4px 0 var(--space-3); animation: rise 0.55s ease both; }
 .hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-size: clamp(2rem, 5.5vw, 3.4rem);
   line-height: 1.05;
   letter-spacing: -0.03em;
-  max-width: 12ch;
+  max-width: 14ch;
   margin-bottom: 12px;
 }
 .hero p {
   color: var(--ink-muted);
-  font-size: 1.05rem;
-  max-width: 40ch;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  max-width: 48ch;
   line-height: 1.45;
 }
 
 .book-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
-  margin-top: 22px;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
 }
 
 .book-tile {
   border: 1px solid var(--line);
-  border-radius: 24px;
-  min-height: 168px;
-  padding: 22px;
+  border-radius: clamp(18px, 2.5vw, 24px);
+  min-height: 148px;
+  padding: clamp(16px, 2.5vw, 24px);
   cursor: pointer;
   text-align: left;
   color: var(--ink);
@@ -123,6 +155,7 @@ html, body {
   transition: transform 0.25s ease, border-color 0.25s ease;
   animation: rise 0.6s ease both;
   font: inherit;
+  touch-action: manipulation;
 }
 .book-tile:nth-child(2) { animation-delay: 0.08s; }
 .book-tile:nth-child(3) { animation-delay: 0.16s; }
@@ -140,7 +173,7 @@ html, body {
 }
 .book-tile h2 {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: clamp(1.35rem, 2.8vw, 1.65rem);
   line-height: 1.15;
   margin-bottom: 8px;
 }
@@ -148,6 +181,8 @@ html, body {
 .book-tile .count {
   margin-top: 18px;
   display: inline-flex;
+  min-height: 36px;
+  align-items: center;
   padding: 8px 12px;
   border-radius: 999px;
   background: var(--accent-soft);
@@ -160,7 +195,7 @@ html, body {
 .book-tile.all { background: linear-gradient(155deg, #241d18, #14110f 55%); }
 
 .veg-cta {
-  margin-top: 16px;
+  margin-top: var(--space-2);
   width: 100%;
   text-align: left;
   border: 1px solid rgba(143, 191, 154, 0.35);
@@ -168,11 +203,13 @@ html, body {
   color: var(--ink);
   border-radius: 18px;
   padding: 16px 18px;
+  min-height: var(--touch);
   cursor: pointer;
   font: inherit;
   display: grid;
   gap: 4px;
   transition: transform 0.2s ease;
+  touch-action: manipulation;
 }
 .veg-cta:hover { transform: translateY(-2px); }
 .veg-cta-label { font-weight: 700; color: var(--veg); }
@@ -180,13 +217,13 @@ html, body {
 
 .controls {
   display: grid;
-  gap: 12px;
-  margin-bottom: 18px;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 20;
   padding: 10px 0 12px;
-  background: linear-gradient(180deg, rgba(20, 17, 15, 0.96), rgba(20, 17, 15, 0.88) 70%, transparent);
+  background: linear-gradient(180deg, rgba(20, 17, 15, 0.97), rgba(20, 17, 15, 0.9) 70%, transparent);
   backdrop-filter: blur(10px);
 }
 
@@ -197,6 +234,7 @@ html, body {
   color: var(--ink);
   border-radius: 999px;
   padding: 14px 18px;
+  min-height: var(--touch);
   font: inherit;
   font-size: 1rem;
   outline: none;
@@ -213,6 +251,7 @@ html, body {
   overflow-x: auto;
   padding-bottom: 2px;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 .chips::-webkit-scrollbar { display: none; }
 
@@ -224,7 +263,8 @@ html, body {
   background: rgba(28, 24, 21, 0.7);
   color: var(--ink-muted);
   border-radius: 999px;
-  padding: 9px 14px;
+  padding: 10px 16px;
+  min-height: var(--touch);
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
@@ -255,7 +295,7 @@ html, body {
 .recipe-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: var(--space-2);
 }
 
 .recipe-card {
@@ -267,6 +307,7 @@ html, body {
   color: inherit;
   transition: transform 0.22s ease, border-color 0.22s ease;
   animation: rise 0.45s ease both;
+  touch-action: manipulation;
 }
 .recipe-card:hover {
   transform: translateY(-4px);
@@ -292,7 +333,7 @@ html, body {
   background: linear-gradient(135deg, #2a221c, #1a1512);
 }
 
-.recipe-card .body { padding: 14px 14px 16px; }
+.recipe-card .body { padding: clamp(12px, 2vw, 16px); }
 .badge-row {
   display: flex;
   gap: 6px;
@@ -316,7 +357,7 @@ html, body {
 
 .recipe-card h3 {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: clamp(1.05rem, 2vw, 1.2rem);
   line-height: 1.2;
   margin-bottom: 6px;
 }
@@ -333,19 +374,23 @@ html, body {
   border-radius: var(--radius);
 }
 
+/* —— Recipe detail —— */
 .detail {
   animation: rise 0.4s ease both;
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  overflow-x: hidden;
+  display: grid;
+  gap: 0;
+  container-type: inline-size;
+  container-name: detail;
 }
 
 .detail-hero {
-  border-radius: 20px;
+  border-radius: clamp(16px, 2.5vw, 24px);
   overflow: hidden;
   border: 1px solid var(--line);
-  margin: 0 auto 18px;
+  margin: 0 0 var(--space-2);
   background: var(--bg-elevated);
   aspect-ratio: 16 / 10;
   width: 100%;
@@ -368,18 +413,19 @@ html, body {
 }
 .detail h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.55rem, 6vw, 1.95rem);
-  line-height: 1.12;
+  font-size: clamp(1.55rem, 4.2vw, 2.6rem);
+  line-height: 1.1;
   letter-spacing: -0.03em;
   margin-bottom: 10px;
   word-wrap: break-word;
   overflow-wrap: anywhere;
+  max-width: 28ch;
 }
 .detail .lede {
   color: var(--ink-muted);
-  font-size: 0.98rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
   line-height: 1.45;
-  max-width: 100%;
+  max-width: 62ch;
   margin-bottom: 16px;
 }
 
@@ -397,7 +443,11 @@ html, body {
   border: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.05);
   border-radius: 999px;
-  padding: 9px 14px;
+  padding: 10px 14px;
+  min-height: var(--touch);
+  display: inline-flex;
+  align-items: center;
+  touch-action: manipulation;
 }
 .social-link:hover {
   border-color: rgba(232, 163, 92, 0.5);
@@ -406,14 +456,15 @@ html, body {
 
 .macro-row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 18px;
   width: 100%;
+  max-width: 520px;
 }
 .macro-pill {
   min-width: 0;
-  padding: 10px 8px;
+  padding: 12px 10px;
   border-radius: 14px;
   background: var(--bg-soft);
   border: 1px solid var(--line);
@@ -421,7 +472,7 @@ html, body {
 }
 .macro-pill .val {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.35rem);
   font-weight: 700;
 }
 .macro-pill .lbl {
@@ -433,11 +484,12 @@ html, body {
 }
 
 .swap-bar {
-  margin-bottom: 22px;
+  margin-bottom: var(--space-2);
   padding: 14px 16px;
   border-radius: 16px;
   border: 1px solid rgba(143, 191, 154, 0.28);
   background: var(--veg-soft);
+  max-width: 640px;
 }
 .swap-bar.note { color: var(--ink-muted); font-size: 0.95rem; }
 .swap-toggle {
@@ -446,11 +498,14 @@ html, body {
   gap: 10px;
   cursor: pointer;
   font-weight: 600;
+  min-height: var(--touch);
+  touch-action: manipulation;
 }
 .swap-toggle input {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   accent-color: var(--veg);
+  flex-shrink: 0;
 }
 .sub-list {
   margin-top: 12px;
@@ -466,18 +521,19 @@ html, body {
 .detail-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: var(--space-2);
   width: 100%;
+  align-items: start;
 }
 
 .panel {
   border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 14px;
+  border-radius: clamp(14px, 2vw, 20px);
+  padding: clamp(14px, 2vw, 20px);
   background: rgba(28, 24, 21, 0.55);
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  min-width: 0;
 }
 .panel-head {
   display: flex;
@@ -485,12 +541,13 @@ html, body {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 14px;
+  flex-wrap: wrap;
 }
 .panel h2 {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: clamp(1.2rem, 2.4vw, 1.45rem);
 }
-.panel-actions { display: flex; gap: 10px; }
+.panel-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .text-btn {
   appearance: none;
   border: 0;
@@ -500,7 +557,9 @@ html, body {
   font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
-  padding: 0;
+  padding: 8px 4px;
+  min-height: 36px;
+  touch-action: manipulation;
 }
 .text-btn:hover { text-decoration: underline; }
 
@@ -519,8 +578,10 @@ html, body {
   justify-content: space-between;
   gap: 10px;
   padding: 12px 14px;
+  min-height: var(--touch);
   font-weight: 600;
   user-select: none;
+  touch-action: manipulation;
 }
 .ing-group summary::-webkit-details-marker { display: none; }
 .ing-group summary::after {
@@ -566,10 +627,10 @@ html, body {
   font-weight: 700;
 }
 .cook-step {
-  font-size: 1.12rem;
+  font-size: clamp(1.02rem, 2vw, 1.18rem);
   line-height: 1.5;
   color: var(--ink);
-  min-height: 4.5em;
+  min-height: 3.5em;
 }
 .cook-nav {
   display: flex;
@@ -581,11 +642,14 @@ html, body {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 12px 18px;
+  min-height: var(--touch);
   font: inherit;
   font-weight: 700;
   cursor: pointer;
   color: var(--ink);
   background: rgba(255, 255, 255, 0.05);
+  touch-action: manipulation;
+  flex: 1 1 auto;
 }
 .btn:disabled {
   opacity: 0.35;
@@ -610,6 +674,10 @@ html, body {
   color: var(--ink-muted);
   font-weight: 600;
   font-size: 0.9rem;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  touch-action: manipulation;
 }
 .all-steps ol {
   margin-top: 12px;
@@ -627,6 +695,94 @@ html, body {
 @keyframes rise {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* —— Container queries (browse / detail adapt to available width) —— */
+@container main (min-width: 520px) {
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .macro-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container main (min-width: 760px) {
+  .book-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .recipe-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(16px, 2.5vw, 28px);
+  }
+  .detail-hero {
+    aspect-ratio: 21 / 9;
+    max-height: min(42vh, 360px);
+  }
+}
+
+@container main (min-width: 980px) {
+  .recipe-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@container detail (min-width: 700px) {
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}
+
+/* —— Viewport fallbacks (browsers without container queries) —— */
+@media (min-width: 560px) {
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .macro-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 820px) {
+  .book-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .recipe-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+  .detail-hero {
+    aspect-ratio: 21 / 9;
+    max-height: min(42vh, 360px);
+  }
+}
+
+@media (min-width: 1080px) {
+  .recipe-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Narrow phones */
+@media (max-width: 360px) {
+  .macro-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chip {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

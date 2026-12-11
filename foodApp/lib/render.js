@@ -68,27 +68,29 @@ window.CookbookRender = (() => {
     ];
 
     return `
-      <section class="hero">
-        <h1>Cook from the books.</h1>
-        <p>Interactive recipes from Jalal’s Cookbook and The Meal Prep Cookbook — tap a card, expand ingredients, cook step by step.</p>
-      </section>
-      <div class="book-grid">
-        ${tiles
-          .map(
-            (t) => `
-          <button type="button" class="book-tile ${t.className}" data-action="open-book" data-book="${t.id}">
-            <div class="eyebrow">${esc(t.eyebrow)}</div>
-            <h2>${esc(t.title)}</h2>
-            <p>${esc(t.body)}</p>
-            <div class="count">${esc(t.count)}</div>
-          </button>`
-          )
-          .join("")}
+      <div class="view-home" data-view="home">
+        <section class="hero">
+          <h1>Cook from the books.</h1>
+          <p>Interactive recipes from Jalal’s Cookbook and The Meal Prep Cookbook — tap a card, expand ingredients, cook step by step.</p>
+        </section>
+        <div class="book-grid">
+          ${tiles
+            .map(
+              (t) => `
+            <button type="button" class="book-tile ${t.className}" data-action="open-book" data-book="${t.id}">
+              <div class="eyebrow">${esc(t.eyebrow)}</div>
+              <h2>${esc(t.title)}</h2>
+              <p>${esc(t.body)}</p>
+              <div class="count">${esc(t.count)}</div>
+            </button>`
+            )
+            .join("")}
+        </div>
+        <button type="button" class="veg-cta" data-action="open-book" data-book="all" data-diet="vegetarian">
+          <span class="veg-cta-label">Vegetarian filter</span>
+          <span class="veg-cta-meta">${vegCount} recipes marked vegetarian · others support swaps</span>
+        </button>
       </div>
-      <button type="button" class="veg-cta" data-action="open-book" data-book="all" data-diet="vegetarian">
-        <span class="veg-cta-label">Vegetarian filter</span>
-        <span class="veg-cta-meta">${vegCount} recipes marked vegetarian · others support swaps</span>
-      </button>
     `;
   }
 
@@ -129,31 +131,33 @@ window.CookbookRender = (() => {
       .join("");
 
     return `
-      <div class="controls">
-        <input class="search" type="search" placeholder="Search recipes or ingredients…" value="${esc(query)}" data-action="search" autocomplete="off">
-        <div class="chips diet-chips" aria-label="Diet filters">
-          ${dietChips
-            .map(
-              (c) => `
-            <button type="button" class="chip ${c.id === diet ? "active" : ""}" data-action="set-diet" data-diet="${c.id}" tabindex="0">${esc(c.label)}</button>`
-            )
-            .join("")}
+      <div class="view-browse" data-view="browse">
+        <div class="controls">
+          <input class="search" type="search" inputmode="search" enterkeyhint="search" placeholder="Search recipes or ingredients…" value="${esc(query)}" data-action="search" autocomplete="off">
+          <div class="chips diet-chips" role="group" aria-label="Diet filters">
+            ${dietChips
+              .map(
+                (c) => `
+              <button type="button" class="chip ${c.id === diet ? "active" : ""}" data-action="set-diet" data-diet="${c.id}" aria-pressed="${c.id === diet ? "true" : "false"}">${esc(c.label)}</button>`
+              )
+              .join("")}
+          </div>
+          <div class="chips" role="group" aria-label="Categories">
+            ${sectionChips
+              .map(
+                (c) => `
+              <button type="button" class="chip ${c.name === section ? "active" : ""}" data-action="set-section" data-section="${esc(c.name)}" aria-pressed="${c.name === section ? "true" : "false"}">${esc(c.label)}</button>`
+              )
+              .join("")}
+          </div>
         </div>
-        <div class="chips" aria-label="Categories">
-          ${sectionChips
-            .map(
-              (c) => `
-            <button type="button" class="chip ${c.name === section ? "active" : ""}" data-action="set-section" data-section="${esc(c.name)}" tabindex="0">${esc(c.label)}</button>`
-            )
-            .join("")}
-        </div>
+        <div class="results-meta">${recipes.length} recipe${recipes.length === 1 ? "" : "s"}${bookTitle ? ` · ${esc(bookTitle)}` : ""}</div>
+        ${
+          recipes.length
+            ? `<div class="recipe-grid">${cards}</div>`
+            : `<div class="empty">No recipes match. Try another filter or clear search.</div>`
+        }
       </div>
-      <div class="results-meta">${recipes.length} recipe${recipes.length === 1 ? "" : "s"}${bookTitle ? ` · ${esc(bookTitle)}` : ""}</div>
-      ${
-        recipes.length
-          ? `<div class="recipe-grid">${cards}</div>`
-          : `<div class="empty">No recipes match. Try another filter or clear search.</div>`
-      }
     `;
   }
 
@@ -219,66 +223,68 @@ window.CookbookRender = (() => {
       </div>`;
 
     return `
-      <article class="detail" data-screen="recipe-detail">
-        <div class="detail-hero">
+      <div class="view-detail" data-view="detail">
+        <article class="detail" data-screen="recipe-detail">
+          <div class="detail-hero">
+            ${
+              recipe.image
+                ? `<img src="${esc(recipe.image)}" alt="${esc(recipe.title)}" width="800" height="500">`
+                : `<div class="thumb placeholder"></div>`
+            }
+          </div>
+          <div class="detail-kicker">
+            <span class="badge ${esc(recipe.bookId)}">${esc(bookLabel[recipe.bookId] || recipe.bookId)}</span>
+            <span class="badge">${esc(recipe.section)}</span>
+            ${recipe.isVegetarian ? `<span class="badge veg">Vegetarian</span>` : ""}
+          </div>
+          <h1>${esc(recipe.title)}</h1>
+          ${recipe.description ? `<p class="lede">${esc(recipe.description)}</p>` : ""}
+          ${socialLinks(recipe.links)}
           ${
-            recipe.image
-              ? `<img src="${esc(recipe.image)}" alt="${esc(recipe.title)}" width="800" height="500">`
-              : `<div class="thumb placeholder"></div>`
-          }
-        </div>
-        <div class="detail-kicker">
-          <span class="badge ${esc(recipe.bookId)}">${esc(bookLabel[recipe.bookId] || recipe.bookId)}</span>
-          <span class="badge">${esc(recipe.section)}</span>
-          ${recipe.isVegetarian ? `<span class="badge veg">Vegetarian</span>` : ""}
-        </div>
-        <h1>${esc(recipe.title)}</h1>
-        ${recipe.description ? `<p class="lede">${esc(recipe.description)}</p>` : ""}
-        ${socialLinks(recipe.links)}
-        ${
-          macroPills.length
-            ? `<div class="macro-row">${macroPills
-                .map(
-                  ([lbl, val]) => `
-              <div class="macro-pill"><div class="val">${esc(val)}</div><div class="lbl">${esc(lbl)}</div></div>`
-                )
-                .join("")}</div>`
-            : ""
-        }
-
-        ${
-          hasSubs
-            ? `<div class="swap-bar">
-                <label class="swap-toggle">
-                  <input type="checkbox" data-action="toggle-subs" ${useSubs ? "checked" : ""}>
-                  <span>Show vegetarian substitutions</span>
-                </label>
-                ${useSubs ? subList : ""}
-              </div>`
-            : recipe.isVegetarian
-              ? `<div class="swap-bar note">Already vegetarian — no meat swaps needed.</div>`
+            macroPills.length
+              ? `<div class="macro-row">${macroPills
+                  .map(
+                    ([lbl, val]) => `
+                <div class="macro-pill"><div class="val">${esc(val)}</div><div class="lbl">${esc(lbl)}</div></div>`
+                  )
+                  .join("")}</div>`
               : ""
-        }
+          }
 
-        <div class="detail-grid">
-          <section class="panel">
-            <div class="panel-head">
-              <h2>Ingredients</h2>
-              <div class="panel-actions">
-                <button type="button" class="text-btn" data-action="expand-all">Expand all</button>
-                <button type="button" class="text-btn" data-action="collapse-all">Collapse</button>
+          ${
+            hasSubs
+              ? `<div class="swap-bar">
+                  <label class="swap-toggle">
+                    <input type="checkbox" data-action="toggle-subs" ${useSubs ? "checked" : ""}>
+                    <span>Show vegetarian substitutions</span>
+                  </label>
+                  ${useSubs ? subList : ""}
+                </div>`
+              : recipe.isVegetarian
+                ? `<div class="swap-bar note">Already vegetarian — no meat swaps needed.</div>`
+                : ""
+          }
+
+          <div class="detail-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <h2>Ingredients</h2>
+                <div class="panel-actions">
+                  <button type="button" class="text-btn" data-action="expand-all">Expand all</button>
+                  <button type="button" class="text-btn" data-action="collapse-all">Collapse</button>
+                </div>
               </div>
-            </div>
-            <div class="ing-groups">
-              ${groupHtml || `<p class="lede">Ingredients coming soon.</p>`}
-            </div>
-          </section>
-          <section class="panel">
-            <div class="panel-head"><h2>Cook step by step</h2></div>
-            ${stepPanel}
-          </section>
-        </div>
-      </article>
+              <div class="ing-groups">
+                ${groupHtml || `<p class="lede">Ingredients coming soon.</p>`}
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-head"><h2>Cook step by step</h2></div>
+              ${stepPanel}
+            </section>
+          </div>
+        </article>
+      </div>
     `;
   }
 
