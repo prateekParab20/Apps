@@ -26,6 +26,16 @@ foodApp/
 
 Append an object to `COOKBOOK_RECIPES` in `data/recipes.js` and drop an image in `media/recipes/`.
 
+Social video links from the PDFs live on each recipe as:
+
+```js
+links: {
+  youtube: "https://...",
+  instagram: "https://...",
+  tiktok: "https://..."
+}
+```
+
 Optional future field for veg swaps:
 
 ```js

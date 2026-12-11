@@ -24,6 +24,27 @@ window.CookbookRender = (() => {
     return parts.join(" · ");
   }
 
+  const LINK_LABELS = {
+    youtube: "YouTube",
+    instagram: "Instagram",
+    tiktok: "TikTok",
+    other: "Watch",
+  };
+
+  function socialLinks(links, { compact = false } = {}) {
+    if (!links || !Object.keys(links).length) return "";
+    const order = ["youtube", "instagram", "tiktok", "other"];
+    const items = order
+      .filter((k) => links[k])
+      .map((k) => {
+        const label = LINK_LABELS[k] || k;
+        const text = compact ? label[0] : label;
+        return `<a class="social-link ${esc(k)}" href="${esc(links[k])}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}" title="${esc(label)}">${esc(text)}</a>`;
+      });
+    if (!items.length) return "";
+    return `<div class="social-links${compact ? " compact" : ""}">${items.join("")}</div>`;
+  }
+
   function topbar({ title, showBack, meta }) {
     return `
       ${showBack ? `<button class="back-btn" data-action="back" aria-label="Back">←</button>` : ""}
@@ -83,7 +104,7 @@ window.CookbookRender = (() => {
     const cards = recipes
       .map(
         (r, i) => `
-      <button class="recipe-card" data-action="open-recipe" data-id="${esc(r.id)}" style="animation-delay:${Math.min(i, 12) * 0.03}s">
+      <article class="recipe-card" data-action="open-recipe" data-id="${esc(r.id)}" tabindex="0" role="link" style="animation-delay:${Math.min(i, 12) * 0.03}s">
         ${r.image ? `<img class="thumb" src="${esc(r.image)}" alt="" loading="lazy">` : `<div class="thumb"></div>`}
         <div class="body">
           <div class="badge-row">
@@ -92,8 +113,9 @@ window.CookbookRender = (() => {
           </div>
           <h3>${esc(r.title)}</h3>
           <div class="macros">${esc(macrosLine(r.macros))}</div>
+          ${socialLinks(r.links, { compact: true })}
         </div>
-      </button>`
+      </article>`
       )
       .join("");
 
@@ -147,6 +169,7 @@ window.CookbookRender = (() => {
         </div>
         <h1>${esc(recipe.title)}</h1>
         ${recipe.description ? `<p class="lede">${esc(recipe.description)}</p>` : ""}
+        ${socialLinks(recipe.links)}
         ${
           macroPills.length
             ? `<div class="macro-row">${macroPills

@@ -104,6 +104,9 @@
   }
 
   document.addEventListener("click", (e) => {
+    // Preserve PDF social links — don't treat them as card navigation
+    if (e.target.closest("a.social-link")) return;
+
     const el = e.target.closest("[data-action]");
     if (!el) return;
     const action = el.dataset.action;
@@ -141,6 +144,15 @@
       state.query = e.target.value;
       render();
     }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (e.target.closest("a.social-link")) return;
+    const card = e.target.closest(".recipe-card[data-action='open-recipe']");
+    if (!card) return;
+    e.preventDefault();
+    go(`#/recipe/${encodeURIComponent(card.dataset.id)}`);
   });
 
   window.addEventListener("hashchange", render);

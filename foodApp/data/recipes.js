@@ -45,7 +45,12 @@ window.COOKBOOK_RECIPES = [
       "Take a low-calorie wrap and lay down a bed of shredded lettuce. Top with the cooked chicken strips, red onion, tomatoes, and a generous amount of the spicy sauce.",
       "If you prefer a toasted wrap, heat a pan over medium heat and lightly toast the wrap for 1-2 minutes on each side until crispy and golden. Serve immediately and enjoy your flavorful chicken wrap! You can toast the wraps in a pan for 2 mins to give a crunch to each bite. Calories and macros will vary based on brands you use. You can find tortilla  wraps that are much lower calorie."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CoiEZCygZkc/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7199002790922833157",
+      "youtube": "https://youtube.com/shorts/I3X-Lp6cQ9I?si=vYKTR5h1Dt5WdFhq"
+    }
   },
   {
     "id": "jalal-honey-bbq-chicken-mac-cheese",
@@ -85,7 +90,12 @@ window.COOKBOOK_RECIPES = [
       "In the same pan (no need to clean it), reduce the heat to low. Pour in the milk and hot sauce, then add the cream cheese and shredded cheddar. Gently whisk until the cheese has melted and the sauce is smooth, thick, and creamy.",
       "Add the cooked macaroni to the cheese sauce and stir to combine. Serve in bowls and top with the BBQ honey chicken. Garnish with chopped parsley and enjoy! Make sure you TURN OFF the heat before adding honey and BBQ sauce. You can freeze these meals and reheat in a pan or microwave. Keep in the fridge for up to 4 days."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CrOhm1HIh8n/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7223829300414270726",
+      "youtube": "https://youtube.com/shorts/R__5zfG96RQ?si=N2wyh9YN0YILPobq"
+    }
   },
   {
     "id": "jalal-high-protein-peri-peri-chicken-pasta",
@@ -131,7 +141,12 @@ window.COOKBOOK_RECIPES = [
       "Lower the heat then add skimmed milk, light cream cheese, reserved pasta water, and Nando’s Peri Peri sauce. Stir until the sauce thickens and becomes creamy. Adjust seasoning, mix in fresh parsley, and add the cooked pasta. Toss until fully coated and creamy.",
       "Slice the chicken into thin strips and place on top of the pasta. Garnish with grated parmesan and parsley, then ENJOY! Season the chicken on both sides. You can use cubed chicken breast instead. Cook on medium low heat for 3-4 minutes each side. When making the sauce, turn the heat down or off and add all the"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CqbI_TcDZ1p/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7216423614478814469",
+      "youtube": "https://www.youtube.com/shorts/6uP9qHbzNlI"
+    }
   },
   {
     "id": "jalal-chicken-fajita-rice",
@@ -183,7 +198,12 @@ window.COOKBOOK_RECIPES = [
       "Slice the chicken breasts into thinner fillets for quicker cooking. Season both sides evenly with spices, lemon juice, and olive oil. Set aside to marinate.",
       "Thinly slice the onions and bell peppers. For the green sauce, blend all sauce"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cs6yBsGIkhh/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7239426717742271771",
+      "youtube": "https://www.youtube.com/shorts/reqfahsh90s"
+    }
   },
   {
     "id": "jalal-korean-fried-chicken-burgers",
@@ -231,7 +251,12 @@ window.COOKBOOK_RECIPES = [
       "Tenderise the chicken breasts to ensure even thickness, then slice each one in half. Season both sides with salt, paprika, garlic powder, and chilli powder.",
       "Prepare your breading stations: one bowl with an egg wash and another with seasoned breadcrumbs. Dip each chicken fillet into the egg wash, then coat completely in the crumbs, pressing to ensure full coverage. Place the coated fillets on a tray, spray with cooking spray, and bake at 200°C (392°F) for 20 minutes."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cp8ec1zDnlE/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7212011171358969093",
+      "youtube": "https://youtube.com/shorts/EddgPVW9zd0?si=c8LYcn4EvfqmaHJq"
+    }
   },
   {
     "id": "jalal-chicken-chow-mein-noodles",
@@ -276,7 +301,12 @@ window.COOKBOOK_RECIPES = [
       "Add the cooked chicken back into the pan along with bean sprouts. Mix once more, ensuring everything is evenly incorporated.",
       "Garnish with sesame seeds and chilli flakes. Distribute into 4 equal servings and enjoy! Marinate the chicken for 30 mins or longer for better flavour. Cook the noodles according to pack"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CrgYYNrI3l_/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7226402507054910746?lang=en",
+      "youtube": "https://youtube.com/shorts/ZJA820DsR5k?si=3Rbe7A67I72Dc6Qv"
+    }
   },
   {
     "id": "jalal-high-protein-creamy-chicken",
@@ -321,7 +351,12 @@ window.COOKBOOK_RECIPES = [
       "Add a handful of spinach to the pan, then cover and let it simmer for 8–10 minutes. About halfway through, lift the lid and stir the wilted spinach into the sauce.",
       "Check that the sauce has thickened to your liking. Taste and adjust seasoning if needed before turning off the heat."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cmj3srigMJJ/?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7111771992625335557",
+      "youtube": "https://youtube.com/shorts/FtEbopij8c0?si=8SVpGwWoI9kJqItV"
+    }
   },
   {
     "id": "jalal-crispy-sticky-orange-chicken",
@@ -368,7 +403,12 @@ window.COOKBOOK_RECIPES = [
       "In a small bowl, mix cornflour (or cornstarch) with a bit of water, then pour it into the pan. Stir continuously until the sauce thickens. Add the crispy chicken back into the pan and toss to coat it well in the sticky orange sauce.",
       "Garnish with sesame seeds and chopped green onion. Serve hot with rice and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CmH0HJEo-38/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7176745079443311878?lang=en",
+      "youtube": "https://youtube.com/shorts/7YPZ_ZrNW68?si=FunGSeWCaIWIJuMk"
+    }
   },
   {
     "id": "jalal-high-protein-alfredo-pasta",
@@ -415,7 +455,12 @@ window.COOKBOOK_RECIPES = [
       "Pour in the blended sauce and bring it to a gentle bubble. Add the cooked pasta and sliced chicken back into the pan. Simmer everything together for 3–5 minutes to let the flavors combine.",
       "Garnish with chopped parsley and extra parmesan. Serve hot and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CgxYzBEjCHK/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7127697936938519814",
+      "youtube": "https://www.youtube.com/shorts/zmVKhMFzW78"
+    }
   },
   {
     "id": "jalal-creamy-chicken-mac-and-cheese",
@@ -450,7 +495,12 @@ window.COOKBOOK_RECIPES = [
       "Add the cooked macaroni to the sauce and stir until well combined. Add the cooked chicken back in and mix everything together.",
       "Garnish with chopped parsley and enjoy! Make sure to cook your sauce on low heat, and give it some time to thicken. If you’d like to speed up the process, add 1 tsp of flour! Also, adding 1/3 cup pasta water to your sauce can also help with the sauce sticking to your macaroni. Use a buffalo hot sauce for a“buffalo chicken mac and cheese”! Double the measurements for 6 total servings for the entire week as a meal prep!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7233820228466101531?lang=en",
+      "youtube": "https://www.youtube.com/shorts/64BS6xCxQtg",
+      "instagram": "https://www.instagram.com/reel/CsRQdDgMbJk/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "jalal-crispy-orange-chicken-sandwich",
@@ -497,7 +547,12 @@ window.COOKBOOK_RECIPES = [
       "Once the chicken is cooked, brush or spoon the glaze generously over each piece.",
       "Assemble your burgers: spread spicy mayo on the bottom brioche bun, add the slaw, place the glazed crispy chicken on top, sprinkle with sesame seeds, and finish with the top bun. Enjoy! Make sure to tenderise the chicken breast for even thickness Will cook evenly, better when assembling the sandwich and easier to eat as it won’t be so thick. When making the glaze, bring to a light bubble and reduce the sauce for 5 mins, the sauce will get darker slightly then add the cornstarch slurry. Then simmer for 2-3 mins till it thickens."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CseFut7IQiL/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7235295064606493979",
+      "youtube": "https://www.youtube.com/shorts/n88tte6VJFs"
+    }
   },
   {
     "id": "jalal-honey-garlic-chicken-noodles",
@@ -540,7 +595,12 @@ window.COOKBOOK_RECIPES = [
       "Bring a pot of water to a boil. Add the noodles and simmer on low heat for 4–6 minutes until tender. Drain and transfer the noodles to a bowl or pan.",
       "Heat a pan over medium-low heat and add a bit of olive oil. Cook the marinated chicken for 4–5 minutes on each side, flipping once it’s nicely browned. Once cooked through, set the chicken aside to rest."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CosYk8YoVzy/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7350420905153072416",
+      "youtube": "https://www.youtube.com/shorts/4vvQN_6NyvI"
+    }
   },
   {
     "id": "jalal-butter-chicken-pasta-meal-prep",
@@ -585,7 +645,12 @@ window.COOKBOOK_RECIPES = [
       "Pour the blended sauce into the pan with the chicken, then add the cooked pasta. Mix well until everything is fully coated and heated through.",
       "Garnish with fresh coriander, divide into 4 portions, and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CpdNazbDfjU/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7207489226596814085",
+      "youtube": "https://www.youtube.com/shorts/StyGsvTad0A"
+    }
   },
   {
     "id": "jalal-halal-cart-chicken-rice",
@@ -636,7 +701,12 @@ window.COOKBOOK_RECIPES = [
       "Once everything is cooked, assemble the dish by plating the rice and topping it with the golden chicken.",
       "Drizzle the garlic yogurt sauce over the top, garnish if you like, and enjoy — or distribute into 4 meal prep containers for later! When reheating the meal prep, i would put the sauce and lettuce separately then heat the rice and chicken in a microwave. You can store the sauces in little containers in the meal prep box."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CvaZFAXoLzI/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7219435940371123462",
+      "youtube": "https://www.youtube.com/shorts/yQ6LjVVaOdE"
+    }
   },
   {
     "id": "jalal-burrito-bowl-meal-prep",
@@ -686,7 +756,12 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, cook sliced onion and bell pepper for about 5 minutes until softened and slightly charred.",
       "Plate the rice and top with chicken, shredded lettuce, sautéed onions and peppers, sweet corn, black beans, and a drizzle of green sauce. Divide into 4 portions and enjoy! I would store the green sauce and shredded lettuce seperately to the rest, just add the sauce and lettuce when ready to eat. Heat the food in a microwave for 2+ mins or until warmed through. This can stay in the fridge for up to 4-5 days, the sauce stores best in a sealed bottle."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cn42wSADtwz/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7193034085776755973",
+      "youtube": "https://www.youtube.com/shorts/sae6pGE0EYY"
+    }
   },
   {
     "id": "jalal-high-protein-cheesy-chicken-tacos",
@@ -726,7 +801,12 @@ window.COOKBOOK_RECIPES = [
       "Take your taco wraps and lightly dip them into the chicken mixture for extra flavor. Place them on a separate pan, fill with the chicken mix and shredded mozzarella, then fold in half.",
       "Toast both sides of the tacos for 1–2 minutes until crisp and golden. Serve hot and enjoy! Cook the chicken on medium to low heat for 3-4 mins each side. Make sure the seasoning doesn’t burn. Cook the veggies for 5 mins before adding the canned tomatoes. You can fill the tacos as preferred, toast each side for about 1-2 mins on low heat to get some good char."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CoNmM0FDWBY/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7196025887282793733",
+      "youtube": "https://www.youtube.com/shorts/fi5kGpitgUc"
+    }
   },
   {
     "id": "jalal-chicken-wraps",
@@ -772,7 +852,12 @@ window.COOKBOOK_RECIPES = [
       "To make the creamy avocado sauce, blend together avocado, fat free yogurt, big handful of coriander/cilantro, pinch of salt, black pepper, garlic powder and squeeze of lime juice until smooth and creamy. Bottle it up to serve later.",
       "Grab your wrap of choice. Add a generous helping of fajita chicken and a generous drizzle of avocado lime sauce. Wrap it up and enjoy! Marinate the chicken for longer if possible for better flavour. Make the sauce in bulk so you can store it in the fridge for many days (4-5 days)."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cq_O06boebB/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7221621778446142746",
+      "youtube": "https://www.youtube.com/shorts/GwpbU-TF0fI"
+    }
   },
   {
     "id": "jalal-lemon-pepper-chicken-wraps",
@@ -813,7 +898,12 @@ window.COOKBOOK_RECIPES = [
       "While the chicken cooks, make the lemon pepper sauce by whisking together light mayo, sriracha, salt, pepper, paprika, and lemon juice until smooth and creamy.",
       "Grab Lebanese flatbread or any wrap of your choice. Add shredded lettuce, sliced red onion, tomato, the juicy cooked chicken, and a generous drizzle of the lemon pepper sauce. Wrap and enjoy! Let the chicken marinate for 30 mins or more. Place the chicken onto skewers. Oven for 30 mins at 200°C or air fry for 18 mins at 200°C You can brush some melted light butter over the chicken before cooking. You can use chicken breast for this recipe if preferred."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CqQyyt5Dmq_/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7214933830442978565",
+      "youtube": "https://www.youtube.com/shorts/3VSuu_Tyiug"
+    }
   },
   {
     "id": "jalal-crispy-chicken-wraps",
@@ -855,7 +945,12 @@ window.COOKBOOK_RECIPES = [
       "Coat each chicken strip fully in the cornflake mixture, pressing to ensure they’re well covered. Place on a wire rack or baking tray, spray with cooking spray, and bake for 20 minutes at 200°C or air fry for 12 minutes at 200°C.",
       "While the chicken cooks, make the Buffalo Garlic Sauce by mixing all listed"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CpIpJeFjQiO/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7204533198108249349",
+      "youtube": "https://www.youtube.com/shorts/NMFxeZQmuv8"
+    }
   },
   {
     "id": "jalal-lemon-garlic-kebabs",
@@ -902,7 +997,12 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, add chopped onions and bell peppers. Cook for 1 minute, then add turmeric, cumin, paprika, salt, and uncooked basmati rice. Stir and toast for 2–3 minutes.",
       "Add water, bring to a light bubble, then cover and simmer for 8 minutes until the rice is fully cooked. Serve with the chicken skewers and a generous spoonful of mint sauce. Enjoy! You can marinate the chicken for 30 mins or overnight for best flavour. You don’t have to use skewers for this, you can cook directly on the pan. You can oven or air fry these for 20-25 mins at 210°C. You can make the rice in a normal pot if preferred."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Co7q8dwIOFg/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7202666403646770437",
+      "youtube": "https://www.youtube.com/shorts/Kx0l9G2C_1c"
+    }
   },
   {
     "id": "jalal-peri-peri-chicken-spicy-rice",
@@ -950,7 +1050,12 @@ window.COOKBOOK_RECIPES = [
       "Add the rinsed basmati rice and stir until everything is well combined. Pour in 250ml water or chicken stock, bring to a boil, then lower the heat and simmer for 8–10 minutes until the rice is fully cooked and fluffy.",
       "Slice the cooked chicken into strips, layer over the rice, garnish with chopped coriander, drizzle with Nando’s Peri Peri sauce, and enjoy! You can marinate the chicken overnight for better flavour and cook the next day. You can cook the rice in a pot but for this recipe I prefer to cook it in a pan."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CmzWVynAWTu/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7183357783708962054",
+      "youtube": "https://www.youtube.com/shorts/n_ub4U1XZ0A"
+    }
   },
   {
     "id": "jalal-creamy-mozzarella-pasta-meal-prep",
@@ -993,7 +1098,12 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, add chopped garlic and onion. Sauté for about 2 minutes until fragrant.",
       "Lower the heat completely and add milk, cream cheese, reserved pasta water, and mozzarella. Stir gently until the sauce thickens and becomes smooth."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CoXryudIsnt/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7197481963253533957",
+      "youtube": "https://www.youtube.com/shorts/3ROZ97mJDQE"
+    }
   },
   {
     "id": "jalal-honey-lemon-chicken-meal-prep",
@@ -1035,7 +1145,12 @@ window.COOKBOOK_RECIPES = [
       "Add cooked rice to the pan, followed by more soy sauce, honey, and lemon juice. Mix well.",
       "Return the chicken to the pan, combine everything, garnish with green onion, and portion into 4 servings. Enjoy! When adding the honey to the chicken make sure the heat is turned off. You can store the meal preps for up to 5 days and freeze for months. Reheat in a microwave or on a pan. You can marinate the chicken for 30 mins or overnight for best flavour."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CpSxqakjpjA/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7205991424486051077",
+      "youtube": "https://www.youtube.com/shorts/j2HhyvC40xE"
+    }
   },
   {
     "id": "jalal-fried-rice-burritos",
@@ -1081,7 +1196,12 @@ window.COOKBOOK_RECIPES = [
       "Add cooked rice, soy sauce, oyster sauce, and sesame oil. Stir well, then add the chicken back in and combine everything.",
       "Fill a low carb tortilla with the fried rice mix, extra chicken, pickled onions, spicy lemon mayo, and green onion. Fold like a burrito and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/ClhTeG5I_mc/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7171179103905713413",
+      "youtube": "https://www.youtube.com/shorts/EHt-Erl4v4I"
+    }
   },
   {
     "id": "jalal-peri-peri-burgers",
@@ -1127,7 +1247,12 @@ window.COOKBOOK_RECIPES = [
       "Season chicken thighs with garlic powder, smoked paprika, cumin, onion powder, salt, pepper, Nando’s marinade, and lemon juice. Mix well (optional: marinate for 30 mins).",
       "Heat a pan on medium, add light butter, and cook the chicken for 5–7 minutes on each side until a good crust forms. Set aside to rest."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cnm7yTRggxG/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7190762041420844293",
+      "youtube": "https://www.youtube.com/shorts/wOoNY7jgG5o"
+    }
   },
   {
     "id": "jalal-cheesy-chicken-pizza-dilla",
@@ -1162,7 +1287,8 @@ window.COOKBOOK_RECIPES = [
       "Repeat the process if making more. Transfer to a baking tray and bake at 180°C for 5–8 minutes until golden and the cheese is melted.",
       "Garnish with parsley and drizzle with sriracha mayo. Serve and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-sweet-n-sour-chicken-fried-rice",
@@ -1214,7 +1340,12 @@ window.COOKBOOK_RECIPES = [
       "On low heat, add garlic and ginger. Cook until fragrant, then pour in pineapple juice, soy sauce, honey, tomato sauce, and a corn flour slurry. Let it thicken.",
       "Add crispy chicken, onion, bell pepper, and pineapple pieces to the sauce. Mix well, serve with the fried rice, and prep your portions for the week! You can cook the fried rice and sweet and sour chicken in 2 separate pans simultaneously."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CoFp8FVooPi/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7194881737476836613",
+      "youtube": "https://www.youtube.com/shorts/AHR2w0mSFbE"
+    }
   },
   {
     "id": "jalal-high-protein-mac-cheese-burritos",
@@ -1256,7 +1387,12 @@ window.COOKBOOK_RECIPES = [
     "steps": [
       "Slice the chicken breast into thinner pieces, season with all the listed spices, and mix until both sides are well coated."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CnC7U51AP5T/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7185283082788949254?lang=en",
+      "youtube": "https://www.youtube.com/shorts/W8jDn_YaM8U"
+    }
   },
   {
     "id": "jalal-mango-habanero-chicken",
@@ -1302,7 +1438,12 @@ window.COOKBOOK_RECIPES = [
       "6.\t Garnish with chopped coriander and serve with hot rice. ENJOY!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CnU18ZrABf7/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7187840999446678790",
+      "youtube": "https://www.youtube.com/shorts/kLBaVDni4qY"
+    }
   },
   {
     "id": "jalal-creamy-butter-chicken-garlic-naan",
@@ -1353,7 +1494,12 @@ window.COOKBOOK_RECIPES = [
       "6.\t Roll out the dough into thin rounds, sprinkle with parsley, and cook on a pan for 2–3 minutes on each side. Serve with the chicken and ENJOY! When mixing the dough, if it gets too sticky, add flour to your hands to make it easier to work with the dough. You can use a glass bottle to roll out the dough. Make sure you let the mix cool down before adding into you blender. Some blenders can explode if it’s hot."
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CnNH6wTgyOR/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7186738702025035014",
+      "youtube": "https://www.youtube.com/shorts/CwTcytdE_NA"
+    }
   },
   {
     "id": "jalal-high-protein-pesto-pasta",
@@ -1404,7 +1550,12 @@ window.COOKBOOK_RECIPES = [
       "Lower the heat, add the blended pesto sauce to the same pan, then add the cooked spaghetti. Mix until well combined.",
       "Place the chicken pieces on top, garnish with extra basil, parmesan, and chilli flakes. Serve and ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CnxQKb2gz7V/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7191938233754832134",
+      "youtube": "https://www.youtube.com/shorts/HqKgWFXzNnY"
+    }
   },
   {
     "id": "jalal-crispy-chicken-burgers",
@@ -1453,7 +1604,11 @@ window.COOKBOOK_RECIPES = [
       "While the chicken cooks, toast the brioche buns and prep your toppings: lettuce, tomato, pickles, light cheese, and special sauce.",
       "Assemble the burger: spread the sauce on the buns, layer with lettuce, tomato, crispy chicken, cheese, and pickles. Serve & ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CjS-E40DT_S/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7150691612283211014"
+    }
   },
   {
     "id": "jalal-buffalo-chicken-mac-cheese",
@@ -1497,7 +1652,12 @@ window.COOKBOOK_RECIPES = [
       "On low heat, add the cooked pasta to a pan along with the cheese sauce. Mix together until well combined and heated through.",
       "Add the shredded chicken to the pasta, mix it all together, and serve hot. ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/ClzA6ZnIwu4/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7173757271820881158",
+      "youtube": "https://www.youtube.com/shorts/sUjKhuULbpk"
+    }
   },
   {
     "id": "jalal-honey-garlic-chicken",
@@ -1539,7 +1699,12 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, cook sliced red onion and bell pepper for 2 minutes, then add cooked rice and the remaining sauce. Mix well.",
       "Serve the rice with the chicken on top, garnish as desired, and ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Chc4jEojWwF/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7134020488795294982",
+      "youtube": "https://www.youtube.com/shorts/9hnHDluYAp0"
+    }
   },
   {
     "id": "jalal-crispy-garlic-parmesan-wings",
@@ -1577,7 +1742,8 @@ window.COOKBOOK_RECIPES = [
       "While the wings are baking, chop 2–3 garlic cloves, parsley, and grate some parmesan cheese.",
       "Once the wings are cooked, transfer them to a bowl. Add the garlic, parmesan, and parsley. Toss well to coat and ENJOY! Bake in a preheated oven at 200º C / 400º F for 30 mins."
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-sticky-sesame-wings",
@@ -1614,7 +1780,12 @@ window.COOKBOOK_RECIPES = [
       "Once cooked, remove from the oven or air fryer and transfer to a serving plate.",
       "Garnish with freshly chopped parsley and serve hot."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CkgnA2wjNO_/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7161883377484811526",
+      "youtube": "https://www.youtube.com/shorts/yxnBwpDk1BM"
+    }
   },
   {
     "id": "jalal-chicken-fajita-bowl",
@@ -1669,7 +1840,12 @@ window.COOKBOOK_RECIPES = [
       "In a pan over medium heat, cook the marinated chicken in olive oil for 4 minutes on each side until golden brown. Set aside. In the same pan, cook sliced onion and bell peppers with more seasoning for 5 minutes.",
       "To serve, plate 120g of cooked rice with the chicken, bell peppers, black beans, sweetcorn, extra lime, and a generous drizzle of green sauce. ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Ckq2m_Kja5j/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7211224808741244165",
+      "youtube": "https://www.youtube.com/shorts/N4KUg69EIPU"
+    }
   },
   {
     "id": "jalal-creamy-chicken-pasta",
@@ -1713,7 +1889,12 @@ window.COOKBOOK_RECIPES = [
       "In the blender cup, add cream cheese, reserved pasta water, and fresh basil. Blend until smooth and creamy.",
       "In the same pan on medium heat, cook the chicken for 8 minutes. Add the cooked pasta and creamy sauce, mix well on low heat, then serve and enjoy! Cook chicken on medium heat for 8 mins till golden brown. Add cooked pasta with the sauce. Give it a mix and simmer for 2-3 mins. Garnish with basil and parmesan."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cji6kmpjRfh/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7195595456980782341",
+      "youtube": "https://www.youtube.com/shorts/2pmhDI2ZdpM"
+    }
   },
   {
     "id": "jalal-kfc-zinger-rice-box",
@@ -1766,7 +1947,12 @@ window.COOKBOOK_RECIPES = [
       "While the chicken cooks, heat olive oil in a pot, add diced onion and bell pepper, cook for 1 minute. Add tomato paste, uncooked rice, paprika, cumin, and salt. Simmer until the rice is fully cooked.",
       "Make the garlic mayo, then assemble your bowl with a bed of rice, lettuce, sweetcorn, bell pepper, the crispy chicken, and a generous drizzle of garlic mayo. ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/ClPBR7tjhgn/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7168570808002940166",
+      "youtube": "https://www.youtube.com/shorts/RGwHXXkUdGg"
+    }
   },
   {
     "id": "jalal-creamy-tuscan-chicken-pasta",
@@ -1819,7 +2005,12 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, add olive oil, chopped garlic, and finely chopped onion. Cook for 1–2 minutes, then add tomato paste, cherry tomatoes, and sun-dried tomatoes. Cook for another minute, then turn off the heat and stir in the creamy sauce until it begins to thicken.",
       "Add a handful of spinach and let it wilt, then add the cooked pasta. Turn the heat back on low, mix everything together, place the chicken on top, simmer for 4–5 minutes, garnish with parsley, and enjoy. When adding the creamy sauce to the pan, make sure the heat is completely turned OFF! Otherwise the sauce will split and burn. Let it thicken first with the pasta then turn the heat back on low heat to simmer at the end."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/ClCX5Zcjeoh/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7166738917863984390",
+      "youtube": "https://www.youtube.com/shorts/Yjzp9uNvZ-k"
+    }
   },
   {
     "id": "jalal-crispy-chicken-fried-rice",
@@ -1860,7 +2051,12 @@ window.COOKBOOK_RECIPES = [
       "Add the cooked rice to the pan along with soy sauce, oyster sauce, and sesame oil. Stir everything together until evenly coated and heated through.",
       "Return the crispy chicken to the pan, mix it in well, garnish with chopped green onion, and serve hot."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CjGjHvxjd2F/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7148912822867561734",
+      "youtube": "https://www.youtube.com/shorts/9b2XJ0dL4wg"
+    }
   },
   {
     "id": "jalal-healthy-pad-thai",
@@ -1912,7 +2108,12 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, sauté chopped garlic, shallots, and green onion for 30 seconds. Push to one side, crack in 2 eggs, scramble, then mix together.",
       "Add cooked noodles and the sauce, mix well, then add back the chicken with crushed peanuts, bean sprouts, and green onion. Toss everything together, garnish with extra peanuts and lime juice, then enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cj535cGjx9I/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7156316222781443334",
+      "youtube": "https://www.youtube.com/shorts/LAXUaahmuNs"
+    }
   },
   {
     "id": "jalal-high-protein-butter-chicken",
@@ -1953,7 +2154,12 @@ window.COOKBOOK_RECIPES = [
       "5.\t Lower the heat, pour in the blended sauce, mix well, and simmer for 2–3 minutes. Serve with rice or naan bread and enjoy!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/ChkjrZDDFgY/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7134782119896763653",
+      "youtube": "https://www.youtube.com/shorts/8MHW--5FYZo"
+    }
   },
   {
     "id": "jalal-cheesy-chicken-quesadilla",
@@ -1998,7 +2204,12 @@ window.COOKBOOK_RECIPES = [
       "On low heat, pour whisked eggs into a pan and place a low-calorie tortilla wrap over them. Let it cook, then flip.",
       "Add tomato slices, shredded chicken, and cheese to the wrap, fold, toast both sides for 1–2 minutes, then serve with the green dipping sauce and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/ChSosk1DJCo/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7132497294145916165",
+      "youtube": "https://www.youtube.com/shorts/BJiZ-4RvVsg"
+    }
   },
   {
     "id": "jalal-low-calorie-chicken-biryani",
@@ -2043,7 +2254,12 @@ window.COOKBOOK_RECIPES = [
       "5.\t Spoon the cooked rice over the chicken mixture in the pan. Garnish with fresh coriander, saffron water, crispy onions, and optional green chillies. Gently fold the mixture to combine, being careful not to break the rice, then serve and enjoy."
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CiVcjOBDm3f/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7141829242119146758",
+      "youtube": "https://www.youtube.com/shorts/VOyfCUK3_nk"
+    }
   },
   {
     "id": "jalal-healthy-chicken-tikka-masala",
@@ -2088,7 +2304,12 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, add chopped onion with more seasoning and cook for 2 minutes. Then add tomato sauce or canned tomatoes along with light cream cheese, stirring well. Return the chicken to the pan.",
       "Mix everything together and let it simmer for 2-3 minutes. Garnish with coriander, serve with the yellow rice, and enjoy! You may need to add a little water or tomato sauce to add more sauce."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Ci-ohHSDK3B/",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7147762751715200261",
+      "youtube": "https://www.youtube.com/shorts/ZahSRUSWQIk"
+    }
   },
   {
     "id": "jalal-sweet-and-sour-chicken",
@@ -2132,7 +2353,11 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, add chopped onions and bell peppers. Cook for 4 minutes until slightly soft, then pour in the sauce and let it simmer until it thickens.",
       "Add the cooked chicken back into the pan, mix everything together until well coated, then garnish with green onion and sesame seeds. Serve with rice and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CiF9__9DlDR/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7139599344449113349"
+    }
   },
   {
     "id": "jalal-bbq-chicken-tenders",
@@ -2175,7 +2400,12 @@ window.COOKBOOK_RECIPES = [
       "Bake in a preheated oven at 200°C (390°F) for 18 minutes until crispy and golden.",
       "Once cooked, brush each piece with more BBQ glaze for extra flavour, then serve and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CdyNtJDjriu/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7099874680516955397",
+      "youtube": "https://www.youtube.com/shorts/BEmp7MM3fvU"
+    }
   },
   {
     "id": "jalal-chow-mein-noodles",
@@ -2221,7 +2451,12 @@ window.COOKBOOK_RECIPES = [
       "Heat a pan on medium with cooking spray or a little oil, then cook the marinated chicken for 6–8 minutes until golden brown. Remove and set aside.",
       "In the same pan, stir-fry sliced onions and bell peppers for 5 minutes. Add cooked egg noodles and pour in the prepared sauce. Mix until everything is well coated."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CiiayDKDjXB/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7143689629290581254",
+      "youtube": "https://www.youtube.com/shorts/8dECH7FXx6o"
+    }
   },
   {
     "id": "jalal-high-protein-fried-rice",
@@ -2264,7 +2499,12 @@ window.COOKBOOK_RECIPES = [
       "Add the cooked rice and return the chicken to the pan.",
       "Drizzle over extra soy sauce and sesame oil, optionally spray more oil for that classic fried rice texture, give it a final mix, and serve!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CdBjEVZD1xq/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7092844822305705222",
+      "youtube": "https://www.youtube.com/shorts/Gs1B7N_UNHY"
+    }
   },
   {
     "id": "jalal-delicious-shawarma-bowl",
@@ -2319,7 +2559,12 @@ window.COOKBOOK_RECIPES = [
       "While that’s cooking, get a pan on medium heat, spray oil then cook the chicken for 4 mins each side till golden brown.",
       "Serve with cooked yellow rice, shredded lettuce, red onion (mixed with pepper or sumac), pickles, cucumber salad and a generous amount of garlic sauce and ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cf1srStj__o/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7191173027919383814",
+      "youtube": "https://www.youtube.com/shorts/daMKkYMntmQ"
+    }
   },
   {
     "id": "jalal-low-calorie-burrito-bowl",
@@ -2374,7 +2619,12 @@ window.COOKBOOK_RECIPES = [
       "5.\t Serve with the tomato rice, cooked chicken, sautéed veggies, shredded lettuce, black beans, sweet corn, lime, sour cream or yogurt, and a generous drizzle of the green sauce. If you want the sauce to be more runny then add water gradually till desired consistency and you will only use a small amount per serving."
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CcyAnJqD6v-/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7090629023658724613",
+      "youtube": "https://www.youtube.com/shorts/1TYChHc2IIw"
+    }
   },
   {
     "id": "jalal-high-protein-shawarma",
@@ -2428,7 +2678,12 @@ window.COOKBOOK_RECIPES = [
       "Preheat the oven to 220°C (430°F). Slice the potato into fries, then toss with cornstarch, paprika, black pepper, and a light spray of cooking oil. Spread the fries out on a lined baking tray and bake for 20 minutes, turning halfway through if needed.",
       "While the fries are in the oven, heat a pan over medium heat, spray with oil, and cook the marinated chicken for 3–4 minutes on each side until golden brown and cooked through. Avoid overcooking to keep the chicken tender."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cd8jtCrj6T-/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7164411574256471302",
+      "youtube": "https://www.youtube.com/shorts/QQXCRvOKJhY"
+    }
   },
   {
     "id": "jalal-bbq-chicken-pizza",
@@ -2463,7 +2718,12 @@ window.COOKBOOK_RECIPES = [
       "Bake in the preheated oven for about 7 minutes, or until the cheese is melted and everything is heated through.",
       "Once out of the oven, drizzle with extra BBQ sauce, garnish with chopped spring onion, and enjoy hot!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cb2knwiDC9-/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7082052247693085957",
+      "youtube": "https://www.youtube.com/shorts/9RWTCSwm_2M"
+    }
   },
   {
     "id": "jalal-delicious-chicken-stir-fry",
@@ -2502,7 +2762,12 @@ window.COOKBOOK_RECIPES = [
       "Add broccoli and cooked rice to the pan. Stir everything together until well combined and heated through, making sure the flavors are evenly distributed.",
       "Garnish with sesame seeds and serve hot. Enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CdqeDR1Dqyk/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7098442476804967685",
+      "youtube": "https://www.youtube.com/shorts/mqot9h1XW20"
+    }
   },
   {
     "id": "jalal-mexican-one-pan-chicken",
@@ -2547,7 +2812,12 @@ window.COOKBOOK_RECIPES = [
       "Pour in 1 can of chopped tomatoes and add water (enough to cook the rice). Bring the mixture to a boil, then reduce the heat and simmer for 12 minutes, stirring once halfway through, until the rice is tender and fully cooked.",
       "Garnish with chopped green onion, fresh coriander, and a squeeze of lime before serving. Enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Ce86_ltj4u-/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7110628264946781445",
+      "youtube": "https://www.youtube.com/shorts/YGXDczVX_wE"
+    }
   },
   {
     "id": "jalal-delicious-tomato-chicken",
@@ -2587,7 +2857,12 @@ window.COOKBOOK_RECIPES = [
       "Add a handful of spinach to the pan, cover with a lid, and let everything simmer on low heat for 8 minutes until the chicken is cooked through and the vegetables are tender.",
       "Serve the chicken along with the tomato and spinach sauce over hot rice and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Ceb-si9jorL/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7105882182928911622",
+      "youtube": "https://www.youtube.com/shorts/twNt613UfEo"
+    }
   },
   {
     "id": "jalal-healthy-pad-thai-62",
@@ -2635,7 +2910,12 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, heat 2 teaspoons of olive oil and sauté the chopped garlic, shallots, and green onions for about 30 seconds until fragrant. Add the soaked noodles and pour in the prepared sauce. Crack in the eggs and scramble, mixing everything together well.",
       "Add crushed peanuts, additional green onions, bean sprouts, and the cooked chicken. Toss everything together until evenly combined and heated through, then serve hot. Enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cb-mWw5jGoq/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7083198316749573381",
+      "youtube": "https://www.youtube.com/shorts/2Gq9GlPKJbk"
+    }
   },
   {
     "id": "jalal-healthy-thai-green-curry",
@@ -2678,7 +2958,11 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, add the remaining green paste and cook gently for 1–2 minutes until fragrant. Pour in 300– 400ml of light coconut milk and stir well, letting it simmer for about 5 minutes until the sauce slightly thickens.",
       "Return the cooked chicken to the pan along with sliced green onions and chili pepper. Simmer for another 5 minutes, then serve hot over jasmine rice or any rice of your choice."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CfhFjkADOev/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7115844562064641286?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
+    }
   },
   {
     "id": "jalal-honey-sriracha-crispy-tenders",
@@ -2719,7 +3003,12 @@ window.COOKBOOK_RECIPES = [
       "5.\t Once the chicken tenders are done, coat each piece generously with the glaze. Serve immediately and enjoy! This makes between 12-15 strips depending on how big your chicken breast is. This recipe uses corn flakes, NOT frosted flakes."
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Ca7mbunDSgO/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7073553483844128005",
+      "youtube": "https://www.youtube.com/shorts/Ubf7Qcuz6d4"
+    }
   },
   {
     "id": "jalal-creamy-rasta-pasta",
@@ -2771,7 +3060,11 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, add finely chopped garlic and onion. Sauté for 3–4 minutes until softened, then add the bell peppers and cook for another 4 minutes. Pour in the creamy blended sauce and add extra seasoning if needed.",
       "Stir the sauce well and let it thicken slightly. Add the cooked pasta and cubed chicken back into the pan, give everything a final mix, then serve hot and enjoy! Make sure the chicken is well seasoned and once cooked allow it to rest before cutting into cubes. When adding the sauce, lower the heat so the sauce does not curdle."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CcgJrfKjY7I/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7088077464454368518?lang=en"
+    }
   },
   {
     "id": "jalal-sesame-chicken",
@@ -2817,7 +3110,12 @@ window.COOKBOOK_RECIPES = [
       "Return the cooked chicken to the pan, mix well, and let it simmer on low heat for another 4–5 minutes to absorb the flavors.",
       "Sprinkle with sesame seeds and serve hot with steamed rice. Enjoy! Add more water with corn flour for more sauce."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CX_sX5CgmF1/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7104013875430886662",
+      "youtube": "https://youtu.be/3X7ad3c0opg?si=4nN-Br8VtvEDa_c1"
+    }
   },
   {
     "id": "jalal-chicken-kebabs-with-yellow-rice",
@@ -2868,7 +3166,12 @@ window.COOKBOOK_RECIPES = [
     "steps": [
       "Cut the chicken breast into thick cubes and marinate with all the listed"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CcOQkQBjHKp/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7085455698678648069",
+      "youtube": "https://www.youtube.com/shorts/_J9NoB2cLtE"
+    }
   },
   {
     "id": "jalal-power-burrito",
@@ -2915,7 +3218,12 @@ window.COOKBOOK_RECIPES = [
       "Lay out a tortilla wrap and add a layer of rice, followed by the chopped chicken, cheese, sliced peppers, avocado, and jalapeños.",
       "Fold the wrap into a burrito, then lightly toast it in the pan or a sandwich press until golden and sealed. Serve warm and enjoy! This recipe make more rice than you will need. Reduce fat and calories by using less avocado and/or no cheese!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CZxAl67o8o4/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7063153259741039878",
+      "youtube": "https://www.youtube.com/shorts/7i4xSZnXMuQ"
+    }
   },
   {
     "id": "jalal-one-pot-chicken-parm",
@@ -2951,7 +3259,12 @@ window.COOKBOOK_RECIPES = [
       "Once the cheese has melted and the chicken is fully cooked, remove from the heat and let it rest for a minute.",
       "Serve the chicken over rice or your favorite carb source—this also pairs perfectly with some warm bread. Enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CV5zZzMoSkK/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7027156815041334534",
+      "youtube": "https://www.youtube.com/shorts/t9kOJ-HUeQ4"
+    }
   },
   {
     "id": "jalal-juicy-chicken-burger",
@@ -2992,7 +3305,12 @@ window.COOKBOOK_RECIPES = [
       "To assemble, spread a layer of spicy mayo on the bottom bun, add the juicy piece of chicken, then layer on slices of tomato, pickled red onion, lettuce, and cheese.",
       "Place the top bun on, press gently, and enjoy your spicy chicken sandwich!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CY9Uz6ovqth/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7055366052078832902",
+      "youtube": "https://www.youtube.com/shorts/9HcqwJfRZXs"
+    }
   },
   {
     "id": "jalal-loaded-nachos",
@@ -3033,7 +3351,12 @@ window.COOKBOOK_RECIPES = [
       "Layer the baked tortilla chips with shredded chicken and grated cheese. Return to the oven and bake for 3–4 minutes until the cheese is melted and bubbly.",
       "Remove from the oven and top with the fresh salsa and a dollop of sour cream or yogurt. Serve immediately and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CWLnYNXoNN8/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7029739393061506309",
+      "youtube": "https://www.youtube.com/shorts/bJukM97IVF4"
+    }
   },
   {
     "id": "jalal-juicy-tender-whole-chicken",
@@ -3071,7 +3394,12 @@ window.COOKBOOK_RECIPES = [
       "5.\t Once done, baste the chicken with the flavorful juices from the tray and serve with your favorite carbs like roasted potatoes or rice. Enjoy!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CZfJJa0pBaV/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7060235162046532870",
+      "youtube": "https://www.youtube.com/shorts/5ZFkqZ-uVwk"
+    }
   },
   {
     "id": "jalal-honey-chicken-rice",
@@ -3106,7 +3434,12 @@ window.COOKBOOK_RECIPES = [
       "Dice the bell pepper and add it to the same pan along with the spinach. Cover and cook until the vegetables are softened.",
       "Add the chicken back into the pan along with cooked rice, and adjust the flavor with more honey, soy sauce, and lemon juice to taste. Mix well and serve hot!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CpSxqakjpjA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7205991424486051077?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951",
+      "youtube": "https://youtu.be/wsjk3hV89DY?si=B6DqkXA_zv8n5d_E"
+    }
   },
   {
     "id": "jalal-thin-crust-pizza",
@@ -3142,7 +3475,12 @@ window.COOKBOOK_RECIPES = [
       "Bake in a preheated oven at 180°C (350°F) for 10 minutes until the cheese is melted and bubbly.",
       "Remove from the oven and serve immediately. It’s light enough to enjoy the whole pizza yourself—enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CQjJqQqIQIV/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6977503642739920133",
+      "youtube": "https://www.youtube.com/shorts/qnXrNAPq2Mc"
+    }
   },
   {
     "id": "jalal-lean-stuffed-peppers",
@@ -3178,7 +3516,12 @@ window.COOKBOOK_RECIPES = [
       "Slice bell peppers in half, remove the seeds, and place them on a lined baking tray. Fill each pepper with the chicken and veggie mixture, then bake at 180°C (350°F) for 15 minutes.",
       "Remove the tray, top each pepper with jalapeños and low-fat cheese, and return to the oven for another 5 minutes until the cheese is melted. Serve hot and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CSFZdV-DBLE/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6991954790804753669",
+      "youtube": "https://www.youtube.com/shorts/Lbzxwrv_Gs4"
+    }
   },
   {
     "id": "jalal-one-pot-chicken-rice",
@@ -3211,7 +3554,12 @@ window.COOKBOOK_RECIPES = [
       "Cover the pan and let it simmer for 10–12 minutes. At the 6-minute mark, uncover and stir the rice to prevent sticking and ensure even cooking.",
       "Once the rice is fully cooked and the chicken is tender, remove from heat and serve hot. Enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CRtx8ZcoFqx/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6928522074784828677",
+      "youtube": "https://www.youtube.com/shorts/0pui8zDo5qU"
+    }
   },
   {
     "id": "jalal-high-protein-pizza-bites",
@@ -3253,7 +3601,11 @@ window.COOKBOOK_RECIPES = [
       "Sprinkle extra Italian herbs and a pinch of salt over the top for added flavour.",
       "Bake in a preheated oven at 180°C (350°F) for 8 minutes until the cheese is melted and bubbling. Serve hot and enjoy immediately! You can drizzle some olive oil on the pizzas after they’re cooked, just be mindful of the extra calories. You could easily substitute the chicken with turkey slices or any meat slices - will just be less protein."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CVDiv-Uj3nn/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7019359528319814918"
+    }
   },
   {
     "id": "jalal-cheesy-beef-bolognese-tacos",
@@ -3291,7 +3643,12 @@ window.COOKBOOK_RECIPES = [
       "Heat a second pan. Dip each taco shell briefly into the meat mixture to coat, then place onto the second pan to grill.",
       "Fill each taco with the beef mixture and mozzarella, toast on both sides until golden and crispy, then garnish with grated parmesan and chopped parsley. Serve hot and enjoy! After adding the canned tomatoes, cook and simmer for 5 more minutes to improve flavours. Make sure you toast the tacos on each side to make it nice and crispy. You can fill the tacos to your preference."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CqGuRSYDbk0/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7213478723763408133",
+      "youtube": "https://www.youtube.com/shorts/5bvOnwr3Qjs"
+    }
   },
   {
     "id": "jalal-in-n-out-double-double-cheeseburgers",
@@ -3331,7 +3688,8 @@ window.COOKBOOK_RECIPES = [
       "6.\t Toast the burger buns, spread the special sauce on both sides, and assemble with lettuce, a tomato slice, one cheesy patty, sliced onion, a second patty, and the top bun. Serve hot and enjoy! If you don’t have a wide spatula to smash the burgers in the pan, I would recommend using and plate to small the balls before placing into the pan to cook."
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-chinese-beef-stir-fry",
@@ -3374,7 +3732,8 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, add sliced bell peppers and cook for 5 minutes until soft. Pour in the sauce and let it bubble gently to thicken.",
       "Return the cooked beef to the pan along with chopped green onion. Stir everything together until well coated, garnish with sesame seeds, and serve hot with rice. Enjoy! Marinate the beef for 15-20 mins to allow the baking soda to tenderise it and for more flavour. Allow the sauce to thicken on low heat and mix with the mix till well combined."
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-high-protein-creamy-beef-pasta",
@@ -3418,7 +3777,12 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, cook the beef over medium heat for 5 minutes. Season with salt, pepper, Italian herbs, and paprika as before.",
       "Once the beef is cooked, add the drained pasta and blended sauce. Stir everything together, let it simmer for a few minutes, then top with grated parmesan and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CmZ1x3ODkgi/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7179351060807453957",
+      "youtube": "https://www.youtube.com/shorts/hai6w5Zev8A"
+    }
   },
   {
     "id": "jalal-high-protein-lasagna",
@@ -3462,7 +3826,12 @@ window.COOKBOOK_RECIPES = [
       "5.\t Top with shredded mozzarella and bake at 180°C for 25–30 minutes. Once golden and bubbly, remove from the oven and serve hot—enjoy! I boiled the lasagna sheets for 6 mins before hand. Layer order: meat, sheets, sauce x3 Bake at 180°C / 370°F for 25-30 mins."
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Ck35GN6D-da/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7165227990966734085",
+      "youtube": "https://www.youtube.com/shorts/FrjCyecpCyg"
+    }
   },
   {
     "id": "jalal-healthy-spaghetti-bolognese",
@@ -3510,7 +3879,11 @@ window.COOKBOOK_RECIPES = [
       "Add the pasta water to the beef mixture and toss in a few basil leaves if you like. Stir everything together, cover, and let it simmer on low heat so the flavors can come together.",
       "Serve the spaghetti topped with the beef sauce. Garnish with grated parmesan and fresh basil, then enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Ch74TXJDTu8/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7138487713887423749"
+    }
   },
   {
     "id": "jalal-one-pan-tomato-beef-pasta",
@@ -3549,7 +3922,11 @@ window.COOKBOOK_RECIPES = [
       "Cover the pan and let it simmer for 15–18 minutes, stirring occasionally to prevent sticking.",
       "Once the pasta is fully cooked and the sauce has thickened, garnish with parsley and a sprinkle of mozzarella if desired. Serve and enjoy! Mix and cook the beef for 8 mins on medium high heat till a good brown colour. Cover and simmer for 15-18 mins till pasta is fully cooked. Mix occasionally so it cooks evenly and prevent sticking to the pan. After adding the pasta in the pan, cover to make sure it cooks thoroughly. Add extra liquid if needed to cook further. Calories will vary based on"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CafjIcUItzk/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7069798028999200005"
+    }
   },
   {
     "id": "jalal-beefy-pasta",
@@ -3586,7 +3963,12 @@ window.COOKBOOK_RECIPES = [
       "In the same pan, cook the ground beef over medium heat. Season with salt, pepper, Italian herbs, and paprika. Cook for about 5 minutes or until browned.",
       "Add the cooked pasta and creamy sauce to the pan with the beef. Stir everything together and let it simmer for a couple of minutes. Finish with a sprinkle of parmesan cheese and serve warm."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7179351060807453957?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951",
+      "instagram": "https://www.instagram.com/reel/CTIG0tcD_G0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "youtube": "https://youtu.be/xvaeg_j1jxs?si=1c_OL16awEWEdicV"
+    }
   },
   {
     "id": "jalal-mongolian-beef",
@@ -3630,7 +4012,11 @@ window.COOKBOOK_RECIPES = [
       "5.\t Return the beef to the pan, toss everything together until well coated, and serve with hot jasmine rice. Garnish with sesame seeds and extra green onion, then enjoy!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CcTNL0vjOmq/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7086195844986309894"
+    }
   },
   {
     "id": "jalal-steak-stir-fry",
@@ -3664,7 +4050,8 @@ window.COOKBOOK_RECIPES = [
       "5.\t Serve hot with steamed rice and enjoy! If you’re allergic to nuts then remove or substitute with sesame seeds. Use cooking spray to reduce fat and calories. If you’re looking to gain weight you can use 10% fat beef, olive oil for extra calories"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-double-smash-burger",
@@ -3701,7 +4088,11 @@ window.COOKBOOK_RECIPES = [
       "Mix mustard, sriracha, and light mayo in a bowl to make the sauce. Spread the sauce generously on both sides of the buns.",
       "Assemble the burger in this order: lettuce, the double-stacked patties, tomato slice, grilled onion, and gherkin slices. Serve and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/p/CK_s0UQD9EP/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6921424295449169154?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
+    }
   },
   {
     "id": "jalal-high-protein-kebab",
@@ -3747,7 +4138,11 @@ window.COOKBOOK_RECIPES = [
       "While the kebabs are cooking, prepare your flatbread by getting lettuce, sliced tomato, and red onion ready. Also, mix your white sauce if you haven’t already.",
       "Once cooked, place three kebabs onto each flatbread, add the veggies, drizzle with white sauce and sriracha, then wrap it up and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CWqlMU7o3JD/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7034226563256306950"
+    }
   },
   {
     "id": "jalal-loaded-fries",
@@ -3792,7 +4187,11 @@ window.COOKBOOK_RECIPES = [
       "Once the beef is nicely browned, sprinkle some low-fat cheese over the top and let it melt.",
       "When everything is ready, plate the fries, top with the cheesy beef, then finish with jalapeños and spicy sauce. Enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CVTEgbND05x/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7021578722872429829?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
+    }
   },
   {
     "id": "jalal-crispy-salmon-fried-rice",
@@ -3837,7 +4236,12 @@ window.COOKBOOK_RECIPES = [
       "Add cooked rice along with a bit more soy sauce and oyster sauce. Stir well to combine and heat through. Adjust seasoning as needed.",
       "Finally, add the crispy salmon back in, top with a drizzle of spicy lemon mayo, and enjoy! Make sure each piece of salmon is well coated with cornflour to get the best crispness. Cook on medium heat for 2-3 mins each side till golden and crispy. Reheat the meal in the microwave, can use air fryer to make the salmon crispy again."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cqn8z9Bj269/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7218268628737674502",
+      "youtube": "https://www.youtube.com/shorts/5miTYd6Jle4"
+    }
   },
   {
     "id": "jalal-low-calorie-shrimp-tacos",
@@ -3885,7 +4289,12 @@ window.COOKBOOK_RECIPES = [
       "Toast your mini tortillas over the stove flame for a few seconds on each side until lightly charred or warm.",
       "Assemble the tacos, lay the shrimp on each tortilla, spoon over the salsa, add a few slices of avocado, and drizzle a generous amount of the mango sauce on top. Garnish with fresh coriander and serve immediately. Enjoy! Keep in mind you will only be using a small amount of the mango sauce per taco, can store the rest in the fridge for up to a week! This recipe makes 4-5 tacos depending on how much filling you put in each taco"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cl9Q1N7D00O/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7175232551173262598",
+      "youtube": "https://www.youtube.com/shorts/H_kbZjeJbbc"
+    }
   },
   {
     "id": "jalal-salmon-power-bowl",
@@ -3932,7 +4341,12 @@ window.COOKBOOK_RECIPES = [
       "Prepare your toppings: slice avocado, and if using, mix up a spicy lemon mayo by combining light mayo with a bit of hot sauce and lemon juice.",
       "Assemble your bowl with a portion of rice, cooked salmon, cucumber salad, sliced onion, carrot, and avocado. Drizzle over the spicy lemon mayo and top with sesame seeds and chopped green onion if you like. Serve and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cg9wB90j8oJ/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7129209582286605574",
+      "youtube": "https://www.youtube.com/shorts/4jX6gR4V8Ao"
+    }
   },
   {
     "id": "jalal-honey-garlic-shrimp-stir-fry",
@@ -3977,7 +4391,12 @@ window.COOKBOOK_RECIPES = [
       "Push the veggies to the side and add a bit more garlic, honey, and soy sauce in the middle. Let it bubble and caramelise for a minute, then mix everything together.",
       "Add cooked basmati rice (about one portion) and stir to combine well. Return the shrimp to the pan, toss everything together, sprinkle sesame seeds on top and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CkJkWdKDSgc/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7158844044540415238",
+      "youtube": "https://www.youtube.com/shorts/OuLIUVp8rAs"
+    }
   },
   {
     "id": "jalal-creamy-shrimp-pasta",
@@ -4022,7 +4441,12 @@ window.COOKBOOK_RECIPES = [
       "Add a handful of fresh spinach, then return the cooked shrimp to the pan along with your pre-cooked pasta. Toss everything together until well combined and the spinach wilts.",
       "Once the dish is evenly heated and coated in the sauce, serve immediately. Optionally garnish with extra parmesan or herbs."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CivH-EcDY2l/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7145538551868837126",
+      "youtube": "https://youtu.be/ksrGrevwG7w?si=bFLTzJGndYVcroZ_"
+    }
   },
   {
     "id": "jalal-creamy-salmon-pasta",
@@ -4056,7 +4480,12 @@ window.COOKBOOK_RECIPES = [
       "Season salmon fillets with salt and pepper. Heat a pan over medium-high heat with a little oil or spray. Cook the salmon for about 6 minutes per side until golden and cooked through. Set aside.",
       "Lower the heat and return the pasta to the pan. Pour in the sauce and stir to coat evenly. Place the salmon on top, cover briefly to warm everything through, then serve immediately."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CSmfOr2jZEt/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6996741851994754309",
+      "youtube": "https://www.youtube.com/shorts/8wqj912AA1A"
+    }
   },
   {
     "id": "jalal-honey-salmon-rice",
@@ -4093,7 +4522,12 @@ window.COOKBOOK_RECIPES = [
       "5.\t Once everything is ready, plate the salmon with your veggies and a portion of jasmine rice. Serve immediately and enjoy! If you use skinless salmon the calories will be lower!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CaSo38_D4_D/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7067686738726030598",
+      "youtube": "https://www.youtube.com/shorts/jkvYfcbrJn4"
+    }
   },
   {
     "id": "jalal-tuna-stir-fry",
@@ -4130,7 +4564,12 @@ window.COOKBOOK_RECIPES = [
       "Next, add your cooked rice followed by soy sauce and oyster sauce. Mix everything together thoroughly to coat the rice and tuna in the sauces. Let it cook for another 2 minutes so the flavors blend well.",
       "Finish by sprinkling over some sesame seeds and freshly chopped spring onion. Serve warm and enjoy your quick and flavorful tuna fried rice!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CaFaBtiIKk3/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7065792629287456005",
+      "youtube": "https://www.youtube.com/shorts/AteNhDU6uPA"
+    }
   },
   {
     "id": "jalal-fresh-salmon-bowl",
@@ -4165,7 +4604,8 @@ window.COOKBOOK_RECIPES = [
       "5.\t Drizzle some extra dressing over the top and sprinkle with sesame seeds. Serve immediately and enjoy! Use skinless salmon for less fat and you can add or replace with any veg or fruit you’d prefer!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-tuna-pasta-bake",
@@ -4201,7 +4641,8 @@ window.COOKBOOK_RECIPES = [
       "Stir and cook for about 5 minutes until the vegetables soften. Stir in the tuna and the cooked pasta. Mix everything well, then transfer to a baking dish.",
       "Top with shredded mozzarella and bake in a preheated oven at 180ºC for 10 minutes. Remove from the oven and serve hot—enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-fresh-shrimp-salad",
@@ -4243,7 +4684,12 @@ window.COOKBOOK_RECIPES = [
       "For the dressing (optional but recommended), whisk together honey mustard, a pinch of salt and pepper, garlic powder, and a bit more lemon juice until well combined and creamy.",
       "Heat a non-stick pan over medium heat and cook the marinated shrimp for 2–3 minutes on each side until golden and cooked through. Add the shrimp to the salad, drizzle generously with the dressing, and serve immediately— fresh, zesty, and full of flavour!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CP3NKwIDuWC/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6971162999759392006",
+      "youtube": "https://www.youtube.com/shorts/WypEGlUtV4Q"
+    }
   },
   {
     "id": "jalal-garlic-parmesan-fries",
@@ -4284,7 +4730,12 @@ window.COOKBOOK_RECIPES = [
       "Once the fries are cooked, immediately sprinkle with salt, a bit more parmesan, and some freshly chopped parsley for extra flavour and a pop of colour.",
       "For the dipping sauce, combine light mayonnaise, fat-free yogurt, crushed or finely minced garlic, paprika, and a pinch of salt in a small bowl. Stir until smooth. Serve the fries hot with the sauce on the side—enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/ChIBCVSjxlx/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7130672743715966213",
+      "youtube": "https://www.youtube.com/shorts/SFGA4_HbVqo"
+    }
   },
   {
     "id": "jalal-low-calorie-crispy-fries",
@@ -4318,7 +4769,12 @@ window.COOKBOOK_RECIPES = [
       "Preheat your oven to 220°C (430°F). Once heated, bake the fries for 20–23 minutes or until golden and crispy, flipping them halfway through for even browning.",
       "While the fries are baking, prepare your dipping sauce of choice. Once the fries are out of the oven, sprinkle with salt while still hot and serve immediately with the sauce—enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CeOphwUjmSC/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7103958563483110662",
+      "youtube": "https://www.youtube.com/shorts/efKZuFAXM8E"
+    }
   },
   {
     "id": "jalal-golden-yellow-rice",
@@ -4354,7 +4810,11 @@ window.COOKBOOK_RECIPES = [
       "Pour in water or chicken broth, just enough to cover the rice. Stir everything together, then bring the mixture to a light boil. Once boiling, reduce the heat to low, cover the pan, and let it simmer for 8–10 minutes until the rice is fully cooked. Stir gently halfway through to prevent sticking and ensure even cooking.",
       "Once the rice is tender and the liquid absorbed, fluff it gently. Serve warm with your favorite protein—like grilled chicken or fish—and garnish with fresh parsley or coriander. Enjoy! Bring to a boil then simmer on low heat for another 8 mins till fully cooked through. Check and mix the rice half way so it doesn’t stick to the pan. You can also make this in a pot for convenience."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Cci1f_TDP-i/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7088753018128043270"
+    }
   },
   {
     "id": "jalal-spicy-creamy-breakfast-wraps",
@@ -4389,7 +4849,12 @@ window.COOKBOOK_RECIPES = [
       "Finely chop the egg whites and add them to the yolk mixture. Stir thoroughly to combine into a cohesive, creamy egg salad.",
       "Lay out your tortilla wrap of choice. Add a layer of shredded lettuce, a generous spoonful of the egg salad, a sprinkle of grated cheese, and a touch of fresh parsley. Fold the wrap, toast it in a pan on medium heat until golden and warm, then slice and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CpyTfZgjtdA/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7210541023036968197",
+      "youtube": "https://www.youtube.com/shorts/JnEVkLX1M3s"
+    }
   },
   {
     "id": "jalal-crispy-potatoes-scrambled-eggs",
@@ -4426,7 +4891,12 @@ window.COOKBOOK_RECIPES = [
       "While the potatoes are finishing up, prepare your scrambled eggs. Crack your eggs into a bowl, whisk well, then pour into a pan over low heat. Stir gently and continuously for soft, fluffy eggs.",
       "To serve, plate the crispy potatoes and fluffy eggs together. Drizzle with spicy mayo, season the eggs with salt, pepper, and chili flakes, and garnish with fresh parsley. Enjoy your hearty, flavour-packed breakfast! Microwave the potatoes for 4-5 mins before cooking. They come out soft and this will save you a lot of time! It’s such a great hack."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CgkPAt4D8tg/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7125496269581061382",
+      "youtube": "https://www.youtube.com/shorts/2im4xJwOJaY"
+    }
   },
   {
     "id": "jalal-cheesecake-french-toast",
@@ -4462,7 +4932,11 @@ window.COOKBOOK_RECIPES = [
       "Heat a non-stick pan over medium heat and lightly coat with cooking spray or a bit of olive oil. Cook each slice of soaked bread for about 2 minutes per side, or until golden brown and slightly crispy.",
       "To assemble, place one slice of the cooked French toast on a plate, spread a layer of the strawberry cream mixture, top with fresh strawberry slices, then place another slice on top. Add more cream, extra berries, and a dusting of powdered sugar. Serve warm and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CfUi2auDw_L/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7120650410867592454"
+    }
   },
   {
     "id": "jalal-high-protein-egg-sandwich",
@@ -4498,7 +4972,12 @@ window.COOKBOOK_RECIPES = [
       "Chop the remaining egg whites into small pieces and fold them into the creamy yolk mixture. Stir until everything is evenly combined.",
       "Toast 4 slices of wholemeal bread to your preferred crispiness. Assemble each slice with a layer of fresh lettuce, a generous spoonful of the egg mix, and finish with a sprinkle of chilli flakes and chopped parsley. Serve and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CcGvQ51jDBb/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7087210374725946629",
+      "youtube": "https://www.youtube.com/shorts/8yxIg-1fRn0"
+    }
   },
   {
     "id": "jalal-breakfast-wrap",
@@ -4530,7 +5009,12 @@ window.COOKBOOK_RECIPES = [
       "Reduce the heat to low and immediately place a tortilla wrap on top of the eggs while they’re still wet. Gently press the wrap down so it sticks. Let the eggs cook through completely, then carefully flip the entire wrap using a wide spatula. Toast the underside for 1–2 minutes until lightly golden.",
       "With the egg side facing out, layer on fresh spinach, tomato slices, a pinch of salt and pepper, sliced avocado, and a drizzle of spicy mayo. Fold the wrap over, remove from the pan, and serve warm."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CdeA3f0DpaY/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7096972719991917829",
+      "youtube": "https://www.youtube.com/shorts/gIy0yvo2ARs"
+    }
   },
   {
     "id": "jalal-breakfast-pizza",
@@ -4564,7 +5048,12 @@ window.COOKBOOK_RECIPES = [
       "Bake or air fry for about 10 minutes, or until the eggs are set and the cheese is melted and golden.",
       "Remove from the oven, let it cool slightly, then slice into portions and serve warm. Enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CfoyQaxjHZC/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7116945076592364805",
+      "youtube": "https://www.youtube.com/shorts/zrz7uMT5Onc"
+    }
   },
   {
     "id": "jalal-pancake-tacos",
@@ -4598,7 +5087,11 @@ window.COOKBOOK_RECIPES = [
       "Heat a non-stick pan over medium heat. Pour the pancake batter into the pan in small rounds and cook for 1.5–2 minutes per side, or until golden and cooked through. In the same or a separate pan, scramble your eggs and cook 3 pieces of turkey bacon until crispy.",
       "Assemble your plate with the pancakes, scrambled eggs, and turkey bacon. Top with low-fat cheese, a drizzle of sriracha, and your favorite seasonings. Enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/Ccs4ZK3DsKs/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7089880111175961861"
+    }
   },
   {
     "id": "jalal-blt-sandwich",
@@ -4630,7 +5123,12 @@ window.COOKBOOK_RECIPES = [
       "Once flipped, fold the sides of the cooked egg inward. Layer your fillings on one side: lettuce or greens, sliced tomato, seasonings (salt, pepper, chili flakes, garlic powder), cooked turkey bacon, sliced avocado, and a drizzle of spicy mayo.",
       "Fold the other slice of bread over the filling to form a sandwich. Toast both sides for a couple more minutes until golden and crispy. Slice and serve warm — enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CbfmPhBoB_x/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7079113437221063942",
+      "youtube": "https://www.youtube.com/shorts/weX-bKw0YDo"
+    }
   },
   {
     "id": "jalal-cream-stuffed-french-toast",
@@ -4664,7 +5162,12 @@ window.COOKBOOK_RECIPES = [
       "In a small bowl, mix together cream cheese and Greek yogurt until smooth. Add a teaspoon of your favorite jam and gently fold it in to create a swirled effect.",
       "On a serving plate, start layering by placing a slice of the cooked bread, then spread some of the cream cheese mixture, and top with sliced strawberries. Repeat this layering two more times. Finish with a sprinkle of cinnamon or a drizzle of maple syrup, then enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CZAJ5ZntBGO/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6995606777047944454",
+      "youtube": "https://www.youtube.com/shorts/3B2ukHT-p2I"
+    }
   },
   {
     "id": "jalal-loaded-breakfast-eggs",
@@ -4696,7 +5199,11 @@ window.COOKBOOK_RECIPES = [
       "Add diced onions, bell pepper, and red chili pepper to the pan. Season everything with mixed herbs and paprika, then cook for another 2–3 minutes until the vegetables soften.",
       "Lower the heat and crack in 4 eggs or egg whites evenly over the vegetables. Season again to taste. Cover the pan with a lid and let the eggs cook through, spreading the egg whites evenly for better, consistent cooking. Serve and enjoy! You can reduce the calories and fats by using egg whites indtead of whole eggs + using cooking spray instead of olive oil! Check the potatoes to make sure they are fairly cooked before adding the eggs. One tip to make the potatoes crispier, add paprika when you first cook them"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CVnl9MIoD0s/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6918861346222214401"
+    }
   },
   {
     "id": "jalal-creamy-scrambled-eggs-on-toast",
@@ -4726,7 +5233,11 @@ window.COOKBOOK_RECIPES = [
       "Add dollops of cream cheese to the eggs and slowly fold it in, allowing it to melt and create a creamy texture. Season with salt and pepper to taste.",
       "Toast your wholemeal bread, then spoon the creamy scrambled eggs on top. Sprinkle with chili flakes, chopped chives, and drizzle some spicy honey over everything. You’re ready to enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CZ7c-oKjsR8/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7065006263259696389"
+    }
   },
   {
     "id": "jalal-tiramisu-pancakes",
@@ -4759,7 +5270,12 @@ window.COOKBOOK_RECIPES = [
       "3.\t Once all pancakes are done, stack them layer by layer—starting with a pancake, then a drizzle of coffee, followed by a spoonful of yogurt. Repeat for all layers. On the final pancake, dust with cocoa powder and enjoy!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CanJkbGIakz/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7070621781119307014",
+      "youtube": "https://www.youtube.com/shorts/-I2XXhgANcc"
+    }
   },
   {
     "id": "jalal-fluffy-thick-pancakes",
@@ -4790,7 +5306,12 @@ window.COOKBOOK_RECIPES = [
       "3.\t Stack the pancakes on a plate and top with fresh blueberries, sliced strawberries, and a drizzle of sugar-free syrup. Serve and enjoy!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CZkIhYMjQz-/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7061332928583716101",
+      "youtube": "https://www.youtube.com/shorts/u7WSX65OWoQ"
+    }
   },
   {
     "id": "jalal-high-protein-quesadilla",
@@ -4825,7 +5346,11 @@ window.COOKBOOK_RECIPES = [
       "On one half of the tortilla, layer fresh spinach, tomato slices, cooked turkey bacon, shredded cheese, a drizzle of sriracha, and any desired seasoning.",
       "Fold the other half of the tortilla over to close it. If it’s not golden and crisp enough, toast each side for another minute or two. Serve warm and enjoy! Make sure you toast the tortilla properly to get a nice hard crust."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CVYBnKxDYY9/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7022313463011740934"
+    }
   },
   {
     "id": "jalal-loaded-omelette-low-carb",
@@ -4860,7 +5385,11 @@ window.COOKBOOK_RECIPES = [
       "Add the cooked veggies and turkey to the egg mixture, gently stirring to combine.",
       "Pour the egg mixture back into the pan over low heat. Add a few small dollops of cream cheese and lightly season the top. Cook gently until set, or finish under the grill for 2 minutes until lightly golden. Serve and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CRCB5Kbo16P/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6982231247280016641"
+    }
   },
   {
     "id": "jalal-breakfast-pizza-120",
@@ -4892,7 +5421,12 @@ window.COOKBOOK_RECIPES = [
       "Season with salt, pepper, and any herbs you like.",
       "Bake in the oven for about 10 minutes, or until the eggs are set and the edges of the tortilla are golden. Remove and enjoy immediately! Make sure you toast the tortilla properly to get a nice hard crust."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CS7C7tvjJj6/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7068405407521197317?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951",
+      "youtube": "https://youtu.be/mZAiySWKEZU?si=BzRiW98x22PdPzVH"
+    }
   },
   {
     "id": "jalal-cheesecake-overnight-oats",
@@ -4931,7 +5465,11 @@ window.COOKBOOK_RECIPES = [
       "You can enjoy it right away for a quick treat, or refrigerate for 4 hours or overnight for a creamier texture.",
       "Serve chilled and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CWTnmvconAr/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7030875406509165830"
+    }
   },
   {
     "id": "jalal-original-overnight-oats",
@@ -4962,7 +5500,12 @@ window.COOKBOOK_RECIPES = [
       "Once chilled, top with sliced kiwi and more fresh strawberries.",
       "Grab a spoon and enjoy straight from the jar!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CQWGAWfICO-/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6975610557592341766",
+      "youtube": "https://www.youtube.com/shorts/cn7M8dIkPKc"
+    }
   },
   {
     "id": "jalal-breakfast-fried-rice",
@@ -4999,7 +5542,11 @@ window.COOKBOOK_RECIPES = [
       "Mix the scrambled eggs with the veggies, then add cooked rice and the chopped bacon back into the pan.",
       "Season with salt, chili flakes, and parsley. Cook everything together for 2–3 minutes on low-medium heat, garnish with spring onion, and enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CTxHKyNAkKs/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7007188366030687493"
+    }
   },
   {
     "id": "jalal-banana-bread-overnight-oats",
@@ -5035,7 +5582,12 @@ window.COOKBOOK_RECIPES = [
       "Before serving, top with a few crushed walnuts and a sprinkle of cinnamon.",
       "Grab a spoon and enjoy—this one’s a favorite for a reason! I mix the protein powder with the almond milk to make a protein shake then pour it into the jar. You can use normal milk or water if you want. This is highly customisable with what ever toppings you like, nuts of your choice."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CUsWvzzDjMJ/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7015997844515507461",
+      "youtube": "https://www.youtube.com/shorts/FOFUiaVChLU"
+    }
   },
   {
     "id": "jalal-eggs-on-toast-my-way",
@@ -5070,7 +5622,11 @@ window.COOKBOOK_RECIPES = [
       "Place the cooked eggs on top of everything.",
       "It’s ready to enjoy, simple, hearty, and full of flavour! Reduce fat by using egg whites and less avocado."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CN0CCFFDf3F/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6941095774033825030"
+    }
   },
   {
     "id": "jalal-hi-pro-pancakes",
@@ -5104,7 +5660,11 @@ window.COOKBOOK_RECIPES = [
       "4.\t Stack the cooked pancakes on a plate. Top with fresh berries and a drizzle of low-sugar maple syrup— ready to enjoy!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/p/CKWtTyBjELp/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6919641400086727938"
+    }
   },
   {
     "id": "jalal-french-toast-muffins",
@@ -5135,7 +5695,11 @@ window.COOKBOOK_RECIPES = [
       "Divide the soaked bread mixture evenly into the muffin tray cups, topping each with a teaspoon of apple sauce.",
       "Bake for 20–25 minutes until golden and set. Let cool slightly, then enjoy warm with maple syrup if you like!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/p/CLKNn4cja-3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6980026150173101317"
+    }
   },
   {
     "id": "jalal-breakfast-eggs-potato",
@@ -5168,7 +5732,11 @@ window.COOKBOOK_RECIPES = [
       "Make a well in the center of the pan and pour in the eggs. Stir continuously over medium heat until the eggs begin to scramble.",
       "Mix the eggs with the veggies, add a handful of chopped spinach, cook briefly until wilted, then serve hot. Don’t forget to add sriracha for that extra kick! Enjoy! You can reduce cals by just using egg whites."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/p/CKCImX0jNrd/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6916930364627897601"
+    }
   },
   {
     "id": "jalal-breakfast-scrambled-wrap",
@@ -5203,7 +5771,11 @@ window.COOKBOOK_RECIPES = [
       "Pour the eggs into the empty side and stir continuously until cooked through. Mix the eggs with the veggies.",
       "Place a low-calorie tortilla on a plate, add the egg and veggie mixture in the center, top with mozzarella, sriracha, and sliced avocado. Roll it up and enjoy! You can reduce fat by using just egg whites."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CMc4ULqj246/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6937371128189013253"
+    }
   },
   {
     "id": "jalal-loaded-sandwich",
@@ -5237,7 +5809,11 @@ window.COOKBOOK_RECIPES = [
       "Cook until the eggs are almost set, then carefully flip the bread and eggs together using a wide spatula.",
       "Fold the sides of the bread inward, season with salt, pepper, and paprika. Layer turkey slices, bell pepper, mixed greens, sriracha, and low-fat cheese on top."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CRPJ1RzIoPi/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6984107445215857926"
+    }
   },
   {
     "id": "jalal-sweet-potato-pancakes",
@@ -5270,7 +5846,11 @@ window.COOKBOOK_RECIPES = [
       "Heat a non-stick pan over medium heat, spray with oil, and pour in about 1/4 cup of the batter per pancake. Cook for 2 minutes on each side until golden. You should get around 7 pancakes.",
       "Stack the pancakes on a plate and top with your favorite toppings—low-sugar maple syrup works great. Enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/p/CPGrxFIDvxg/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6964420985063755013"
+    }
   },
   {
     "id": "jalal-red-smoothie",
@@ -5290,7 +5870,11 @@ window.COOKBOOK_RECIPES = [
       "Ice + 1/2 Cup (4oz) Water"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CfC0YT1DY0w/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7112842833647635717"
+    }
   },
   {
     "id": "jalal-reduce-bloating-smoothie",
@@ -5310,7 +5894,8 @@ window.COOKBOOK_RECIPES = [
       "Coconut water: Very Hydrating and Contains Electrolytes Like Potassium and Magnesium Which Help Your Gut and Digestion This drink may not be as sweet so you can add half a banana to add sweetness and also benefit from the banana’s great properties to reduce bloating."
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-gut-health-smoothie",
@@ -5330,7 +5915,12 @@ window.COOKBOOK_RECIPES = [
       "Coconut Water - Contains Potassium & Magnesium Which Helps Digestion and Gut Health"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CcYk4SED4FU/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7087250639683636485?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951",
+      "youtube": "https://youtu.be/mkccDFsYEKc?si=60NzKfHw5UDob_qb"
+    }
   },
   {
     "id": "jalal-skin-health-hydration-smoothie",
@@ -5350,7 +5940,8 @@ window.COOKBOOK_RECIPES = [
       "Coconut water - Reduces Wrinkles and Fine Lines"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-gut-health-and-digestion-smoothie",
@@ -5369,7 +5960,8 @@ window.COOKBOOK_RECIPES = [
       "Cranberry Juice - Boosts Gut Lining Integrity & Immune System, Fights Inflammation"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-bangin-protein-smoothie",
@@ -5396,7 +5988,11 @@ window.COOKBOOK_RECIPES = [
       "2.\t Pour the smoothie into a glass, top with the reserved strawberries (sliced if you like), and enjoy it fresh and chilled!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/COGGLbzDvK7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6954796294191811846?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
+    }
   },
   {
     "id": "jalal-grenadine-summer-refresher",
@@ -5418,7 +6014,8 @@ window.COOKBOOK_RECIPES = [
       "In a large glass or mason jar, add a generous amount of ice cubes. Layer in some sliced strawberries, a splash of grenadine syrup, freshly squeezed lime juice, and a few thin slices of lime for extra flavor.",
       "Pour in sparkling or until the glass is full. Stir gently with a straw or spoon to mix everything together. Refreshing and ready to drink!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-snickers-shake",
@@ -5448,7 +6045,12 @@ window.COOKBOOK_RECIPES = [
       "2.\t Pour into a glass, drizzle with sugar-free chocolate syrup, and finish with a sprinkle of crushed peanuts on top. Serve immediately and enjoy!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CVNvp_9j6tp/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7020874155860053254",
+      "youtube": "https://www.youtube.com/shorts/v8luWElM5dI"
+    }
   },
   {
     "id": "jalal-soft-fudgy-choc-cookies",
@@ -5480,7 +6082,11 @@ window.COOKBOOK_RECIPES = [
       "Bake in a preheated oven at 180°C (350°F) for about 7 minutes. Once baked, transfer to a wire rack and let them cool for 5 minutes. Enjoy with a cold glass of milk! You can reduce calories and carbs by using sugar free syrup [Calories: 95 per cookie -",
       "Macros: 14g carbs / 6g protein /"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CUavOHlDvU7/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7013441022051060998"
+    }
   },
   {
     "id": "jalal-protein-ice-cream",
@@ -5505,7 +6111,11 @@ window.COOKBOOK_RECIPES = [
       "3.\t Once frozen, scoop and serve with your favorite toppings—enjoy!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CNQE6ICjZvI/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6913708622551764226"
+    }
   },
   {
     "id": "jalal-chewy-cookies",
@@ -5536,7 +6146,11 @@ window.COOKBOOK_RECIPES = [
       "Line a baking tray with parchment paper. Scoop and shape the dough into 12 small cookies, gently flattening each one with your fingers.",
       "Bake in a preheated oven at 170°C (340°F) for 5 minutes. Let them cool slightly—they should be soft in the center. Enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/p/CMpZPk5DTlc/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6916275789134679298"
+    }
   },
   {
     "id": "jalal-protein-rice-krispies-bars",
@@ -5564,7 +6178,12 @@ window.COOKBOOK_RECIPES = [
       "Transfer the mixture to a lined baking dish and press it down firmly using a spatula or your hands until compact. Drizzle melted dark chocolate over the top and refrigerate for at least 1 hour to set.",
       "Once firm, slice into bars and enjoy your homemade protein-packed snack!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CH-tcP4jhiu/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6871674268606827777?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951",
+      "youtube": "https://youtu.be/2mMD5lhpDos?si=TVqGJCm9ZozNpAAQ"
+    }
   },
   {
     "id": "jalal-fluffy-pancakes",
@@ -5596,7 +6215,11 @@ window.COOKBOOK_RECIPES = [
       "Heat a non-stick pan over medium heat and lightly spray with oil if needed. Pour about 1/4 cup of batter for each pancake. Cook for around 2 minutes until the edges set and bubbles form, then flip gently and cook for another 1–2 minutes until golden brown.",
       "Stack your pancakes on a plate and top with your favorite toppings—I used lowsugar maple syrup and fresh blueberries. Time to enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CNh7W3lDDuf/?utm_source=ig_web_copy_link",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6949594099292851461"
+    }
   },
   {
     "id": "jalal-golden-smoothie-bowl",
@@ -5626,7 +6249,8 @@ window.COOKBOOK_RECIPES = [
       "2.\t Pour the smoothie into a bowl and top with chia seeds, cacao nibs, and blueberries—or any toppings you like. Grab a spoon and enjoy!"
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "jalal-fudgy-brownie-bowl",
@@ -5657,7 +6281,11 @@ window.COOKBOOK_RECIPES = [
       "In a bowl, combine oat flour, cocoa powder, protein powder, applesauce, low-fat milk, and vanilla extract. Stir until the mixture is smooth and fully combined.",
       "Add your preferred toppings, then microwave for 40–50 seconds—just until the center is set but still soft. Don’t overcook it! Let it cool slightly and enjoy warm."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/reel/CRopP0sIYAv/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6987786407192366342?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
+    }
   },
   {
     "id": "jalal-5-ingredients-cookies",
@@ -5688,7 +6316,10 @@ window.COOKBOOK_RECIPES = [
       "In a bowl, mash 2 ripe bananas with a fork, then add the egg, oats, and a scoop of protein powder. Mix thoroughly until fully combined, then fold in some dark chocolate chips.",
       "Line a baking tray and spoon the mixture into 8 evenly sized cookies. Bake in a preheated oven at 180°C for 8–10 minutes. Keep an eye on them—don’t overbake. Let cool slightly and enjoy warm!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6940672394046573830?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
+    }
   },
   {
     "id": "jalal-rice-pancakes",
@@ -5723,7 +6354,11 @@ window.COOKBOOK_RECIPES = [
       "Heat a non-stick pan over low-medium heat. Pour in 1/4 cup of the batter for each pancake and cook for about 1 minute per side, or until golden. You should get around 5 pancakes.",
       "Stack the pancakes and top with your choice of toppings. I used half a banana, low sugar maple syrup, and a dollop of whipped cream. Enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "instagram": "https://www.instagram.com/p/CMAMaLhjsar/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6930007378414931206"
+    }
   },
   {
     "id": "mealprep-honey-garlic-butter-chicken-mac-n-cheese",
@@ -5775,7 +6410,12 @@ window.COOKBOOK_RECIPES = [
       "Sear for 4-5 minutes on one side until golden brown, then flip and cook for another 3 minutes.",
       "Lower heat completely then add butter, garlic, and honey. Stir until chicken is well coated and sticky."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/gm4wO70783Y?si=aMFUmietSyItrhiQ",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7439458159665679649",
+      "instagram": "https://www.instagram.com/reel/DCmx0GIO7T1/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-crispy-salt-n-pepper-chicken-chips",
@@ -5821,7 +6461,12 @@ window.COOKBOOK_RECIPES = [
       "Bake fries for 25 minutes or air fry for 15 minutes at 210°C (420°F).",
       "Reheat fries in a pan or air fryer to restore crispiness."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/nm7TeQfWLM0?si=lRKTdK6Rd2Wvhxlt",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7250906220456971546",
+      "instagram": "https://www.instagram.com/reel/CuKaXBYochE/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-chipotle-steak-potatoes",
@@ -5875,7 +6520,12 @@ window.COOKBOOK_RECIPES = [
       "Oven-bake or air-fry potatoes for 20-22 minutes at 200°C (400°F).",
       "No need to cook the sauce-just mix on low heat until smooth, then add the cooked potatoes."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/Q-8Efseh9rM?si=noAQkP5xE4n7nQQ0",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7414588354496335137?is_from_webapp=1&sender_device=pc",
+      "instagram": "https://www.instagram.com/reel/C_6NV3nIyFB/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-lemon-pepper-chicken-rice-bowls",
@@ -5938,7 +6588,12 @@ window.COOKBOOK_RECIPES = [
       "Prepare the rice and ranch salad in advance-store the salad separately to keep it fresh when reheating.",
       "Reheat chicken and rice in a pan over low heat for 5 minutes or microwave, then serve the ranch salad at room temperature."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtube.com/shorts/fuVDPuiTxHg?si=q6CFo_7lFcT64rIQ",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7390119124053134625?lang=en",
+      "instagram": "https://www.instagram.com/reel/C9QbWTCoNd3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-cheesy-beef-taco-potato-bowls",
@@ -5989,7 +6644,12 @@ window.COOKBOOK_RECIPES = [
       "If the taco beef gets too dry, add a dash of water for extra moisture.",
       "Reheat only the potatoes and beef since the pico is stored separately."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/rLA2f5eLf6k?si=Gm6sny96SOQBB8GC",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7331143222393097505",
+      "instagram": "https://www.instagram.com/reel/C23NEyEIIi7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-grilled-chicken-alfredo-pasta",
@@ -6038,7 +6698,12 @@ window.COOKBOOK_RECIPES = [
       "Add milk and cream cheese on low heat, stirring continuously until smooth and thick.",
       "Reheat chicken and pasta in a pan on low heat, covered, for 5 minutes. Add a splash of milk if the sauce is too thick."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/pccoaQLeZwg?si=Ppts3uVh7vAn3A1L",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7402740326743493921?lang=en",
+      "instagram": "https://www.instagram.com/reel/C-n-gGoMW5v/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-garlic-butter-steak-bites-cajun-mac-n-cheese",
@@ -6083,7 +6748,12 @@ window.COOKBOOK_RECIPES = [
       "Lower heat, add butter, garlic, and parsley. Stir for 1 minute until well coated, then set aside.",
       "On low heat, stir sauce until smooth. Once cheese melts, mix in macaroni, adding pasta water or milk if needed."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/eiJ0FAX2eJs?si=wgTJmYEzEtEbL5RQ",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7301770588056489248",
+      "instagram": "https://www.instagram.com/reel/CzrY1wAIdq5/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-honey-chipotle-chicken-rice",
@@ -6139,7 +6809,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 8 Bottle up the sauce for the week (great for wraps, bowls). Slice the rested chicken into bite-sized cubes, then serve with the golden rice and a generous drizzle of the pineapple chipotle sauce.Your flavourpacked high protein meals are ready to ENJOY! IMPORTANT COOKING NOTES",
       "Oven bake or air fry for 20-23 mins at 200C / 400F - you can broil at the end for 2-3 mins to get the top nicely crispy and charred"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/23_YD8rWObs?si=iJ0-hlzgnbBS0-75",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7446533485658983712",
+      "instagram": "https://www.instagram.com/reel/DDX4ByEoGEt/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-honey-chilli-lime-chicken",
@@ -6187,7 +6862,12 @@ window.COOKBOOK_RECIPES = [
       "Make the sauce in batches and store it in the fridge for the week.",
       "Lower the heat before adding butter and honey. Stir until each piece is well coated."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/4Q5Kb4UOfmY?si=zUKiu6viT2POT7IY",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7347421995681778977?lang=en",
+      "instagram": "https://www.instagram.com/reel/C4oKLB9IKhm/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-garlic-butter-chicken-creamy-potatoes",
@@ -6239,7 +6919,12 @@ window.COOKBOOK_RECIPES = [
       "Stir continuously for 5 minutes until slightly thickened, then add cooked potatoes.",
       "Reheat in a pan on low for 4-5 minutes or microwave for 5 minutes."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/OsQvu6NXxVc?si=jK2VNeLxhIgzjMtU",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7393445353929887008?lang=en",
+      "instagram": "https://www.instagram.com/reel/C9ngIBVoyZP/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-philly-cheese-steak-mac-n-cheese",
@@ -6279,7 +6964,12 @@ window.COOKBOOK_RECIPES = [
       "Remove the veggies when cooking the beef or make a well in the center as instructed in Step 3.",
       "Cook the beef thoroughly (add an extra 2-3 minutes if needed) before mixing in the cream cheese and mozzarella."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/NkQLOVlSt4U?si=b82MqyVNS9RSdMQo",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7345944583274024224?lang=en",
+      "instagram": "https://www.instagram.com/reel/DEk_rguoE3B/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-honey-garlic-steak-noodles",
@@ -6331,7 +7021,12 @@ window.COOKBOOK_RECIPES = [
       "Cook/boil the noodles first as you’ll need noodle water for the creamy sauce.",
       "To reheat, simply place in a pot or pan on low heat for 5 mins. Add a little milk or water to the noodles to help liquify the sauce."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/6EGCs75LWNU?si=Kw57mj-0y35ay15V",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7451285717927333153",
+      "instagram": "https://www.instagram.com/reel/DD42ZuBoZ5T/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-garlic-cheesy-chicken-potatoes",
@@ -6377,7 +7072,12 @@ window.COOKBOOK_RECIPES = [
       "Avoid burning or drying out the potatoes. Use cooking spray instead of olive oil if preferred.",
       "After cooking the chicken, lower the heat before adding milk and cream cheese to prevent overheating."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/oTA1lOcrg5Q?si=71pr9bwzq-bfV73R",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7299171137416744225?lang=en",
+      "instagram": "https://www.instagram.com/reel/DC4u4BHo9De/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-cajun-chicken-rice",
@@ -6422,7 +7122,12 @@ window.COOKBOOK_RECIPES = [
       "Cook on medium-high heat to develop a crispy crust, then let it rest before slicing.",
       "Keep the heat low when making the sauce. Store separately and serve with the chicken and rice when ready to eat."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/jgLO88LwMhc?si=GVLgGwHHuZlJrp9D",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7338536220210875681?is_from_webapp=1&sender_device=pc",
+      "instagram": "https://www.instagram.com/reel/C3qd_L7oY3Y/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-garlic-butter-steak-bites",
@@ -6469,7 +7174,12 @@ window.COOKBOOK_RECIPES = [
       "Use store-bought spicy mayo or make your own.",
       "Reheat in an air fryer or oven for 5 minutes at 180°C (370°F), or in a pan on low heat for 4-5 minutes."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/DXANf_quyiE?si=qYMDroHv8F_nhlrz",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7279488344352951584",
+      "instagram": "https://www.instagram.com/reel/CxQx32ho_vc/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-crispy-garlic-chicken-fried-rice",
@@ -6526,7 +7236,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 7 Add your leftover cooked rice to the pan, followed by soy sauce, oyster sauce, and chopped green onion (green part). Mix everything thoroughly until well combined and each grain of rice catches a deep colour. Add more soy sauce, if needed.",
       "S T E P 8 Serve the fried rice with the crispy chicken in 5 equal portions. Drizzle with Garlic Yum Yum sauce, garnish with sesame seeds, and ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/EBWS9QNtgM0?si=d0rIvlRIsqwaL2HR",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7465090879225629985?lang=en",
+      "instagram": "https://www.instagram.com/reel/DFYo4mno6iX/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-honey-bbq-chicken-garlic-parmesan-potatoes",
@@ -6574,7 +7289,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 5 Add the crispy roasted potatoes to the sauce. Stir gently to coat each piece in the creamy mixture. If the sauce is too thick, adjust with a splash of milk until you reach your desired consistency.",
       "S T E P 6 Serve the creamy potatoes with the BBQ chicken, dividing evenly into 5 portions. Your high-protein meal prep is ready to ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/mYsi6NRJBx8?si=wsMzO6tZwcyyPK4i",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7468381170724605217?lang=en",
+      "instagram": "https://www.instagram.com/reel/DFve3YioZ6L/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-garlic-alfredo-steak-mashed-potatoes",
@@ -6624,7 +7344,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 5 In a blender, combine cottage cheese and milk. Blend for 2 minutes until smooth. Back in the same pan over low heat, melt a small amount of butter. Add smoked paprika, chilli flakes, salt, mustard, plenty of minced garlic, and parsley. Sauté for 5 minutes until fragrant. Pour in the blended cottage cheese and stir until the Alfredo sauce becomes creamy and slightly thick. Remove from heat.",
       "S T E P 6 To serve, portion the creamy mash and steak bites into 5 meal prep containers. Drizzle generously with the homemade Alfredo sauce. Your flavour-packed highprotein meals are ready to ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/XepKZE7ikVg?si=3lyC3FInlGQv11hI",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7476213484355685654",
+      "instagram": "https://www.instagram.com/reel/DGl0p2BIwLr/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-shawarma-rice-bowls",
@@ -6680,7 +7405,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 5 To make the slaw, combine thinly sliced red onion, halved cherry tomatoes, chopped pickled gherkins, and fresh parsley in a bowl. Season with salt, black pepper, sumac, and a drizzle of olive oil. Toss until fully combined. For meal prep, store this slaw in a separate container to keep it crisp and fresh.",
       "S T E P 6 To serve, divide the golden turmeric rice into 5 meal prep containers with the juicy shawarma chicken, a portion of the fresh slaw, and finish with a generous drizzle of the garlic white sauce. Your high-protein shawarma bowls are prepped and ready to ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/7uw_Q9G2vIE?si=AKiqVab35HorlmV3",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7478079715870297366",
+      "instagram": "https://www.instagram.com/reel/DGyxdw2oYQ0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-fajita-mac-n-cheese",
@@ -6735,7 +7465,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 6 Add your cooked macaroni to the pan and gently fold it through the sauce until every piece is coated and the mac is ultra creamy. Let it simmer for a minute if needed to reach your preferred consistency.",
       "S T E P 7 Serve into 5 meal prep containers, topping each with the juicy fajita chicken. Garnish with fresh parsley or a sprinkle of cheese (optional), and your highprotein Chicken Fajita Mac N Cheese is ready to ENJOY all week long!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/7alkmKeFc1I?si=AQChOjHneVptziQV",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7480638342132960534",
+      "instagram": "https://www.instagram.com/reel/DHEhDNdIgrF/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-orange-chicken-rice-bowls",
@@ -6782,7 +7517,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 4 Line a baking tray with baking paper, then evenly spread out the marinated chicken. Oven bake or air fry at 200°C (400°F) for 19-22 minutes until golden brown and slightly charred on the edges. Let it rest for a few minutes before serving with all its juices.",
       "S T E P 5 Assemble your meal prep: divide the sesame garlic rice, orange-glazed chicken, and crunchy slaw into 5 meal prep containers. Keep the slaw separate if reheating. Your high-protein orange chicken bowls are ready to ENJOY all week!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/qm357AFcpJM?si=E602t5xzzbWpHQOL",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7482542740954238230",
+      "instagram": "https://www.instagram.com/reel/DHRvgSqIERG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-cajun-steak-parmesan-potatoes",
@@ -6838,7 +7578,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 5 In the same pan over medium-low heat, melt a bit more butter and toast the extra seasonings for 1-2 minutes until aromatic. Then pour in milk, followed by cream cheese and grated parmesan. Stir continuously until the sauce becomes smooth, melted, and creamy.",
       "S T E P 6 Let the sauce simmer gently for 2-3 minutes until it thickens slightly. Then assemble your meals: divide the roasted parmesan potatoes and veggies evenly into 5 portions, top with the juicy steak bites, and drizzle with the creamy sauce. Garnish with extra parsley if desired-and your high-protein meal prep is ready to ENJOY all week!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/yY1JpwCHF_Y?si=Itowkmij8CdTa8UW",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7484384591973862678",
+      "instagram": "https://www.instagram.com/reel/DHegFoAzrSW/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-caramelized-onion-creamy-chicken",
@@ -6891,7 +7636,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 6 Mix the rice well so the flavours fully combine. Remove from the heat, then grate over some fresh lemon zest and add a squeeze of lemon juice. Stir one last time until the rice is light, fragrant, and herby.",
       "S T E P 7 Evenly portion the lemon butter herb rice and creamy chicken into 5 meal prep containers. Garnish with more parsley if desired, and your highprotein meals are ready to ENJOY all week long!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/t38zApkOaig?si=dd3kCOBxpFFZE79b",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7489548597738867990",
+      "instagram": "https://www.instagram.com/reel/DICWJYcorm-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-sweet-sour-chicken-fried-rice",
@@ -6942,7 +7692,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 6 On the empty side, pour in beaten eggs and stir continuously until fully scrambled. Mix the eggs together with the sautéed vegetables. Add in the leftover cooked rice, a splash of soy sauce, chopped kimchi, and kimchi juice. Finish with the green part of the green onion and stir everything together until well incorporated, fluffy, and full of colour.",
       "S T E P 7 Garnish with sesame seeds and red pepper flakes, then distribute the kimchi fried rice and sweet & sour chicken evenly into 5 meal prep containers. Your high-protein, flavour-packed meals are ready to ENJOY all week!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/U2anckdvbhw?si=ueIiM4qzGKDtfKUm",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7492130861232475414",
+      "instagram": "https://www.instagram.com/reel/DIURSI8Ii_4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chipotle-beef-potato-bowls",
@@ -6999,7 +7754,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 5 For the salsa, combine chopped tomatoes, red onion, red and green bell peppers, coriander, salt, pepper, and lime juice in a large bowl. Mix well and store separately to keep fresh and make reheating easier.",
       "STEP 6 Serve into 5 even portions. Store in the fridge and reheat in a microwave or pan when ready to enjoy!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/iokloLpOZvk?si=PmSLN_QV7e5aLnhk",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7495429932718296342",
+      "instagram": "https://www.instagram.com/reel/DIrKZc5ojO4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-harissa-chicken-rice-bowls",
@@ -7053,7 +7813,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 5 While the chicken cooks, make the creamy harissa sauce: blend low-fat yogurt, light mayo, harissa paste, and a splash of pickle juice until smooth. Bottle and refrigerate. For the salad, combine chopped tomatoes, cucumber, red onion, and parsley in a large bowl. Store separately to keep fresh and make reheating easier.",
       "STEP 6 Once the chicken is done, let it rest for 2-3 minutes, then chop into bite-size pieces. Serve into 5 portions with the golden rice, salad, and creamy harissa sauce. Enjoy your high-protein meals!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/wfMWPFMaqzs?si=-sMFQ2S0VCIZV-2Y",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7498062178075823382?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
+      "instagram": "https://www.instagram.com/reel/DI9alqrIxXx/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-honey-butter-chicken-alfredo-pasta",
@@ -7100,7 +7865,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 5 Add the cooked pasta along with more fresh parsley. Gently mix everything together until the sauce coats each strand and the pasta is creamy and indulgent.",
       "F I N A L S T E P Serve and distribute evenly into 5 meal prep containers with the honey butter chicken. Garnish if desired - your high-protein meals are ready to ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/UkQBDRpcrQg?si=QiDjBDKd3b1YWzP-",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7501406035320573206",
+      "instagram": "https://www.instagram.com/reel/DJUoicKoAwN/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-philly-cheesesteak-rice-bowls",
@@ -7146,7 +7916,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 4 Bring the heat up to medium-high, then add the marinated steak strips in a single layer. Sear for 4-6 minutes until browned and slightly charred. Once cooked, add the sautéed onions and peppers back in. Then add light cheese slices, a splash of milk, and low-fat cheddar cheese. Mix thoroughly until the cheese is melted, creamy, and well combined with the steak and veggies.",
       "S T E P 5 Serve and divide the garlic parmesan rice and Philly cheesy steak mix into 5 equal portions. Your high-protein meals are ready to ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/_NNPSESOZ38?si=BJiKmH49RJGLKBQ8",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7505516932561505558",
+      "instagram": "https://www.instagram.com/reel/DJxJDnaowEB/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-crispy-nashville-hot-chicken-mac-n-cheese",
@@ -7190,7 +7965,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 4 Using the same pan on low heat, add low fat milk, light cream cheese, low fat cheddar, dijon mustard, smoked paprika, garlic powder, onion powder, black pepper, chilli powder, and chopped parsley. Stir continuously until the sauce is smooth, melted, and creamy.",
       "S T E P 5 Add the cooked macaroni to the sauce and gently fold until evenly combined and creamy. Divide the mac and cheese with the crispy Nashville chicken into 5 portions - your high protein meals are ready to ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/Yt8G6Pkvlbg?si=JA33K9IWpYrH2rKe",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7508046025706229014",
+      "instagram": "https://www.instagram.com/reel/DKCsnMRI-MX/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-cajun-honey-butter-chicken-creamy-potatoes",
@@ -7236,7 +8016,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 4 In the same pan, add chopped onion and cook for 5 minutes until soft. Stir in tomato paste and cook for another 2 minutes until fragrant. Lower the heat, then pour in evaporated milk and add garlic & herb cream cheese. Stir continuously until the sauce is smooth and slightly thickened.",
       "S T E P 5 Once the potatoes are cooked, fold them into the creamy sauce gently until fully coated and indulgent. Divide the creamy potatoes and honey butter chicken into 5 even portions - your high-protein meals are ready to ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/JUTEYpReLJQ?si=AKPTaA-evIVFaFGJ",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7511777186320338198",
+      "instagram": "https://www.instagram.com/reel/DKc0O6xo1MS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-street-corn-chicken-bowls",
@@ -7286,7 +8071,12 @@ window.COOKBOOK_RECIPES = [
       "Cook chicken on medium heat for 6-8 mins till golden. Lower the heat when adding minced garlic and parsley.",
       "Store the corn salsa in a separate container to make reheating easier."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/mVyy7zEC8nY?si=qUGZC-LPTRFzNWHf",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7523267963185581334",
+      "instagram": "https://www.instagram.com/reel/DLsVRFkqDuH/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chilli-lime-chicken-potato-bowls",
@@ -7345,7 +8135,12 @@ window.COOKBOOK_RECIPES = [
       "Spread evenly on a lined sheet pan, make sure it fills the pan well.",
       "Store the mango salsa in a separate container to make reheating easier."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/1OAFCfStDs0?si=TMvqgpGxFmtPhpEF",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7526253418768289046",
+      "instagram": "https://www.instagram.com/reel/DMBBh2KqPzF/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-garlic-butter-steak-bites",
@@ -7389,7 +8184,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 4 Using the same pan on low heat, add low-fat milk, light cream cheese, paprika, and mixed herbs. Stir continuously until the cream cheese is fully melted and the sauce is smooth. Let it bubble gently to thicken to your desired consistency. Store separately for the best texture and taste when reheating.",
       "S T E P 5 Distribute the Tuscan-style rice and steak bites evenly into 5 meal prep containers. Your high-protein meals are now ready to enjoy throughout the week!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/ruzSlVuHeic?si=LqsQy-trjeNkb1Q2",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7528473248535842070",
+      "instagram": "https://www.instagram.com/reel/DMQcSGsqP73/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-korean-bbq-chicken-mac-n-cheese",
@@ -7443,7 +8243,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 6 In the same pan over medium-low heat, add milk, cream cheese, salt, black pepper, paprika, and a pinch of nutmeg. Stir until smooth, then add lowfat cheddar and mix until melted. Add the cooked macaroni and stir until fully coated and creamy.",
       "S T E P 7 Slice the glazed Korean chicken into bite-sized cubes. Distribute evenly across 5 servings along with the mac & cheese and cucumber gochujang salad. Your high-protein meals are ready to ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/R__5zfG96RQ?si=eN9LjvLnCvSO7V_c",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7532193448158432534",
+      "instagram": "https://www.instagram.com/reel/DMqOQ8xKd3B/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-korean-bbq-beef-bowls",
@@ -7495,7 +8300,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 5 In a large bowl, combine thinly sliced cucumber, grated carrots, red onion, green onion, light soy sauce, sriracha, rice vinegar, and garlic powder. Toss gently until evenly coated. Store separately to keep fresh and make reheating easier.",
       "S T E P 6 Serve and divide the Korean beef, white rice, crunchy slaw, and spicy sauce into 5 portions. Your high-protein Korean-style meals are ready to ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/MY_W27s3UmI?si=RlA1zyMRFrB9Di_z",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7515122364057767190",
+      "instagram": "https://www.instagram.com/reel/DKzyVjMoO3L/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-honey-chilli-crisp-chicken-bowl",
@@ -7540,7 +8350,12 @@ window.COOKBOOK_RECIPES = [
       "Once cooked, rest for 5 mins then slice into delicious cubes and mix in all the resting juices",
       "Mix thoroughly till well combined then store in separate containers and refrigerate. Makes reheating the chicken and rice easier and keeps salsa fresh"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/nEN6DgGTHQI?si=MYDdocNTRxCP9k6g",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7539983437139152150",
+      "instagram": "https://www.instagram.com/reel/DNgTuVOK-pM/?igsh=a2M5dmE3MGp5NWYy"
+    }
   },
   {
     "id": "mealprep-turkish-garlic-beef-pasta",
@@ -7597,7 +8412,12 @@ window.COOKBOOK_RECIPES = [
       "Once pasta is cooked, reserve some pasta water to use for later",
       "Make this sauce ahead if time, store separately to keep fresh and unspoiled"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/SEDvnI55OdY?si=gcl2RQO9Bu8_wbcX",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7543735128581836034",
+      "instagram": "https://www.instagram.com/reel/DN6VSfKDg3E/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-bang-bang-chicken-rice-bowls",
@@ -7643,7 +8463,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 4 In a large pan over medium heat, melt a knob of butter. Add chopped garlic and onion, and sauté for 5 minutes until soft and fragrant. Add salt, oregano, parsley, chilli flakes, and shredded coconut. Stir well and cook for another 3 minutes to toast the coconut slightly. Add your cooked rice, mix thoroughly, then finish with lemon zest and a squeeze of lemon juice. Stir until the rice is fluffy and aromatic.",
       "S T E P 5 Serve and divide the bang bang chicken and fragrant coconut rice evenly into 5 portions. Your highprotein meals for the week are ready to ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/J2gY7KnKgs8?si=XlaQGUbd2BPyZsNV",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7474351745267698966?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
+      "instagram": "https://www.instagram.com/reel/DGY6HOnIQMh/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-orange-pepper-chicken-rice-bowls",
@@ -7694,7 +8519,12 @@ window.COOKBOOK_RECIPES = [
       "Let the rice cool slightly before folding in the herbs to keep them vibrant and fresh. You could also top each container with a sprinkle of fresh herbs right before serving to brighten it up",
       "When you slice the chicken and mix it back through the juices on the sheet pan, you’re essentially making a quick pan sauce. Don’t skip this step - it adds moisture and boosts that orange honey sriracha flavour."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/gyAAmSv_9kI?si=5jGX1BpmBaKR1xUV",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7554078721456508182?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
+      "instagram": "https://www.instagram.com/reel/DPCGgmAAmcH/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-honey-chipotle-chicken-mac-n-cheese",
@@ -7742,7 +8572,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 6 : Combine the Mac & Cheese Add the cooked macaroni directly into the creamy chipotle cheese sauce along with freshly chopped parsley. Gently stir over low heat until every piece of pasta is evenly coated and the sauce becomes beautifully silky and smooth. Add a splash of reserved pasta water or milk if needed to adjust the consistency.",
       "S T E P 7 : Portion & Serve Divide the honey chipotle chicken and creamy mac & cheese evenly into 5 meal prep containers. Garnish with extra fresh parsley, and your delicious, highprotein meals are ready to ENJOY throughout the week!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtube.com/shorts/NsbgPDquSD8",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7580069763209039126",
+      "instagram": "https://www.instagram.com/reel/DR2dt2Yk6z4/"
+    }
   },
   {
     "id": "mealprep-middle-eastern-honey-garlic-chicken-bowls",
@@ -7794,7 +8629,12 @@ window.COOKBOOK_RECIPES = [
       "Infuse the butter properly with cinnamon sticks over low heat. Rushing this step reduces aroma and depth of flavour in the rice.",
       "Rest the chicken briefly before serving, then mix with any tray juices for extra flavour and"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/1ciSzvl_wDc?si=vDhDxB3SiUacWfrD",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7561177534583328022?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
+      "instagram": "https://www.instagram.com/reel/DPzVuKhjnzG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-honey-butter-steak-potatoes",
@@ -7845,7 +8685,12 @@ window.COOKBOOK_RECIPES = [
       "Use medium heat for searing, then reduce to low before adding butter, honey, and parsley. This prevents the glaze from burning and helps it thicken into a sticky coating.",
       "Keep the heat low when making the sauce. Evaporated milk and cream cheese can split if overheated, so gentle heat ensures a smooth, creamy texture."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/5Q6Fxb1FIUM?si=398wvYvYn-KYTQTd",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7571534768832122134?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
+      "instagram": "https://www.instagram.com/reel/DQ7O7Pkk3y0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-mushroom-steak-mashed-potatoes",
@@ -7904,7 +8749,12 @@ window.COOKBOOK_RECIPES = [
       "Cook steak bites in batches. Overcrowding the pan drops the temperature and stops proper searing.",
       "Lower the heat before adding mustard, cream cheese, and evaporated milk. High heat can cause the sauce to split or become grainy."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/Seo3IJMf55U?si=wtKe9Zb9sr1kVadw",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7559305606079843606?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
+      "instagram": "https://www.instagram.com/reel/DPmXprOAukC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-crispy-tandoori-chicken-chips",
@@ -7959,7 +8809,12 @@ window.COOKBOOK_RECIPES = [
       "Use salt lightly in the coleslaw to prevent it becoming watery.",
       "When reheating, reheat the chicken and fries in the air fryer for 5 minutes at 190°C for the best texture."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/PodBmscgagg?si=7W5D-TCf83iilXsq",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7550388877358288150?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
+      "instagram": "https://www.instagram.com/reel/DOog5v5ApCf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-fajita-mac-n-cheese-104",
@@ -8005,7 +8860,12 @@ window.COOKBOOK_RECIPES = [
       "Keep heat on low when adding milk and cream cheese to prevent the sauce from splitting.",
       "Reheat in a microwave or pan on low heat for 5 minutes. Add a splash of milk to loosen and restore creaminess."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/7alkmKeFc1I?si=weq43W5CxAK0Jqd5",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7365258609774710049",
+      "instagram": "https://www.instagram.com/reel/DHEhDNdIgrF/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-shawarma-loaded-fries",
@@ -8048,7 +8908,12 @@ window.COOKBOOK_RECIPES = [
       "Make the white sauce in bulk and store it in the fridge for other meals.",
       "Serve the white sauce, pickled onions, and feta cheese fresh when ready to eat."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/ei1DbMMH3sE?si=oB-LJ5wfC0hGri4X",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7351165339570277665",
+      "instagram": "https://www.instagram.com/reel/C5CI6zwoBBj/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-shawarma-rice-bowls-108",
@@ -8099,7 +8964,12 @@ window.COOKBOOK_RECIPES = [
       "Prepare the samurai sauce and cucumber salad in bulk and store separately. Serve fresh when ready to eat.",
       "Reheat chicken and rice in a pan on low heat, covered, for 5 minutes."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/7uw_Q9G2vIE?si=7pHO1VlQm2DN0P9d",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7283951063118400801",
+      "instagram": "https://www.instagram.com/reel/CxvvVZfInfw/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-honey-buffalo-chicken-rice-bowls",
@@ -8149,7 +9019,12 @@ window.COOKBOOK_RECIPES = [
       "Lower the heat before adding honey and buffalo sauce. Let it simmer for 1-2 minutes until the glaze thickens.",
       "Store the sauce and crunchy slaw separately from the chicken for easier reheating. Serve fresh when ready to eat."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/2aTTmP9idRY?si=O-Q-fsRIWY4e4pqv",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7334070534658870561",
+      "instagram": "https://www.instagram.com/reel/C3LgYyVSHI8/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-tuscan-chicken",
@@ -8193,7 +9068,12 @@ window.COOKBOOK_RECIPES = [
       "Lower the heat after cooking the chicken for 4 minutes before adding the creamy sauce to prevent splitting.",
       "Cook rice in advance so it’s ready to serve with the chicken and sauce."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/jF-7FR-tpTI?si=CEX4HJTf11RGL8ZZ",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7236797175223700762",
+      "instagram": "https://www.instagram.com/reel/C45tjLnoygA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-korean-beef-rice-bowls",
@@ -8243,7 +9123,12 @@ window.COOKBOOK_RECIPES = [
       "Store pickled cucumbers separately and keep the sauce in a squeezy bottle for easier reheating. Serve when ready to eat.",
       "Reheat beef and rice in a pan or pot on low heat, covered, for 5 minutes. Add a splash of water if it’s too dry."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/B4xxewKGekc?si=rs87MsPzo08NWKbQ",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7261318531956968730",
+      "instagram": "https://www.instagram.com/reel/C4YOPeEqDWl/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-butter-chicken-pasta",
@@ -8294,7 +9179,12 @@ window.COOKBOOK_RECIPES = [
       "Let the sauce cool before blending to prevent pressure buildup and spills.",
       "Turn off the heat before adding yogurt to keep the sauce smooth and prevent curdling."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/2jUC3dIZXWo?si=FjmlXYDpnP2CfQD3",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7255002621692448027",
+      "instagram": "https://www.instagram.com/reel/Cum3UB8oGB7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-crispy-potatoes-creamy-eggs",
@@ -8335,7 +9225,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 5 Serve the creamy scrambled eggs alongside the crispy potato mix, drizzle with spicy mayo, garnish with fresh parsley, and ENJOY! IMPORTANT COOKING NOTES",
       "Microwave potatoes in batches for 4-5 minutes, laying them flat for even softening and quicker cooking."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/_S6pllYbDt4?si=6gxV5SRgsbYG42Lz",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7228632538275777818",
+      "instagram": "https://www.instagram.com/reel/Crv2aj1oLM1/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-garlic-beef-pasta",
@@ -8383,7 +9278,12 @@ window.COOKBOOK_RECIPES = [
       "After combining pasta and sauce, let it simmer for 3-4 minutes to thicken and coat the pasta.",
       "Freeze for later and reheat on low heat for 5 minutes. Add a splash of milk, cover, and heat until creamy again."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/C-yzsEomix8?si=zM3BJwi7W8BxXFCu",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7231243748905159962",
+      "instagram": "https://www.instagram.com/reel/CsB-fLnIZex/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-fajita-rice",
@@ -8432,7 +9332,12 @@ window.COOKBOOK_RECIPES = [
       "Toast the rice with the veggies and spices for a deeper, more aromatic flavor before adding water.",
       "Let the rice come to a gentle boil, then cover and simmer for 8-10 minutes until fully cooked and fluffy."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/reqfahsh90s?si=ZrD0TdOvK20EO6h2",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7239426717742271771",
+      "instagram": "https://www.instagram.com/reel/Cs6yBsGIkhh/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-spicy-chipotle-chicken-pasta",
@@ -8476,7 +9381,12 @@ window.COOKBOOK_RECIPES = [
       "Ensure the sauce isn’t too watery before blending; it will thicken when heated in the pan.",
       "Store for up to 4 days and reheat in a pan or microwave when ready to eat."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/Vo0tZ-7ew0g?si=sicwczHe1FxYnQAC",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7328090820676980000",
+      "instagram": "https://www.instagram.com/reel/C2iAGLIIYv0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-garlic-herb-chicken-rice-bowls",
@@ -8526,7 +9436,12 @@ window.COOKBOOK_RECIPES = [
       "Mix the cooked rice thoroughly to ensure every grain is coated in seasoning and vibrant in color. Add extra paprika and salt if needed.",
       "Slice the chicken thighs into cubes and serve over the rice. Finish with a squeeze of lemon juice or pair with a sauce of your choice."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/1n9FNBY5Fag?si=nzBLlVnzT3B3lrZl",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7410487186203626784",
+      "instagram": "https://www.instagram.com/reel/C_dulBLo1jJ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-teriyaki-beef-fried-rice",
@@ -8587,7 +9502,12 @@ window.COOKBOOK_RECIPES = [
       "Push the veg to the side and cook the eggs on low heat till scrambled",
       "When adding the rice and extra soy sauce, give everything a good mix to coat every grain of rice. Add extra soy sauce if needed to darken"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/9PoL7aSRpVw?si=zytZTNoyP_VMZylD",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7433908269292195105",
+      "instagram": "https://www.instagram.com/reel/DCARXIIIoBu/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-garlic-parmesan-steak-alfredo-pasta",
@@ -8637,7 +9557,12 @@ window.COOKBOOK_RECIPES = [
       "Add milk and cream cheese on low heat to prevent splitting. Stir until smooth, let it bubble slightly to thicken, then mix in cooked pasta.",
       "Freezes well and reheats easily. Warm in a pan or microwave for 5 minutes on low, adding a splash of milk to restore creaminess."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/sfrHwHOw-rE?si=1m7RQae5SZL1Kl1g",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7428301090057211169",
+      "instagram": "https://www.instagram.com/reel/DBZWLNdoDy-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-honey-bbq-chicken-mac-cheese",
@@ -8679,7 +9604,12 @@ window.COOKBOOK_RECIPES = [
       "Cook chicken on medium-high heat for 3-4 minutes per side until golden brown.",
       "Turn off the heat before adding honey and BBQ sauce to prevent burning."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/R__5zfG96RQ?si=B8ICJ-vqpdCPu-Mn",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7223829300414270726",
+      "instagram": "https://www.instagram.com/reel/CrOhm1HIh8n/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-garlic-parm-chicken-creamy-mashed-potatoes",
@@ -8726,7 +9656,12 @@ window.COOKBOOK_RECIPES = [
       "(Optional) Peel potatoes, boil until fork-tender (12-14 minutes), then drain and mash until smooth.",
       "For reheating, warm everything in a pan on low for 5 minutes; store the creamy sauce separately for best results."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/X23Cry1yKKs?si=iXXeL6rKHx5ILkOU",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7384875166838394144",
+      "instagram": "https://www.instagram.com/reel/C8sAkKmoZR-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chilli-peanut-chicken-noodles",
@@ -8779,7 +9714,12 @@ window.COOKBOOK_RECIPES = [
       "Warm the peanut sauce over low heat until silky smooth-no need to fully cook.",
       "For reheating, warm everything on low heat for 5-10 minutes, adding a splash of water if noodles need loosening."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/hpYoX03gcGc?si=QKe0zabrVWVfFgCf",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7431301624963829024",
+      "instagram": "https://www.instagram.com/reel/DBuMVU9oPQv/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-korean-bbq-chicken-rice-bowls",
@@ -8826,7 +9766,12 @@ window.COOKBOOK_RECIPES = [
       "Monitor chicken while air frying; if not crowded, it may cook in 12-13 minutes. Aim for a nice char.",
       "For reheating, warm the chicken and rice on low heat in a pan; store cucumbers separately and serve cold."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/HMZzVWRuQ94?si=g8rXGHdmQXiH2zhJ",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7456171092080692513?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
+      "instagram": "https://www.instagram.com/reel/DEPu3Tmoytq/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-butter-chicken-crispy-masala-potatoes",
@@ -8879,7 +9824,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 8 Return the blended sauce to the pan and add yogurt, evaporated milk, and a few small cubes of butter. Stir gently until the sauce becomes creamy.",
       "S T E P 9 Fold in the cooked chicken, mixing thoroughly so each piece is well coated. Finally, distribute the butter chicken with the masala potatoes into 4 portions and drizzle with the white sauce then ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/3cNxr9V6YWs?si=XdlZJZPcdf8sAUt8",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7425346904847961376?is_from_webapp=1&sender_device=pc",
+      "instagram": "https://www.instagram.com/reel/DHJ5qbWonHi/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-nacho-cheese-beef-loaded-fries",
@@ -8933,7 +9883,12 @@ window.COOKBOOK_RECIPES = [
       "Keep the side salad in a separate container-it stays fresh for 4-5 days.",
       "For reheating, warm the beef and fries in a pan, or air fry the fries for 4-5 minutes for extra crispiness."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/uIishVkWP34?si=InImhP3oX3au4Vkv",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7417946684031798561",
+      "instagram": "https://www.instagram.com/reel/C2F34TWIRn3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-garlic-herb-cajun-chicken",
@@ -8981,7 +9936,12 @@ window.COOKBOOK_RECIPES = [
       "Toast the spices in butter for 2mins on low heat then add milk, cream cheese, parmesan and spinach. Keep stirring till smooth, creamy and slightly thick. Let this warm up for 3-4 mins and your sauce is ready",
       "Slice your chicken into cubes then serve with the fluffy mash. I recommend storing the creamy sauce separately and serving when ready to eat"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/2Jzy9sp2Kxc?si=wSDGMs9kDla3aSSP",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7436472441423105313",
+      "instagram": "https://www.instagram.com/reel/C3qd_L7oY3Y/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-halal-cart-chicken-rice-bowls",
@@ -9042,7 +10002,12 @@ window.COOKBOOK_RECIPES = [
       "Store the sauce in a bottle in the fridge for future meals-double the batch if needed.",
       "Keep the side salad separate or prepare fresh when serving."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/wIwEGgB-3N0?si=7ztemal9682C9jDa",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7421241613080464673",
+      "instagram": "https://www.instagram.com/reel/DAoYzkcNljr/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-buffalo-chicken-potato-bowls",
@@ -9100,7 +10065,12 @@ window.COOKBOOK_RECIPES = [
       "Reheat chicken and potatoes in an air fryer at 200°C for 5-6 minutes to restore crispiness.",
       "Important: Lower the heat before adding buffalo sauce to the pan to ensure it coats the chicken properly."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/aPHvVljty54?si=r-SJ_eW9QHueKLNM",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7372271306940763425",
+      "instagram": "https://www.instagram.com/reel/DELVrTfoaFT/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-garlic-cheesy-chicken-potatoes-v2",
@@ -9146,7 +10116,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 8 Finally distribute into 5 even servings and your high protein meals are ready to enjoy for the week! IMPORTANT COOKING NOTES",
       "Cook the chicken on medium heat till you get a good sear. Don’t overcrowd the pan and cook in batches"
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/UzaNN5odqb4?si=illp-AU_6NA9CdS7",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7442044596621675809",
+      "instagram": "https://www.instagram.com/reel/DC4u4BHo9De/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chimichurri-garlic-steak-bites-cheesy-mashed-potatoes",
@@ -9195,7 +10170,12 @@ window.COOKBOOK_RECIPES = [
       "Sear steak bites over medium-high heat for 2 minutes per side until a golden-brown crust forms-avoid overcrowding. Lower the heat before adding the chimichurri mix, stirring until fully coated.",
       "For reheating, warm everything in a pot on low heat for 5 minutes; add a splash of milk if the mash is dry."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/JGqaXSYZtWg?si=XlujsNXQCOynPfhU",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7398280139420798240",
+      "instagram": "https://www.instagram.com/reel/C-JBXh-ojxW/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-butter-chicken-loaded-fries",
@@ -9252,7 +10232,8 @@ window.COOKBOOK_RECIPES = [
       "Use fresh chopped tomatoes instead of canned for a brighter, fresher butter chicken sauce.",
       "Let the sauce cool completely before blending to avoid pressure build-up."
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-beef-shawarma-mac-n-cheese",
@@ -9305,7 +10286,12 @@ window.COOKBOOK_RECIPES = [
       "Toast the spices in the beef’s residual oil for 1-2 minutes before adding milk to the mac sauce. Let it bubble, then lower the heat before mixing in the pasta.",
       "Reheat in a pan on low heat or in the microwave for 5 minutes."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/sKRes41r0Zg?si=vKKfs54tNMKyDMzQ",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7387544974272777504",
+      "instagram": "https://www.instagram.com/reel/C8-j0jEoraJ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-peri-peri-chicken-spicy-rice",
@@ -9358,7 +10344,12 @@ window.COOKBOOK_RECIPES = [
       "Prepare the Perinaise sauce ahead of time, bottle it, and refrigerate until needed.",
       "Reheat the dish by warming it in a microwave or on a pan for 5 minutes."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/n_ub4U1XZ0A?si=525_SpqeZPwCnP2B",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7356299248285142304",
+      "instagram": "https://www.instagram.com/reel/C5lwjr_I2Y-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-black-pepper-beef-garlic-fried-rice",
@@ -9413,7 +10404,12 @@ window.COOKBOOK_RECIPES = [
       "For garlic fried rice, sauté garlic in butter until lightly golden, then mix in the leftover rice.",
       "Reheat in the microwave for 3-4 minutes or warm in a pan over low heat."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/9tWv3Te-w84?si=2HYmRL97n0nikA5u",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7380765608234765600",
+      "instagram": "https://www.instagram.com/reel/C8PeR0IIkvD/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-crispy-spicy-beef-noodles",
@@ -9459,7 +10455,12 @@ window.COOKBOOK_RECIPES = [
       "After adding the sauce, cook for another 5 minutes until golden brown and crispy, then set aside.",
       "This dish tastes even better after a day in the fridge. Reheat in the microwave or in a pan with a splash of water to restore moisture."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/2B5xnGJvdUw?si=YJ1s5Y0V0Xiz7yLM",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7360044660632472864?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
+      "instagram": "https://www.instagram.com/reel/C5_uwwoIpM6/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-cheesy-beef-bolognaise-potato-skillet",
@@ -9513,7 +10514,8 @@ window.COOKBOOK_RECIPES = [
       "Air fry or bake the potatoes at 200°C for 18-20 minutes until crisp.",
       "To reheat, warm the dish in a pan or microwave for 5 minutes."
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-garlic-shrimp-fried-rice",
@@ -9568,7 +10570,12 @@ window.COOKBOOK_RECIPES = [
       "Make the yum yum sauce in batches and store it for future meals.",
       "Reheat in a microwave or pan, and serve the sauce fresh when ready to eat."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/jO9Sm3aqz6g?si=XmP9kEG7ztwO3aFb",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7367820342955347233",
+      "instagram": "https://www.instagram.com/reel/C61sb_-oKsa/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-roasted-creamy-garlic-chicken-broccoli",
@@ -9618,7 +10625,12 @@ window.COOKBOOK_RECIPES = [
       "Oven-bake or air-fry the broccoli at 200°C/400°F for 15-16 minutes, taking care not to burn it to avoid a bitter flavor.",
       "This dish stores well in the fridge and tastes great cold, or reheat in the air fryer at 180°C/370°F for 5 minutes. It pairs wonderfully with sourdough bread."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/1MnA_mxbNJg?si=QLuXGShbJ0OKCHcG",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7362650369484164385",
+      "instagram": "https://www.instagram.com/reel/C6R0pOQI_hF/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-lemon-garlic-shrimp-linguine",
@@ -9667,7 +10679,12 @@ window.COOKBOOK_RECIPES = [
       "After cooking, reduce heat and add butter, fresh parsley, and a squeeze of lemon for extra flavor.",
       "When preparing the sauce, keep the heat low before adding milk and cream cheese; stir slowly until thickened, then fold in the pasta."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/DpsoE_qr9dU?si=WTNdBi_H9xWKkNzA",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7286204343152430368",
+      "instagram": "https://www.instagram.com/reel/Cx_YIyZIB0m/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-tikka-masala-veggie-garlic-rice",
@@ -9721,7 +10738,8 @@ window.COOKBOOK_RECIPES = [
       "Prepare the rice in advance or cook it simultaneously with the chicken.",
       "For fluffy rice, bring the water to a boil, then lower the heat, cover, and simmer until fully cooked."
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-cheeseburger-potato-bowls",
@@ -9772,7 +10790,12 @@ window.COOKBOOK_RECIPES = [
       "For the salad, store the lettuce separately from the other vegetables to prevent sogginess; combine them just before serving.",
       "Reheat the beef and potatoes together on low heat in a pan or in an air fryer for 5 minutes."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/ialwOAqXKM4?si=wlmcfOjbrtTPaRcd",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7405707685745806625",
+      "instagram": "https://www.instagram.com/reel/C-8kIqgI5H0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-buttery-garlic-steak-eggs",
@@ -9826,7 +10849,12 @@ window.COOKBOOK_RECIPES = [
       "Cook the eggs over medium low heat, stirring continuously until fluffy.",
       "To reheat, place everything in a pan before serving then drizzle with the spicy sauce."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/VupFMjZj9Z4?si=S4ankPVsQa_ksMAa",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7335592967865961760",
+      "instagram": "https://www.instagram.com/reel/C3WFgaVoYqA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-gyros-bowls",
@@ -9888,7 +10916,12 @@ window.COOKBOOK_RECIPES = [
       "Make the tzatziki sauce ahead of time and store it in the fridge until ready to serve.",
       "When reheating, keep the salad separate. Reheat the chicken and fries in the air fryer for 5 minutes at 180°C (370°F) for the best texture."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/VWZP9aBgSeg?si=As9zDqETzpfeCN8I",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7340752685781585184",
+      "instagram": "https://www.instagram.com/reel/C353PZ3oNtf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-golden-steak-fried-rice",
@@ -9933,7 +10966,8 @@ window.COOKBOOK_RECIPES = [
       "Mix the egg yolks into the cooked rice in a bowl first to ensure every grain is evenly coated before cooking.",
       "Sear the steak strips in butter or olive oil over medium-high heat for 2-3 minutes per side until browned and crispy."
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-mongolian-beef-noodles",
@@ -9980,7 +11014,12 @@ window.COOKBOOK_RECIPES = [
       "Let the sauce simmer and bubble before adding the cornflour slurry. Allow it to thicken for 2-3 minutes before returning the beef.",
       "Cook the noodles as per packet instructions-I simmered mine in boiling water on low heat for 5-6 minutes."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/SU7lmdxGLQ8?si=CzLziXOpfxG4yxnA",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7237966549041024282",
+      "instagram": "https://www.instagram.com/reel/CswphnLIRJ-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-korean-fried-chicken",
@@ -10026,7 +11065,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 5 For the cucumber salad, thinly slice cucumber and place in a bowl. Add light & dark soy sauce, rice vinegar, garlic powder, chili flakes, and a generous amount of sesame seeds. Mix well until combined and fragrant. Serve alongside the glazed chicken and hot rice, then ENJOY! IMPORTANT COOKING NOTES",
       "Ensure the chicken is fully coated in cornflour for extra crispiness, or skip it if unavailable."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/8PmbQeMXnYY?si=XBNRcdtWE0fDRnWW",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7232404659128831258",
+      "instagram": "https://www.instagram.com/reel/C2LAqsVIPS_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-biryani",
@@ -10075,7 +11119,8 @@ window.COOKBOOK_RECIPES = [
       "S T E P 7 Once the chicken curry is ready, start layering in the pan: chicken mix, rice, lemon slices, crispy onions, and chopped coriander. Repeat the layers once more and finsih the last layer with saffron infused water.",
       "S T E P 8 Cover for 5-10 mins on low heat to let the flavours intensify between the layers. Once done, you’re ready to serve and divide evenly into 4 portions and ENJOY!"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-creamy-spicy-salmon-ramen-noodles",
@@ -10118,7 +11163,12 @@ window.COOKBOOK_RECIPES = [
       "After adding the coconut milk, bring it to a light bubble before adding the noodles. Once added, mix well and let it simmer for a few minutes to thicken the sauce.",
       "Serve the salmon on top and enjoy! For meal prep, store the salmon and noodles separately for easier reheating."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/TtiMRSiIXCc?si=hIW-ASMIahnXbn8z",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7252780093313912090?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
+      "instagram": "https://www.instagram.com/reel/CuXb24coY_y/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-dynamite-chicken-loaded-fries",
@@ -10170,7 +11220,12 @@ window.COOKBOOK_RECIPES = [
       "If air frying, use cooking spray instead of olive oil and avoid over-seasoning the fries.",
       "Make the dynamite sauce in batches for easy storage; swap chili garlic sauce for chili flakes and garlic powder if needed."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/cL-wA0JtKM0?si=sGKMxqUvutegPiCH",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7310687071532846368",
+      "instagram": "https://www.instagram.com/reel/C0pQ7Sto4OY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-crispy-orange-chicken-noodles",
@@ -10221,7 +11276,8 @@ window.COOKBOOK_RECIPES = [
       "Rinse the noodles in cold water after cooked to stop the cooking process",
       "Let the orange juice reduce and thicken"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-creamy-garlic-cheesy-steak-potatoes",
@@ -10271,7 +11327,12 @@ window.COOKBOOK_RECIPES = [
       "Let the creamy sauce come to a light bubble, then add lemon juice for a tangy kick.",
       "This meal prep freezes well for weeks and reheats easily in a pan or microwave while staying fresh and flavorful."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/TPAjYuQc-EI?si=t0oRhPkB1xwXngwM",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7353753825842400545",
+      "instagram": "https://www.instagram.com/reel/C5UFbJroT9p/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-butter-chicken-shawarma-rice-bowls",
@@ -10332,7 +11393,12 @@ window.COOKBOOK_RECIPES = [
       "Add a splash of milk before blending the butter chicken sauce for a smoother consistency.",
       "Store the sauce in a squeeze bottle for easy serving or spoon it over when ready to eat."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/Fu13m_WCHMk?si=BMSTOJAUk0Szs75t",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7304729221375544608",
+      "instagram": "https://www.instagram.com/reel/Cz_68DDIYBl/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-chicken-alfredo",
@@ -10376,7 +11442,12 @@ window.COOKBOOK_RECIPES = [
       "Cook the chicken over medium-low heat for 3-4 minutes per side to prevent the seasoning from burning.",
       "When adding the Alfredo sauce, keep the heat on low and stir gently until it thickens, then mix in the cooked pasta."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/zmVKhMFzW78?si=sqeqMLJxdJfyzsdj",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7245346068781665562",
+      "instagram": "https://www.instagram.com/reel/Ctj3yjnA8eQ/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ=="
+    }
   },
   {
     "id": "mealprep-chicken-chow-mein-noodles",
@@ -10423,7 +11494,12 @@ window.COOKBOOK_RECIPES = [
       "Prep all vegetables before cooking the chicken to streamline the process.",
       "Adjust seasoning by adding extra soy sauce or oyster sauce after mixing in the cooked noodles."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/ZJA820DsR5k?si=mzzUOgUMLjqYVbTx",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7226402507054910746",
+      "instagram": "https://www.instagram.com/reel/CrgYYNrI3l_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chipotle-steak-bowls",
@@ -10479,7 +11555,12 @@ window.COOKBOOK_RECIPES = [
       "For easy reheating, store the lettuce, salsa, sweetcorn, beans, and avocado sauce separately and add them fresh when ready to eat.",
       "Prepare the salsa and avocado sauce in advance and refrigerate for a few days for convenient future use."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/p3Z-eu13dbI?si=uZ-2wCOHkhnyGatK",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7247943951339015451",
+      "instagram": "https://www.instagram.com/reel/Ct124OfIecg/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-korean-beef-fried-rice",
@@ -10528,7 +11609,12 @@ window.COOKBOOK_RECIPES = [
       "Swap whole eggs for egg whites if preferred. Cook on low heat until scrambled for a softer texture.",
       "After adding the sauce to the rice, mix thoroughly and cook for 3-4 minutes before adding the beef to ensure even flavor distribution."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/N0ocJGcXn7I?si=Qa2JeBqibFICeLl7",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7296177342089612577",
+      "instagram": "https://www.instagram.com/reel/CzEky6BICkw/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-honey-crispy-chicken-mac-n-cheese",
@@ -10579,7 +11665,12 @@ window.COOKBOOK_RECIPES = [
       "When coating, let excess egg drip off before pressing into the crumbs for an even layer.",
       "You can use chicken strips instead of cubes-slice them into smaller pieces when serving if preferred."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/AvulEnwTqgg?si=QLSpZYPWdPyR1NNV",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7281337800488652064",
+      "instagram": "https://www.instagram.com/reel/Cxdm5hUoaLS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-beef-bulgogi-kimchi-fried-rice",
@@ -10626,7 +11717,12 @@ window.COOKBOOK_RECIPES = [
       "Store in bulk in the fridge or freezer-reheat in a pan or microwave for a few minutes when ready to eat."
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/Vi2vrxuMUe4?si=gc1ZgV9BeXyH3ae_",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7348536022440987936",
+      "instagram": "https://www.instagram.com/reel/C4v2vmbIjzE/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ=="
+    }
   },
   {
     "id": "mealprep-creamy-garlic-pepper-steak",
@@ -10670,7 +11766,12 @@ window.COOKBOOK_RECIPES = [
       "Marinate for at least 30 minutes (or longer) for deeper flavor.",
       "Cook on high heat for 5-6 minutes to develop a golden-brown crust for extra flavor."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/Fc0A7otPBXQ?si=EanR5RZ4Lq8ns-yX",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7317368604037598497?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
+      "instagram": "https://www.instagram.com/reel/C1XoKD5oJFd/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-mexican-style-chicken-rice",
@@ -10715,7 +11816,12 @@ window.COOKBOOK_RECIPES = [
       "Toast the uncooked rice with spices for 1-2 minutes to enhance flavor before adding liquids.",
       "After adding water, stir well, cover, and simmer on low heat for 12-15 minutes until fully cooked. Stir halfway through to prevent sticking."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/YGXDczVX_wE?si=tMDh1wTaPIigllJf",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7257206362831146267",
+      "instagram": "https://www.instagram.com/reel/Cu2KZ-BoKUS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-peri-peri-chicken-mac-n-cheese",
@@ -10765,7 +11871,12 @@ window.COOKBOOK_RECIPES = [
       "Let the chicken rest for 5 minutes before cutting into cubes to lock in the juices.",
       "When making the sauce, keep the heat low to prevent the milk and cheese from splitting."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/pISeUfAt1tw?si=H3FQo87bkN-HGgvP",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7318856972504141089",
+      "instagram": "https://www.instagram.com/reel/C1h8cT_ox75/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-shawarma-crispy-fries",
@@ -10816,7 +11927,12 @@ window.COOKBOOK_RECIPES = [
       "S T E P 2 While the chicken is marinating, slice the potatoes into fries and lay them flat on a lined baking tray. Season with salt, pepper, oregano, paprika, and olive oil, then toss to coat evenly. Bake or air fry at 200°C (400°F) for 20-25 minutes until golden and crispy, flipping halfway if needed.",
       "S T E P 3 Take a loaf tin and layer the marinated chicken slices tightly, stacking them to fill the tin completely. Bake for 25 minutes at 200°C (400°F) until cooked through and juicy with a golden top."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/CTMCNrI-QKg?si=jDoc5jNDFeTyg50J",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7259453647384268058",
+      "instagram": "https://www.instagram.com/reel/CvFvHT9ofR5/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-crispy-sticky-orange-chicken",
@@ -10863,7 +11979,12 @@ window.COOKBOOK_RECIPES = [
       "Great for meal prep - store in the fridge for 4-5 days or freeze for longer.",
       "To reheat from frozen, microwave for 5 minutes, or thaw overnight in the fridge before reheating."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/K9EQS9iFm0U?si=3HF5qPSVEQlUcsrN",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7266127945469611296",
+      "instagram": "https://www.instagram.com/reel/Cv0Eof8Io4E/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-creamy-steak-fajita-pasta",
@@ -10911,7 +12032,12 @@ window.COOKBOOK_RECIPES = [
       "Rest the steak before slicing to keep it juicy and tender.",
       "After adding the creamy sauce and pasta in the pan, let it simmer for a few mins to allow the sauce to thicken."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/0ycJTt9VB_A?si=WaN-DC4vAddHeMZI",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7269086111333485856",
+      "instagram": "https://www.instagram.com/reel/CwIl-4CIKVw/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-sticky-honey-garlic-chicken",
@@ -10957,7 +12083,12 @@ window.COOKBOOK_RECIPES = [
       "Sauté garlic for 1-2 minutes until fragrant before adding onions and bell peppers.",
       "After adding the rice, chicken, and sauces, mix thoroughly until well combined - you can save some chicken to serve on top for presentation."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/0iGt_9UD8hg?si=XtXDEYGh5kpnSHdp",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7275032609695042849",
+      "instagram": "https://www.instagram.com/reel/Cwx2vXLI5nt/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-pad-thai-noodles",
@@ -11010,7 +12141,12 @@ window.COOKBOOK_RECIPES = [
       "Add garnishes (peanuts, chili flakes, lime) right before serving to keep them fresh and crunchy.",
       "Distribute into 4 equal portions for meal prep. To reheat, simply microwave or warm in a pan over low heat for a few minutes."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/Lpf4OWA_jfI?si=wQV9ihW2pH62JyhR",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7312541358508608801",
+      "instagram": "https://www.instagram.com/reel/C02IJP2IY8T/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-cheesy-garlic-steak-sweet-potato-bites",
@@ -11055,7 +12191,12 @@ window.COOKBOOK_RECIPES = [
       "Ensure the sweet potatoes are evenly and well-seasoned for maximum flavor.",
       "To reheat, microwave for 2-3 minutes or warm in a pan over low heat for 3-5 minutes for best texture."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/zeuh4xpH18M?si=lNly1KNcPlSifv-E",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7314408988316159264",
+      "instagram": "https://www.instagram.com/reel/C1DEvEtoHtb/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-chicken-teriyaki-fried-rice",
@@ -11110,7 +12251,12 @@ window.COOKBOOK_RECIPES = [
       "Cook the chicken on high heat, stirring frequently to develop a golden brown color. Once browned, add the sauce on medium heat, let it thicken, then remove from heat with all the sauce.",
       "When cooking the vegetables, make sure the carrots have fully softened before adding the rice."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/h5eBsyHOA1o?si=paJ-hbQmwNdlBei1",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7315910434291191072",
+      "instagram": "https://www.instagram.com/reel/C1NffBOoJ1n/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-cheesy-beef-loaded-fries",
@@ -11167,7 +12313,12 @@ window.COOKBOOK_RECIPES = [
       "Cook the beef on high heat until browned, then add seasoning and continue cooking for 4-5 minutes until golden and seared.",
       "Make the garlic sauce in batches and store in the fridge-it keeps well and works great for other meals too."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/gU3rS4HaO6c?si=opXwzCAeOvx9Gbvn",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7324039352978394401",
+      "instagram": "https://www.instagram.com/reel/C2F34TWIRn3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-cheesy-bbq-chicken-crispy-potatoes",
@@ -11216,7 +12367,12 @@ window.COOKBOOK_RECIPES = [
       "Add the cheese while the pan is on low heat, then cover to let it melt. You can add a splash of water to help it steam and melt faster.",
       "Store in the fridge for up to 4 days or freeze for longer. Reheat in the air fryer or oven until hot and crispy."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/F19mEk8U3SE?si=ESHcF8-r3V4kdVa7",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7329216698920258849",
+      "instagram": "https://www.instagram.com/reel/C2p1ZlgytWv/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-one-pan-tomato-chicken",
@@ -11256,7 +12412,12 @@ window.COOKBOOK_RECIPES = [
       "If needed, layer any remaining chicken pieces on top before covering the pan.",
       "Simmer for 10 minutes on low heat, stirring occasionally to let the flavours develop."
     ],
-    "tags": []
+    "tags": [],
+    "links": {
+      "youtube": "https://youtu.be/bIam9adIqmc?si=tDBC0CydKaWYxQNV",
+      "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7272072320158633248",
+      "instagram": "https://www.instagram.com/reel/CwdTcF8I57Q/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
+    }
   },
   {
     "id": "mealprep-the-ultimatemeal-prep-advantage",
@@ -11271,7 +12432,8 @@ window.COOKBOOK_RECIPES = [
       "without ever dealing with bland, dry chicken again."
     ],
     "steps": [],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-korean-bbq-chicken",
@@ -11314,7 +12476,8 @@ window.COOKBOOK_RECIPES = [
       "Sesame soy drizzle",
       "Kimchi or pickled vegetables for contrast"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-bang-bang-chicken",
@@ -11361,7 +12524,8 @@ window.COOKBOOK_RECIPES = [
       "Chilli-lime mayo",
       "Yogurt and lemon mixed together"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-garlic-herb-cajun-chicken",
@@ -11399,7 +12563,8 @@ window.COOKBOOK_RECIPES = [
       "Spicy mayo (light mayo mixed with a little hot sauce)",
       "Honey mustard yogurt sauce"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-tandoori-chicken",
@@ -11438,7 +12603,8 @@ window.COOKBOOK_RECIPES = [
       "Garlic yogurt sauce",
       "Mango chutney for sweetness"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-honey-chipotle-chicken",
@@ -11485,7 +12651,8 @@ window.COOKBOOK_RECIPES = [
       "Pineapple chipotle sauce (included in this recipe)",
       "Lime yogurt sauce"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-chicken-shawarma",
@@ -11533,7 +12700,8 @@ window.COOKBOOK_RECIPES = [
       "Lemon garlic yogurt sauce",
       "Tahini yogurt drizzle (tahini, yogurt, lemon)"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-orange-chicken",
@@ -11572,7 +12740,8 @@ window.COOKBOOK_RECIPES = [
       "Chilli yogurt sauce (yogurt, chilli, lime)",
       "Coconut aminos and lime dipping sauce"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-orange-pepper-chicken",
@@ -11609,7 +12778,8 @@ window.COOKBOOK_RECIPES = [
       "Chilli yogurt sauce (yogurt, chilli, lime)",
       "Coconut aminos and lime dipping sauce"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-chipotle-ground-beef",
@@ -11658,7 +12828,8 @@ window.COOKBOOK_RECIPES = [
       "Lime yogurt drizzle (yogurt, lime, garlic, salt)",
       "Salsa verde or simple blended green sauce"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-taco-ground-beef",
@@ -11716,7 +12887,8 @@ window.COOKBOOK_RECIPES = [
       "Lime yogurt sauce (yogurt, lime, salt, garlic)",
       "Honey lime drizzle (honey, lime juice, chilli flakes)"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-chilli-lime-chicken",
@@ -11762,7 +12934,8 @@ window.COOKBOOK_RECIPES = [
       "Chipotle yogurt sauce (yogurt, chipotle, lime)",
       "Lime-garlic crema (yogurt, garlic, lime juice)"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-honey-chilli-crisp-chicken",
@@ -11798,7 +12971,8 @@ window.COOKBOOK_RECIPES = [
       "Chilli-lime mayo (olive-oil-based mayo, lime juice, garlic)",
       "Cilantro yogurt sauce (yogurt, coriander, lime, garlic, pinch of salt)"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-korean-ground-beef",
@@ -11840,7 +13014,8 @@ window.COOKBOOK_RECIPES = [
       "Gochujang yogurt drizzle (yogurt, gochujang, lime)",
       "Honey-soy garlic sauce (honey, soy, garlic)"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-garlic-herb-chicken",
@@ -11878,7 +13053,8 @@ window.COOKBOOK_RECIPES = [
       "Lemon herb yogurt sauce",
       "Parmesan cream sauce (lightened with milk or broth)"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-teriyaki-ground-beef",
@@ -11922,7 +13098,8 @@ window.COOKBOOK_RECIPES = [
       "Soy-garlic yogurt sauce (yogurt, garlic, soy, lime)",
       "Chilli lime yogurt drizzle (yogurt, sriracha, lime juice)"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-nacho-ground-beef",
@@ -11970,7 +13147,8 @@ window.COOKBOOK_RECIPES = [
       "Chipotle yogurt sauce (yogurt, chipotle, lime)",
       "Salsa verde or tomatillo dressing"
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   },
   {
     "id": "mealprep-beef-shawarma",
@@ -12010,6 +13188,7 @@ window.COOKBOOK_RECIPES = [
       "S T E P 2 : P R E PA R E T H E O N I O N M I X In a separate bowl, combine the thinly sliced red onion, chopped parsley, sumac, and lemon juice. Mix well and set aside. This will be used as a fresh topping.",
       "STEP 3: COOK THE BEEF Heat a pan on high heat and melt some of the butter. Sear the marinated beef for 1-2 minutes to get a quick char. Reduce heat to medium, add the remaining butter and parsley, and sauté for another 1-2 minutes until evenly coated and golden brown. Remove the beef from the pan and set aside. Repeat until all beef is cooked."
     ],
-    "tags": []
+    "tags": [],
+    "links": {}
   }
 ];
