@@ -30,17 +30,17 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  width: 100%;
   height: 100%;
   /*
-   * Single layout contract (all orientations):
-   * 1) --vvw tracks visualViewport width (JS, no DOM rebuild)
-   * 2) .app is never wider than --vvw, so margin-inline:auto is always safe
-   * 3) Portrait (vvw ≤ app-max): shell is full-bleed
-   * 4) Wide landscape (vvw > app-max): shell caps and centers
-   * 5) Recipe grid is one fluid auto-fit definition — no orientation forks
+   * Layout contract (re-applied from scratch on every orientation/resize):
+   * --vvw / --shell-width are set in px from the live visualViewport.
+   * .app uses --shell-width only (not %), so it cannot stick to the
+   * startup orientation’s containing-block width after rotate.
+   * margin-inline:auto centers when shell < viewport (wide landscape);
+   * when shell == viewport (portrait / narrow landscape) it is full-bleed.
    */
-  --vvw: 100%;
+  --vvw: 100vw;
+  --shell-width: 100%;
   --card-min: 12.75rem;
   --panel-min: 17.5rem;
   --macro-min: 5.5rem;
@@ -48,8 +48,6 @@ html {
 
 html, body {
   min-height: 100%;
-  width: 100%;
-  max-width: 100%;
   overflow-x: hidden;
   overscroll-behavior-x: none;
   background:
@@ -68,8 +66,9 @@ html, body {
   position: relative;
   z-index: 1;
   box-sizing: border-box;
-  width: min(100%, var(--vvw));
-  max-width: min(100%, var(--vvw), var(--app-max));
+  /* Pixel shell width from JS — never depends on a stale % containing block */
+  width: var(--shell-width);
+  max-width: var(--shell-width);
   min-width: 0;
   margin-inline: auto;
   min-height: 100vh;

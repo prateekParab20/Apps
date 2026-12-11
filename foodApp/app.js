@@ -45,62 +45,87 @@
     }
   }
 
-  /**
-   * Keep --vvw in sync with the live visual viewport so the shared CSS
-   * contract (width capped to --vvw, margin-inline:auto) works in every
-   * orientation. Never rebuild the DOM here — that caused rotation flicker.
-   */
-  function syncVisualViewport() {
+  const APP_MAX = 1120;
+
+  function readViewport() {
     const root = document.documentElement;
     const vv = window.visualViewport;
-    const width = Math.max(
-      1,
-      Math.floor((vv && vv.width) || window.innerWidth || root.clientWidth || 0)
-    );
-    const height = Math.max(
-      1,
-      Math.floor((vv && vv.height) || window.innerHeight || root.clientHeight || 0)
-    );
-    root.style.setProperty("--vvw", `${width}px`);
-    root.style.setProperty("--vvh", `${height}px`);
-
-    // Sideways drift only — keep vertical scroll (avoids jump/flash)
-    root.scrollLeft = 0;
-    document.body.scrollLeft = 0;
-    if (window.scrollX) window.scrollTo(0, window.scrollY || 0);
-    return width;
+    return {
+      width: Math.max(
+        1,
+        Math.floor((vv && vv.width) || window.innerWidth || root.clientWidth || 0)
+      ),
+      height: Math.max(
+        1,
+        Math.floor((vv && vv.height) || window.innerHeight || root.clientHeight || 0)
+      ),
+    };
   }
 
-  function softLayoutReflow() {
+  /**
+   * Re-evaluate the full layout contract from the live viewport.
+   * Uses px shell width (not %) so rotate cannot keep the startup
+   * orientation’s containing-block size. Does not rebuild the DOM.
+   */
+  function applyLayoutContract() {
+    const root = document.documentElement;
     const scrollY = window.scrollY || 0;
-    syncVisualViewport();
-    // Read layout to flush CSS with the new --vvw; no display/container toggles
-    void document.getElementById("app")?.offsetWidth;
+    const { width, height } = readViewport();
+    const shell = Math.min(width, APP_MAX);
+
+    root.style.setProperty("--vvw", `${width}px`);
+    root.style.setProperty("--vvh", `${height}px`);
+    root.style.setProperty("--shell-width", `${shell}px`);
+
+    // Reset html/body containing block to the live viewport width
+    root.style.width = `${width}px`;
+    root.style.maxWidth = `${width}px`;
+    document.body.style.width = `${width}px`;
+    document.body.style.maxWidth = `${width}px`;
+
+    root.scrollLeft = 0;
+    document.body.scrollLeft = 0;
     window.scrollTo(0, scrollY);
+
+    void document.getElementById("app")?.offsetWidth;
+    return { width, height, shell };
   }
 
   let layoutRaf = 0;
-  let orientTimer = 0;
+  let orientRaf = 0;
 
   function scheduleLayoutReflow() {
     if (layoutRaf) cancelAnimationFrame(layoutRaf);
     layoutRaf = requestAnimationFrame(() => {
       layoutRaf = 0;
-      softLayoutReflow();
+      applyLayoutContract();
     });
   }
 
   function onOrientationChange() {
     const root = document.documentElement;
     root.classList.add("is-rotating");
-    softLayoutReflow();
-    scheduleLayoutReflow();
-    clearTimeout(orientTimer);
-    // One follow-up after dimensions settle — still no DOM rebuild
-    orientTimer = setTimeout(() => {
-      softLayoutReflow();
-      root.classList.remove("is-rotating");
-    }, 120);
+    const before = readViewport();
+    if (orientRaf) cancelAnimationFrame(orientRaf);
+
+    let frames = 0;
+    const tick = () => {
+      const applied = applyLayoutContract();
+      frames += 1;
+      const changed =
+        applied.width !== before.width || applied.height !== before.height;
+      // Keep applying until the viewport actually flips, then one settle frame
+      if (!changed && frames < 45) {
+        orientRaf = requestAnimationFrame(tick);
+        return;
+      }
+      orientRaf = requestAnimationFrame(() => {
+        applyLayoutContract();
+        root.classList.remove("is-rotating");
+        orientRaf = 0;
+      });
+    };
+    orientRaf = requestAnimationFrame(tick);
   }
 
   function render() {
