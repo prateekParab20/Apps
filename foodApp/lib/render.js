@@ -39,62 +39,16 @@ window.CookbookRender = (() => {
   }
 
   function topbar({ title, showBack, meta }) {
+    const brand = title != null ? title : `Cook<span>book</span>`;
     return `
       ${showBack ? `<button class="back-btn" data-action="back" aria-label="Back">←</button>` : ""}
-      <div class="brand">${title || `Cook<span>book</span>`}</div>
+      <div class="brand">${brand}</div>
       <div class="topbar-spacer"></div>
       ${meta ? `<div class="topbar-meta">${esc(meta)}</div>` : ""}
     `;
   }
 
-  function home(books, total, vegCount) {
-    const tiles = [
-      {
-        id: "all",
-        className: "all",
-        eyebrow: "Both books",
-        title: "All recipes",
-        body: "Search, filter, and cook interactively.",
-        count: `${total} recipes`,
-      },
-      ...books.map((b) => ({
-        id: b.id,
-        className: b.id,
-        eyebrow: "Cookbook",
-        title: b.title,
-        body: b.subtitle,
-        count: `${b.recipeCount} recipes`,
-      })),
-    ];
-
-    return `
-      <div class="view-home" data-view="home">
-        <section class="hero">
-          <h1>Cook from the books.</h1>
-          <p>Interactive recipes from Jalal’s Cookbook and The Meal Prep Cookbook — tap a card, expand ingredients, cook step by step.</p>
-        </section>
-        <div class="book-grid">
-          ${tiles
-            .map(
-              (t) => `
-            <button type="button" class="book-tile ${t.className}" data-action="open-book" data-book="${t.id}">
-              <div class="eyebrow">${esc(t.eyebrow)}</div>
-              <h2>${esc(t.title)}</h2>
-              <p>${esc(t.body)}</p>
-              <div class="count">${esc(t.count)}</div>
-            </button>`
-            )
-            .join("")}
-        </div>
-        <button type="button" class="veg-cta" data-action="open-book" data-book="all" data-diet="vegetarian">
-          <span class="veg-cta-label">Vegetarian filter</span>
-          <span class="veg-cta-meta">${vegCount} recipes marked vegetarian · others support swaps</span>
-        </button>
-      </div>
-    `;
-  }
-
-  function browse({ recipes, sections, bookId, section, diet, query, bookTitle }) {
+  function browse({ recipes, sections, section, diet, query }) {
     const dietChips = [
       { id: "all", label: "All diets" },
       { id: "vegetarian", label: "Vegetarian" },
@@ -151,7 +105,7 @@ window.CookbookRender = (() => {
               .join("")}
           </div>
         </div>
-        <div class="results-meta">${recipes.length} recipe${recipes.length === 1 ? "" : "s"}${bookTitle ? ` · ${esc(bookTitle)}` : ""}</div>
+        <div class="results-meta">${recipes.length} recipe${recipes.length === 1 ? "" : "s"}</div>
         ${
           recipes.length
             ? `<div class="recipe-grid">${cards}</div>`
@@ -288,5 +242,5 @@ window.CookbookRender = (() => {
     `;
   }
 
-  return { topbar, home, browse, detail, bookLabel };
+  return { topbar, browse, detail, bookLabel };
 })();

@@ -1,9 +1,8 @@
 /**
  * Interactive cookbook — hash routes + cook/ingredient UI state.
- * Routes: #/  #/browse/:bookId  #/recipe/:id
+ * Routes: #/  (all recipes)  #/recipe/:id
  */
 (() => {
-  const books = window.COOKBOOK_BOOKS || [];
   const recipes = window.COOKBOOK_RECIPES || [];
   const Search = window.CookbookSearch;
   const Render = window.CookbookRender;
@@ -12,7 +11,6 @@
   const main = document.getElementById("main");
 
   const state = {
-    bookId: "all",
     section: "all",
     diet: "all",
     query: "",
@@ -24,36 +22,31 @@
     keepSearchFocus: false,
   };
 
-  function bookTitle(id) {
-    if (id === "all") return "All recipes";
-    return books.find((b) => b.id === id)?.title || id;
-  }
-
   function parseHash() {
     const raw = (location.hash || "#/").replace(/^#/, "") || "/";
     const parts = raw.split("/").filter(Boolean);
     if (parts[0] === "recipe" && parts[1]) {
       return { view: "recipe", id: decodeURIComponent(parts[1]) };
     }
-    if (parts[0] === "browse") {
-      return { view: "browse", bookId: parts[1] || "all" };
-    }
-    return { view: "home" };
+    // #/, #/browse, #/browse/:anything → single all-recipes browse
+    return { view: "browse" };
   }
 
   function go(hash) {
     location.hash = hash;
   }
 
+  function ensureBrowseHash() {
+    const raw = location.hash || "";
+    if (!raw || raw === "#" || raw === "#/") return;
+    if (raw.startsWith("#/browse")) {
+      // Collapse legacy book browse URLs onto the single list
+      history.replaceState(null, "", "#/");
+    }
+  }
+
   function render() {
     const route = parseHash();
-
-    if (route.view === "home") {
-      const vegCount = recipes.filter((r) => r.isVegetarian).length;
-      topbar.innerHTML = Render.topbar({ meta: `${recipes.length} recipes` });
-      main.innerHTML = Render.home(books, recipes.length, vegCount);
-      return;
-    }
 
     if (route.view === "recipe") {
       const recipe = Search.byId(recipes, route.id);
@@ -79,16 +72,11 @@
       return;
     }
 
-    state.bookId = route.bookId || "all";
-    const pool =
-      state.bookId === "all"
-        ? recipes
-        : recipes.filter((r) => r.bookId === state.bookId);
-    const sections = Search.sections(pool);
+    const sections = Search.sections(recipes);
     if (state.section !== "all" && !sections.some((s) => s.name === state.section)) {
       state.section = "all";
     }
-    const filtered = Search.filter(pool, {
+    const filtered = Search.filter(recipes, {
       bookId: "all",
       section: state.section,
       diet: state.diet,
@@ -96,18 +84,16 @@
     });
 
     topbar.innerHTML = Render.topbar({
-      title: bookTitle(state.bookId),
-      showBack: true,
+      title: `Cook<span>book</span>`,
+      showBack: false,
       meta: `${filtered.length}`,
     });
     main.innerHTML = Render.browse({
       recipes: filtered,
       sections,
-      bookId: state.bookId,
       section: state.section,
       diet: state.diet,
       query: state.query,
-      bookTitle: bookTitle(state.bookId),
     });
 
     const input = main.querySelector(".search");
@@ -135,22 +121,9 @@
     const action = el.dataset.action;
 
     if (action === "back") {
-      if (parseHash().view === "recipe") {
-        state.stepIndex = 0;
-        state.openGroups = null;
-        go(`#/browse/${state.bookId || "all"}`);
-      } else {
-        go("#/");
-      }
-      return;
-    }
-
-    if (action === "open-book") {
-      state.section = "all";
-      state.query = "";
-      state.bookId = el.dataset.book || "all";
-      state.diet = el.dataset.diet || "all";
-      go(`#/browse/${state.bookId}`);
+      state.stepIndex = 0;
+      state.openGroups = null;
+      go("#/");
       return;
     }
 
@@ -167,7 +140,6 @@
     if (action === "set-diet") {
       state.diet = el.dataset.diet || "all";
       state.keepSearchFocus = false;
-      // Blur any focused field before re-render so the OS keyboard dismisses
       if (document.activeElement && typeof document.activeElement.blur === "function") {
         document.activeElement.blur();
       }
@@ -249,9 +221,11 @@
     if (parseHash().view !== "recipe") {
       state.stepIndex = 0;
       state.openGroups = null;
+      ensureBrowseHash();
     }
     render();
   });
 
+  ensureBrowseHash();
   render();
 })();

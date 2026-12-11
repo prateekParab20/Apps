@@ -31,9 +31,10 @@ foodApp/
 
 ## Routes
 
-- `#/` — book picker
-- `#/browse/:bookId` — filters + cards (`all` | `jalal` | `mealprep`)
+- `#/` — all recipes (search, diet filters, categories)
 - `#/recipe/:id` — interactive recipe
+
+Legacy `#/browse/...` URLs redirect to `#/`.
 
 ## Recipe fields
 
