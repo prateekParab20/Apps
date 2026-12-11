@@ -764,6 +764,14 @@ html, body {
   }
 }
 
+/* Suppress enter animations while the viewport is rotating */
+html.is-rotating .recipe-card,
+html.is-rotating .detail,
+html.is-rotating .book-tile {
+  animation: none !important;
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;

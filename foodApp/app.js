@@ -46,9 +46,9 @@
   }
 
   /**
-   * iPad Chrome often keeps the landscape layout width after rotating to
-   * portrait, so the grid stays ~4 cols wide and the page looks shifted.
-   * Pin --vvw to the live visualViewport and rebuild the view.
+   * iPad Chrome can keep a stale layout width after rotate. Pin --vvw to the
+   * live visualViewport so CSS auto-fill reflows — without wiping the DOM
+   * (full re-renders were causing the orientation flicker).
    */
   function syncVisualViewport() {
     const root = document.documentElement;
@@ -63,10 +63,6 @@
     );
     root.style.setProperty("--vvw", `${width}px`);
     root.style.setProperty("--vvh", `${height}px`);
-    root.style.width = "100%";
-    root.style.maxWidth = "100%";
-    document.body.style.width = "100%";
-    document.body.style.maxWidth = "100%";
 
     const app = document.getElementById("app");
     if (app) {
@@ -74,49 +70,48 @@
       app.style.maxWidth = `min(100%, ${width}px, var(--app-max))`;
     }
 
+    // Kill sideways drift only — keep vertical scroll to avoid a jump/flash
     root.scrollLeft = 0;
     document.body.scrollLeft = 0;
-    window.scrollTo(0, window.scrollY || 0);
+    if (window.scrollX) window.scrollTo(0, window.scrollY || 0);
     return width;
   }
 
-  function forceLayoutReflow() {
+  function softLayoutReflow() {
+    const scrollY = window.scrollY || 0;
     syncVisualViewport();
-    const root = document.documentElement;
-    const main = document.getElementById("main");
-    if (!main) return;
-    const prev = main.style.containerType;
-    main.style.containerType = "normal";
-    void main.offsetWidth;
-    main.style.containerType = prev || "";
-    void root.offsetHeight;
-  }
-
-  function refreshAfterViewportChange() {
-    syncVisualViewport();
-    forceLayoutReflow();
-    // Rebuild DOM so auto-fill grids recompute against the new width
-    render();
-    syncVisualViewport();
-    window.scrollTo(0, 0);
+    const app = document.getElementById("app");
+    if (app) {
+      // Nudge compositing without toggling display/container (those flash)
+      app.style.willChange = "contents";
+      void app.offsetWidth;
+      app.style.willChange = "";
+    }
+    window.scrollTo(0, scrollY);
   }
 
   let layoutRaf = 0;
+  let orientTimer = 0;
+
   function scheduleLayoutReflow() {
     if (layoutRaf) cancelAnimationFrame(layoutRaf);
     layoutRaf = requestAnimationFrame(() => {
       layoutRaf = 0;
-      refreshAfterViewportChange();
+      softLayoutReflow();
     });
   }
 
   function onOrientationChange() {
-    // iOS/Chrome fire orientationchange before width/height settle
+    const root = document.documentElement;
+    root.classList.add("is-rotating");
+    softLayoutReflow();
     scheduleLayoutReflow();
-    setTimeout(refreshAfterViewportChange, 50);
-    setTimeout(refreshAfterViewportChange, 150);
-    setTimeout(refreshAfterViewportChange, 350);
-    setTimeout(refreshAfterViewportChange, 600);
+    clearTimeout(orientTimer);
+    // One follow-up after dimensions settle — still no DOM rebuild
+    orientTimer = setTimeout(() => {
+      softLayoutReflow();
+      root.classList.remove("is-rotating");
+    }, 120);
   }
 
   function render() {
