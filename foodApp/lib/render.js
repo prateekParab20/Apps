@@ -1,5 +1,6 @@
 /**
- * DOM render helpers. Keep presentation here; state lives in app.js.
+ * Interactive UI renderers — cards, expandable panels, cook steps.
+ * No PDF page screenshots in the layout.
  */
 window.CookbookRender = (() => {
   const bookLabel = {
@@ -16,7 +17,7 @@ window.CookbookRender = (() => {
   }
 
   function macrosLine(m) {
-    if (!m || !m.calories) return "";
+    if (!m || m.calories == null) return "";
     const parts = [`${m.calories} cal`];
     if (m.protein != null) parts.push(`${m.protein}g P`);
     if (m.carbs != null) parts.push(`${m.carbs}g C`);
@@ -24,25 +25,17 @@ window.CookbookRender = (() => {
     return parts.join(" · ");
   }
 
-  const LINK_LABELS = {
-    youtube: "YouTube",
-    instagram: "Instagram",
-    tiktok: "TikTok",
-    other: "Watch",
-  };
-
-  function socialLinks(links, { compact = false } = {}) {
+  function socialLinks(links) {
     if (!links || !Object.keys(links).length) return "";
-    const order = ["youtube", "instagram", "tiktok", "other"];
+    const labels = { youtube: "YouTube", instagram: "Instagram", tiktok: "TikTok" };
+    const order = ["youtube", "instagram", "tiktok"];
     const items = order
       .filter((k) => links[k])
-      .map((k) => {
-        const label = LINK_LABELS[k] || k;
-        const text = compact ? label[0] : label;
-        return `<a class="social-link ${esc(k)}" href="${esc(links[k])}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}" title="${esc(label)}">${esc(text)}</a>`;
-      });
-    if (!items.length) return "";
-    return `<div class="social-links${compact ? " compact" : ""}">${items.join("")}</div>`;
+      .map(
+        (k) =>
+          `<a class="social-link ${esc(k)}" href="${esc(links[k])}" target="_blank" rel="noopener noreferrer">${esc(labels[k])}</a>`
+      );
+    return items.length ? `<div class="social-links">${items.join("")}</div>` : "";
   }
 
   function topbar({ title, showBack, meta }) {
@@ -54,14 +47,14 @@ window.CookbookRender = (() => {
     `;
   }
 
-  function home(books, total) {
+  function home(books, total, vegCount) {
     const tiles = [
       {
         id: "all",
         className: "all",
         eyebrow: "Both books",
         title: "All recipes",
-        body: "Search and browse every dish in one place.",
+        body: "Search, filter, and cook interactively.",
         count: `${total} recipes`,
       },
       ...books.map((b) => ({
@@ -77,13 +70,13 @@ window.CookbookRender = (() => {
     return `
       <section class="hero">
         <h1>Cook from the books.</h1>
-        <p>A clean browser for Jalal’s Cookbook and The Meal Prep Cookbook — pick a book, filter by section, open a recipe.</p>
+        <p>Interactive recipes from Jalal’s Cookbook and The Meal Prep Cookbook — tap a card, expand ingredients, cook step by step.</p>
       </section>
       <div class="book-grid">
         ${tiles
           .map(
             (t) => `
-          <button class="book-tile ${t.className}" data-action="open-book" data-book="${t.id}">
+          <button type="button" class="book-tile ${t.className}" data-action="open-book" data-book="${t.id}">
             <div class="eyebrow">${esc(t.eyebrow)}</div>
             <h2>${esc(t.title)}</h2>
             <p>${esc(t.body)}</p>
@@ -92,55 +85,80 @@ window.CookbookRender = (() => {
           )
           .join("")}
       </div>
+      <button type="button" class="veg-cta" data-action="open-book" data-book="all" data-diet="vegetarian">
+        <span class="veg-cta-label">Vegetarian filter</span>
+        <span class="veg-cta-meta">${vegCount} recipes marked vegetarian · others support swaps</span>
+      </button>
     `;
   }
 
-  function browse({ recipes, sections, bookId, section, query, bookTitle }) {
-    const chips = [
+  function browse({ recipes, sections, bookId, section, diet, query, bookTitle }) {
+    const dietChips = [
+      { id: "all", label: "All diets" },
+      { id: "vegetarian", label: "Vegetarian" },
+      { id: "adaptable", label: "Veg adaptable" },
+    ];
+    const sectionChips = [
       { name: "all", label: "All" },
       ...sections.map((s) => ({ name: s.name, label: s.name })),
     ];
 
     const cards = recipes
-      .map(
-        (r, i) => `
+      .map((r, i) => {
+        const dietBadge = r.isVegetarian
+          ? `<span class="badge veg">Veg</span>`
+          : r.substitutions?.length
+            ? `<span class="badge swap">Swaps</span>`
+            : "";
+        return `
       <article class="recipe-card" data-action="open-recipe" data-id="${esc(r.id)}" tabindex="0" role="link" style="animation-delay:${Math.min(i, 12) * 0.03}s">
-        ${r.image ? `<img class="thumb" src="${esc(r.image)}" alt="" loading="lazy">` : `<div class="thumb"></div>`}
+        <div class="thumb-wrap">
+          ${r.image ? `<img class="thumb" src="${esc(r.image)}" alt="" loading="lazy">` : `<div class="thumb placeholder"></div>`}
+        </div>
         <div class="body">
           <div class="badge-row">
             <span class="badge ${esc(r.bookId)}">${esc(bookLabel[r.bookId] || r.bookId)}</span>
             <span class="badge">${esc(r.section)}</span>
+            ${dietBadge}
           </div>
           <h3>${esc(r.title)}</h3>
           <div class="macros">${esc(macrosLine(r.macros))}</div>
-          ${socialLinks(r.links, { compact: true })}
         </div>
-      </article>`
-      )
+      </article>`;
+      })
       .join("");
 
     return `
       <div class="controls">
         <input class="search" type="search" placeholder="Search recipes or ingredients…" value="${esc(query)}" data-action="search" autocomplete="off">
-        <div class="chips">
-          ${chips
+        <div class="chips diet-chips" aria-label="Diet filters">
+          ${dietChips
             .map(
               (c) => `
-            <button class="chip ${c.name === section ? "active" : ""}" data-action="set-section" data-section="${esc(c.name)}">${esc(c.label)}</button>`
+            <button type="button" class="chip ${c.id === diet ? "active" : ""}" data-action="set-diet" data-diet="${c.id}">${esc(c.label)}</button>`
+            )
+            .join("")}
+        </div>
+        <div class="chips" aria-label="Categories">
+          ${sectionChips
+            .map(
+              (c) => `
+            <button type="button" class="chip ${c.name === section ? "active" : ""}" data-action="set-section" data-section="${esc(c.name)}">${esc(c.label)}</button>`
             )
             .join("")}
         </div>
       </div>
-      <div class="results-meta">${recipes.length} recipe${recipes.length === 1 ? "" : "s"}${bookTitle ? ` in ${esc(bookTitle)}` : ""}</div>
+      <div class="results-meta">${recipes.length} recipe${recipes.length === 1 ? "" : "s"}${bookTitle ? ` · ${esc(bookTitle)}` : ""}</div>
       ${
         recipes.length
           ? `<div class="recipe-grid">${cards}</div>`
-          : `<div class="empty">No recipes match. Try another section or clear search.</div>`
+          : `<div class="empty">No recipes match. Try another filter or clear search.</div>`
       }
     `;
   }
 
-  function detail(recipe) {
+  function detail(recipe, { useSubs = false, stepIndex = 0, openGroups = null } = {}) {
+    const Search = window.CookbookSearch;
     const m = recipe.macros || {};
     const macroPills = [
       m.calories != null ? ["Cal", m.calories] : null,
@@ -149,23 +167,70 @@ window.CookbookRender = (() => {
       m.fat != null ? ["Fat", `${m.fat}g`] : null,
     ].filter(Boolean);
 
-    const ingredients = (recipe.ingredients || [])
-      .map((x) => `<li>${esc(x)}</li>`)
+    const hasSubs = !!(recipe.substitutions && recipe.substitutions.length);
+    const rawIngredients = useSubs && hasSubs
+      ? Search.applySubstitutions(recipe.ingredients || [], recipe.substitutions)
+      : recipe.ingredients || [];
+    const groups = Search.groupIngredients(rawIngredients);
+    const steps = recipe.steps || [];
+    const safeStep = Math.max(0, Math.min(stepIndex, Math.max(steps.length - 1, 0)));
+    const openSet = openGroups instanceof Set ? openGroups : new Set(groups.map((_, i) => i));
+
+    const groupHtml = groups
+      .map((g, i) => {
+        const open = openSet.has(i);
+        return `
+        <details class="ing-group" data-group="${i}" ${open ? "open" : ""}>
+          <summary>
+            <span>${esc(g.title)}</span>
+            <span class="ing-count">${g.items.length}</span>
+          </summary>
+          <ul>
+            ${g.items.map((item) => `<li>${esc(item)}</li>`).join("")}
+          </ul>
+        </details>`;
+      })
       .join("");
-    const steps = (recipe.steps || [])
-      .map((x) => `<li>${esc(x)}</li>`)
-      .join("");
+
+    const subList = hasSubs
+      ? `<ul class="sub-list">${recipe.substitutions
+          .map((s) => `<li><span class="from">${esc(s.from)}</span> → <span class="to">${esc(s.to)}</span></li>`)
+          .join("")}</ul>`
+      : "";
+
+    const stepPanel =
+      steps.length === 0
+        ? `<p class="lede">No steps extracted for this recipe yet.</p>`
+        : `
+      <div class="cook-panel" data-cook>
+        <div class="cook-progress" aria-hidden="true">
+          <div class="cook-progress-bar" style="width:${((safeStep + 1) / steps.length) * 100}%"></div>
+        </div>
+        <div class="cook-meta">Step ${safeStep + 1} of ${steps.length}</div>
+        <p class="cook-step">${esc(steps[safeStep])}</p>
+        <div class="cook-nav">
+          <button type="button" class="btn ghost" data-action="step-prev" ${safeStep === 0 ? "disabled" : ""}>Previous</button>
+          <button type="button" class="btn primary" data-action="step-next" ${safeStep >= steps.length - 1 ? "disabled" : ""}>Next step</button>
+        </div>
+        <details class="all-steps">
+          <summary>Show all steps</summary>
+          <ol>${steps.map((s, i) => `<li class="${i === safeStep ? "current" : ""}">${esc(s)}</li>`).join("")}</ol>
+        </details>
+      </div>`;
 
     return `
       <article class="detail">
-        ${
-          recipe.image
-            ? `<div class="detail-hero"><img src="${esc(recipe.image)}" alt="${esc(recipe.title)}"></div>`
-            : ""
-        }
+        <div class="detail-hero">
+          ${
+            recipe.image
+              ? `<img src="${esc(recipe.image)}" alt="${esc(recipe.title)}">`
+              : `<div class="thumb placeholder"></div>`
+          }
+        </div>
         <div class="detail-kicker">
           <span class="badge ${esc(recipe.bookId)}">${esc(bookLabel[recipe.bookId] || recipe.bookId)}</span>
           <span class="badge">${esc(recipe.section)}</span>
+          ${recipe.isVegetarian ? `<span class="badge veg">Vegetarian</span>` : ""}
         </div>
         <h1>${esc(recipe.title)}</h1>
         ${recipe.description ? `<p class="lede">${esc(recipe.description)}</p>` : ""}
@@ -180,17 +245,39 @@ window.CookbookRender = (() => {
                 .join("")}</div>`
             : ""
         }
+
+        ${
+          hasSubs
+            ? `<div class="swap-bar">
+                <label class="swap-toggle">
+                  <input type="checkbox" data-action="toggle-subs" ${useSubs ? "checked" : ""}>
+                  <span>Show vegetarian substitutions</span>
+                </label>
+                ${useSubs ? subList : ""}
+              </div>`
+            : recipe.isVegetarian
+              ? `<div class="swap-bar note">Already vegetarian — no meat swaps needed.</div>`
+              : ""
+        }
+
         <div class="detail-grid">
           <section class="panel">
-            <h2>Ingredients</h2>
-            ${ingredients ? `<ul>${ingredients}</ul>` : `<p class="lede">Ingredients coming soon for this page.</p>`}
+            <div class="panel-head">
+              <h2>Ingredients</h2>
+              <div class="panel-actions">
+                <button type="button" class="text-btn" data-action="expand-all">Expand all</button>
+                <button type="button" class="text-btn" data-action="collapse-all">Collapse</button>
+              </div>
+            </div>
+            <div class="ing-groups">
+              ${groupHtml || `<p class="lede">Ingredients coming soon.</p>`}
+            </div>
           </section>
           <section class="panel">
-            <h2>How to make</h2>
-            ${steps ? `<ol>${steps}</ol>` : `<p class="lede">Steps coming soon for this page.</p>`}
+            <div class="panel-head"><h2>Cook step by step</h2></div>
+            ${stepPanel}
           </section>
         </div>
-        <p class="ext-note">Starting point: add a <code>substitutions</code> field on any recipe later for vegetarian swaps — the detail view can read it without restructuring.</p>
       </article>
     `;
   }

@@ -1,5 +1,5 @@
 /**
- * Cookbook browser — hash routing + view state.
+ * Interactive cookbook — hash routes + cook/ingredient UI state.
  * Routes: #/  #/browse/:bookId  #/recipe/:id
  */
 (() => {
@@ -14,7 +14,11 @@
   const state = {
     bookId: "all",
     section: "all",
+    diet: "all",
     query: "",
+    useSubs: false,
+    stepIndex: 0,
+    openGroups: null,
   };
 
   function bookTitle(id) {
@@ -42,10 +46,9 @@
     const route = parseHash();
 
     if (route.view === "home") {
-      topbar.innerHTML = Render.topbar({
-        meta: `${recipes.length} recipes`,
-      });
-      main.innerHTML = Render.home(books, recipes.length);
+      const vegCount = recipes.filter((r) => r.isVegetarian).length;
+      topbar.innerHTML = Render.topbar({ meta: `${recipes.length} recipes` });
+      main.innerHTML = Render.home(books, recipes.length, vegCount);
       return;
     }
 
@@ -55,17 +58,24 @@
         go("#/");
         return;
       }
+      if (state.openGroups == null) {
+        const groups = Search.groupIngredients(recipe.ingredients || []);
+        state.openGroups = new Set(groups.map((_, i) => i));
+      }
       topbar.innerHTML = Render.topbar({
         title: "Recipe",
         showBack: true,
         meta: Render.bookLabel[recipe.bookId] || "",
       });
-      main.innerHTML = Render.detail(recipe);
+      main.innerHTML = Render.detail(recipe, {
+        useSubs: state.useSubs,
+        stepIndex: state.stepIndex,
+        openGroups: state.openGroups,
+      });
       window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
       return;
     }
 
-    // browse
     state.bookId = route.bookId || "all";
     const pool =
       state.bookId === "all"
@@ -76,8 +86,9 @@
       state.section = "all";
     }
     const filtered = Search.filter(pool, {
-      bookId: "all", // already pooled
+      bookId: "all",
       section: state.section,
+      diet: state.diet,
       query: state.query,
     });
 
@@ -91,6 +102,7 @@
       sections,
       bookId: state.bookId,
       section: state.section,
+      diet: state.diet,
       query: state.query,
       bookTitle: bookTitle(state.bookId),
     });
@@ -103,8 +115,15 @@
     }
   }
 
+  function syncOpenGroupsFromDom() {
+    const set = new Set();
+    main.querySelectorAll("details.ing-group").forEach((el) => {
+      if (el.open) set.add(Number(el.dataset.group));
+    });
+    state.openGroups = set;
+  }
+
   document.addEventListener("click", (e) => {
-    // Preserve PDF social links — don't treat them as card navigation
     if (e.target.closest("a.social-link")) return;
 
     const el = e.target.closest("[data-action]");
@@ -113,6 +132,8 @@
 
     if (action === "back") {
       if (parseHash().view === "recipe") {
+        state.stepIndex = 0;
+        state.openGroups = null;
         go(`#/browse/${state.bookId || "all"}`);
       } else {
         go("#/");
@@ -124,6 +145,7 @@
       state.section = "all";
       state.query = "";
       state.bookId = el.dataset.book || "all";
+      state.diet = el.dataset.diet || "all";
       go(`#/browse/${state.bookId}`);
       return;
     }
@@ -134,10 +156,62 @@
       return;
     }
 
+    if (action === "set-diet") {
+      state.diet = el.dataset.diet || "all";
+      render();
+      return;
+    }
+
     if (action === "open-recipe") {
+      state.stepIndex = 0;
+      state.openGroups = null;
+      state.useSubs = state.diet === "vegetarian" || state.diet === "adaptable";
       go(`#/recipe/${encodeURIComponent(el.dataset.id)}`);
+      return;
+    }
+
+    if (action === "toggle-subs") {
+      state.useSubs = el.checked;
+      syncOpenGroupsFromDom();
+      render();
+      return;
+    }
+
+    if (action === "expand-all") {
+      const recipe = Search.byId(recipes, parseHash().id);
+      const n = Search.groupIngredients(recipe?.ingredients || []).length;
+      state.openGroups = new Set([...Array(n).keys()]);
+      render();
+      return;
+    }
+
+    if (action === "collapse-all") {
+      state.openGroups = new Set();
+      render();
+      return;
+    }
+
+    if (action === "step-prev") {
+      state.stepIndex = Math.max(0, state.stepIndex - 1);
+      syncOpenGroupsFromDom();
+      render();
+      return;
+    }
+
+    if (action === "step-next") {
+      const recipe = Search.byId(recipes, parseHash().id);
+      const max = Math.max((recipe?.steps || []).length - 1, 0);
+      state.stepIndex = Math.min(max, state.stepIndex + 1);
+      syncOpenGroupsFromDom();
+      render();
     }
   });
+
+  document.addEventListener("toggle", (e) => {
+    if (e.target.matches?.("details.ing-group")) {
+      syncOpenGroupsFromDom();
+    }
+  }, true);
 
   document.addEventListener("input", (e) => {
     if (e.target.matches("[data-action='search']")) {
@@ -148,13 +222,22 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Enter" && e.key !== " ") return;
-    if (e.target.closest("a.social-link")) return;
+    if (e.target.closest("a.social-link, input, textarea, summary, button")) return;
     const card = e.target.closest(".recipe-card[data-action='open-recipe']");
     if (!card) return;
     e.preventDefault();
+    state.stepIndex = 0;
+    state.openGroups = null;
     go(`#/recipe/${encodeURIComponent(card.dataset.id)}`);
   });
 
-  window.addEventListener("hashchange", render);
+  window.addEventListener("hashchange", () => {
+    if (parseHash().view !== "recipe") {
+      state.stepIndex = 0;
+      state.openGroups = null;
+    }
+    render();
+  });
+
   render();
 })();

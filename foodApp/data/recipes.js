@@ -50,7 +50,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CoiEZCygZkc/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7199002790922833157",
       "youtube": "https://youtube.com/shorts/I3X-Lp6cQ9I?si=vYKTR5h1Dt5WdFhq"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-honey-bbq-chicken-mac-cheese",
@@ -95,7 +102,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CrOhm1HIh8n/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7223829300414270726",
       "youtube": "https://youtube.com/shorts/R__5zfG96RQ?si=N2wyh9YN0YILPobq"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-peri-peri-chicken-pasta",
@@ -146,7 +160,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CqbI_TcDZ1p/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7216423614478814469",
       "youtube": "https://www.youtube.com/shorts/6uP9qHbzNlI"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-chicken-fajita-rice",
@@ -203,7 +224,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cs6yBsGIkhh/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7239426717742271771",
       "youtube": "https://www.youtube.com/shorts/reqfahsh90s"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-korean-fried-chicken-burgers",
@@ -256,7 +284,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cp8ec1zDnlE/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7212011171358969093",
       "youtube": "https://youtube.com/shorts/EddgPVW9zd0?si=c8LYcn4EvfqmaHJq"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-chicken-chow-mein-noodles",
@@ -306,7 +341,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CrgYYNrI3l_/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7226402507054910746?lang=en",
       "youtube": "https://youtube.com/shorts/ZJA820DsR5k?si=3Rbe7A67I72Dc6Qv"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-creamy-chicken",
@@ -356,7 +398,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cmj3srigMJJ/?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7111771992625335557",
       "youtube": "https://youtube.com/shorts/FtEbopij8c0?si=8SVpGwWoI9kJqItV"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "chicken breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-crispy-sticky-orange-chicken",
@@ -408,7 +457,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CmH0HJEo-38/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7176745079443311878?lang=en",
       "youtube": "https://youtube.com/shorts/7YPZ_ZrNW68?si=FunGSeWCaIWIJuMk"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-alfredo-pasta",
@@ -460,7 +516,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CgxYzBEjCHK/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7127697936938519814",
       "youtube": "https://www.youtube.com/shorts/zmVKhMFzW78"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-creamy-chicken-mac-and-cheese",
@@ -500,7 +563,14 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7233820228466101531?lang=en",
       "youtube": "https://www.youtube.com/shorts/64BS6xCxQtg",
       "instagram": "https://www.instagram.com/reel/CsRQdDgMbJk/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-crispy-orange-chicken-sandwich",
@@ -552,7 +622,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CseFut7IQiL/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7235295064606493979",
       "youtube": "https://www.youtube.com/shorts/n88tte6VJFs"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-honey-garlic-chicken-noodles",
@@ -600,7 +677,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CosYk8YoVzy/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7350420905153072416",
       "youtube": "https://www.youtube.com/shorts/4vvQN_6NyvI"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-butter-chicken-pasta-meal-prep",
@@ -650,7 +734,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CpdNazbDfjU/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7207489226596814085",
       "youtube": "https://www.youtube.com/shorts/StyGsvTad0A"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-halal-cart-chicken-rice",
@@ -706,7 +797,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CvaZFAXoLzI/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7219435940371123462",
       "youtube": "https://www.youtube.com/shorts/yQ6LjVVaOdE"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-burrito-bowl-meal-prep",
@@ -761,7 +859,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cn42wSADtwz/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7193034085776755973",
       "youtube": "https://www.youtube.com/shorts/sae6pGE0EYY"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-cheesy-chicken-tacos",
@@ -806,7 +911,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CoNmM0FDWBY/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7196025887282793733",
       "youtube": "https://www.youtube.com/shorts/fi5kGpitgUc"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-chicken-wraps",
@@ -857,7 +969,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cq_O06boebB/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7221621778446142746",
       "youtube": "https://www.youtube.com/shorts/GwpbU-TF0fI"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-lemon-pepper-chicken-wraps",
@@ -903,7 +1022,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CqQyyt5Dmq_/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7214933830442978565",
       "youtube": "https://www.youtube.com/shorts/3VSuu_Tyiug"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-crispy-chicken-wraps",
@@ -950,7 +1076,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CpIpJeFjQiO/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7204533198108249349",
       "youtube": "https://www.youtube.com/shorts/NMFxeZQmuv8"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-lemon-garlic-kebabs",
@@ -1002,7 +1135,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Co7q8dwIOFg/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7202666403646770437",
       "youtube": "https://www.youtube.com/shorts/Kx0l9G2C_1c"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-peri-peri-chicken-spicy-rice",
@@ -1055,7 +1195,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CmzWVynAWTu/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7183357783708962054",
       "youtube": "https://www.youtube.com/shorts/n_ub4U1XZ0A"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-creamy-mozzarella-pasta-meal-prep",
@@ -1103,7 +1250,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CoXryudIsnt/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7197481963253533957",
       "youtube": "https://www.youtube.com/shorts/3ROZ97mJDQE"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-honey-lemon-chicken-meal-prep",
@@ -1150,7 +1304,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CpSxqakjpjA/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7205991424486051077",
       "youtube": "https://www.youtube.com/shorts/j2HhyvC40xE"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-fried-rice-burritos",
@@ -1201,7 +1362,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/ClhTeG5I_mc/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7171179103905713413",
       "youtube": "https://www.youtube.com/shorts/EHt-Erl4v4I"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-peri-peri-burgers",
@@ -1252,7 +1420,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cnm7yTRggxG/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7190762041420844293",
       "youtube": "https://www.youtube.com/shorts/wOoNY7jgG5o"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-cheesy-chicken-pizza-dilla",
@@ -1288,7 +1463,14 @@ window.COOKBOOK_RECIPES = [
       "Garnish with parsley and drizzle with sriracha mayo. Serve and enjoy!"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-sweet-n-sour-chicken-fried-rice",
@@ -1345,7 +1527,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CoFp8FVooPi/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7194881737476836613",
       "youtube": "https://www.youtube.com/shorts/AHR2w0mSFbE"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-mac-cheese-burritos",
@@ -1392,7 +1581,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CnC7U51AP5T/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7185283082788949254?lang=en",
       "youtube": "https://www.youtube.com/shorts/W8jDn_YaM8U"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-mango-habanero-chicken",
@@ -1443,7 +1639,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CnU18ZrABf7/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7187840999446678790",
       "youtube": "https://www.youtube.com/shorts/kLBaVDni4qY"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-creamy-butter-chicken-garlic-naan",
@@ -1499,7 +1702,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CnNH6wTgyOR/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7186738702025035014",
       "youtube": "https://www.youtube.com/shorts/CwTcytdE_NA"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-pesto-pasta",
@@ -1555,7 +1765,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CnxQKb2gz7V/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7191938233754832134",
       "youtube": "https://www.youtube.com/shorts/HqKgWFXzNnY"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-crispy-chicken-burgers",
@@ -1608,7 +1825,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CjS-E40DT_S/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7150691612283211014"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-buffalo-chicken-mac-cheese",
@@ -1657,7 +1881,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/ClzA6ZnIwu4/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7173757271820881158",
       "youtube": "https://www.youtube.com/shorts/sUjKhuULbpk"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-honey-garlic-chicken",
@@ -1704,7 +1935,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Chc4jEojWwF/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7134020488795294982",
       "youtube": "https://www.youtube.com/shorts/9hnHDluYAp0"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-crispy-garlic-parmesan-wings",
@@ -1743,7 +1981,14 @@ window.COOKBOOK_RECIPES = [
       "Once the wings are cooked, transfer them to a bowl. Add the garlic, parmesan, and parsley. Toss well to coat and ENJOY! Bake in a preheated oven at 200º C / 400º F for 30 mins."
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-sticky-sesame-wings",
@@ -1785,7 +2030,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CkgnA2wjNO_/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7161883377484811526",
       "youtube": "https://www.youtube.com/shorts/yxnBwpDk1BM"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-chicken-fajita-bowl",
@@ -1845,7 +2097,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Ckq2m_Kja5j/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7211224808741244165",
       "youtube": "https://www.youtube.com/shorts/N4KUg69EIPU"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-creamy-chicken-pasta",
@@ -1894,7 +2153,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cji6kmpjRfh/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7195595456980782341",
       "youtube": "https://www.youtube.com/shorts/2pmhDI2ZdpM"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-kfc-zinger-rice-box",
@@ -1952,7 +2218,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/ClPBR7tjhgn/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7168570808002940166",
       "youtube": "https://www.youtube.com/shorts/RGwHXXkUdGg"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-creamy-tuscan-chicken-pasta",
@@ -2010,7 +2283,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/ClCX5Zcjeoh/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7166738917863984390",
       "youtube": "https://www.youtube.com/shorts/Yjzp9uNvZ-k"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-crispy-chicken-fried-rice",
@@ -2056,7 +2336,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CjGjHvxjd2F/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7148912822867561734",
       "youtube": "https://www.youtube.com/shorts/9b2XJ0dL4wg"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-healthy-pad-thai",
@@ -2113,7 +2400,18 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cj535cGjx9I/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7156316222781443334",
       "youtube": "https://www.youtube.com/shorts/LAXUaahmuNs"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Fish",
+        "to": "marinated tofu steaks"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-butter-chicken",
@@ -2159,7 +2457,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/ChkjrZDDFgY/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7134782119896763653",
       "youtube": "https://www.youtube.com/shorts/8MHW--5FYZo"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-cheesy-chicken-quesadilla",
@@ -2209,7 +2514,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/ChSosk1DJCo/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7132497294145916165",
       "youtube": "https://www.youtube.com/shorts/BJiZ-4RvVsg"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-low-calorie-chicken-biryani",
@@ -2259,7 +2571,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CiVcjOBDm3f/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7141829242119146758",
       "youtube": "https://www.youtube.com/shorts/VOyfCUK3_nk"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-healthy-chicken-tikka-masala",
@@ -2309,7 +2628,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Ci-ohHSDK3B/",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7147762751715200261",
       "youtube": "https://www.youtube.com/shorts/ZahSRUSWQIk"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-sweet-and-sour-chicken",
@@ -2357,7 +2683,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CiF9__9DlDR/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7139599344449113349"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-bbq-chicken-tenders",
@@ -2405,7 +2738,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CdyNtJDjriu/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7099874680516955397",
       "youtube": "https://www.youtube.com/shorts/BEmp7MM3fvU"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-chow-mein-noodles",
@@ -2456,7 +2796,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CiiayDKDjXB/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7143689629290581254",
       "youtube": "https://www.youtube.com/shorts/8dECH7FXx6o"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-fried-rice",
@@ -2504,7 +2851,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CdBjEVZD1xq/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7092844822305705222",
       "youtube": "https://www.youtube.com/shorts/Gs1B7N_UNHY"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-delicious-shawarma-bowl",
@@ -2564,7 +2918,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cf1srStj__o/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7191173027919383814",
       "youtube": "https://www.youtube.com/shorts/daMKkYMntmQ"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-low-calorie-burrito-bowl",
@@ -2624,7 +2985,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CcyAnJqD6v-/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7090629023658724613",
       "youtube": "https://www.youtube.com/shorts/1TYChHc2IIw"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-shawarma",
@@ -2683,7 +3051,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cd8jtCrj6T-/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7164411574256471302",
       "youtube": "https://www.youtube.com/shorts/QQXCRvOKJhY"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-bbq-chicken-pizza",
@@ -2723,7 +3098,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cb2knwiDC9-/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7082052247693085957",
       "youtube": "https://www.youtube.com/shorts/9RWTCSwm_2M"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-delicious-chicken-stir-fry",
@@ -2767,7 +3149,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CdqeDR1Dqyk/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7098442476804967685",
       "youtube": "https://www.youtube.com/shorts/mqot9h1XW20"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-mexican-one-pan-chicken",
@@ -2817,7 +3206,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Ce86_ltj4u-/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7110628264946781445",
       "youtube": "https://www.youtube.com/shorts/YGXDczVX_wE"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-delicious-tomato-chicken",
@@ -2862,7 +3258,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Ceb-si9jorL/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7105882182928911622",
       "youtube": "https://www.youtube.com/shorts/twNt613UfEo"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-healthy-pad-thai-62",
@@ -2915,7 +3318,18 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cb-mWw5jGoq/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7083198316749573381",
       "youtube": "https://www.youtube.com/shorts/2Gq9GlPKJbk"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Fish",
+        "to": "marinated tofu steaks"
+      }
+    ]
   },
   {
     "id": "jalal-healthy-thai-green-curry",
@@ -2962,7 +3376,18 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CfhFjkADOev/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7115844562064641286?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Fish",
+        "to": "marinated tofu steaks"
+      }
+    ]
   },
   {
     "id": "jalal-honey-sriracha-crispy-tenders",
@@ -3008,7 +3433,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Ca7mbunDSgO/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7073553483844128005",
       "youtube": "https://www.youtube.com/shorts/Ubf7Qcuz6d4"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-creamy-rasta-pasta",
@@ -3064,7 +3496,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CcgJrfKjY7I/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7088077464454368518?lang=en"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-sesame-chicken",
@@ -3115,7 +3554,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CX_sX5CgmF1/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7104013875430886662",
       "youtube": "https://youtu.be/3X7ad3c0opg?si=4nN-Br8VtvEDa_c1"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-chicken-kebabs-with-yellow-rice",
@@ -3171,7 +3617,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CcOQkQBjHKp/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7085455698678648069",
       "youtube": "https://www.youtube.com/shorts/_J9NoB2cLtE"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-power-burrito",
@@ -3223,7 +3676,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CZxAl67o8o4/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7063153259741039878",
       "youtube": "https://www.youtube.com/shorts/7i4xSZnXMuQ"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-one-pot-chicken-parm",
@@ -3264,7 +3724,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CV5zZzMoSkK/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7027156815041334534",
       "youtube": "https://www.youtube.com/shorts/t9kOJ-HUeQ4"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-juicy-chicken-burger",
@@ -3310,7 +3777,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CY9Uz6ovqth/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7055366052078832902",
       "youtube": "https://www.youtube.com/shorts/9HcqwJfRZXs"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-loaded-nachos",
@@ -3356,7 +3830,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CWLnYNXoNN8/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7029739393061506309",
       "youtube": "https://www.youtube.com/shorts/bJukM97IVF4"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-juicy-tender-whole-chicken",
@@ -3399,7 +3875,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CZfJJa0pBaV/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7060235162046532870",
       "youtube": "https://www.youtube.com/shorts/5ZFkqZ-uVwk"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-honey-chicken-rice",
@@ -3439,7 +3922,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CpSxqakjpjA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7205991424486051077?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951",
       "youtube": "https://youtu.be/wsjk3hV89DY?si=B6DqkXA_zv8n5d_E"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-thin-crust-pizza",
@@ -3480,7 +3970,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CQjJqQqIQIV/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6977503642739920133",
       "youtube": "https://www.youtube.com/shorts/qnXrNAPq2Mc"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-lean-stuffed-peppers",
@@ -3521,7 +4018,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CSFZdV-DBLE/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6991954790804753669",
       "youtube": "https://www.youtube.com/shorts/Lbzxwrv_Gs4"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-one-pot-chicken-rice",
@@ -3559,7 +4063,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CRtx8ZcoFqx/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6928522074784828677",
       "youtube": "https://www.youtube.com/shorts/0pui8zDo5qU"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-pizza-bites",
@@ -3605,7 +4116,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CVDiv-Uj3nn/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7019359528319814918"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-cheesy-beef-bolognese-tacos",
@@ -3648,7 +4166,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CqGuRSYDbk0/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7213478723763408133",
       "youtube": "https://www.youtube.com/shorts/5bvOnwr3Qjs"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Minced Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "jalal-in-n-out-double-double-cheeseburgers",
@@ -3689,7 +4214,14 @@ window.COOKBOOK_RECIPES = [
     ],
     "steps": [],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Ground Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "jalal-chinese-beef-stir-fry",
@@ -3733,7 +4265,14 @@ window.COOKBOOK_RECIPES = [
       "Return the cooked beef to the pan along with chopped green onion. Stir everything together until well coated, garnish with sesame seeds, and serve hot with rice. Enjoy! Marinate the beef for 15-20 mins to allow the baking soda to tenderise it and for more flavour. Allow the sauce to thicken on low heat and mix with the mix till well combined."
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-creamy-beef-pasta",
@@ -3782,7 +4321,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CmZ1x3ODkgi/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7179351060807453957",
       "youtube": "https://www.youtube.com/shorts/hai6w5Zev8A"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Minced Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-lasagna",
@@ -3831,7 +4377,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Ck35GN6D-da/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7165227990966734085",
       "youtube": "https://www.youtube.com/shorts/FrjCyecpCyg"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Ground Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "jalal-healthy-spaghetti-bolognese",
@@ -3883,7 +4436,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/Ch74TXJDTu8/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7138487713887423749"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Ground Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "jalal-one-pan-tomato-beef-pasta",
@@ -3926,7 +4486,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CafjIcUItzk/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7069798028999200005"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "jalal-beefy-pasta",
@@ -3968,7 +4535,14 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7179351060807453957?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951",
       "instagram": "https://www.instagram.com/reel/CTIG0tcD_G0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "youtube": "https://youtu.be/xvaeg_j1jxs?si=1c_OL16awEWEdicV"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "jalal-mongolian-beef",
@@ -4016,7 +4590,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CcTNL0vjOmq/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7086195844986309894"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "jalal-steak-stir-fry",
@@ -4051,7 +4632,14 @@ window.COOKBOOK_RECIPES = [
     ],
     "steps": [],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "jalal-double-smash-burger",
@@ -4092,7 +4680,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/p/CK_s0UQD9EP/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6921424295449169154?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Ground Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-kebab",
@@ -4142,7 +4737,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CWqlMU7o3JD/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7034226563256306950"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Ground Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "jalal-loaded-fries",
@@ -4191,7 +4793,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CVTEgbND05x/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7021578722872429829?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Ground Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "jalal-crispy-salmon-fried-rice",
@@ -4241,7 +4850,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cqn8z9Bj269/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7218268628737674502",
       "youtube": "https://www.youtube.com/shorts/5miTYd6Jle4"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Salmon",
+        "to": "marinated tofu steaks"
+      }
+    ]
   },
   {
     "id": "jalal-low-calorie-shrimp-tacos",
@@ -4294,7 +4910,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cl9Q1N7D00O/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7175232551173262598",
       "youtube": "https://www.youtube.com/shorts/H_kbZjeJbbc"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Shrimp",
+        "to": "king oyster mushrooms"
+      }
+    ]
   },
   {
     "id": "jalal-salmon-power-bowl",
@@ -4346,7 +4969,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/Cg9wB90j8oJ/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7129209582286605574",
       "youtube": "https://www.youtube.com/shorts/4jX6gR4V8Ao"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Salmon",
+        "to": "marinated tofu steaks"
+      }
+    ]
   },
   {
     "id": "jalal-honey-garlic-shrimp-stir-fry",
@@ -4396,7 +5026,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CkJkWdKDSgc/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7158844044540415238",
       "youtube": "https://www.youtube.com/shorts/OuLIUVp8rAs"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Shrimp",
+        "to": "king oyster mushrooms"
+      }
+    ]
   },
   {
     "id": "jalal-creamy-shrimp-pasta",
@@ -4446,7 +5083,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CivH-EcDY2l/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7145538551868837126",
       "youtube": "https://youtu.be/ksrGrevwG7w?si=bFLTzJGndYVcroZ_"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Shrimp",
+        "to": "king oyster mushrooms"
+      }
+    ]
   },
   {
     "id": "jalal-creamy-salmon-pasta",
@@ -4485,7 +5129,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CSmfOr2jZEt/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6996741851994754309",
       "youtube": "https://www.youtube.com/shorts/8wqj912AA1A"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Salmon",
+        "to": "marinated tofu steaks"
+      }
+    ]
   },
   {
     "id": "jalal-honey-salmon-rice",
@@ -4527,7 +5178,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CaSo38_D4_D/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7067686738726030598",
       "youtube": "https://www.youtube.com/shorts/jkvYfcbrJn4"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Salmon",
+        "to": "marinated tofu steaks"
+      }
+    ]
   },
   {
     "id": "jalal-tuna-stir-fry",
@@ -4569,7 +5227,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CaFaBtiIKk3/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7065792629287456005",
       "youtube": "https://www.youtube.com/shorts/AteNhDU6uPA"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Tuna",
+        "to": "marinated tofu steaks"
+      }
+    ]
   },
   {
     "id": "jalal-fresh-salmon-bowl",
@@ -4605,7 +5270,14 @@ window.COOKBOOK_RECIPES = [
     ],
     "steps": [],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Salmon",
+        "to": "marinated tofu steaks"
+      }
+    ]
   },
   {
     "id": "jalal-tuna-pasta-bake",
@@ -4642,7 +5314,14 @@ window.COOKBOOK_RECIPES = [
       "Top with shredded mozzarella and bake in a preheated oven at 180ºC for 10 minutes. Remove from the oven and serve hot—enjoy!"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Tuna",
+        "to": "marinated tofu steaks"
+      }
+    ]
   },
   {
     "id": "jalal-fresh-shrimp-salad",
@@ -4689,7 +5368,14 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CP3NKwIDuWC/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6971162999759392006",
       "youtube": "https://www.youtube.com/shorts/WypEGlUtV4Q"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Shrimp",
+        "to": "king oyster mushrooms"
+      }
+    ]
   },
   {
     "id": "jalal-garlic-parmesan-fries",
@@ -4735,7 +5421,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/ChIBCVSjxlx/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7130672743715966213",
       "youtube": "https://www.youtube.com/shorts/SFGA4_HbVqo"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-low-calorie-crispy-fries",
@@ -4774,7 +5462,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CeOphwUjmSC/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7103958563483110662",
       "youtube": "https://www.youtube.com/shorts/efKZuFAXM8E"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-golden-yellow-rice",
@@ -4814,7 +5504,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/Cci1f_TDP-i/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7088753018128043270"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "jalal-spicy-creamy-breakfast-wraps",
@@ -4854,7 +5551,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CpyTfZgjtdA/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7210541023036968197",
       "youtube": "https://www.youtube.com/shorts/JnEVkLX1M3s"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-crispy-potatoes-scrambled-eggs",
@@ -4896,7 +5595,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CgkPAt4D8tg/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7125496269581061382",
       "youtube": "https://www.youtube.com/shorts/2im4xJwOJaY"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-cheesecake-french-toast",
@@ -4936,7 +5637,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CfUi2auDw_L/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7120650410867592454"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-high-protein-egg-sandwich",
@@ -4977,7 +5680,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CcGvQ51jDBb/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7087210374725946629",
       "youtube": "https://www.youtube.com/shorts/8yxIg-1fRn0"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-breakfast-wrap",
@@ -5014,7 +5719,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CdeA3f0DpaY/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7096972719991917829",
       "youtube": "https://www.youtube.com/shorts/gIy0yvo2ARs"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": []
   },
   {
     "id": "jalal-breakfast-pizza",
@@ -5053,7 +5760,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CfoyQaxjHZC/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7116945076592364805",
       "youtube": "https://www.youtube.com/shorts/zrz7uMT5Onc"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-pancake-tacos",
@@ -5091,7 +5800,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/Ccs4ZK3DsKs/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7089880111175961861"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Bacon",
+        "to": "smoky tempeh strips"
+      }
+    ]
   },
   {
     "id": "jalal-blt-sandwich",
@@ -5128,7 +5844,22 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CbfmPhBoB_x/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7079113437221063942",
       "youtube": "https://www.youtube.com/shorts/weX-bKw0YDo"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "chicken",
+        "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Bacon",
+        "to": "smoky tempeh strips"
+      },
+      {
+        "from": "beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "jalal-cream-stuffed-french-toast",
@@ -5167,7 +5898,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CZAJ5ZntBGO/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6995606777047944454",
       "youtube": "https://www.youtube.com/shorts/3B2ukHT-p2I"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-loaded-breakfast-eggs",
@@ -5203,7 +5936,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CVnl9MIoD0s/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6918861346222214401"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-creamy-scrambled-eggs-on-toast",
@@ -5237,7 +5972,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CZ7c-oKjsR8/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7065006263259696389"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-tiramisu-pancakes",
@@ -5275,7 +6012,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CanJkbGIakz/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7070621781119307014",
       "youtube": "https://www.youtube.com/shorts/-I2XXhgANcc"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-fluffy-thick-pancakes",
@@ -5311,7 +6050,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CZkIhYMjQz-/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7061332928583716101",
       "youtube": "https://www.youtube.com/shorts/u7WSX65OWoQ"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-high-protein-quesadilla",
@@ -5350,7 +6091,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CVYBnKxDYY9/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7022313463011740934"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Bacon",
+        "to": "smoky tempeh strips"
+      }
+    ]
   },
   {
     "id": "jalal-loaded-omelette-low-carb",
@@ -5389,7 +6137,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CRCB5Kbo16P/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6982231247280016641"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Bacon",
+        "to": "smoky tempeh strips"
+      }
+    ]
   },
   {
     "id": "jalal-breakfast-pizza-120",
@@ -5426,7 +6181,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CS7C7tvjJj6/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7068405407521197317?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951",
       "youtube": "https://youtu.be/mZAiySWKEZU?si=BzRiW98x22PdPzVH"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-cheesecake-overnight-oats",
@@ -5469,7 +6226,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CWTnmvconAr/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7030875406509165830"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-original-overnight-oats",
@@ -5505,7 +6264,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CQWGAWfICO-/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6975610557592341766",
       "youtube": "https://www.youtube.com/shorts/cn7M8dIkPKc"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-breakfast-fried-rice",
@@ -5546,7 +6307,14 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CTxHKyNAkKs/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7007188366030687493"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Bacon",
+        "to": "smoky tempeh strips"
+      }
+    ]
   },
   {
     "id": "jalal-banana-bread-overnight-oats",
@@ -5587,7 +6355,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CUsWvzzDjMJ/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7015997844515507461",
       "youtube": "https://www.youtube.com/shorts/FOFUiaVChLU"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-eggs-on-toast-my-way",
@@ -5626,7 +6396,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CN0CCFFDf3F/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6941095774033825030"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-hi-pro-pancakes",
@@ -5664,7 +6436,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/p/CKWtTyBjELp/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6919641400086727938"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-french-toast-muffins",
@@ -5699,7 +6473,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/p/CLKNn4cja-3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6980026150173101317"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-breakfast-eggs-potato",
@@ -5736,7 +6512,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/p/CKCImX0jNrd/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6916930364627897601"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-breakfast-scrambled-wrap",
@@ -5775,7 +6553,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CMc4ULqj246/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6937371128189013253"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-loaded-sandwich",
@@ -5813,7 +6593,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CRPJ1RzIoPi/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6984107445215857926"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": []
   },
   {
     "id": "jalal-sweet-potato-pancakes",
@@ -5850,7 +6632,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/p/CPGrxFIDvxg/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6964420985063755013"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-red-smoothie",
@@ -5874,7 +6658,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CfC0YT1DY0w/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7112842833647635717"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-reduce-bloating-smoothie",
@@ -5895,7 +6681,9 @@ window.COOKBOOK_RECIPES = [
     ],
     "steps": [],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-gut-health-smoothie",
@@ -5920,7 +6708,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CcYk4SED4FU/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7087250639683636485?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951",
       "youtube": "https://youtu.be/mkccDFsYEKc?si=60NzKfHw5UDob_qb"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-skin-health-hydration-smoothie",
@@ -5941,7 +6731,9 @@ window.COOKBOOK_RECIPES = [
     ],
     "steps": [],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-gut-health-and-digestion-smoothie",
@@ -5961,7 +6753,9 @@ window.COOKBOOK_RECIPES = [
     ],
     "steps": [],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-bangin-protein-smoothie",
@@ -5992,7 +6786,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/COGGLbzDvK7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6954796294191811846?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-grenadine-summer-refresher",
@@ -6015,7 +6811,9 @@ window.COOKBOOK_RECIPES = [
       "Pour in sparkling or until the glass is full. Stir gently with a straw or spoon to mix everything together. Refreshing and ready to drink!"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-snickers-shake",
@@ -6050,7 +6848,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CVNvp_9j6tp/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7020874155860053254",
       "youtube": "https://www.youtube.com/shorts/v8luWElM5dI"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-soft-fudgy-choc-cookies",
@@ -6086,7 +6886,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CUavOHlDvU7/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7013441022051060998"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-protein-ice-cream",
@@ -6115,7 +6917,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CNQE6ICjZvI/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6913708622551764226"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-chewy-cookies",
@@ -6150,7 +6954,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/p/CMpZPk5DTlc/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6916275789134679298"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-protein-rice-krispies-bars",
@@ -6183,7 +6989,9 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CH-tcP4jhiu/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6871674268606827777?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951",
       "youtube": "https://youtu.be/2mMD5lhpDos?si=TVqGJCm9ZozNpAAQ"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-fluffy-pancakes",
@@ -6219,7 +7027,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CNh7W3lDDuf/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6949594099292851461"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-golden-smoothie-bowl",
@@ -6250,7 +7060,9 @@ window.COOKBOOK_RECIPES = [
     ],
     "steps": [],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-fudgy-brownie-bowl",
@@ -6285,7 +7097,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/reel/CRopP0sIYAv/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6987786407192366342?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-5-ingredients-cookies",
@@ -6319,7 +7133,9 @@ window.COOKBOOK_RECIPES = [
     "tags": [],
     "links": {
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6940672394046573830?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "jalal-rice-pancakes",
@@ -6358,7 +7174,9 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "instagram": "https://www.instagram.com/p/CMAMaLhjsar/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6930007378414931206"
-    }
+    },
+    "isVegetarian": true,
+    "substitutions": []
   },
   {
     "id": "mealprep-honey-garlic-butter-chicken-mac-n-cheese",
@@ -6415,7 +7233,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/gm4wO70783Y?si=aMFUmietSyItrhiQ",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7439458159665679649",
       "instagram": "https://www.instagram.com/reel/DCmx0GIO7T1/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-crispy-salt-n-pepper-chicken-chips",
@@ -6466,7 +7291,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/nm7TeQfWLM0?si=lRKTdK6Rd2Wvhxlt",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7250906220456971546",
       "instagram": "https://www.instagram.com/reel/CuKaXBYochE/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-chipotle-steak-potatoes",
@@ -6525,7 +7357,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/Q-8Efseh9rM?si=noAQkP5xE4n7nQQ0",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7414588354496335137?is_from_webapp=1&sender_device=pc",
       "instagram": "https://www.instagram.com/reel/C_6NV3nIyFB/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-lemon-pepper-chicken-rice-bowls",
@@ -6593,7 +7432,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtube.com/shorts/fuVDPuiTxHg?si=q6CFo_7lFcT64rIQ",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7390119124053134625?lang=en",
       "instagram": "https://www.instagram.com/reel/C9QbWTCoNd3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-cheesy-beef-taco-potato-bowls",
@@ -6649,7 +7495,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/rLA2f5eLf6k?si=Gm6sny96SOQBB8GC",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7331143222393097505",
       "instagram": "https://www.instagram.com/reel/C23NEyEIIi7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-grilled-chicken-alfredo-pasta",
@@ -6703,7 +7556,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/pccoaQLeZwg?si=Ppts3uVh7vAn3A1L",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7402740326743493921?lang=en",
       "instagram": "https://www.instagram.com/reel/C-n-gGoMW5v/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-garlic-butter-steak-bites-cajun-mac-n-cheese",
@@ -6753,7 +7613,18 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/eiJ0FAX2eJs?si=wgTJmYEzEtEbL5RQ",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7301770588056489248",
       "instagram": "https://www.instagram.com/reel/CzrY1wAIdq5/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Steak",
+        "to": "thick-cut mushrooms or seitan"
+      },
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-honey-chipotle-chicken-rice",
@@ -6814,7 +7685,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/23_YD8rWObs?si=iJ0-hlzgnbBS0-75",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7446533485658983712",
       "instagram": "https://www.instagram.com/reel/DDX4ByEoGEt/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-honey-chilli-lime-chicken",
@@ -6867,7 +7745,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/4Q5Kb4UOfmY?si=zUKiu6viT2POT7IY",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7347421995681778977?lang=en",
       "instagram": "https://www.instagram.com/reel/C4oKLB9IKhm/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-garlic-butter-chicken-creamy-potatoes",
@@ -6924,7 +7809,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/OsQvu6NXxVc?si=jK2VNeLxhIgzjMtU",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7393445353929887008?lang=en",
       "instagram": "https://www.instagram.com/reel/C9ngIBVoyZP/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-philly-cheese-steak-mac-n-cheese",
@@ -6969,7 +7861,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/NkQLOVlSt4U?si=b82MqyVNS9RSdMQo",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7345944583274024224?lang=en",
       "instagram": "https://www.instagram.com/reel/DEk_rguoE3B/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-honey-garlic-steak-noodles",
@@ -7026,7 +7925,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/6EGCs75LWNU?si=Kw57mj-0y35ay15V",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7451285717927333153",
       "instagram": "https://www.instagram.com/reel/DD42ZuBoZ5T/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-garlic-cheesy-chicken-potatoes",
@@ -7077,7 +7983,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/oTA1lOcrg5Q?si=71pr9bwzq-bfV73R",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7299171137416744225?lang=en",
       "instagram": "https://www.instagram.com/reel/DC4u4BHo9De/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-cajun-chicken-rice",
@@ -7127,7 +8040,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/jgLO88LwMhc?si=GVLgGwHHuZlJrp9D",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7338536220210875681?is_from_webapp=1&sender_device=pc",
       "instagram": "https://www.instagram.com/reel/C3qd_L7oY3Y/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-garlic-butter-steak-bites",
@@ -7179,7 +8099,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/DXANf_quyiE?si=qYMDroHv8F_nhlrz",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7279488344352951584",
       "instagram": "https://www.instagram.com/reel/CxQx32ho_vc/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-crispy-garlic-chicken-fried-rice",
@@ -7241,7 +8168,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/EBWS9QNtgM0?si=d0rIvlRIsqwaL2HR",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7465090879225629985?lang=en",
       "instagram": "https://www.instagram.com/reel/DFYo4mno6iX/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-honey-bbq-chicken-garlic-parmesan-potatoes",
@@ -7294,7 +8228,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/mYsi6NRJBx8?si=wsMzO6tZwcyyPK4i",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7468381170724605217?lang=en",
       "instagram": "https://www.instagram.com/reel/DFve3YioZ6L/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-garlic-alfredo-steak-mashed-potatoes",
@@ -7349,7 +8290,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/XepKZE7ikVg?si=3lyC3FInlGQv11hI",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7476213484355685654",
       "instagram": "https://www.instagram.com/reel/DGl0p2BIwLr/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-shawarma-rice-bowls",
@@ -7410,7 +8358,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/7uw_Q9G2vIE?si=AKiqVab35HorlmV3",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7478079715870297366",
       "instagram": "https://www.instagram.com/reel/DGyxdw2oYQ0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-fajita-mac-n-cheese",
@@ -7470,7 +8425,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/7alkmKeFc1I?si=AQChOjHneVptziQV",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7480638342132960534",
       "instagram": "https://www.instagram.com/reel/DHEhDNdIgrF/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-orange-chicken-rice-bowls",
@@ -7522,7 +8484,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/qm357AFcpJM?si=E602t5xzzbWpHQOL",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7482542740954238230",
       "instagram": "https://www.instagram.com/reel/DHRvgSqIERG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-cajun-steak-parmesan-potatoes",
@@ -7583,7 +8552,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/yY1JpwCHF_Y?si=Itowkmij8CdTa8UW",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7484384591973862678",
       "instagram": "https://www.instagram.com/reel/DHegFoAzrSW/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-caramelized-onion-creamy-chicken",
@@ -7641,7 +8617,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/t38zApkOaig?si=dd3kCOBxpFFZE79b",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7489548597738867990",
       "instagram": "https://www.instagram.com/reel/DICWJYcorm-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-sweet-sour-chicken-fried-rice",
@@ -7697,7 +8680,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/U2anckdvbhw?si=ueIiM4qzGKDtfKUm",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7492130861232475414",
       "instagram": "https://www.instagram.com/reel/DIURSI8Ii_4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chipotle-beef-potato-bowls",
@@ -7759,7 +8749,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/iokloLpOZvk?si=PmSLN_QV7e5aLnhk",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7495429932718296342",
       "instagram": "https://www.instagram.com/reel/DIrKZc5ojO4/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Minced Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-harissa-chicken-rice-bowls",
@@ -7818,7 +8815,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/wfMWPFMaqzs?si=-sMFQ2S0VCIZV-2Y",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7498062178075823382?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
       "instagram": "https://www.instagram.com/reel/DI9alqrIxXx/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-honey-butter-chicken-alfredo-pasta",
@@ -7870,7 +8874,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/UkQBDRpcrQg?si=QiDjBDKd3b1YWzP-",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7501406035320573206",
       "instagram": "https://www.instagram.com/reel/DJUoicKoAwN/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-philly-cheesesteak-rice-bowls",
@@ -7921,7 +8932,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/_NNPSESOZ38?si=BJiKmH49RJGLKBQ8",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7505516932561505558",
       "instagram": "https://www.instagram.com/reel/DJxJDnaowEB/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-crispy-nashville-hot-chicken-mac-n-cheese",
@@ -7970,7 +8988,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/Yt8G6Pkvlbg?si=JA33K9IWpYrH2rKe",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7508046025706229014",
       "instagram": "https://www.instagram.com/reel/DKCsnMRI-MX/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-cajun-honey-butter-chicken-creamy-potatoes",
@@ -8021,7 +9046,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/JUTEYpReLJQ?si=AKPTaA-evIVFaFGJ",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7511777186320338198",
       "instagram": "https://www.instagram.com/reel/DKc0O6xo1MS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-street-corn-chicken-bowls",
@@ -8076,7 +9108,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/mVyy7zEC8nY?si=qUGZC-LPTRFzNWHf",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7523267963185581334",
       "instagram": "https://www.instagram.com/reel/DLsVRFkqDuH/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chilli-lime-chicken-potato-bowls",
@@ -8140,7 +9179,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/1OAFCfStDs0?si=TMvqgpGxFmtPhpEF",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7526253418768289046",
       "instagram": "https://www.instagram.com/reel/DMBBh2KqPzF/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-garlic-butter-steak-bites",
@@ -8189,7 +9235,9 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/ruzSlVuHeic?si=LqsQy-trjeNkb1Q2",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7528473248535842070",
       "instagram": "https://www.instagram.com/reel/DMQcSGsqP73/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": []
   },
   {
     "id": "mealprep-korean-bbq-chicken-mac-n-cheese",
@@ -8248,7 +9296,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/R__5zfG96RQ?si=eN9LjvLnCvSO7V_c",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7532193448158432534",
       "instagram": "https://www.instagram.com/reel/DMqOQ8xKd3B/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-korean-bbq-beef-bowls",
@@ -8305,7 +9360,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/MY_W27s3UmI?si=RlA1zyMRFrB9Di_z",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7515122364057767190",
       "instagram": "https://www.instagram.com/reel/DKzyVjMoO3L/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Ground Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-honey-chilli-crisp-chicken-bowl",
@@ -8355,7 +9417,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/nEN6DgGTHQI?si=MYDdocNTRxCP9k6g",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7539983437139152150",
       "instagram": "https://www.instagram.com/reel/DNgTuVOK-pM/?igsh=a2M5dmE3MGp5NWYy"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-turkish-garlic-beef-pasta",
@@ -8417,7 +9486,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/SEDvnI55OdY?si=gcl2RQO9Bu8_wbcX",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7543735128581836034",
       "instagram": "https://www.instagram.com/reel/DN6VSfKDg3E/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Ground Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-bang-bang-chicken-rice-bowls",
@@ -8468,7 +9544,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/J2gY7KnKgs8?si=XlaQGUbd2BPyZsNV",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7474351745267698966?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
       "instagram": "https://www.instagram.com/reel/DGY6HOnIQMh/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-orange-pepper-chicken-rice-bowls",
@@ -8524,7 +9607,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/gyAAmSv_9kI?si=5jGX1BpmBaKR1xUV",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7554078721456508182?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
       "instagram": "https://www.instagram.com/reel/DPCGgmAAmcH/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-honey-chipotle-chicken-mac-n-cheese",
@@ -8577,7 +9667,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtube.com/shorts/NsbgPDquSD8",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7580069763209039126",
       "instagram": "https://www.instagram.com/reel/DR2dt2Yk6z4/"
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-middle-eastern-honey-garlic-chicken-bowls",
@@ -8634,7 +9731,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/1ciSzvl_wDc?si=vDhDxB3SiUacWfrD",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7561177534583328022?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
       "instagram": "https://www.instagram.com/reel/DPzVuKhjnzG/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-honey-butter-steak-potatoes",
@@ -8690,7 +9794,9 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/5Q6Fxb1FIUM?si=398wvYvYn-KYTQTd",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7571534768832122134?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
       "instagram": "https://www.instagram.com/reel/DQ7O7Pkk3y0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": []
   },
   {
     "id": "mealprep-creamy-mushroom-steak-mashed-potatoes",
@@ -8754,7 +9860,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/Seo3IJMf55U?si=wtKe9Zb9sr1kVadw",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7559305606079843606?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
       "instagram": "https://www.instagram.com/reel/DPmXprOAukC/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-crispy-tandoori-chicken-chips",
@@ -8814,7 +9927,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/PodBmscgagg?si=7W5D-TCf83iilXsq",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7550388877358288150?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
       "instagram": "https://www.instagram.com/reel/DOog5v5ApCf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-fajita-mac-n-cheese-104",
@@ -8865,7 +9985,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/7alkmKeFc1I?si=weq43W5CxAK0Jqd5",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7365258609774710049",
       "instagram": "https://www.instagram.com/reel/DHEhDNdIgrF/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-shawarma-loaded-fries",
@@ -8913,7 +10040,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/ei1DbMMH3sE?si=oB-LJ5wfC0hGri4X",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7351165339570277665",
       "instagram": "https://www.instagram.com/reel/C5CI6zwoBBj/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-shawarma-rice-bowls-108",
@@ -8969,7 +10103,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/7uw_Q9G2vIE?si=7pHO1VlQm2DN0P9d",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7283951063118400801",
       "instagram": "https://www.instagram.com/reel/CxvvVZfInfw/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-honey-buffalo-chicken-rice-bowls",
@@ -9024,7 +10165,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/2aTTmP9idRY?si=O-Q-fsRIWY4e4pqv",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7334070534658870561",
       "instagram": "https://www.instagram.com/reel/C3LgYyVSHI8/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-tuscan-chicken",
@@ -9073,7 +10221,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/jF-7FR-tpTI?si=CEX4HJTf11RGL8ZZ",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7236797175223700762",
       "instagram": "https://www.instagram.com/reel/C45tjLnoygA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-korean-beef-rice-bowls",
@@ -9128,7 +10283,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/B4xxewKGekc?si=rs87MsPzo08NWKbQ",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7261318531956968730",
       "instagram": "https://www.instagram.com/reel/C4YOPeEqDWl/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-butter-chicken-pasta",
@@ -9184,7 +10346,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/2jUC3dIZXWo?si=FjmlXYDpnP2CfQD3",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7255002621692448027",
       "instagram": "https://www.instagram.com/reel/Cum3UB8oGB7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-crispy-potatoes-creamy-eggs",
@@ -9230,7 +10399,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/_S6pllYbDt4?si=6gxV5SRgsbYG42Lz",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7228632538275777818",
       "instagram": "https://www.instagram.com/reel/Crv2aj1oLM1/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Bacon",
+        "to": "smoky tempeh strips"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-garlic-beef-pasta",
@@ -9283,7 +10459,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/C-yzsEomix8?si=zM3BJwi7W8BxXFCu",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7231243748905159962",
       "instagram": "https://www.instagram.com/reel/CsB-fLnIZex/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-fajita-rice",
@@ -9337,7 +10520,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/reqfahsh90s?si=ZrD0TdOvK20EO6h2",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7239426717742271771",
       "instagram": "https://www.instagram.com/reel/Cs6yBsGIkhh/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-spicy-chipotle-chicken-pasta",
@@ -9386,7 +10576,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/Vo0tZ-7ew0g?si=sicwczHe1FxYnQAC",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7328090820676980000",
       "instagram": "https://www.instagram.com/reel/C2iAGLIIYv0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-garlic-herb-chicken-rice-bowls",
@@ -9441,7 +10638,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/1n9FNBY5Fag?si=nzBLlVnzT3B3lrZl",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7410487186203626784",
       "instagram": "https://www.instagram.com/reel/C_dulBLo1jJ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-teriyaki-beef-fried-rice",
@@ -9507,7 +10711,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/9PoL7aSRpVw?si=zytZTNoyP_VMZylD",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7433908269292195105",
       "instagram": "https://www.instagram.com/reel/DCARXIIIoBu/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef Mince",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-garlic-parmesan-steak-alfredo-pasta",
@@ -9562,7 +10773,9 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/sfrHwHOw-rE?si=1m7RQae5SZL1Kl1g",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7428301090057211169",
       "instagram": "https://www.instagram.com/reel/DBZWLNdoDy-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": []
   },
   {
     "id": "mealprep-honey-bbq-chicken-mac-cheese",
@@ -9609,7 +10822,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/R__5zfG96RQ?si=B8ICJ-vqpdCPu-Mn",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7223829300414270726",
       "instagram": "https://www.instagram.com/reel/CrOhm1HIh8n/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-garlic-parm-chicken-creamy-mashed-potatoes",
@@ -9661,7 +10881,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/X23Cry1yKKs?si=iXXeL6rKHx5ILkOU",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7384875166838394144",
       "instagram": "https://www.instagram.com/reel/C8sAkKmoZR-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chilli-peanut-chicken-noodles",
@@ -9719,7 +10946,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/hpYoX03gcGc?si=QKe0zabrVWVfFgCf",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7431301624963829024",
       "instagram": "https://www.instagram.com/reel/DBuMVU9oPQv/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-korean-bbq-chicken-rice-bowls",
@@ -9771,7 +11005,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/HMZzVWRuQ94?si=g8rXGHdmQXiH2zhJ",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7456171092080692513?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
       "instagram": "https://www.instagram.com/reel/DEPu3Tmoytq/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-butter-chicken-crispy-masala-potatoes",
@@ -9829,7 +11070,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/3cNxr9V6YWs?si=XdlZJZPcdf8sAUt8",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7425346904847961376?is_from_webapp=1&sender_device=pc",
       "instagram": "https://www.instagram.com/reel/DHJ5qbWonHi/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-nacho-cheese-beef-loaded-fries",
@@ -9888,7 +11136,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/uIishVkWP34?si=InImhP3oX3au4Vkv",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7417946684031798561",
       "instagram": "https://www.instagram.com/reel/C2F34TWIRn3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-garlic-herb-cajun-chicken",
@@ -9941,7 +11196,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/2Jzy9sp2Kxc?si=wSDGMs9kDla3aSSP",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7436472441423105313",
       "instagram": "https://www.instagram.com/reel/C3qd_L7oY3Y/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-halal-cart-chicken-rice-bowls",
@@ -10007,7 +11269,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/wIwEGgB-3N0?si=7ztemal9682C9jDa",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7421241613080464673",
       "instagram": "https://www.instagram.com/reel/DAoYzkcNljr/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-buffalo-chicken-potato-bowls",
@@ -10070,7 +11339,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/aPHvVljty54?si=r-SJ_eW9QHueKLNM",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7372271306940763425",
       "instagram": "https://www.instagram.com/reel/DELVrTfoaFT/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-garlic-cheesy-chicken-potatoes-v2",
@@ -10121,7 +11397,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/UzaNN5odqb4?si=illp-AU_6NA9CdS7",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7442044596621675809",
       "instagram": "https://www.instagram.com/reel/DC4u4BHo9De/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chimichurri-garlic-steak-bites-cheesy-mashed-potatoes",
@@ -10175,7 +11458,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/JGqaXSYZtWg?si=XlujsNXQCOynPfhU",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7398280139420798240",
       "instagram": "https://www.instagram.com/reel/C-JBXh-ojxW/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-butter-chicken-loaded-fries",
@@ -10233,7 +11523,14 @@ window.COOKBOOK_RECIPES = [
       "Let the sauce cool completely before blending to avoid pressure build-up."
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-beef-shawarma-mac-n-cheese",
@@ -10291,7 +11588,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/sKRes41r0Zg?si=vKKfs54tNMKyDMzQ",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7387544974272777504",
       "instagram": "https://www.instagram.com/reel/C8-j0jEoraJ/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-peri-peri-chicken-spicy-rice",
@@ -10349,7 +11653,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/n_ub4U1XZ0A?si=525_SpqeZPwCnP2B",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7356299248285142304",
       "instagram": "https://www.instagram.com/reel/C5lwjr_I2Y-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-black-pepper-beef-garlic-fried-rice",
@@ -10409,7 +11720,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/9tWv3Te-w84?si=2HYmRL97n0nikA5u",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7380765608234765600",
       "instagram": "https://www.instagram.com/reel/C8PeR0IIkvD/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-crispy-spicy-beef-noodles",
@@ -10460,7 +11778,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/2B5xnGJvdUw?si=YJ1s5Y0V0Xiz7yLM",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7360044660632472864?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
       "instagram": "https://www.instagram.com/reel/C5_uwwoIpM6/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Minced Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-cheesy-beef-bolognaise-potato-skillet",
@@ -10515,7 +11840,14 @@ window.COOKBOOK_RECIPES = [
       "To reheat, warm the dish in a pan or microwave for 5 minutes."
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Minced Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-garlic-shrimp-fried-rice",
@@ -10575,7 +11907,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/jO9Sm3aqz6g?si=XmP9kEG7ztwO3aFb",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7367820342955347233",
       "instagram": "https://www.instagram.com/reel/C61sb_-oKsa/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Shrimp",
+        "to": "king oyster mushrooms"
+      }
+    ]
   },
   {
     "id": "mealprep-roasted-creamy-garlic-chicken-broccoli",
@@ -10630,7 +11969,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/1MnA_mxbNJg?si=QLuXGShbJ0OKCHcG",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7362650369484164385",
       "instagram": "https://www.instagram.com/reel/C6R0pOQI_hF/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-lemon-garlic-shrimp-linguine",
@@ -10684,7 +12030,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/DpsoE_qr9dU?si=WTNdBi_H9xWKkNzA",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7286204343152430368",
       "instagram": "https://www.instagram.com/reel/Cx_YIyZIB0m/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Shrimp",
+        "to": "king oyster mushrooms"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-tikka-masala-veggie-garlic-rice",
@@ -10739,7 +12092,14 @@ window.COOKBOOK_RECIPES = [
       "For fluffy rice, bring the water to a boil, then lower the heat, cover, and simmer until fully cooked."
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-cheeseburger-potato-bowls",
@@ -10795,7 +12155,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/ialwOAqXKM4?si=wlmcfOjbrtTPaRcd",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7405707685745806625",
       "instagram": "https://www.instagram.com/reel/C-8kIqgI5H0/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Minced Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-buttery-garlic-steak-eggs",
@@ -10854,7 +12221,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/VupFMjZj9Z4?si=S4ankPVsQa_ksMAa",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7335592967865961760",
       "instagram": "https://www.instagram.com/reel/C3WFgaVoYqA/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-gyros-bowls",
@@ -10921,7 +12295,18 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/VWZP9aBgSeg?si=As9zDqETzpfeCN8I",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7340752685781585184",
       "instagram": "https://www.instagram.com/reel/C353PZ3oNtf/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-golden-steak-fried-rice",
@@ -10967,7 +12352,14 @@ window.COOKBOOK_RECIPES = [
       "Sear the steak strips in butter or olive oil over medium-high heat for 2-3 minutes per side until browned and crispy."
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-mongolian-beef-noodles",
@@ -11019,7 +12411,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/SU7lmdxGLQ8?si=CzLziXOpfxG4yxnA",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7237966549041024282",
       "instagram": "https://www.instagram.com/reel/CswphnLIRJ-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-korean-fried-chicken",
@@ -11070,7 +12469,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/8PmbQeMXnYY?si=XBNRcdtWE0fDRnWW",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7232404659128831258",
       "instagram": "https://www.instagram.com/reel/C2LAqsVIPS_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-biryani",
@@ -11120,7 +12526,14 @@ window.COOKBOOK_RECIPES = [
       "S T E P 8 Cover for 5-10 mins on low heat to let the flavours intensify between the layers. Once done, you’re ready to serve and divide evenly into 4 portions and ENJOY!"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-spicy-salmon-ramen-noodles",
@@ -11168,7 +12581,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/TtiMRSiIXCc?si=hIW-ASMIahnXbn8z",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7252780093313912090?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
       "instagram": "https://www.instagram.com/reel/CuXb24coY_y/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Salmon",
+        "to": "marinated tofu steaks"
+      }
+    ]
   },
   {
     "id": "mealprep-dynamite-chicken-loaded-fries",
@@ -11225,7 +12645,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/cL-wA0JtKM0?si=sGKMxqUvutegPiCH",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7310687071532846368",
       "instagram": "https://www.instagram.com/reel/C0pQ7Sto4OY/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-crispy-orange-chicken-noodles",
@@ -11277,7 +12704,14 @@ window.COOKBOOK_RECIPES = [
       "Let the orange juice reduce and thicken"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-garlic-cheesy-steak-potatoes",
@@ -11332,7 +12766,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/TPAjYuQc-EI?si=t0oRhPkB1xwXngwM",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7353753825842400545",
       "instagram": "https://www.instagram.com/reel/C5UFbJroT9p/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-butter-chicken-shawarma-rice-bowls",
@@ -11398,7 +12839,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/Fu13m_WCHMk?si=BMSTOJAUk0Szs75t",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7304729221375544608",
       "instagram": "https://www.instagram.com/reel/Cz_68DDIYBl/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-chicken-alfredo",
@@ -11447,7 +12895,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/zmVKhMFzW78?si=sqeqMLJxdJfyzsdj",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7245346068781665562",
       "instagram": "https://www.instagram.com/reel/Ctj3yjnA8eQ/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-chow-mein-noodles",
@@ -11499,7 +12954,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/ZJA820DsR5k?si=mzzUOgUMLjqYVbTx",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7226402507054910746",
       "instagram": "https://www.instagram.com/reel/CrgYYNrI3l_/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chipotle-steak-bowls",
@@ -11560,7 +13022,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/p3Z-eu13dbI?si=uZ-2wCOHkhnyGatK",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7247943951339015451",
       "instagram": "https://www.instagram.com/reel/Ct124OfIecg/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-korean-beef-fried-rice",
@@ -11614,7 +13083,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/N0ocJGcXn7I?si=Qa2JeBqibFICeLl7",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7296177342089612577",
       "instagram": "https://www.instagram.com/reel/CzEky6BICkw/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Minced Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-honey-crispy-chicken-mac-n-cheese",
@@ -11670,7 +13146,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/AvulEnwTqgg?si=QLSpZYPWdPyR1NNV",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7281337800488652064",
       "instagram": "https://www.instagram.com/reel/Cxdm5hUoaLS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-beef-bulgogi-kimchi-fried-rice",
@@ -11722,7 +13205,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/Vi2vrxuMUe4?si=gc1ZgV9BeXyH3ae_",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7348536022440987936",
       "instagram": "https://www.instagram.com/reel/C4v2vmbIjzE/?utm_source=ig_web_copy_link&igsh=NTc4MTIwNjQ2YQ=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-garlic-pepper-steak",
@@ -11771,7 +13261,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/Fc0A7otPBXQ?si=EanR5RZ4Lq8ns-yX",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7317368604037598497?is_from_webapp=1&sender_device=pc&web_id=7602072709060757014",
       "instagram": "https://www.instagram.com/reel/C1XoKD5oJFd/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-mexican-style-chicken-rice",
@@ -11821,7 +13318,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/YGXDczVX_wE?si=tMDh1wTaPIigllJf",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7257206362831146267",
       "instagram": "https://www.instagram.com/reel/Cu2KZ-BoKUS/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-peri-peri-chicken-mac-n-cheese",
@@ -11876,7 +13380,18 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/pISeUfAt1tw?si=H3FQo87bkN-HGgvP",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7318856972504141089",
       "instagram": "https://www.instagram.com/reel/C1h8cT_ox75/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-shawarma-crispy-fries",
@@ -11932,7 +13447,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/CTMCNrI-QKg?si=jDoc5jNDFeTyg50J",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7259453647384268058",
       "instagram": "https://www.instagram.com/reel/CvFvHT9ofR5/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-crispy-sticky-orange-chicken",
@@ -11984,7 +13506,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/K9EQS9iFm0U?si=3HF5qPSVEQlUcsrN",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7266127945469611296",
       "instagram": "https://www.instagram.com/reel/Cv0Eof8Io4E/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-creamy-steak-fajita-pasta",
@@ -12037,7 +13566,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/0ycJTt9VB_A?si=WaN-DC4vAddHeMZI",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7269086111333485856",
       "instagram": "https://www.instagram.com/reel/CwIl-4CIKVw/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-sticky-honey-garlic-chicken",
@@ -12088,7 +13624,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/0iGt_9UD8hg?si=XtXDEYGh5kpnSHdp",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7275032609695042849",
       "instagram": "https://www.instagram.com/reel/Cwx2vXLI5nt/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-pad-thai-noodles",
@@ -12146,7 +13689,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/Lpf4OWA_jfI?si=wQV9ihW2pH62JyhR",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7312541358508608801",
       "instagram": "https://www.instagram.com/reel/C02IJP2IY8T/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-cheesy-garlic-steak-sweet-potato-bites",
@@ -12196,7 +13746,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/zeuh4xpH18M?si=lNly1KNcPlSifv-E",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7314408988316159264",
       "instagram": "https://www.instagram.com/reel/C1DEvEtoHtb/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-teriyaki-fried-rice",
@@ -12256,7 +13813,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/h5eBsyHOA1o?si=paJ-hbQmwNdlBei1",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7315910434291191072",
       "instagram": "https://www.instagram.com/reel/C1NffBOoJ1n/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-cheesy-beef-loaded-fries",
@@ -12318,7 +13882,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/gU3rS4HaO6c?si=opXwzCAeOvx9Gbvn",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7324039352978394401",
       "instagram": "https://www.instagram.com/reel/C2F34TWIRn3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Minced Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-cheesy-bbq-chicken-crispy-potatoes",
@@ -12372,7 +13943,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/F19mEk8U3SE?si=ESHcF8-r3V4kdVa7",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7329216698920258849",
       "instagram": "https://www.instagram.com/reel/C2p1ZlgytWv/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-one-pan-tomato-chicken",
@@ -12417,7 +13995,14 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://youtu.be/bIam9adIqmc?si=tDBC0CydKaWYxQNV",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7272072320158633248",
       "instagram": "https://www.instagram.com/reel/CwdTcF8I57Q/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
-    }
+    },
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Breast",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-the-ultimatemeal-prep-advantage",
@@ -12433,7 +14018,14 @@ window.COOKBOOK_RECIPES = [
     ],
     "steps": [],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "chicken",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-korean-bbq-chicken",
@@ -12477,7 +14069,14 @@ window.COOKBOOK_RECIPES = [
       "Kimchi or pickled vegetables for contrast"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-bang-bang-chicken",
@@ -12525,7 +14124,14 @@ window.COOKBOOK_RECIPES = [
       "Yogurt and lemon mixed together"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-garlic-herb-cajun-chicken",
@@ -12564,7 +14170,14 @@ window.COOKBOOK_RECIPES = [
       "Honey mustard yogurt sauce"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-tandoori-chicken",
@@ -12604,7 +14217,14 @@ window.COOKBOOK_RECIPES = [
       "Mango chutney for sweetness"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-honey-chipotle-chicken",
@@ -12652,7 +14272,14 @@ window.COOKBOOK_RECIPES = [
       "Lime yogurt sauce"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chicken-shawarma",
@@ -12701,7 +14328,14 @@ window.COOKBOOK_RECIPES = [
       "Tahini yogurt drizzle (tahini, yogurt, lemon)"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-orange-chicken",
@@ -12741,7 +14375,14 @@ window.COOKBOOK_RECIPES = [
       "Coconut aminos and lime dipping sauce"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-orange-pepper-chicken",
@@ -12779,7 +14420,14 @@ window.COOKBOOK_RECIPES = [
       "Coconut aminos and lime dipping sauce"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-chipotle-ground-beef",
@@ -12829,7 +14477,14 @@ window.COOKBOOK_RECIPES = [
       "Salsa verde or simple blended green sauce"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Minced Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-taco-ground-beef",
@@ -12888,7 +14543,14 @@ window.COOKBOOK_RECIPES = [
       "Honey lime drizzle (honey, lime juice, chilli flakes)"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   },
   {
     "id": "mealprep-chilli-lime-chicken",
@@ -12935,7 +14597,14 @@ window.COOKBOOK_RECIPES = [
       "Lime-garlic crema (yogurt, garlic, lime juice)"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-honey-chilli-crisp-chicken",
@@ -12972,7 +14641,14 @@ window.COOKBOOK_RECIPES = [
       "Cilantro yogurt sauce (yogurt, coriander, lime, garlic, pinch of salt)"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-korean-ground-beef",
@@ -13015,7 +14691,14 @@ window.COOKBOOK_RECIPES = [
       "Honey-soy garlic sauce (honey, soy, garlic)"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Minced Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-garlic-herb-chicken",
@@ -13054,7 +14737,14 @@ window.COOKBOOK_RECIPES = [
       "Parmesan cream sauce (lightened with milk or broth)"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Chicken Thighs",
+        "to": "extra-firm tofu or paneer"
+      }
+    ]
   },
   {
     "id": "mealprep-teriyaki-ground-beef",
@@ -13099,7 +14789,14 @@ window.COOKBOOK_RECIPES = [
       "Chilli lime yogurt drizzle (yogurt, sriracha, lime juice)"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Ground Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-nacho-ground-beef",
@@ -13148,7 +14845,14 @@ window.COOKBOOK_RECIPES = [
       "Salsa verde or tomatillo dressing"
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Ground Beef",
+        "to": "lentils or plant-based mince"
+      }
+    ]
   },
   {
     "id": "mealprep-beef-shawarma",
@@ -13189,6 +14893,13 @@ window.COOKBOOK_RECIPES = [
       "STEP 3: COOK THE BEEF Heat a pan on high heat and melt some of the butter. Sear the marinated beef for 1-2 minutes to get a quick char. Reduce heat to medium, add the remaining butter and parsley, and sauté for another 1-2 minutes until evenly coated and golden brown. Remove the beef from the pan and set aside. Repeat until all beef is cooked."
     ],
     "tags": [],
-    "links": {}
+    "links": {},
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "beef",
+        "to": "thick-cut mushrooms or seitan"
+      }
+    ]
   }
 ];
