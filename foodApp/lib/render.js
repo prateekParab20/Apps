@@ -261,7 +261,7 @@ window.CookbookRender = (() => {
                   ${useSubs ? subList : ""}
                 </div>`
               : recipe.isVegetarian
-                ? `<div class="swap-bar note">Already vegetarian — no meat swaps needed.</div>`
+                ? `<div class="swap-bar note">Already vegetarian — no meat, seafood, or egg swaps needed.</div>`
                 : ""
           }
 

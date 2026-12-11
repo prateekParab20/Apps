@@ -290,6 +290,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Eggs (egg wash)",
+        "to": "aquafaba (or plant milk + cornstarch wash)"
+      },
+      {
+        "from": "egg wash",
+        "to": "aquafaba wash"
+      },
+      {
+        "from": "Eggs, whisked",
+        "to": "aquafaba, whisked"
+      },
+      {
+        "from": "Egg beaten",
+        "to": "aquafaba, beaten"
+      },
+      {
+        "from": "1 Egg",
+        "to": "3 tbsp aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Egg",
+        "to": "aquafaba"
       }
     ]
   },
@@ -347,6 +375,14 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Egg Noodles",
+        "to": "egg-free wheat noodles or rice noodles"
+      },
+      {
+        "from": "Medium Egg Noodles",
+        "to": "egg-free medium noodles or rice noodles"
       }
     ]
   },
@@ -628,6 +664,54 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Eggs (egg wash)",
+        "to": "aquafaba (or plant milk + cornstarch wash)"
+      },
+      {
+        "from": "egg wash",
+        "to": "aquafaba wash"
+      },
+      {
+        "from": "Eggs, whisked",
+        "to": "aquafaba, whisked"
+      },
+      {
+        "from": "Egg beaten",
+        "to": "aquafaba, beaten"
+      },
+      {
+        "from": "1 Egg",
+        "to": "3 tbsp aquafaba"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -683,6 +767,14 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Egg Noodles",
+        "to": "egg-free wheat noodles or rice noodles"
+      },
+      {
+        "from": "Medium Egg Noodles",
+        "to": "egg-free medium noodles or rice noodles"
       }
     ]
   },
@@ -1082,6 +1174,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -1368,6 +1488,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -1533,6 +1681,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -2224,6 +2400,22 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "flax egg / Just Egg / tofu scramble"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba or silken tofu"
+      },
+      {
+        "from": "Eggs",
+        "to": "flax egg or Just Egg"
+      },
+      {
+        "from": "Egg",
+        "to": "flax egg or Just Egg"
       }
     ]
   },
@@ -2342,6 +2534,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -2410,6 +2630,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Fish",
         "to": "marinated tofu steaks"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -2520,6 +2768,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -2802,6 +3078,14 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Egg Noodles",
+        "to": "egg-free wheat noodles or rice noodles"
+      },
+      {
+        "from": "Medium Egg Noodles",
+        "to": "egg-free medium noodles or rice noodles"
       }
     ]
   },
@@ -2857,6 +3141,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -3328,6 +3640,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Fish",
         "to": "marinated tofu steaks"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -4856,6 +5196,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Salmon",
         "to": "marinated tofu steaks"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -5552,8 +5920,45 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7210541023036968197",
       "youtube": "https://www.youtube.com/shorts/JnEVkLX1M3s"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Boiled Eggs",
+        "to": "firm tofu cubes + kala namak"
+      },
+      {
+        "from": "Egg Yolks",
+        "to": "mashed chickpeas + turmeric"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
+      }
+    ]
   },
   {
     "id": "jalal-crispy-potatoes-scrambled-eggs",
@@ -5596,8 +6001,37 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7125496269581061382",
       "youtube": "https://www.youtube.com/shorts/2im4xJwOJaY"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
+      }
+    ]
   },
   {
     "id": "jalal-cheesecake-french-toast",
@@ -5638,8 +6072,21 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CfUi2auDw_L/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7120650410867592454"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "chickpea flour + plant milk custard"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "chickpea flour + plant milk custard"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-egg-sandwich",
@@ -5681,8 +6128,37 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7087210374725946629",
       "youtube": "https://www.youtube.com/shorts/8yxIg-1fRn0"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
+      }
+    ]
   },
   {
     "id": "jalal-breakfast-wrap",
@@ -5721,7 +6197,36 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://www.youtube.com/shorts/gIy0yvo2ARs"
     },
     "isVegetarian": false,
-    "substitutions": []
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
+      }
+    ]
   },
   {
     "id": "jalal-breakfast-pizza",
@@ -5761,8 +6266,21 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7116945076592364805",
       "youtube": "https://www.youtube.com/shorts/zrz7uMT5Onc"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole eggs",
+        "to": "Just Egg or blended silken tofu"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "Just Egg"
+      },
+      {
+        "from": "Eggs",
+        "to": "Just Egg or blended silken tofu"
+      }
+    ]
   },
   {
     "id": "jalal-pancake-tacos",
@@ -5806,6 +6324,26 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Bacon",
         "to": "smoky tempeh strips"
+      },
+      {
+        "from": "Whole Egg",
+        "to": "flax egg (1 tbsp flax + 3 tbsp water)"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "flax eggs"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Egg White",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "flax eggs or commercial egg replacer"
       }
     ]
   },
@@ -5858,6 +6396,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "beef",
         "to": "thick-cut mushrooms or seitan"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -5899,8 +6465,21 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6995606777047944454",
       "youtube": "https://www.youtube.com/shorts/3B2ukHT-p2I"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "chickpea flour + plant milk custard"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "chickpea flour + plant milk custard"
+      }
+    ]
   },
   {
     "id": "jalal-loaded-breakfast-eggs",
@@ -5937,8 +6516,37 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CVnl9MIoD0s/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6918861346222214401"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
+      }
+    ]
   },
   {
     "id": "jalal-creamy-scrambled-eggs-on-toast",
@@ -5973,8 +6581,37 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CZ7c-oKjsR8/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7065006263259696389"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
+      }
+    ]
   },
   {
     "id": "jalal-tiramisu-pancakes",
@@ -6051,8 +6688,29 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7061332928583716101",
       "youtube": "https://www.youtube.com/shorts/u7WSX65OWoQ"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Egg",
+        "to": "flax egg (1 tbsp flax + 3 tbsp water)"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "flax eggs"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Egg White",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "flax eggs or commercial egg replacer"
+      }
+    ]
   },
   {
     "id": "jalal-high-protein-quesadilla",
@@ -6097,6 +6755,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Bacon",
         "to": "smoky tempeh strips"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -6143,6 +6829,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Bacon",
         "to": "smoky tempeh strips"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -6182,8 +6896,21 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7068405407521197317?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951",
       "youtube": "https://youtu.be/mZAiySWKEZU?si=BzRiW98x22PdPzVH"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole eggs",
+        "to": "Just Egg or blended silken tofu"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "Just Egg"
+      },
+      {
+        "from": "Eggs",
+        "to": "Just Egg or blended silken tofu"
+      }
+    ]
   },
   {
     "id": "jalal-cheesecake-overnight-oats",
@@ -6313,6 +7040,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Bacon",
         "to": "smoky tempeh strips"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -6397,8 +7152,37 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CN0CCFFDf3F/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6941095774033825030"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
+      }
+    ]
   },
   {
     "id": "jalal-hi-pro-pancakes",
@@ -6437,8 +7221,29 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/p/CKWtTyBjELp/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6919641400086727938"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Egg",
+        "to": "flax egg (1 tbsp flax + 3 tbsp water)"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "flax eggs"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Egg White",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "flax eggs or commercial egg replacer"
+      }
+    ]
   },
   {
     "id": "jalal-french-toast-muffins",
@@ -6474,8 +7279,29 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/p/CLKNn4cja-3/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6980026150173101317"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "chickpea flour + plant milk custard"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "chickpea flour + plant milk custard"
+      },
+      {
+        "from": "Whole Egg",
+        "to": "flax egg (1 tbsp flax + 3 tbsp water)"
+      },
+      {
+        "from": "Egg White",
+        "to": "aquafaba"
+      }
+    ]
   },
   {
     "id": "jalal-breakfast-eggs-potato",
@@ -6513,8 +7339,37 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/p/CKCImX0jNrd/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6916930364627897601"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
+      }
+    ]
   },
   {
     "id": "jalal-breakfast-scrambled-wrap",
@@ -6554,8 +7409,37 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CMc4ULqj246/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6937371128189013253"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
+      }
+    ]
   },
   {
     "id": "jalal-loaded-sandwich",
@@ -6595,7 +7479,36 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6984107445215857926"
     },
     "isVegetarian": false,
-    "substitutions": []
+    "substitutions": [
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
+      }
+    ]
   },
   {
     "id": "jalal-sweet-potato-pancakes",
@@ -6633,8 +7546,29 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/p/CPGrxFIDvxg/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6964420985063755013"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Egg",
+        "to": "flax egg (1 tbsp flax + 3 tbsp water)"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "flax eggs"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Egg White",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "flax eggs or commercial egg replacer"
+      }
+    ]
   },
   {
     "id": "jalal-red-smoothie",
@@ -6955,8 +7889,29 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/p/CMpZPk5DTlc/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6916275789134679298"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Egg",
+        "to": "flax egg (1 tbsp flax + 3 tbsp water)"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "flax eggs"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Egg White",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "flax eggs or commercial egg replacer"
+      }
+    ]
   },
   {
     "id": "jalal-protein-rice-krispies-bars",
@@ -7028,8 +7983,29 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/CNh7W3lDDuf/?utm_source=ig_web_copy_link",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6949594099292851461"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Egg",
+        "to": "flax egg (1 tbsp flax + 3 tbsp water)"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "flax eggs"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Egg White",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "flax eggs or commercial egg replacer"
+      }
+    ]
   },
   {
     "id": "jalal-golden-smoothie-bowl",
@@ -7134,8 +8110,29 @@ window.COOKBOOK_RECIPES = [
     "links": {
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6940672394046573830?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Egg",
+        "to": "flax egg (1 tbsp flax + 3 tbsp water)"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "flax eggs"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Egg White",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "flax eggs or commercial egg replacer"
+      }
+    ]
   },
   {
     "id": "jalal-rice-pancakes",
@@ -7175,8 +8172,29 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/p/CMAMaLhjsar/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6930007378414931206"
     },
-    "isVegetarian": true,
-    "substitutions": []
+    "isVegetarian": false,
+    "substitutions": [
+      {
+        "from": "Whole Egg",
+        "to": "flax egg (1 tbsp flax + 3 tbsp water)"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "flax eggs"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Egg White",
+        "to": "aquafaba"
+      },
+      {
+        "from": "Eggs",
+        "to": "flax eggs or commercial egg replacer"
+      }
+    ]
   },
   {
     "id": "mealprep-honey-garlic-butter-chicken-mac-n-cheese",
@@ -7931,6 +8949,14 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
+      },
+      {
+        "from": "Egg Noodles",
+        "to": "egg-free wheat noodles or rice noodles"
+      },
+      {
+        "from": "Medium Egg Noodles",
+        "to": "egg-free medium noodles or rice noodles"
       }
     ]
   },
@@ -8174,6 +9200,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -8686,6 +9740,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -10405,6 +11487,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Bacon",
         "to": "smoky tempeh strips"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -10717,6 +11827,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Beef Mince",
         "to": "lentils or plant-based mince"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -10952,6 +12090,14 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Egg Noodles",
+        "to": "egg-free wheat noodles or rice noodles"
+      },
+      {
+        "from": "Medium Egg Noodles",
+        "to": "egg-free medium noodles or rice noodles"
       }
     ]
   },
@@ -11784,6 +12930,14 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Minced Beef",
         "to": "lentils or plant-based mince"
+      },
+      {
+        "from": "Egg Noodles",
+        "to": "egg-free wheat noodles or rice noodles"
+      },
+      {
+        "from": "Medium Egg Noodles",
+        "to": "egg-free medium noodles or rice noodles"
       }
     ]
   },
@@ -11913,6 +13067,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Shrimp",
         "to": "king oyster mushrooms"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -12227,6 +13409,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -12358,6 +13568,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -12587,6 +13825,14 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Salmon",
         "to": "marinated tofu steaks"
+      },
+      {
+        "from": "Egg Noodles",
+        "to": "egg-free wheat noodles or rice noodles"
+      },
+      {
+        "from": "Medium Egg Noodles",
+        "to": "egg-free medium noodles or rice noodles"
       }
     ]
   },
@@ -12710,6 +13956,14 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Egg Noodles",
+        "to": "egg-free wheat noodles or rice noodles"
+      },
+      {
+        "from": "Medium Egg Noodles",
+        "to": "egg-free medium noodles or rice noodles"
       }
     ]
   },
@@ -12960,6 +14214,14 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Egg Noodles",
+        "to": "egg-free wheat noodles or rice noodles"
+      },
+      {
+        "from": "Medium Egg Noodles",
+        "to": "egg-free medium noodles or rice noodles"
       }
     ]
   },
@@ -13089,6 +14351,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Minced Beef",
         "to": "lentils or plant-based mince"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -13152,6 +14442,22 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "flax egg / Just Egg / tofu scramble"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "aquafaba or silken tofu"
+      },
+      {
+        "from": "Eggs",
+        "to": "flax egg or Just Egg"
+      },
+      {
+        "from": "Egg",
+        "to": "flax egg or Just Egg"
       }
     ]
   },
@@ -13695,6 +15001,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -13819,6 +15153,34 @@ window.COOKBOOK_RECIPES = [
       {
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
+      },
+      {
+        "from": "Whole Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Whole Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Large Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg Whites",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Egg White",
+        "to": "silken tofu + kala namak"
+      },
+      {
+        "from": "Eggs",
+        "to": "tofu scramble + kala namak"
+      },
+      {
+        "from": "Egg",
+        "to": "tofu scramble + kala namak"
       }
     ]
   },
@@ -14902,4 +16264,4 @@ window.COOKBOOK_RECIPES = [
       }
     ]
   }
-];
+]

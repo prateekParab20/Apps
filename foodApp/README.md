@@ -11,6 +11,10 @@ Interactive recipe app for **Jalal’s Cookbook** and **The Meal Prep Cookbook**
 - Vegetarian substitution toggle on adaptable recipes
 - Original YouTube / Instagram / TikTok links from the PDFs
 
+## Vegetarian definition
+
+**Vegetarian** means no meat, poultry, fish, seafood, or eggs (and no gelatin/rennet). Dairy and honey are allowed. Recipes with eggs or animal flesh are tagged **Veg adaptable** when substitutions exist (tofu scramble, flax egg, aquafaba, plant meat, egg-free noodles, etc.).
+
 ## Structure
 
 ```
