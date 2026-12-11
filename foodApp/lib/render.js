@@ -164,7 +164,7 @@ window.CookbookRender = (() => {
             </label>
             <button type="button" class="btn ghost" data-action="close-scanner">Close camera</button>
           </div>
-          <p class="hint">Uses open-source html5-qrcode. Needs camera permission on localhost/HTTPS.</p>
+          <p class="hint">Uses open-source html5-qrcode with the rear camera (environment) by default. Needs camera permission on localhost/HTTPS. Hold the barcode inside the wide scan box.</p>
         </div>
 
         <div class="status-line" id="scan-status" role="status">${esc(status || "")}</div>

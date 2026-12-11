@@ -388,9 +388,9 @@
     const panel = document.getElementById("scanner-panel");
     if (!panel) return;
     panel.hidden = false;
-    setStatus("Starting camera…");
+    setStatus("Starting rear camera…");
     try {
-      await Scan.startCamera("barcode-reader", async (code) => {
+      const camInfo = await Scan.startCamera("barcode-reader", async (code) => {
         setStatus(`Scanned ${code}`);
         await Scan.stop();
         state.scanning = false;
@@ -398,7 +398,7 @@
         await lookupBarcode(code);
       });
       state.scanning = true;
-      setStatus("Point at a barcode…");
+      setStatus(`Rear camera ready (${camInfo || "environment"}). Point at a barcode…`);
     } catch (err) {
       setStatus(`Camera unavailable (${err.message || err}). Use Enter barcode or upload an image.`);
       document.getElementById("manual-entry")?.removeAttribute("hidden");

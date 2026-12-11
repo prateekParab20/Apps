@@ -934,10 +934,15 @@ html.is-rotating .book-tile {
 .status-line { min-height: 1.2em; margin-bottom: var(--space-2); }
 .barcode-reader {
   width: 100%;
-  min-height: 240px;
+  min-height: 320px;
+  max-height: 55vh;
   overflow: hidden;
   border-radius: 12px;
   background: #000;
+}
+.barcode-reader video {
+  width: 100% !important;
+  object-fit: cover;
 }
 .scanner-toolbar {
   display: flex;
