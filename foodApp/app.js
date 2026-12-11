@@ -201,7 +201,7 @@
     orientTimer = setTimeout(settle, 500);
   }
 
-  function render() {
+  function render({ preserveScroll = false } = {}) {
     const route = parseHash();
 
     if (route.view === "recipe") {
@@ -224,7 +224,10 @@
         stepIndex: state.stepIndex,
         openGroups: state.openGroups,
       });
-      window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      // Scroll to top only when entering a recipe — not on step next/prev.
+      if (!preserveScroll) {
+        window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      }
       return;
     }
 
@@ -335,7 +338,7 @@
     if (action === "step-prev") {
       state.stepIndex = Math.max(0, state.stepIndex - 1);
       syncOpenGroupsFromDom();
-      render();
+      render({ preserveScroll: true });
       return;
     }
 
@@ -344,7 +347,7 @@
       const max = Math.max((recipe?.steps || []).length - 1, 0);
       state.stepIndex = Math.min(max, state.stepIndex + 1);
       syncOpenGroupsFromDom();
-      render();
+      render({ preserveScroll: true });
     }
   });
 
@@ -402,4 +405,8 @@
   ensureBrowseHash();
   render();
   scheduleLayoutReflow();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
 })();
