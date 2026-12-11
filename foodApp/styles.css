@@ -32,8 +32,10 @@
 html {
   width: 100%;
   height: 100%;
-  /* Fluid track floors — grids auto-fit to container width (no column counts) */
-  --card-min: 13.25rem;
+  /* --vvw is set from visualViewport on resize/orientation (iPad Chrome) */
+  --vvw: 100%;
+  /* Fluid track floors — grids auto-fill from container width */
+  --card-min: 15rem;
   --panel-min: 17.5rem;
   --macro-min: 5.5rem;
 }
@@ -42,7 +44,7 @@ html, body {
   min-height: 100%;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden; /* contain chip-row overflow (iPad Chrome portrait shift) */
+  overflow-x: hidden;
   overscroll-behavior-x: none;
   background:
     radial-gradient(1200px 600px at 10% -10%, rgba(232, 163, 92, 0.14), transparent 55%),
@@ -53,18 +55,22 @@ html, body {
   font-size: clamp(15px, 0.35vw + 14px, 17px);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
+  /* Kill horizontal pan that leaves portrait “shifted right” on iPad Chrome */
+  position: relative;
+  left: 0;
+  right: 0;
 }
 
 .app {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: min(100%, var(--app-max));
+  max-width: min(100%, var(--app-max), var(--vvw));
   min-width: 0;
-  margin-inline: auto;
+  /* Full-bleed in the live viewport — never center an oversized box (iPad shift) */
+  margin: 0;
   min-height: 100vh;
   min-height: 100dvh;
-  /* Symmetric horizontal inset: pad OR safe-area, not pad+safe (avoids rightward shift) */
   padding-top: calc(var(--page-pad-y) + var(--safe-top));
   padding-bottom: calc(var(--page-pad-y) + var(--safe-bottom) + 8px);
   padding-left: max(var(--page-pad-x), var(--safe-left));
@@ -342,6 +348,8 @@ html, body {
   transition: transform 0.22s ease, border-color 0.22s ease;
   animation: rise 0.45s ease both;
   touch-action: manipulation;
+  min-width: 0;
+  max-width: 100%;
 }
 .recipe-card:hover {
   transform: translateY(-4px);

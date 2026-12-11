@@ -46,22 +46,59 @@
   }
 
   /**
-   * iPad browsers can keep a stale layout or horizontal scroll offset after
-   * rotate / chip scrolling. Column counts are CSS auto-fit only — this resets
-   * sideways scroll and invalidates layout cache.
+   * iPad Chrome often keeps the landscape layout width after rotating to
+   * portrait, so the grid stays ~4 cols wide and the page looks shifted.
+   * Pin --vvw to the live visualViewport and rebuild the view.
    */
-  function forceLayoutReflow() {
+  function syncVisualViewport() {
     const root = document.documentElement;
-    const main = document.getElementById("main");
+    const vv = window.visualViewport;
+    const width = Math.max(
+      1,
+      Math.floor((vv && vv.width) || window.innerWidth || root.clientWidth || 0)
+    );
+    const height = Math.max(
+      1,
+      Math.floor((vv && vv.height) || window.innerHeight || root.clientHeight || 0)
+    );
+    root.style.setProperty("--vvw", `${width}px`);
+    root.style.setProperty("--vvh", `${height}px`);
+    root.style.width = "100%";
+    root.style.maxWidth = "100%";
+    document.body.style.width = "100%";
+    document.body.style.maxWidth = "100%";
+
+    const app = document.getElementById("app");
+    if (app) {
+      app.style.width = "100%";
+      app.style.maxWidth = `min(100%, ${width}px, var(--app-max))`;
+    }
+
     root.scrollLeft = 0;
     document.body.scrollLeft = 0;
-    if (window.scrollX) window.scrollTo(0, window.scrollY || 0);
+    window.scrollTo(0, window.scrollY || 0);
+    return width;
+  }
+
+  function forceLayoutReflow() {
+    syncVisualViewport();
+    const root = document.documentElement;
+    const main = document.getElementById("main");
     if (!main) return;
     const prev = main.style.containerType;
     main.style.containerType = "normal";
     void main.offsetWidth;
-    main.style.containerType = prev;
-    void root.offsetWidth;
+    main.style.containerType = prev || "";
+    void root.offsetHeight;
+  }
+
+  function refreshAfterViewportChange() {
+    syncVisualViewport();
+    forceLayoutReflow();
+    // Rebuild DOM so auto-fill grids recompute against the new width
+    render();
+    syncVisualViewport();
+    window.scrollTo(0, 0);
   }
 
   let layoutRaf = 0;
@@ -69,16 +106,17 @@
     if (layoutRaf) cancelAnimationFrame(layoutRaf);
     layoutRaf = requestAnimationFrame(() => {
       layoutRaf = 0;
-      forceLayoutReflow();
+      refreshAfterViewportChange();
     });
   }
 
   function onOrientationChange() {
-    // iOS fires orientationchange before width/height settle
+    // iOS/Chrome fire orientationchange before width/height settle
     scheduleLayoutReflow();
-    setTimeout(forceLayoutReflow, 50);
-    setTimeout(forceLayoutReflow, 150);
-    setTimeout(forceLayoutReflow, 350);
+    setTimeout(refreshAfterViewportChange, 50);
+    setTimeout(refreshAfterViewportChange, 150);
+    setTimeout(refreshAfterViewportChange, 350);
+    setTimeout(refreshAfterViewportChange, 600);
   }
 
   function render() {
