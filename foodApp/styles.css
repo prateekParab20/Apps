@@ -35,7 +35,8 @@ html {
   /* --vvw is set from visualViewport on resize/orientation (iPad Chrome) */
   --vvw: 100%;
   /* Fluid track floors — grids auto-fill from container width */
-  --card-min: 15rem;
+  /* ~13.5rem: ~3 tracks on iPad portrait, ~4 on landscape when width is correct */
+  --card-min: 13.5rem;
   --panel-min: 17.5rem;
   --macro-min: 5.5rem;
 }
