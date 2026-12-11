@@ -64,8 +64,10 @@
 
   /**
    * Re-evaluate the full layout contract from the live viewport.
-   * Uses px shell width (not %) so rotate cannot keep the startup
-   * orientation’s containing-block size. Does not rebuild the DOM.
+   * --shell-width is px (not %), so .app cannot stick to the startup
+   * orientation’s % containing block. Never set html/body width in px —
+   * that locks the layout viewport on iPad Chrome after rotate.
+   * Does not rebuild the DOM (avoids flicker).
    */
   function applyLayoutContract() {
     const root = document.documentElement;
@@ -77,11 +79,11 @@
     root.style.setProperty("--vvh", `${height}px`);
     root.style.setProperty("--shell-width", `${shell}px`);
 
-    // Reset html/body containing block to the live viewport width
-    root.style.width = `${width}px`;
-    root.style.maxWidth = `${width}px`;
-    document.body.style.width = `${width}px`;
-    document.body.style.maxWidth = `${width}px`;
+    // Clear any legacy inline locks from earlier builds
+    root.style.removeProperty("width");
+    root.style.removeProperty("max-width");
+    document.body.style.removeProperty("width");
+    document.body.style.removeProperty("max-width");
 
     root.scrollLeft = 0;
     document.body.scrollLeft = 0;
@@ -93,6 +95,7 @@
 
   let layoutRaf = 0;
   let orientRaf = 0;
+  let orientTimer = 0;
 
   function scheduleLayoutReflow() {
     if (layoutRaf) cancelAnimationFrame(layoutRaf);
@@ -107,25 +110,34 @@
     root.classList.add("is-rotating");
     const before = readViewport();
     if (orientRaf) cancelAnimationFrame(orientRaf);
+    clearTimeout(orientTimer);
 
     let frames = 0;
+    const settle = () => {
+      applyLayoutContract();
+      root.classList.remove("is-rotating");
+      orientRaf = 0;
+    };
+
     const tick = () => {
       const applied = applyLayoutContract();
       frames += 1;
       const changed =
         applied.width !== before.width || applied.height !== before.height;
-      // Keep applying until the viewport actually flips, then one settle frame
-      if (!changed && frames < 45) {
+      if (changed) {
+        // Viewport flipped — one more frame for chrome UI to settle
+        orientRaf = requestAnimationFrame(settle);
+        return;
+      }
+      if (frames < 60) {
         orientRaf = requestAnimationFrame(tick);
         return;
       }
-      orientRaf = requestAnimationFrame(() => {
-        applyLayoutContract();
-        root.classList.remove("is-rotating");
-        orientRaf = 0;
-      });
+      settle();
     };
     orientRaf = requestAnimationFrame(tick);
+    // Fallback if rAF is throttled in background tabs
+    orientTimer = setTimeout(settle, 500);
   }
 
   function render() {
