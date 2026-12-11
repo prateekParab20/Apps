@@ -46,9 +46,9 @@
   }
 
   /**
-   * iPad Chrome can keep a stale layout width after rotate. Pin --vvw to the
-   * live visualViewport so CSS auto-fill reflows — without wiping the DOM
-   * (full re-renders were causing the orientation flicker).
+   * Keep --vvw in sync with the live visual viewport so the shared CSS
+   * contract (width capped to --vvw, margin-inline:auto) works in every
+   * orientation. Never rebuild the DOM here — that caused rotation flicker.
    */
   function syncVisualViewport() {
     const root = document.documentElement;
@@ -64,13 +64,7 @@
     root.style.setProperty("--vvw", `${width}px`);
     root.style.setProperty("--vvh", `${height}px`);
 
-    const app = document.getElementById("app");
-    if (app) {
-      // Width only — centering stays in CSS (margin-inline: auto) to avoid flicker
-      app.style.maxWidth = `min(100%, ${width}px, var(--app-max))`;
-    }
-
-    // Kill sideways drift only — keep vertical scroll to avoid a jump/flash
+    // Sideways drift only — keep vertical scroll (avoids jump/flash)
     root.scrollLeft = 0;
     document.body.scrollLeft = 0;
     if (window.scrollX) window.scrollTo(0, window.scrollY || 0);
@@ -80,13 +74,8 @@
   function softLayoutReflow() {
     const scrollY = window.scrollY || 0;
     syncVisualViewport();
-    const app = document.getElementById("app");
-    if (app) {
-      // Nudge compositing without toggling display/container (those flash)
-      app.style.willChange = "contents";
-      void app.offsetWidth;
-      app.style.willChange = "";
-    }
+    // Read layout to flush CSS with the new --vvw; no display/container toggles
+    void document.getElementById("app")?.offsetWidth;
     window.scrollTo(0, scrollY);
   }
 

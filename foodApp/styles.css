@@ -32,10 +32,15 @@
 html {
   width: 100%;
   height: 100%;
-  /* --vvw is set from visualViewport on resize/orientation (iPad Chrome) */
+  /*
+   * Single layout contract (all orientations):
+   * 1) --vvw tracks visualViewport width (JS, no DOM rebuild)
+   * 2) .app is never wider than --vvw, so margin-inline:auto is always safe
+   * 3) Portrait (vvw ≤ app-max): shell is full-bleed
+   * 4) Wide landscape (vvw > app-max): shell caps and centers
+   * 5) Recipe grid is one fluid auto-fit definition — no orientation forks
+   */
   --vvw: 100%;
-  /* Fluid track floors — grids auto-fill from container width */
-  /* Track floor only — column count comes from container width via auto-fill */
   --card-min: 12.75rem;
   --panel-min: 17.5rem;
   --macro-min: 5.5rem;
@@ -56,18 +61,15 @@ html, body {
   font-size: clamp(15px, 0.35vw + 14px, 17px);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
-  /* Kill horizontal pan that leaves portrait “shifted right” on iPad Chrome */
   position: relative;
-  left: 0;
-  right: 0;
 }
 
 .app {
   position: relative;
   z-index: 1;
-  width: 100%;
-  /* Cap to live visual viewport so we never overflow; center when viewport is wider */
-  max-width: min(100%, var(--app-max), var(--vvw));
+  box-sizing: border-box;
+  width: min(100%, var(--vvw));
+  max-width: min(100%, var(--vvw), var(--app-max));
   min-width: 0;
   margin-inline: auto;
   min-height: 100vh;
@@ -77,7 +79,6 @@ html, body {
   padding-left: max(var(--page-pad-x), var(--safe-left));
   padding-right: max(var(--page-pad-x), var(--safe-right));
   overflow-x: hidden;
-  box-sizing: border-box;
 }
 
 .main {
@@ -332,7 +333,7 @@ html, body {
 
 .recipe-grid {
   display: grid;
-  /* auto-fit collapses empty tracks so the card row stays centered in landscape */
+  /* One fluid definition for every orientation — columns from container width */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
   gap: var(--space-2);
   width: 100%;
