@@ -42,7 +42,8 @@ html, body {
   min-height: 100%;
   width: 100%;
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: hidden; /* contain chip-row overflow (iPad Chrome portrait shift) */
+  overscroll-behavior-x: none;
   background:
     radial-gradient(1200px 600px at 10% -10%, rgba(232, 163, 92, 0.14), transparent 55%),
     radial-gradient(900px 500px at 100% 0%, rgba(111, 158, 138, 0.12), transparent 50%),
@@ -60,21 +61,23 @@ html, body {
   width: 100%;
   max-width: min(100%, var(--app-max));
   min-width: 0;
-  margin: 0 auto;
+  margin-inline: auto;
   min-height: 100vh;
   min-height: 100dvh;
-  padding:
-    calc(var(--page-pad-y) + var(--safe-top))
-    calc(var(--page-pad-x) + var(--safe-right))
-    calc(var(--page-pad-y) + var(--safe-bottom) + 8px)
-    calc(var(--page-pad-x) + var(--safe-left));
-  overflow-x: clip;
+  /* Symmetric horizontal inset: pad OR safe-area, not pad+safe (avoids rightward shift) */
+  padding-top: calc(var(--page-pad-y) + var(--safe-top));
+  padding-bottom: calc(var(--page-pad-y) + var(--safe-bottom) + 8px);
+  padding-left: max(var(--page-pad-x), var(--safe-left));
+  padding-right: max(var(--page-pad-x), var(--safe-right));
+  overflow-x: hidden;
+  box-sizing: border-box;
 }
 
 .main {
   width: 100%;
   max-width: 100%;
   min-width: 0;
+  overflow-x: hidden;
   container-type: inline-size;
   container-name: main;
 }
@@ -235,6 +238,10 @@ html, body {
   top: var(--safe-top);
   z-index: 20;
   padding: 10px 0 12px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
   background: linear-gradient(180deg, rgba(20, 17, 15, 0.97), rgba(20, 17, 15, 0.9) 70%, transparent);
   backdrop-filter: blur(10px);
 }
@@ -257,15 +264,29 @@ html, body {
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
+.chips-scroller {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+  contain: inline-size;
+  scrollbar-width: none;
+}
+.chips-scroller::-webkit-scrollbar { display: none; }
+
 .chips {
   display: flex;
+  flex-wrap: nowrap;
   gap: 8px;
-  overflow-x: auto;
+  width: max-content;
+  max-width: none;
+  min-width: 100%;
   padding-bottom: 2px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
 }
-.chips::-webkit-scrollbar { display: none; }
 
 .chip {
   appearance: none;
@@ -309,6 +330,9 @@ html, body {
   /* Columns appear/disappear purely from available width — no fixed counts */
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
   gap: var(--space-2);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .recipe-card {

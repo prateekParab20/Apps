@@ -88,21 +88,25 @@ window.CookbookRender = (() => {
       <div class="view-browse" data-view="browse">
         <div class="controls">
           <input class="search" type="search" inputmode="search" enterkeyhint="search" placeholder="Search recipes or ingredients…" value="${esc(query)}" data-action="search" autocomplete="off">
-          <div class="chips diet-chips" role="group" aria-label="Diet filters">
-            ${dietChips
-              .map(
-                (c) => `
-              <button type="button" class="chip ${c.id === diet ? "active" : ""}" data-action="set-diet" data-diet="${c.id}" aria-pressed="${c.id === diet ? "true" : "false"}">${esc(c.label)}</button>`
-              )
-              .join("")}
+          <div class="chips-scroller">
+            <div class="chips diet-chips" role="group" aria-label="Diet filters">
+              ${dietChips
+                .map(
+                  (c) => `
+                <button type="button" class="chip ${c.id === diet ? "active" : ""}" data-action="set-diet" data-diet="${c.id}" aria-pressed="${c.id === diet ? "true" : "false"}">${esc(c.label)}</button>`
+                )
+                .join("")}
+            </div>
           </div>
-          <div class="chips" role="group" aria-label="Categories">
-            ${sectionChips
-              .map(
-                (c) => `
-              <button type="button" class="chip ${c.name === section ? "active" : ""}" data-action="set-section" data-section="${esc(c.name)}" aria-pressed="${c.name === section ? "true" : "false"}">${esc(c.label)}</button>`
-              )
-              .join("")}
+          <div class="chips-scroller">
+            <div class="chips" role="group" aria-label="Categories">
+              ${sectionChips
+                .map(
+                  (c) => `
+                <button type="button" class="chip ${c.name === section ? "active" : ""}" data-action="set-section" data-section="${esc(c.name)}" aria-pressed="${c.name === section ? "true" : "false"}">${esc(c.label)}</button>`
+                )
+                .join("")}
+            </div>
           </div>
         </div>
         <div class="results-meta">${recipes.length} recipe${recipes.length === 1 ? "" : "s"}</div>

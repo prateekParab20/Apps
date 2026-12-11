@@ -46,12 +46,16 @@
   }
 
   /**
-   * iPad Safari can keep a stale layout after rotate until a reflow.
-   * Column counts are CSS auto-fit only — this just invalidates layout cache.
+   * iPad browsers can keep a stale layout or horizontal scroll offset after
+   * rotate / chip scrolling. Column counts are CSS auto-fit only — this resets
+   * sideways scroll and invalidates layout cache.
    */
   function forceLayoutReflow() {
     const root = document.documentElement;
     const main = document.getElementById("main");
+    root.scrollLeft = 0;
+    document.body.scrollLeft = 0;
+    if (window.scrollX) window.scrollTo(0, window.scrollY || 0);
     if (!main) return;
     const prev = main.style.containerType;
     main.style.containerType = "normal";
