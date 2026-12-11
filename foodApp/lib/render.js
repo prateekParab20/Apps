@@ -108,7 +108,7 @@ window.CookbookRender = (() => {
         <div class="results-meta">${recipes.length} recipe${recipes.length === 1 ? "" : "s"}</div>
         ${
           recipes.length
-            ? `<div class="recipe-grid">${cards}</div>`
+            ? `<div class="recipe-grid" data-layout="responsive-grid">${cards}</div>`
             : `<div class="empty">No recipes match. Try another filter or clear search.</div>`
         }
       </div>
@@ -219,7 +219,7 @@ window.CookbookRender = (() => {
                 : ""
           }
 
-          <div class="detail-grid">
+          <div class="detail-grid" data-layout="responsive-detail">
             <section class="panel">
               <div class="panel-head">
                 <h2>Ingredients</h2>
