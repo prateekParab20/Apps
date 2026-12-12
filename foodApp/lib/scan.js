@@ -1,7 +1,7 @@
 /**
  * Barcode scan via html5-qrcode.
- * Prefers the rear camera; falls back to deviceId labels (back/rear/environment).
- * Surfaces the real DOMException when rear open fails.
+ * Prefers rear camera; never opens a second getUserMedia while the scanner is live
+ * (that was killing the feed right after start).
  */
 window.CookbookScan = (() => {
   let html5Qr = null;
@@ -10,6 +10,7 @@ window.CookbookScan = (() => {
   let lastCameraInfo = null;
   let lastRearError = null;
   let onCodeHandler = null;
+  let scanningActive = false;
   const CAMERA_CACHE_KEYS = [
     "html5qrcode_camera_id",
     "html5-qrcode-camera-id",
@@ -66,12 +67,6 @@ window.CookbookScan = (() => {
     return [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128].filter((x) => x != null);
   }
 
-  function formatNames() {
-    const F = window.Html5QrcodeSupportedFormats;
-    if (!F) return [];
-    return productBarcodeFormats().map((id) => F[id] || String(id));
-  }
-
   function scanConfig() {
     const formats = productBarcodeFormats();
     const config = {
@@ -91,7 +86,6 @@ window.CookbookScan = (() => {
     return config;
   }
 
-  /** Human-readable media error for on-screen status. */
   function describeMediaError(err, attemptLabel = "") {
     const name = err?.name || err?.constructor?.name || "Error";
     const msg = err?.message || String(err);
@@ -100,12 +94,16 @@ window.CookbookScan = (() => {
       hint = " Constraint too strict for this device.";
     } else if (name === "NotFoundError" || /not found|requested device not found/i.test(msg)) {
       hint = " No rear camera matched.";
-    } else if (name === "NotReadableError" || name === "TrackStartError" || /could not start|in use|busy|not readable/i.test(msg)) {
-      hint = " Camera busy or blocked by another app — close other camera apps and retry.";
+    } else if (
+      name === "NotReadableError" ||
+      name === "TrackStartError" ||
+      /could not start|in use|busy|not readable/i.test(msg)
+    ) {
+      hint = " Camera busy or blocked — close other camera apps and retry.";
     } else if (name === "NotAllowedError" || /permission|denied|not allowed/i.test(msg)) {
       hint = " Permission denied.";
     } else if (name === "AbortError") {
-      hint = " Start aborted (often a race with another getUserMedia).";
+      hint = " Start aborted (often another getUserMedia raced it).";
     }
     const prefix = attemptLabel ? `[${attemptLabel}] ` : "";
     return `${prefix}${name}: ${msg}${hint}`;
@@ -131,7 +129,7 @@ window.CookbookScan = (() => {
   }
 
   async function releaseAllVideoTracks() {
-    // Best-effort: stop any leftover tracks from prior probes.
+    scanningActive = false;
     try {
       if (html5Qr) {
         const state = html5Qr.getState?.();
@@ -142,7 +140,7 @@ window.CookbookScan = (() => {
       /* ignore */
     }
     html5Qr = null;
-    await new Promise((r) => setTimeout(r, 250));
+    await new Promise((r) => setTimeout(r, 300));
   }
 
   async function freshScanner(elementId) {
@@ -153,78 +151,32 @@ window.CookbookScan = (() => {
     return html5Qr;
   }
 
-  /** Confirm the scanner actually attached a live video track. */
-  async function assertLiveVideo(elementId) {
+  /** Soft check — do not tear down a live track for slow metadata. */
+  async function noteLiveVideo(elementId) {
     const root = document.getElementById(elementId);
     const video = root?.querySelector("video");
-    if (!video) throw new Error("No video element after start (blank feed)");
-    // Wait briefly for metadata
-    await new Promise((r) => setTimeout(r, 400));
-    const stream = video.srcObject;
-    const track = stream?.getVideoTracks?.()?.[0];
-    if (!track || track.readyState === "ended") {
-      throw new Error("Rear video track ended immediately (no feed)");
-    }
-    if (video.videoWidth === 0 && video.readyState < 2) {
-      await new Promise((r) => setTimeout(r, 500));
-      if (video.videoWidth === 0) {
-        throw new Error("Rear camera opened but video has no frames (blank feed)");
-      }
-    }
-    const settings = track.getSettings?.() || {};
+    if (!video) return { facingMode: null, label: "", width: 0, height: 0 };
+    await new Promise((r) => setTimeout(r, 300));
+    const track = video.srcObject?.getVideoTracks?.()?.[0];
+    const settings = track?.getSettings?.() || {};
     return {
       facingMode: settings.facingMode || null,
-      label: track.label || "",
-      width: video.videoWidth,
-      height: video.videoHeight,
+      label: track?.label || "",
+      width: video.videoWidth || 0,
+      height: video.videoHeight || 0,
+      trackState: track?.readyState || "missing",
     };
-  }
-
-  /**
-   * Probe getUserMedia for rear so we capture the raw DOMException name/message.
-   * Stops the stream immediately — only used for diagnostics / selecting constraints.
-   */
-  async function probeRearGetUserMedia() {
-    const probes = [
-      { video: { facingMode: { ideal: "environment" } }, label: "gUM ideal environment" },
-      { video: { facingMode: "environment" }, label: "gUM environment" },
-      { video: { facingMode: { exact: "environment" } }, label: "gUM exact environment" },
-    ];
-    const results = [];
-    for (const p of probes) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ ...p, audio: false });
-        const track = stream.getVideoTracks()[0];
-        const settings = track?.getSettings?.() || {};
-        stream.getTracks().forEach((t) => t.stop());
-        await new Promise((r) => setTimeout(r, 200));
-        results.push({
-          ok: true,
-          label: p.label,
-          facingMode: settings.facingMode || null,
-          trackLabel: track?.label || "",
-        });
-        // One success is enough for probe; prefer ideal path.
-        break;
-      } catch (err) {
-        results.push({ ok: false, label: p.label, error: describeMediaError(err, p.label) });
-      }
-    }
-    return results;
   }
 
   async function listRearDeviceCandidates() {
     const Html5Qrcode = await ensureHtml5Qrcode();
-    const cams = await Html5Qrcode.getCameras();
-    const list = cams || [];
-    const rear = list.filter((c) => isRearLabel(c.label));
-    return rear.map((c) => ({ id: c.id, label: c.label || "rear" }));
+    const cams = (await Html5Qrcode.getCameras()) || [];
+    return cams.filter((c) => isRearLabel(c.label)).map((c) => ({ id: c.id, label: c.label || "rear" }));
   }
 
   /**
-   * Start rear camera: ideal facingMode first, then environment string,
-   * then deviceId for labels matching back/rear/environment.
-   * Never uses exact-only as the sole path; records every failure for UI.
+   * Start rear camera. No pre-probe getUserMedia (that opened+stopped rear and
+   * left it flaky). No second getUserMedia after success.
    */
   async function startCamera(elementId, onCode, onProgress) {
     clearCachedCameraIds();
@@ -241,36 +193,26 @@ window.CookbookScan = (() => {
 
     await releaseAllVideoTracks();
 
-    // 1) Soft probe — captures exact DOMException without leaving a stream held.
-    report("Probing rear camera…");
-    const probes = await probeRearGetUserMedia();
-    probes.filter((p) => !p.ok).forEach((p) => attemptLog.push(p.error));
-    const probeOk = probes.find((p) => p.ok);
-
-    // 2) html5-qrcode starts — ideal before exact (exact often → OverconstrainedError).
     const facingAttempts = [
       { facingMode: { ideal: "environment" }, info: "rear (environment ideal)" },
       { facingMode: "environment", info: "rear (environment)" },
     ];
-    // Only try exact if ideal probe succeeded or we haven't proven exact fails.
-    const exactFailed = probes.some(
-      (p) => !p.ok && /exact environment/i.test(p.label) && /Overconstrained/i.test(p.error || "")
-    );
-    if (!exactFailed) {
-      facingAttempts.push({ facingMode: { exact: "environment" }, info: "rear (environment exact)" });
-    }
 
     for (const attempt of facingAttempts) {
       try {
         report(`Trying ${attempt.info}…`);
         await freshScanner(elementId);
         await html5Qr.start({ facingMode: attempt.facingMode }, config, handler);
-        const live = await assertLiveVideo(elementId);
+        scanningActive = true;
+        const live = await noteLiveVideo(elementId);
+        if (live.trackState === "ended" || live.trackState === "missing") {
+          throw new Error("Video track ended immediately (no feed)");
+        }
         lastCameraInfo = `${attempt.info}${live.facingMode ? ` · facingMode=${live.facingMode}` : ""}${
           live.label ? ` · ${live.label}` : ""
         }`;
         lastRearError = null;
-        return { info: lastCameraInfo, attempts: attemptLog, probe: probeOk || null };
+        return { info: lastCameraInfo, attempts: attemptLog };
       } catch (err) {
         const line = describeMediaError(err, attempt.info);
         attemptLog.push(line);
@@ -280,30 +222,31 @@ window.CookbookScan = (() => {
       }
     }
 
-    // 3) deviceId for cameras whose label says back/rear/environment.
+    // deviceId for back/rear/environment labels — enumerate only, no extra gUM.
     report("Trying rear deviceId from camera labels…");
-    // Permission for labels — use generic video so we don't fight the rear cam constraint.
+    let rearCams = [];
     try {
-      const s = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-      s.getTracks().forEach((t) => t.stop());
-      await new Promise((r) => setTimeout(r, 300));
-    } catch {
-      /* continue */
+      rearCams = await listRearDeviceCandidates();
+    } catch (err) {
+      attemptLog.push(describeMediaError(err, "list cameras"));
     }
-
-    const rearCams = await listRearDeviceCandidates();
     if (!rearCams.length) {
       attemptLog.push("No camera labels matched back/rear/environment.");
     }
+
     for (const cam of rearCams) {
       try {
         report(`Trying deviceId “${cam.label}”…`);
         await freshScanner(elementId);
         await html5Qr.start(cam.id, config, handler);
-        const live = await assertLiveVideo(elementId);
+        scanningActive = true;
+        const live = await noteLiveVideo(elementId);
+        if (live.trackState === "ended" || live.trackState === "missing") {
+          throw new Error("Video track ended immediately (no feed)");
+        }
         lastCameraInfo = `rear deviceId: ${cam.label}${live.facingMode ? ` · facingMode=${live.facingMode}` : ""}`;
         lastRearError = null;
-        return { info: lastCameraInfo, attempts: attemptLog, probe: probeOk || null };
+        return { info: lastCameraInfo, attempts: attemptLog };
       } catch (err) {
         const line = describeMediaError(err, `deviceId ${cam.label}`);
         attemptLog.push(line);
@@ -332,7 +275,8 @@ window.CookbookScan = (() => {
     await freshScanner(elementId);
     try {
       await html5Qr.start(deviceId, scanConfig(), handler);
-      const live = await assertLiveVideo(elementId);
+      scanningActive = true;
+      const live = await noteLiveVideo(elementId);
       lastCameraInfo = label
         ? `manual: ${label}${live.facingMode ? ` · facingMode=${live.facingMode}` : ""}`
         : `manual: ${deviceId.slice(0, 8)}…`;
@@ -345,19 +289,25 @@ window.CookbookScan = (() => {
     }
   }
 
-  async function listCameras() {
+  /**
+   * List cameras. While the scanner is live, NEVER call getUserMedia — that
+   * steals the device and stops the preview. Use enumerateDevices / getCameras only.
+   */
+  async function listCameras({ permitGetUserMedia = false } = {}) {
     const Html5Qrcode = await ensureHtml5Qrcode();
-    // Do NOT request environment here — that races with rear start and causes NotReadableError.
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
-      stream.getTracks().forEach((t) => t.stop());
-      await new Promise((r) => setTimeout(r, 200));
-    } catch {
-      /* labels may stay empty */
+    const canNudge = permitGetUserMedia && !scanningActive && !html5Qr;
+    if (canNudge) {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        stream.getTracks().forEach((t) => t.stop());
+        await new Promise((r) => setTimeout(r, 250));
+      } catch {
+        /* labels may stay empty */
+      }
     }
     clearCachedCameraIds();
-    const cams = await Html5Qrcode.getCameras();
-    return (cams || []).map((c, i) => ({
+    const cams = (await Html5Qrcode.getCameras()) || [];
+    return cams.map((c, i) => ({
       id: c.id,
       label: c.label || `Camera ${i + 1}`,
       rear: isRearLabel(c.label),
@@ -370,6 +320,10 @@ window.CookbookScan = (() => {
 
   function getLastRearError() {
     return lastRearError;
+  }
+
+  function isScanning() {
+    return scanningActive;
   }
 
   async function stop() {
@@ -434,7 +388,7 @@ window.CookbookScan = (() => {
     parseNutritionText,
     getCameraInfo,
     getLastRearError,
-    formatNames,
+    isScanning,
     clearCachedCameraIds,
     describeMediaError,
   };

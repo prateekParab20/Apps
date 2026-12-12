@@ -401,11 +401,15 @@
       });
   }
 
-  async function fillCameraSelect(preferRearLabel = true) {
+  async function fillCameraSelect(preferRearLabel = true, { permitGetUserMedia = false } = {}) {
     const sel = document.getElementById("camera-select");
     if (!sel) return [];
     try {
-      const cams = await Scan.listCameras();
+      // While preview is live, never open a second getUserMedia — it stops the feed.
+      const cams = await Scan.listCameras({
+        permitGetUserMedia: permitGetUserMedia && !state.scanning && !Scan.isScanning?.(),
+      });
+      const prev = sel.value;
       sel.innerHTML =
         `<option value="">Select camera…</option>` +
         cams
@@ -415,7 +419,9 @@
             return `<option value="${String(c.id).replace(/"/g, "")}">${String(c.label).replace(/</g, "&lt;")}${tag}</option>`;
           })
           .join("");
-      if (preferRearLabel) {
+      if (prev && [...sel.options].some((o) => o.value === prev)) {
+        sel.value = prev;
+      } else if (preferRearLabel) {
         const rearOpt = [...sel.options].find((o) => /\(rear\)/i.test(o.textContent || ""));
         if (rearOpt) sel.value = rearOpt.value;
       }
@@ -438,15 +444,17 @@
     }
     Scan.clearCachedCameraIds?.();
     setStatus("Starting rear camera…");
+    // Build the picker BEFORE start (one permission nudge). After start, only
+    // refresh labels without opening another stream.
+    await fillCameraSelect(true, { permitGetUserMedia: true });
     try {
-      // Sequential: do NOT list cameras in parallel (that held a stream and
-      // caused NotReadableError / blank rear feed on many phones).
       const result = await Scan.startCamera("barcode-reader", onBarcodeScanned, (msg) => {
         setStatus(msg);
       });
       state.scanning = true;
       setStatus(`Rear camera ready (${result.info}). Point at a barcode…`);
-      await fillCameraSelect(true);
+      // Refresh list without getUserMedia so we don't kill the live rear feed.
+      await fillCameraSelect(false, { permitGetUserMedia: false });
     } catch (err) {
       state.scanning = false;
       const detail = err.message || String(err);
@@ -455,7 +463,7 @@
         errBox.hidden = false;
         errBox.textContent = `Rear camera error: ${detail}`;
       }
-      await fillCameraSelect(true);
+      await fillCameraSelect(true, { permitGetUserMedia: true });
     }
   }
 
