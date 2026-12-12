@@ -29,6 +29,9 @@
     scanStatus: "",
     draft: null,
     scanning: false,
+    /** @type {Record<string, Record<number, { productId: string, productName: string, resultHtml: string }>>} */
+    lineMatchesByRecipe: {},
+    pantryPick: null, // { recipeId, lineIndex, lineText }
   };
 
   function parseHash() {
@@ -267,6 +270,8 @@
         const groups = Search.groupIngredients(recipe.ingredients || []);
         state.openGroups = new Set(groups.map((_, i) => i));
       }
+      const pick =
+        state.pantryPick && state.pantryPick.recipeId === recipe.id ? state.pantryPick : null;
       topbar.innerHTML = Render.topbar({
         title: "Recipe",
         showBack: true,
@@ -276,10 +281,15 @@
         useSubs: state.useSubs,
         stepIndex: state.stepIndex,
         openGroups: state.openGroups,
+        pantryItems: Pantry.load(),
+        lineMatches: state.lineMatchesByRecipe[recipe.id] || {},
+        pantryPick: pick,
       });
       // Scroll to top only when entering a recipe — not on step next/prev.
       if (!preserveScroll) {
         window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" });
+      } else if (pick) {
+        document.getElementById("pantry-pick-sheet")?.scrollIntoView({ block: "nearest", behavior: "smooth" });
       }
       return;
     }
@@ -345,27 +355,6 @@
   }
 
   function wireIngredientsUi() {
-    const recipeSel = document.getElementById("compare-recipe");
-    const ingSel = document.getElementById("compare-ingredient");
-    if (recipeSel && ingSel) {
-      recipeSel.addEventListener("change", () => {
-        const recipe = Search.byId(recipes, recipeSel.value);
-        ingSel.innerHTML = "";
-        if (!recipe) {
-          ingSel.disabled = true;
-          ingSel.innerHTML = `<option value="">Select a recipe first…</option>`;
-          return;
-        }
-        const lines = (recipe.ingredients || []).filter((l) => l && !/:\s*$/.test(l.trim()));
-        ingSel.disabled = false;
-        ingSel.innerHTML =
-          `<option value="">Select…</option>` +
-          lines.map((l, i) => `<option value="${i}">${l.replace(/</g, "&lt;")}</option>`).join("");
-        // stash lines on element
-        ingSel._lines = lines;
-      });
-    }
-
     const barcodeFile = document.getElementById("barcode-file");
     barcodeFile?.addEventListener("change", async () => {
       const file = barcodeFile.files?.[0];
@@ -627,59 +616,97 @@
       return;
     }
     if (action === "compare-item") {
-      const sel = document.getElementById("compare-product");
-      if (sel) sel.value = el.dataset.id;
-      document.getElementById("compare-panel")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      // Saved product → browse recipes and match from inside a recipe.
+      setStatus("Open a recipe, then tap My ingredient on a line.");
+      setDrawer(false);
+      go("#/");
       return;
     }
-    if (action === "run-compare") {
-      const productId = document.getElementById("compare-product")?.value;
-      const recipeId = document.getElementById("compare-recipe")?.value;
-      const ingSel = document.getElementById("compare-ingredient");
-      const lineIdx = ingSel?.value;
+
+    if (action === "match-pantry") {
+      const route = parseHash();
+      if (route.view !== "recipe") return;
+      syncOpenGroupsFromDom();
+      const lineIndex = Number(el.dataset.lineIndex);
+      const recipe = Search.byId(recipes, route.id);
+      const lines = Compare.flatIngredientLines(
+        state.useSubs && recipe?.substitutions?.length
+          ? Search.applySubstitutions(recipe.ingredients || [], recipe.substitutions)
+          : recipe?.ingredients || []
+      );
+      const lineText = lines[lineIndex] || el.dataset.line || "";
+      state.pantryPick = { recipeId: route.id, lineIndex, lineText };
+      render({ preserveScroll: true });
+      return;
+    }
+    if (action === "cancel-pantry-pick") {
+      state.pantryPick = null;
+      syncOpenGroupsFromDom();
+      render({ preserveScroll: true });
+      return;
+    }
+    if (action === "clear-pantry-match") {
+      const route = parseHash();
+      const lineIndex = Number(el.dataset.lineIndex);
+      const map = state.lineMatchesByRecipe[route.id];
+      if (map) delete map[lineIndex];
+      state.pantryPick = null;
+      syncOpenGroupsFromDom();
+      render({ preserveScroll: true });
+      return;
+    }
+    if (action === "apply-pantry") {
+      const route = parseHash();
+      if (route.view !== "recipe") return;
+      const lineIndex = Number(el.dataset.lineIndex);
+      const productId = el.dataset.productId;
       const product = Pantry.get(productId);
-      const recipe = Search.byId(recipes, recipeId);
-      const lines =
-        ingSel?._lines ||
-        (recipe?.ingredients || []).filter((l) => l && !/:\s*$/.test(String(l).trim()));
-      const line = lineIdx !== "" && lineIdx != null ? lines[Number(lineIdx)] : null;
-      const out = document.getElementById("compare-result");
-      if (!product || !recipe || !line || !out) {
-        setStatus("Select product, recipe, and ingredient line.");
-        return;
-      }
-      setStatus("Fetching assumed macros for ingredient name…");
+      const recipe = Search.byId(recipes, route.id);
+      const lines = Compare.flatIngredientLines(
+        state.useSubs && recipe?.substitutions?.length
+          ? Search.applySubstitutions(recipe.ingredients || [], recipe.substitutions)
+          : recipe?.ingredients || []
+      );
+      const line = lines[lineIndex];
+      if (!product || !recipe || !line) return;
+      syncOpenGroupsFromDom();
       const name = Compare.cleanIngredientName(line);
       const grams = Compare.parseQuantityGrams(line) || 100;
+      const finish = (assumedProduct, assumedNote) => {
+        const assumedScaled = Compare.scalePer100(assumedProduct?.macrosPer100g || null, grams);
+        const actualScaled = Compare.scalePer100(product.macrosPer100g, grams);
+        const delta = Compare.delta(assumedScaled, actualScaled);
+        const resultHtml = Render.compareResultHtml({
+          ingredientLine: line,
+          grams,
+          assumedScaled,
+          actualScaled,
+          delta,
+          assumedName: assumedProduct
+            ? `${assumedProduct.name}${assumedProduct.brand ? ` (${assumedProduct.brand})` : ""}`
+            : assumedNote || "No assumed match for ingredient name",
+          actualName: `${product.name}${product.brand ? ` (${product.brand})` : ""}`,
+        });
+        if (!state.lineMatchesByRecipe[recipe.id]) state.lineMatchesByRecipe[recipe.id] = {};
+        state.lineMatchesByRecipe[recipe.id][lineIndex] = {
+          productId: product.id,
+          productName: `${product.name}${product.brand ? ` (${product.brand})` : ""}`,
+          resultHtml,
+        };
+        state.pantryPick = null;
+        render({ preserveScroll: true });
+      };
+      // Always attach your product; assumed macros are best-effort (OFF can 503).
       Nutrition.assumedForIngredientName(name)
-        .then((assumedProduct) => {
-          const assumedScaled = Compare.scalePer100(
-            assumedProduct?.macrosPer100g || null,
-            grams
-          );
-          const actualScaled = Compare.scalePer100(product.macrosPer100g, grams);
-          const delta = Compare.delta(assumedScaled, actualScaled);
-          out.hidden = false;
-          out.innerHTML = Render.compareResultHtml({
-            ingredientLine: line,
-            grams,
-            assumedScaled,
-            actualScaled,
-            delta,
-            assumedName: assumedProduct
-              ? `${assumedProduct.name}${assumedProduct.brand ? ` (${assumedProduct.brand})` : ""}`
-              : "No OFF match for ingredient name",
-            actualName: `${product.name}${product.brand ? ` (${product.brand})` : ""}`,
-          });
-          setStatus(assumedProduct ? "Comparison ready." : "No assumed match — actual macros shown; assumed empty.");
-        })
-        .catch((err) => setStatus(`Compare failed: ${err.message || err}`));
+        .then((assumedProduct) => finish(assumedProduct))
+        .catch(() => finish(null, "Assumed macros unavailable (lookup failed)"));
       return;
     }
 
     if (action === "back") {
       state.stepIndex = 0;
       state.openGroups = null;
+      state.pantryPick = null;
       go("#/");
       return;
     }
@@ -707,6 +734,7 @@
     if (action === "open-recipe") {
       state.stepIndex = 0;
       state.openGroups = null;
+      state.pantryPick = null;
       state.useSubs = state.diet === "vegetarian" || state.diet === "adaptable";
       go(`#/recipe/${encodeURIComponent(el.dataset.id)}`);
       return;

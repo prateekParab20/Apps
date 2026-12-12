@@ -1035,6 +1035,54 @@ html.is-rotating .book-tile {
 }
 .macro-stats strong { color: var(--ink); }
 .compare-context { font-size: 0.85rem; color: var(--ink-muted); margin: 10px 0; }
+
+.ing-lines { list-style: none; padding: 0; margin: 0; }
+.ing-line {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ing-line:last-child { border-bottom: 0; }
+.ing-line-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ing-text { flex: 1; line-height: 1.35; }
+.ing-line.has-match { background: color-mix(in srgb, var(--accent, #c45c26) 6%, transparent); margin: 0 -8px; padding: 10px 8px; border-radius: 10px; }
+.ing-match-summary {
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ing-match-result { margin-top: 8px; }
+.pantry-pick-sheet {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft, var(--bg));
+}
+.pantry-pick-title {
+  margin: 0 0 4px;
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+.pantry-pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 10px 0;
+}
+.pantry-pick-btn {
+  text-align: left;
+  justify-content: flex-start;
+  width: 100%;
+}
 .delta-row {
   list-style: none;
   display: flex;

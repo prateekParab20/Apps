@@ -118,17 +118,12 @@ window.CookbookRender = (() => {
       })
       .join("");
 
-    const recipeOptions = (recipes || [])
-      .slice(0, 80)
-      .map((r) => `<option value="${esc(r.id)}">${esc(r.title)}</option>`)
-      .join("");
-
     return `
       <div class="view-ingredients" data-view="ingredients">
         <header class="ing-hero">
           <p class="eyebrow">My Ingredients</p>
           <h1>Scan what you actually buy</h1>
-          <p class="lede">Barcode → Open Food Facts macros. Compare against the recipe’s assumed values for the same ingredient.</p>
+          <p class="lede">Barcode → Open Food Facts macros. Then open a recipe and tap My ingredient on a line to match what you scanned.</p>
         </header>
 
         <div class="ing-actions">
@@ -223,29 +218,8 @@ window.CookbookRender = (() => {
         </section>
 
         <section class="panel" id="compare-panel">
-          <div class="panel-head"><h2>Compare to recipe</h2></div>
-          <p class="lede">Pick a saved product and a recipe ingredient line. Assumed = generic OFF match for that ingredient name; Actual = your scanned brand — both scaled to the recipe quantity when grams are present.</p>
-          <label class="field">Saved product
-            <select id="compare-product">
-              <option value="">Select…</option>
-              ${(items || [])
-                .map((p) => `<option value="${esc(p.id)}">${esc(p.name)}${p.brand ? ` (${esc(p.brand)})` : ""}</option>`)
-                .join("")}
-            </select>
-          </label>
-          <label class="field">Recipe
-            <select id="compare-recipe">
-              <option value="">Select…</option>
-              ${recipeOptions}
-            </select>
-          </label>
-          <label class="field">Ingredient line
-            <select id="compare-ingredient" disabled>
-              <option value="">Select a recipe first…</option>
-            </select>
-          </label>
-          <button type="button" class="btn primary" data-action="run-compare">Compare macros</button>
-          <div id="compare-result" class="compare-result" hidden></div>
+          <div class="panel-head"><h2>Use in a recipe</h2></div>
+          <p class="lede">Open any recipe and tap <strong>My ingredient</strong> on a line. The app only offers pantry items that fit that line (milk won’t show up on chicken, etc.) and compares your scanned macros to the recipe’s assumed values.</p>
         </section>
       </div>
     `;
@@ -344,8 +318,19 @@ window.CookbookRender = (() => {
     `;
   }
 
-  function detail(recipe, { useSubs = false, stepIndex = 0, openGroups = null } = {}) {
+  function detail(
+    recipe,
+    {
+      useSubs = false,
+      stepIndex = 0,
+      openGroups = null,
+      pantryItems = [],
+      lineMatches = {},
+      pantryPick = null,
+    } = {}
+  ) {
     const Search = window.CookbookSearch;
+    const Compare = window.CookbookCompare;
     const m = recipe.macros || {};
     const macroPills = [
       m.calories != null ? ["Cal", m.calories] : null,
@@ -362,18 +347,89 @@ window.CookbookRender = (() => {
     const steps = recipe.steps || [];
     const safeStep = Math.max(0, Math.min(stepIndex, Math.max(steps.length - 1, 0)));
     const openSet = openGroups instanceof Set ? openGroups : new Set(groups.map((_, i) => i));
+    const pantryCount = (pantryItems || []).length;
 
+    let flatIdx = 0;
     const groupHtml = groups
       .map((g, i) => {
         const open = openSet.has(i);
+        const itemsHtml = g.items
+          .map((item) => {
+            const lineIndex = flatIdx++;
+            const match = lineMatches?.[lineIndex];
+            const picking = pantryPick && Number(pantryPick.lineIndex) === lineIndex;
+            let ranked = { matches: [], weak: [], excluded: [], cleaned: item };
+            if (picking && Compare?.rankPantryForLine) {
+              ranked = Compare.rankPantryForLine(item, pantryItems || []);
+            }
+            const matchBtns = (ranked.matches || [])
+              .map(
+                (r) => `
+              <button type="button" class="btn ghost pantry-pick-btn" data-action="apply-pantry"
+                data-line-index="${lineIndex}" data-product-id="${esc(r.item.id)}">
+                ${esc(r.item.name)}${r.item.brand ? ` · ${esc(r.item.brand)}` : ""}
+              </button>`
+              )
+              .join("");
+            const weakNote =
+              !(ranked.matches || []).length && pantryCount
+                ? `<p class="hint">No close pantry match for “${esc(ranked.cleaned || item)}” (e.g. milk is hidden on meat lines). <button type="button" class="text-btn" data-action="nav" data-hash="#/ingredients">Scan one</button> or show weak matches below.</p>
+                   <div class="pantry-pick-list weak">
+                     ${(ranked.weak || [])
+                       .slice(0, 6)
+                       .map(
+                         (r) => `
+                       <button type="button" class="btn ghost pantry-pick-btn" data-action="apply-pantry"
+                         data-line-index="${lineIndex}" data-product-id="${esc(r.item.id)}">
+                         ${esc(r.item.name)}${r.item.brand ? ` · ${esc(r.item.brand)}` : ""}
+                       </button>`
+                       )
+                       .join("") || `<p class="hint">Pantry is empty for this line.</p>`}
+                   </div>`
+                : "";
+
+            return `
+            <li class="ing-line ${match ? "has-match" : ""} ${picking ? "picking" : ""}" data-line-index="${lineIndex}">
+              <div class="ing-line-main">
+                <span class="ing-text">${esc(item)}</span>
+                <button type="button" class="text-btn" data-action="match-pantry" data-line-index="${lineIndex}"
+                  data-line="${esc(item)}">${match ? "Change" : "My ingredient"}</button>
+              </div>
+              ${
+                match
+                  ? `<div class="ing-match-summary">Using <strong>${esc(match.productName)}</strong>
+                       <button type="button" class="text-btn" data-action="clear-pantry-match" data-line-index="${lineIndex}">Clear</button>
+                     </div>
+                     <div class="ing-match-result">${match.resultHtml || ""}</div>`
+                  : ""
+              }
+              ${
+                picking
+                  ? `<div class="pantry-pick-sheet" id="pantry-pick-sheet">
+                       <p class="pantry-pick-title">Your ingredients for this line</p>
+                       <p class="hint">Only pantry items that fit this ingredient are listed — dairy stays off meat lines, etc.</p>
+                       ${
+                         pantryCount === 0
+                           ? `<p class="lede">No saved ingredients yet. <button type="button" class="text-btn" data-action="nav" data-hash="#/ingredients">Scan in My Ingredients</button></p>`
+                           : (ranked.matches || []).length
+                             ? `<div class="pantry-pick-list">${matchBtns}</div>`
+                             : weakNote
+                       }
+                       <button type="button" class="btn ghost" data-action="cancel-pantry-pick">Cancel</button>
+                     </div>`
+                  : ""
+              }
+            </li>`;
+          })
+          .join("");
         return `
         <details class="ing-group" data-group="${i}" ${open ? "open" : ""}>
           <summary>
             <span>${esc(g.title)}</span>
             <span class="ing-count">${g.items.length}</span>
           </summary>
-          <ul>
-            ${g.items.map((item) => `<li>${esc(item)}</li>`).join("")}
+          <ul class="ing-lines">
+            ${itemsHtml}
           </ul>
         </details>`;
       })
