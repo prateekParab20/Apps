@@ -43,7 +43,7 @@ window.COOKBOOK_RECIPES = [
       "Heat a pan over medium heat and lightly coat it with cooking spray or a small amount of olive oil. Add the marinated chicken strips to the pan and cook for 3-4 minutes on each side, or until the chicken is golden brown and cooked through.",
       "In a separate bowl, combine fat-free yogurt, sriracha, minced garlic, fresh parsley, salt, pepper, and a splash of lemon juice. Stir until smooth and well combined.",
       "Take a low-calorie wrap and lay down a bed of shredded lettuce. Top with the cooked chicken strips, red onion, tomatoes, and a generous amount of the spicy sauce.",
-      "If you prefer a toasted wrap, heat a pan over medium heat and lightly toast the wrap for 1-2 minutes on each side until crispy and golden. Serve immediately and enjoy your flavorful chicken wrap! You can toast the wraps in a pan for 2 mins to give a crunch to each bite. Calories and macros will vary based on brands you use. You can find tortilla  wraps that are much lower calorie."
+      "If you prefer a toasted wrap, heat a pan over medium heat and lightly toast the wrap for 1-2 minutes on each side until crispy and golden. Serve immediately and enjoy your flavorful chicken wrap! You can toast the wraps in a pan for 2 mins to give a crunch to each bite. Calories and macros will vary based on brands you use. You can find tortilla wraps that are much lower calorie."
     ],
     "tags": [],
     "links": {
@@ -195,29 +195,27 @@ window.COOKBOOK_RECIPES = [
       "Rice:",
       "230g (8.1oz) Uncooked Basmati Rice",
       "440ml (15.5oz) Water",
-      "1 Tsp Salt, Paprika, Cumin,",
-      "Garlic Powder, Turmeric",
+      "1 Tsp Salt, Paprika, Cumin, Garlic Powder, Turmeric",
       "1/2 Medium Red & White Onion Sliced",
       "1/2 Red Bell Pepper Sliced",
       "1/2 Green Bell Pepper Sliced",
       "Green Sauce:",
-      "(You will use a smaller amount per",
-      "serving):",
+      "(You will use a smaller amount per serving)",
       "200g (7.1oz) Fat Free Greek Yogurt",
       "60g (2.1oz) Light Mayo",
       "4 Garlic Cloves",
       "Big Handful of Coriander/Cilantro",
       "1/2 Tsp Salt & Pepper",
-      "1/4 Lemon Juice",
-      "3.\t Heat a pan over medium heat and spray lightly with cooking spray. Cook the chicken fillets for 3–4 minutes per side until nicely browned and fully cooked. Remove and set aside.",
-      "4.\t In the same pan, add the sliced onions and bell peppers. Cook for 3–4 minutes until slightly softened.",
-      "5.\t Add washed, uncooked rice to the pan with the vegetables. Sprinkle in your seasonings, then stir and toast for about 2 minutes.",
-      "6.\t Pour in water and bring to a light simmer. Cover the pan, reduce heat to low, and cook for 8–10 minutes until the rice is fluffy and tender.",
-      "7.\t Slice the cooked chicken into strips. Serve over the rice and top with a generous drizzle of the green sauce. Enjoy! Make sure you season the chicken on both sides. Cook on medium low heat for 3-4 mins each side till you get a good crust. When cooking the rice, toast with the veggies and spices before adding water. Bring the rice to a light bubble then cover and simmer till fully cooked, about 8-10 mins."
+      "1/4 Lemon Juice"
     ],
     "steps": [
       "Slice the chicken breasts into thinner fillets for quicker cooking. Season both sides evenly with spices, lemon juice, and olive oil. Set aside to marinate.",
-      "Thinly slice the onions and bell peppers. For the green sauce, blend all sauce"
+      "Thinly slice the onions and bell peppers. For the green sauce, blend all sauce ingredients (yogurt, mayo, garlic, coriander/cilantro, lemon juice) with salt and pepper until smooth.",
+      "Heat a pan over medium heat and spray lightly with cooking spray. Cook the chicken fillets for 3–4 minutes per side until nicely browned and fully cooked. Remove and set aside.",
+      "In the same pan, add the sliced onions and bell peppers. Cook for 3–4 minutes until slightly softened.",
+      "Add washed, uncooked rice to the pan with the vegetables. Sprinkle in your seasonings, then stir and toast for about 2 minutes.",
+      "Pour in water and bring to a light simmer. Cover the pan, reduce heat to low, and cook for 8–10 minutes until the rice is fluffy and tender.",
+      "Slice the cooked chicken into strips. Serve over the rice and top with a generous drizzle of the green sauce. Enjoy! Make sure you season the chicken on both sides. Cook on medium low heat for 3-4 mins each side till you get a good crust. When cooking the rice, toast with the veggies and spices before adding water. Bring the rice to a light bubble then cover and simmer till fully cooked, about 8-10 mins."
     ],
     "tags": [],
     "links": {
@@ -271,13 +269,13 @@ window.COOKBOOK_RECIPES = [
       "Sticky Glaze:",
       "30-40g (1.4oz) Light Soy Sauce",
       "2 Tbsp Gochujang Paste -",
-      "20g (1oz) Honey",
-      "5.\t Once the chicken is cooked and crispy, brush or toss it with the warm glaze until evenly coated.",
-      "6.\t Toast the brioche buns, then assemble: add a layer of slaw, some pickled cucumber, a piece of glazed crispy chicken, a light drizzle of spicy mayo, and a sprinkle of sesame seeds. Enjoy! It’s important to flatten the chicken to cook evenly. I place a spatula on the chicken and hit it with my hand till desired thickness. When coating the chicken, if it doesn’t stick make sure you drip excess egg wash. You can make the slaw and pickled cucumbers in batches in advance to save time. When making the glaze, make sure it’s on low heat and only boil for a minute or two. Colour should be slightly darker."
+      "20g (1oz) Honey"
     ],
     "steps": [
       "Tenderise the chicken breasts to ensure even thickness, then slice each one in half. Season both sides with salt, paprika, garlic powder, and chilli powder.",
-      "Prepare your breading stations: one bowl with an egg wash and another with seasoned breadcrumbs. Dip each chicken fillet into the egg wash, then coat completely in the crumbs, pressing to ensure full coverage. Place the coated fillets on a tray, spray with cooking spray, and bake at 200°C (392°F) for 20 minutes."
+      "Prepare your breading stations: one bowl with an egg wash and another with seasoned breadcrumbs. Dip each chicken fillet into the egg wash, then coat completely in the crumbs, pressing to ensure full coverage. Place the coated fillets on a tray, spray with cooking spray, and bake at 200°C (392°F) for 20 minutes.",
+      "Once the chicken is cooked and crispy, brush or toss it with the warm glaze until evenly coated.",
+      "Toast the brioche buns, then assemble: add a layer of slaw, some pickled cucumber, a piece of glazed crispy chicken, a light drizzle of spicy mayo, and a sprinkle of sesame seeds. Enjoy! It’s important to flatten the chicken to cook evenly. I place a spatula on the chicken and hit it with my hand till desired thickness. When coating the chicken, if it doesn’t stick make sure you drip excess egg wash. You can make the slaw and pickled cucumbers in batches in advance to save time. When making the glaze, make sure it’s on low heat and only boil for a minute or two. Colour should be slightly darker."
     ],
     "tags": [],
     "links": {
@@ -328,7 +326,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Chow Mein Noodles",
     "page": 10,
     "image": "media/recipes/jalal-chicken-chow-mein-noodles.jpg",
-    "description": "700g (24.7oz) Chicken Breast cut into thin strips",
+    "description": "",
     "macros": {
       "calories": 455,
       "protein": 43,
@@ -393,7 +391,7 @@ window.COOKBOOK_RECIPES = [
     "title": "High Protein Creamy Chicken",
     "page": 11,
     "image": "media/recipes/jalal-high-protein-creamy-chicken.jpg",
-    "description": "300g (10.6oz) chicken breasts cut into cubes (raw weight)",
+    "description": "",
     "macros": {
       "calories": 507,
       "protein": 5,
@@ -450,7 +448,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Crispy & Sticky Orange Chicken",
     "page": 12,
     "image": "media/recipes/jalal-crispy-sticky-orange-chicken.jpg",
-    "description": "300g (10.6oz) Raw Chicken Breast (cut into cubes)",
+    "description": "",
     "macros": {
       "calories": 455,
       "protein": 48,
@@ -568,7 +566,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Chicken Mac and Cheese",
     "page": 14,
     "image": "media/recipes/jalal-creamy-chicken-mac-and-cheese.jpg",
-    "description": "1 Tsp each: Salt, Pepper, Paprika, Oregano and Garlic Powder (adjust to your preference)",
+    "description": "",
     "macros": {
       "calories": 498,
       "protein": 52,
@@ -747,14 +745,14 @@ window.COOKBOOK_RECIPES = [
       "10g (2 Tsp) Sesame Oil",
       "10g (2 Tsp) Honey",
       "10g (2 Tsp) Sriracha",
-      "20ml (1.5 Tbsp) Water",
-      "5.\t Slice the rested chicken into strips or keep whole if you prefer. Place the chicken on top of the noodles.",
-      "6.\t Garnish with sesame seeds and chopped green onions. Divide into 4 servings and enjoy! Calories and macros will vary based on some brands and"
+      "20ml (1.5 Tbsp) Water"
     ],
     "steps": [
       "Add garlic, paprika, black pepper, soy sauce, honey, and sriracha to the chicken thighs. Mix well and let marinate—30 minutes is great, but overnight will give the best flavor.",
       "Bring a pot of water to a boil. Add the noodles and simmer on low heat for 4–6 minutes until tender. Drain and transfer the noodles to a bowl or pan.",
-      "Heat a pan over medium-low heat and add a bit of olive oil. Cook the marinated chicken for 4–5 minutes on each side, flipping once it’s nicely browned. Once cooked through, set the chicken aside to rest."
+      "Heat a pan over medium-low heat and add a bit of olive oil. Cook the marinated chicken for 4–5 minutes on each side, flipping once it’s nicely browned. Once cooked through, set the chicken aside to rest.",
+      "Slice the rested chicken into strips or keep whole if you prefer. Place the chicken on top of the noodles.",
+      "Garnish with sesame seeds and chopped green onions. Divide into 4 servings and enjoy! Calories and macros will vary based on some brands and"
     ],
     "tags": [],
     "links": {
@@ -926,8 +924,7 @@ window.COOKBOOK_RECIPES = [
       "80g (2.8oz) Avocado (1/2 medium size)",
       "120g (4.2oz) Fat Free Greek Yogurt",
       "A good handful Coriander/Cilantro",
-      "1/2 Tsp Garlic Powder,",
-      "1 Tsp Salt & Pepper",
+      "1/2 Tsp Garlic Powder, 1 Tsp Salt & Pepper",
       "1/2 Lime Juice",
       "Note: You will only use a small amount (20g, 1oz) per serving",
       "Mexican Rice:",
@@ -1154,14 +1151,14 @@ window.COOKBOOK_RECIPES = [
       "40g (1.4oz) Buffalo Sauce",
       "1/2 Tsp Parsley (Fresh or Dry)",
       "1/2 Tsp Garlic Powder or 1 Garlic Clove, Minced",
-      "1/2 Tsp Salt & Pepper",
-      "5.\t Once the chicken is done, grab a low-calorie wrap and layer with shredded lettuce, diced tomatoes, the crispy chicken, and a generous drizzle of buffalo garlic sauce. Wrap it up and enjoy! Add cooking spray to the chicken before cooking. You can air fry for 12 mins at 400°F/200°C. If the crumbs don’t stick well to the chicken, get a bowl with one whisked egg and use as a binder."
+      "1/2 Tsp Salt & Pepper"
     ],
     "steps": [
       "Slice the chicken breasts into 5–6 strips each (about 10–12 total). Season with paprika, oregano, garlic, salt, and buffalo sauce. Mix until evenly coated.",
       "On a separate plate, add crushed cornflakes and season with the same spices used on the chicken (omit the salt if preferred).",
       "Coat each chicken strip fully in the cornflake mixture, pressing to ensure they’re well covered. Place on a wire rack or baking tray, spray with cooking spray, and bake for 20 minutes at 200°C or air fry for 12 minutes at 200°C.",
-      "While the chicken cooks, make the Buffalo Garlic Sauce by mixing all listed"
+      "While the chicken cooks, make the Buffalo Garlic Sauce by mixing all listed",
+      "Once the chicken is done, grab a low-calorie wrap and layer with shredded lettuce, diced tomatoes, the crispy chicken, and a generous drizzle of buffalo garlic sauce. Wrap it up and enjoy! Add cooking spray to the chicken before cooking. You can air fry for 12 mins at 400°F/200°C. If the crumbs don’t stick well to the chicken, get a bowl with one whisked egg and use as a binder."
     ],
     "tags": [],
     "links": {
@@ -1271,7 +1268,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Peri Peri Chicken & Spicy Rice",
     "page": 25,
     "image": "media/recipes/jalal-peri-peri-chicken-spicy-rice.jpg",
-    "description": "400g (14.1oz) Raw Boneless Skinless Chicken Thighs",
+    "description": "",
     "macros": {
       "calories": 452,
       "protein": 38,
@@ -1555,13 +1552,13 @@ window.COOKBOOK_RECIPES = [
       "2 Tomato Slices",
       "2 Pieces of Thigh",
       "15-20g (1oz) Light Cheese Slice",
-      "10g (0.3oz) Pickled Red Onions",
-      "4.\t Toast brioche buns. Layer with Perinaise, lettuce, tomato slices, one chicken piece, a cheese slice, then the second chicken piece and pickled red onions.",
-      "5.\t Serve hot and enjoy!"
+      "10g (0.3oz) Pickled Red Onions"
     ],
     "steps": [
       "Season chicken thighs with garlic powder, smoked paprika, cumin, onion powder, salt, pepper, Nando’s marinade, and lemon juice. Mix well (optional: marinate for 30 mins).",
-      "Heat a pan on medium, add light butter, and cook the chicken for 5–7 minutes on each side until a good crust forms. Set aside to rest."
+      "Heat a pan on medium, add light butter, and cook the chicken for 5–7 minutes on each side until a good crust forms. Set aside to rest.",
+      "Toast brioche buns. Layer with Perinaise, lettuce, tomato slices, one chicken piece, a cheese slice, then the second chicken piece and pickled red onions.",
+      "Serve hot and enjoy!"
     ],
     "tags": [],
     "links": {
@@ -1743,14 +1740,14 @@ window.COOKBOOK_RECIPES = [
       "Cheese Sauce",
       "Shredded Chicken",
       "Low Calorie Wraps",
-      "Add Equal Amount Per Burrito Toast in a Pan",
-      "3.\t Heat a pan on medium with cooking spray or olive oil. Cook the chicken for 5 minutes on each side until golden, then shred using forks or knives.",
-      "4.\t While the chicken cooks, boil the macaroni pasta until al dente, then drain.",
-      "5.\t On low heat, add the cooked pasta, cheese sauce, and shredded chicken to the same pan. Mix until everything is well combined.",
-      "6.\t Spoon the mac & cheese mixture into low-calorie wraps, fold into burritos, toast on a pan, wrap in foil, and ENJOY!"
+      "Add Equal Amount Per Burrito Toast in a Pan"
     ],
     "steps": [
-      "Slice the chicken breast into thinner pieces, season with all the listed spices, and mix until both sides are well coated."
+      "Slice the chicken breast into thinner pieces, season with all the listed spices, and mix until both sides are well coated.",
+      "Heat a pan on medium with cooking spray or olive oil. Cook the chicken for 5 minutes on each side until golden, then shred using forks or knives.",
+      "While the chicken cooks, boil the macaroni pasta until al dente, then drain.",
+      "On low heat, add the cooked pasta, cheese sauce, and shredded chicken to the same pan. Mix until everything is well combined.",
+      "Spoon the mac & cheese mixture into low-calorie wraps, fold into burritos, toast on a pan, wrap in foil, and ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -1802,14 +1799,15 @@ window.COOKBOOK_RECIPES = [
       "Garnish:",
       "Fresh Coriander/Cilantro",
       "Fresh Mango Pieces",
-      "Serve with 120g (4.2oz) Cooked Basmati Rice (per Serving)",
-      "2.\t Heat a pan on medium with cooking spray or olive oil. Cook the chicken for 3–4 minutes on each side until golden brown, then set aside.",
-      "3.\t In the same pan, add light butter and crushed garlic. Cook for 1 minute until fragrant.",
-      "4.\t Add mango juice, honey, hot sauce, paprika, and lime juice. Stir to combine and let it bubble and simmer for 3–4 minutes until slightly thickened.",
-      "5.\t Return the cooked chicken to the pan, stir to coat well in the sauce, and let it simmer for another 2 minutes.",
-      "6.\t Garnish with chopped coriander and serve with hot rice. ENJOY!"
+      "Serve with 120g (4.2oz) Cooked Basmati Rice (per Serving)"
     ],
-    "steps": [],
+    "steps": [
+      "Heat a pan on medium with cooking spray or olive oil. Cook the chicken for 3–4 minutes on each side until golden brown, then set aside.",
+      "In the same pan, add light butter and crushed garlic. Cook for 1 minute until fragrant.",
+      "Add mango juice, honey, hot sauce, paprika, and lime juice. Stir to combine and let it bubble and simmer for 3–4 minutes until slightly thickened.",
+      "Return the cooked chicken to the pan, stir to coat well in the sauce, and let it simmer for another 2 minutes.",
+      "Garnish with chopped coriander and serve with hot rice. ENJOY!"
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CnU18ZrABf7/?utm_source=ig_web_copy_link",
@@ -1865,14 +1863,15 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Minced Garlic",
       "Pinch of Salt",
       "Fresh or Dried Parsley",
-      "Or Serve with 140g (5oz) Basmati Rice",
-      "2.\t In a pan over medium heat, add light butter and sliced onion with the same seasonings. Cook for 2 minutes, then add chopped tomatoes, peanut butter, and yogurt. Mix until fully combined.",
-      "3.\t Let the mixture cool for 5 minutes, then transfer to a blender and blend in 10–15 second increments until smooth and creamy.",
-      "4.\t In the same pan, cook the marinated chicken on high heat for 4 minutes. Lower the heat, pour in the blended sauce, mix, and simmer for another 2–3 minutes.",
-      "5.\t To make the garlic naan, combine flour, yogurt, baking powder, salt, and garlic in a bowl. Mix and knead into a smooth dough.",
-      "6.\t Roll out the dough into thin rounds, sprinkle with parsley, and cook on a pan for 2–3 minutes on each side. Serve with the chicken and ENJOY! When mixing the dough, if it gets too sticky, add flour to your hands to make it easier to work with the dough. You can use a glass bottle to roll out the dough. Make sure you let the mix cool down before adding into you blender. Some blenders can explode if it’s hot."
+      "Or Serve with 140g (5oz) Basmati Rice"
     ],
-    "steps": [],
+    "steps": [
+      "In a pan over medium heat, add light butter and sliced onion with the same seasonings. Cook for 2 minutes, then add chopped tomatoes, peanut butter, and yogurt. Mix until fully combined.",
+      "Let the mixture cool for 5 minutes, then transfer to a blender and blend in 10–15 second increments until smooth and creamy.",
+      "In the same pan, cook the marinated chicken on high heat for 4 minutes. Lower the heat, pour in the blended sauce, mix, and simmer for another 2–3 minutes.",
+      "To make the garlic naan, combine flour, yogurt, baking powder, salt, and garlic in a bowl. Mix and knead into a smooth dough.",
+      "Roll out the dough into thin rounds, sprinkle with parsley, and cook on a pan for 2–3 minutes on each side. Serve with the chicken and ENJOY! When mixing the dough, if it gets too sticky, add flour to your hands to make it easier to work with the dough. You can use a glass bottle to roll out the dough. Make sure you let the mix cool down before adding into you blender. Some blenders can explode if it’s hot."
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CnNH6wTgyOR/?utm_source=ig_web_copy_link",
@@ -2127,7 +2126,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Crispy Garlic Parmesan Wings",
     "page": 39,
     "image": "media/recipes/jalal-crispy-garlic-parmesan-wings.jpg",
-    "description": "1 Tbsp Baking Powder (Makes Them Extra Crispy!)",
+    "description": "",
     "macros": {
       "calories": 89,
       "protein": 8,
@@ -2345,7 +2344,7 @@ window.COOKBOOK_RECIPES = [
     "title": "KFC Zinger Rice Box",
     "page": 43,
     "image": "media/recipes/jalal-kfc-zinger-rice-box.jpg",
-    "description": "z 1 Chicken Breast Cut Into Halves (2 Fillets Roughly 160g (5.6oz) each)",
+    "description": "Crispy cornflake “Zinger” chicken with Mexican rice, fresh toppings, and garlic mayo — a high-protein rice box.",
     "macros": {
       "calories": 506,
       "protein": 56,
@@ -2375,15 +2374,13 @@ window.COOKBOOK_RECIPES = [
       "120g (4.2oz) Uncooked Basmati Rice (Enough for 2 Servings)",
       "240ml (8.4oz) Water",
       "1 Tsp Olive Oil or Cooking Spray",
-      "1/2 Chopped Onion,",
-      "1/2 Red and Green Bell Pepper",
+      "1/2 Chopped Onion, 1/2 Red and Green Bell Pepper",
       "50g (1.7oz) Tomato Paste",
       "1 Tsp Paprika, Cumin and Salt Bring To a Boil Then Cover and Simmer On Low Heat Until Fully Cooked Serve With Shredded Lettuce, Sweetcorn, and Bell pepper"
     ],
     "steps": [
       "Slice your chicken breasts in halves, then season both sides with smoked paprika, garlic powder, onion salt, and chilli powder. Ensure they’re evenly coated.",
-      "Set up your breading stations. Plate 1: crushed cornflakes mixed with the same spices as the chicken. Plate 2:",
-      "beaten eggs or egg whites.",
+      "Set up your breading stations. Plate 1: crushed cornflakes mixed with the same spices as the chicken. Plate 2: beaten eggs or egg whites.",
       "Dip the chicken into the eggs, let the excess drip off, then coat in the cornflake crumbs. Place on a baking tray.",
       "Bake in a preheated oven or air fry at 190°C / 380°F for 19 minutes until golden and crispy.",
       "While the chicken cooks, heat olive oil in a pot, add diced onion and bell pepper, cook for 1 minute. Add tomato paste, uncooked rice, paprika, cumin, and salt. Simmer until the rice is fully cooked.",
@@ -2693,13 +2690,14 @@ window.COOKBOOK_RECIPES = [
       "1 Can Chopped Tomatoes (400g, 14oz)",
       "50g (1.7oz) Greek Yogurt",
       "Serve with 140g Cooked Basmati Rice or Naan Bread",
-      "Garnish with Fresh Coriander/Cilantro",
-      "2.\t In a pan over medium heat, melt light butter, add sliced onions and the same seasoning, and cook for 2 minutes. Then add cashew nuts, chopped tomatoes, and yogurt. Stir until well combined.",
-      "3.\t Transfer the mixture to a blender and blend until smooth and creamy.",
-      "4.\t In the same pan, cook the marinated chicken for 4 minutes on medium heat until golden.",
-      "5.\t Lower the heat, pour in the blended sauce, mix well, and simmer for 2–3 minutes. Serve with rice or naan bread and enjoy!"
+      "Garnish with Fresh Coriander/Cilantro"
     ],
-    "steps": [],
+    "steps": [
+      "In a pan over medium heat, melt light butter, add sliced onions and the same seasoning, and cook for 2 minutes. Then add cashew nuts, chopped tomatoes, and yogurt. Stir until well combined.",
+      "Transfer the mixture to a blender and blend until smooth and creamy.",
+      "In the same pan, cook the marinated chicken for 4 minutes on medium heat until golden.",
+      "Lower the heat, pour in the blended sauce, mix well, and simmer for 2–3 minutes. Serve with rice or naan bread and enjoy!"
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/ChkjrZDDFgY/?utm_source=ig_web_copy_link",
@@ -2806,7 +2804,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Low Calorie Chicken Biryani",
     "page": 49,
     "image": "media/recipes/jalal-low-calorie-chicken-biryani.jpg",
-    "description": "120g (4.2oz) Low Fat Yogurt (Greek Yogurt Works)",
+    "description": "",
     "macros": {
       "calories": 476,
       "protein": 55,
@@ -2835,13 +2833,14 @@ window.COOKBOOK_RECIPES = [
       "280g (9.8oz) Cooked Basmati Rice (Make Sure It’s Fluffy Rice and Not Overcooked)",
       "Garnish with Coriander/Cilantro",
       "Saffron Water (Saffron Mixed in Boiling Water)",
-      "Garnish with Crispy Onion (Optional)",
-      "2.\t Heat a pan on medium-high heat with olive oil, add two sliced onions and cook for 8–10 minutes until deeply browned and caramelised. Stir occasionally and cover the pan to help soften and brown the onions evenly.",
-      "3.\t Once the onions are golden, add cinnamon and cumin. Toast for 30 seconds, then add the marinated chicken and one chopped tomato. Cook for about 8 minutes, stirring once halfway through. Crush the tomato gently with a spatula to help it release its juices into the sauce.",
-      "4.\t In a separate pot, bring salted water to a boil and cook the rice until it’s 80% done (slightly firm inside). Drain the water, turn off the heat, and cover the pot to let the rice finish cooking in its own steam.",
-      "5.\t Spoon the cooked rice over the chicken mixture in the pan. Garnish with fresh coriander, saffron water, crispy onions, and optional green chillies. Gently fold the mixture to combine, being careful not to break the rice, then serve and enjoy."
+      "Garnish with Crispy Onion (Optional)"
     ],
-    "steps": [],
+    "steps": [
+      "Heat a pan on medium-high heat with olive oil, add two sliced onions and cook for 8–10 minutes until deeply browned and caramelised. Stir occasionally and cover the pan to help soften and brown the onions evenly.",
+      "Once the onions are golden, add cinnamon and cumin. Toast for 30 seconds, then add the marinated chicken and one chopped tomato. Cook for about 8 minutes, stirring once halfway through. Crush the tomato gently with a spatula to help it release its juices into the sauce.",
+      "In a separate pot, bring salted water to a boil and cook the rice until it’s 80% done (slightly firm inside). Drain the water, turn off the heat, and cover the pot to let the rice finish cooking in its own steam.",
+      "Spoon the cooked rice over the chicken mixture in the pan. Garnish with fresh coriander, saffron water, crispy onions, and optional green chillies. Gently fold the mixture to combine, being careful not to break the rice, then serve and enjoy."
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CiVcjOBDm3f/?utm_source=ig_web_copy_link",
@@ -2975,7 +2974,7 @@ window.COOKBOOK_RECIPES = [
     "title": "BBQ Chicken Tenders",
     "page": 52,
     "image": "media/recipes/jalal-bbq-chicken-tenders.jpg",
-    "description": "400g (14.1oz) of Chicken Breast Cut Into Strips",
+    "description": "",
     "macros": {
       "calories": 227,
       "protein": 32,
@@ -3096,7 +3095,7 @@ window.COOKBOOK_RECIPES = [
     "title": "High Protein Fried Rice",
     "page": 54,
     "image": "media/recipes/jalal-high-protein-fried-rice.jpg",
-    "description": "120g (4.2oz) Mixed Veg (Carrots, Sweetcorn, Peas",
+    "description": "",
     "macros": {
       "calories": 519,
       "protein": 58,
@@ -3179,7 +3178,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Delicious Shawarma Bowl",
     "page": 55,
     "image": "media/recipes/jalal-delicious-shawarma-bowl.jpg",
-    "description": "100g (3.5oz) Low Fat Yoghurt (creamier the better)",
+    "description": "",
     "macros": {
       "calories": 479,
       "protein": 56,
@@ -3246,7 +3245,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Low Calorie Burrito Bowl",
     "page": 56,
     "image": "media/recipes/jalal-low-calorie-burrito-bowl.jpg",
-    "description": "300g (10.6oz) Raw Chicken Breast, cut into cubes",
+    "description": "",
     "macros": {
       "calories": 519,
       "protein": 57,
@@ -3285,13 +3284,14 @@ window.COOKBOOK_RECIPES = [
       "40g (1.4oz) Sweetcorn (Per Serving)",
       "40g (1.4oz) Black Beans (Per Serving)",
       "20g (1oz) Low Fat Sour Cream or Yogurt",
-      "Generous Amount of Green Sauce (About 20g (1oz) Per Serving)",
-      "2.\t In a blender cup, add half an avocado, Greek yogurt, coriander, garlic powder, salt, pepper, lime juice, and a little water. Blend until smooth and creamy.",
-      "3.\t In a pot, add water and washed basmati rice along with the same seasonings used for the chicken and 1–2 tbsp of tomato paste. Bring to a boil, then simmer for 8–10 minutes until cooked.",
-      "4.\t Heat a pan on high, spray with oil, and cook the chicken for 3–4 minutes on each side until golden brown. Remove and set aside. In the same pan, cook the chopped peppers and onions for 5 minutes until soft.",
-      "5.\t Serve with the tomato rice, cooked chicken, sautéed veggies, shredded lettuce, black beans, sweet corn, lime, sour cream or yogurt, and a generous drizzle of the green sauce. If you want the sauce to be more runny then add water gradually till desired consistency and you will only use a small amount per serving."
+      "Generous Amount of Green Sauce (About 20g (1oz) Per Serving)"
     ],
-    "steps": [],
+    "steps": [
+      "In a blender cup, add half an avocado, Greek yogurt, coriander, garlic powder, salt, pepper, lime juice, and a little water. Blend until smooth and creamy.",
+      "In a pot, add water and washed basmati rice along with the same seasonings used for the chicken and 1–2 tbsp of tomato paste. Bring to a boil, then simmer for 8–10 minutes until cooked.",
+      "Heat a pan on high, spray with oil, and cook the chicken for 3–4 minutes on each side until golden brown. Remove and set aside. In the same pan, cook the chopped peppers and onions for 5 minutes until soft.",
+      "Serve with the tomato rice, cooked chicken, sautéed veggies, shredded lettuce, black beans, sweet corn, lime, sour cream or yogurt, and a generous drizzle of the green sauce. If you want the sauce to be more runny then add water gradually till desired consistency and you will only use a small amount per serving."
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CcyAnJqD6v-/?utm_source=ig_web_copy_link",
@@ -3313,7 +3313,7 @@ window.COOKBOOK_RECIPES = [
     "title": "High Protein Shawarma",
     "page": 57,
     "image": "media/recipes/jalal-high-protein-shawarma.jpg",
-    "description": "250g (8.8oz) of Raw Chicken Breast Cut Into Strips",
+    "description": "",
     "macros": {
       "calories": 390,
       "protein": 45,
@@ -3350,13 +3350,13 @@ window.COOKBOOK_RECIPES = [
       "50g (1.7oz) of Cooked Fries",
       "Pickles",
       "Quick tip:",
-      "You can toast the wrap in a pan to make it a little crispy and firm",
-      "5.\t To assemble, take a flatbread and spread a generous layer of garlic sauce. Add a few pieces of cooked chicken, about 50g of fries, and some sliced pickle. Drizzle with more garlic sauce on top, wrap or fold, and enjoy!"
+      "You can toast the wrap in a pan to make it a little crispy and firm"
     ],
     "steps": [
       "Cut the chicken into strips and season with all the listed spices, tomato paste, and lemon juice. Mix thoroughly to coat the chicken evenly and set aside to marinate.",
       "Preheat the oven to 220°C (430°F). Slice the potato into fries, then toss with cornstarch, paprika, black pepper, and a light spray of cooking oil. Spread the fries out on a lined baking tray and bake for 20 minutes, turning halfway through if needed.",
-      "While the fries are in the oven, heat a pan over medium heat, spray with oil, and cook the marinated chicken for 3–4 minutes on each side until golden brown and cooked through. Avoid overcooking to keep the chicken tender."
+      "While the fries are in the oven, heat a pan over medium heat, spray with oil, and cook the marinated chicken for 3–4 minutes on each side until golden brown and cooked through. Avoid overcooking to keep the chicken tender.",
+      "To assemble, take a flatbread and spread a generous layer of garlic sauce. Add a few pieces of cooked chicken, about 50g of fries, and some sliced pickle. Drizzle with more garlic sauce on top, wrap or fold, and enjoy!"
     ],
     "tags": [],
     "links": {
@@ -3438,7 +3438,6 @@ window.COOKBOOK_RECIPES = [
       "1 Heaping Tsp Paprika",
       "1 Tsp Garlic Powder",
       "1 Tsp Black Pepper",
-      "1.5 Tbsp Soy Sauce (I Used Dark But You Can Use Light)",
       "Stir fry:",
       "2 Tsp Olive Oil",
       "1 Medium Onion, Finely Chopped",
@@ -3761,13 +3760,14 @@ window.COOKBOOK_RECIPES = [
       "Glaze:",
       "1-2 Tbsp Sriracha",
       "1 Tbsp Honey (You Can Use Low Sugar Alternatives for Lower Calories)",
-      "1/2 Lemon Juice",
-      "2.\t Preheat the oven to 200°C (390°F). In a separate dish, combine cornflake crumbs with the same spices used in the marinade along with extra paprika. Mix thoroughly to season the coating.",
-      "3.\t Take each chicken strip from the marinade and press it into the crumb mixture, ensuring each piece is fully coated. Place the coated strips onto a wire rack set over a baking tray.",
-      "4.\t Bake in the preheated oven for 18 minutes until crispy and cooked through. While the chicken is baking, prepare the glaze by mixing all the glaze",
-      "5.\t Once the chicken tenders are done, coat each piece generously with the glaze. Serve immediately and enjoy! This makes between 12-15 strips depending on how big your chicken breast is. This recipe uses corn flakes, NOT frosted flakes."
+      "1/2 Lemon Juice"
     ],
-    "steps": [],
+    "steps": [
+      "Preheat the oven to 200°C (390°F). In a separate dish, combine cornflake crumbs with the same spices used in the marinade along with extra paprika. Mix thoroughly to season the coating.",
+      "Take each chicken strip from the marinade and press it into the crumb mixture, ensuring each piece is fully coated. Place the coated strips onto a wire rack set over a baking tray.",
+      "Bake in the preheated oven for 18 minutes until crispy and cooked through. While the chicken is baking, prepare the glaze by mixing all the glaze",
+      "Once the chicken tenders are done, coat each piece generously with the glaze. Serve immediately and enjoy! This makes between 12-15 strips depending on how big your chicken breast is. This recipe uses corn flakes, NOT frosted flakes."
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/Ca7mbunDSgO/?utm_source=ig_web_copy_link",
@@ -3944,13 +3944,13 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Garlic Powder",
       "1/2 Lemon Juice",
       "Salt and Pepper To Taste",
-      "Serve the Chicken On Top of the Rice With the Mint Sauce",
-      "2.\t Wash the rice and chop the vegetables. Heat a pan over medium heat, add 1 teaspoon of olive oil, and sauté the vegetables for 2 minutes. Add the uncooked rice along with the listed seasonings and toast for 1 minute.",
-      "4.\t Once the rice is done, set it aside. In the same pan, increase the heat to high, spray with oil, and cook the chicken skewers for 4–5 minutes on each side until golden brown and cooked through.",
-      "5.\t Serve the chicken skewers over the rice, drizzle generously with the mint sauce, and enjoy! You can use chicken thighs but keep in mind the extra calories and lower protein."
+      "Serve the Chicken On Top of the Rice With the Mint Sauce"
     ],
     "steps": [
-      "Cut the chicken breast into thick cubes and marinate with all the listed"
+      "Cut the chicken breast into thick cubes and marinate with all the listed",
+      "Wash the rice and chop the vegetables. Heat a pan over medium heat, add 1 teaspoon of olive oil, and sauté the vegetables for 2 minutes. Add the uncooked rice along with the listed seasonings and toast for 1 minute.",
+      "Once the rice is done, set it aside. In the same pan, increase the heat to high, spray with oil, and cook the chicken skewers for 4–5 minutes on each side until golden brown and cooked through.",
+      "Serve the chicken skewers over the rice, drizzle generously with the mint sauce, and enjoy! You can use chicken thighs but keep in mind the extra calories and lower protein."
     ],
     "tags": [],
     "links": {
@@ -4032,7 +4032,7 @@ window.COOKBOOK_RECIPES = [
     "title": "One-Pot Chicken Parm",
     "page": 69,
     "image": "media/recipes/jalal-one-pot-chicken-parm.jpg",
-    "description": "300g (10.6oz) Chicken Breast, cut in half (4 pieces)",
+    "description": "",
     "macros": {
       "calories": 531,
       "protein": 58,
@@ -4203,13 +4203,14 @@ window.COOKBOOK_RECIPES = [
       "Red & Green Bell pepper",
       "Red Onion",
       "Sprinkle of Salt, Chilli Flakes and Parsley",
-      "Serve With Roasted Potatoes or Rice",
-      "2.\t Preheat your oven to 220°C (430°F). Prepare a baking tray by spreading a layer of sliced bell peppers and onions (or any vegetables of your choice) to act as a base.",
-      "3.\t Arrange the marinated chicken pieces over the vegetables and season the top with salt, chili flakes, and parsley. Cover the tray tightly with foil.",
-      "4.\t Bake in the oven for 20 minutes at 220°C, then remove the foil and return the tray to the oven. Broil for an additional 5–7 minutes to develop a golden, slightly charred color on the chicken.",
-      "5.\t Once done, baste the chicken with the flavorful juices from the tray and serve with your favorite carbs like roasted potatoes or rice. Enjoy!"
+      "Serve With Roasted Potatoes or Rice"
     ],
-    "steps": [],
+    "steps": [
+      "Preheat your oven to 220°C (430°F). Prepare a baking tray by spreading a layer of sliced bell peppers and onions (or any vegetables of your choice) to act as a base.",
+      "Arrange the marinated chicken pieces over the vegetables and season the top with salt, chili flakes, and parsley. Cover the tray tightly with foil.",
+      "Bake in the oven for 20 minutes at 220°C, then remove the foil and return the tray to the oven. Broil for an additional 5–7 minutes to develop a golden, slightly charred color on the chicken.",
+      "Once done, baste the chicken with the flavorful juices from the tray and serve with your favorite carbs like roasted potatoes or rice. Enjoy!"
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CZfJJa0pBaV/?utm_source=ig_web_copy_link",
@@ -4326,7 +4327,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Lean Stuffed Peppers",
     "page": 75,
     "image": "media/recipes/jalal-lean-stuffed-peppers.jpg",
-    "description": "300g (10.6oz) 2 Chicken Breast, cut into small pieces",
+    "description": "",
     "macros": {
       "calories": 210,
       "protein": 30,
@@ -4546,13 +4547,14 @@ window.COOKBOOK_RECIPES = [
       "5-10ml (0.3oz) Pickle Juice",
       "1/2 Tsp Smoked Paprika",
       "1/2 Tsp Onion Powder",
-      "1/2 Tsp Black Pepper",
-      "2.\t Thinly slice the onion and lettuce, and cut the tomato into slices. Set all the vegetables aside for assembling the burgers later.",
-      "4.\t Remove the beef from the fridge and heat a pan on high. Add a little light butter, place two beef balls in the pan, and use the back of a wide spatula to smash each one flat.",
-      "5.\t Cook the patties for 2–3 minutes, then flip them and add a slice of American cheese to each. Cook for another 2 minutes, then turn off the heat, splash in a bit of water, and cover with a lid to melt the cheese.",
-      "6.\t Toast the burger buns, spread the special sauce on both sides, and assemble with lettuce, a tomato slice, one cheesy patty, sliced onion, a second patty, and the top bun. Serve hot and enjoy! If you don’t have a wide spatula to smash the burgers in the pan, I would recommend using and plate to small the balls before placing into the pan to cook."
+      "1/2 Tsp Black Pepper"
     ],
-    "steps": [],
+    "steps": [
+      "Thinly slice the onion and lettuce, and cut the tomato into slices. Set all the vegetables aside for assembling the burgers later.",
+      "Remove the beef from the fridge and heat a pan on high. Add a little light butter, place two beef balls in the pan, and use the back of a wide spatula to smash each one flat.",
+      "Cook the patties for 2–3 minutes, then flip them and add a slice of American cheese to each. Cook for another 2 minutes, then turn off the heat, splash in a bit of water, and cover with a lid to melt the cheese.",
+      "Toast the burger buns, spread the special sauce on both sides, and assemble with lettuce, a tomato slice, one cheesy patty, sliced onion, a second patty, and the top bun. Serve hot and enjoy! If you don’t have a wide spatula to smash the burgers in the pan, I would recommend using and plate to small the balls before placing into the pan to cook."
+    ],
     "tags": [],
     "links": {},
     "isVegetarian": false,
@@ -4677,7 +4679,7 @@ window.COOKBOOK_RECIPES = [
     "title": "High Protein Lasagna",
     "page": 82,
     "image": "media/recipes/jalal-high-protein-lasagna.jpg",
-    "description": "500g (17.6oz) Lean Ground Beef (I Use Topside Beef)",
+    "description": "",
     "macros": {
       "calories": 465,
       "protein": 58,
@@ -4705,13 +4707,14 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Garlic Powder, Italian Herbs & Salt For the lasagna layers",
       "(Baking Dish is 23cm x 23cm):",
       "210g (7.4oz) Uncooked Lasagna Sheets / 390g (13.7oz) Cooked Lasagna Sheets",
-      "70-80g (2.8oz) Light Shredded Mozzarella",
-      "2.\t In a pan over medium heat, add olive oil, chopped onion, grated carrot, salt, pepper, and tomato paste. Cook for 5 minutes, then add the ground beef and smoked paprika, cooking for another 5 minutes while breaking up the beef.",
-      "3.\t Add beef stock or water, canned tomatoes, garlic powder, Italian herbs, and salt to the pan. Mix well, stir in some basil leaves, cover, and let simmer for 10–15 minutes. Meanwhile, boil your lasagna sheets for about 6 minutes until al dente.",
-      "4.\t In a baking dish, start layering in this order: meat mixture, lasagna sheets, then Béchamel sauce. Repeat the process two more times.",
-      "5.\t Top with shredded mozzarella and bake at 180°C for 25–30 minutes. Once golden and bubbly, remove from the oven and serve hot—enjoy! I boiled the lasagna sheets for 6 mins before hand. Layer order: meat, sheets, sauce x3 Bake at 180°C / 370°F for 25-30 mins."
+      "70-80g (2.8oz) Light Shredded Mozzarella"
     ],
-    "steps": [],
+    "steps": [
+      "In a pan over medium heat, add olive oil, chopped onion, grated carrot, salt, pepper, and tomato paste. Cook for 5 minutes, then add the ground beef and smoked paprika, cooking for another 5 minutes while breaking up the beef.",
+      "Add beef stock or water, canned tomatoes, garlic powder, Italian herbs, and salt to the pan. Mix well, stir in some basil leaves, cover, and let simmer for 10–15 minutes. Meanwhile, boil your lasagna sheets for about 6 minutes until al dente.",
+      "In a baking dish, start layering in this order: meat mixture, lasagna sheets, then Béchamel sauce. Repeat the process two more times.",
+      "Top with shredded mozzarella and bake at 180°C for 25–30 minutes. Once golden and bubbly, remove from the oven and serve hot—enjoy! I boiled the lasagna sheets for 6 mins before hand. Layer order: meat, sheets, sauce x3 Bake at 180°C / 370°F for 25-30 mins."
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/Ck35GN6D-da/?utm_source=ig_web_copy_link",
@@ -4733,7 +4736,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Healthy Spaghetti Bolognese",
     "page": 83,
     "image": "media/recipes/jalal-healthy-spaghetti-bolognese.jpg",
-    "description": "1 Cup Pasta Water Note: I recommend cooking the pasta when the beef is left on simmer",
+    "description": "",
     "macros": {
       "calories": 526,
       "protein": 51,
@@ -4852,7 +4855,6 @@ window.COOKBOOK_RECIPES = [
     "ingredients": [
       "Pasta:",
       "200g (7.1oz) Ground/Mince Beef (5% Fat)",
-      "1.5 to 2 Cups Wholewheat Pasta",
       "1 Tbsp Olive Oil",
       "4 Cloves of Garlic",
       "1 Red Bell Pepper",
@@ -4919,13 +4921,14 @@ window.COOKBOOK_RECIPES = [
       "1 Tbsp Ginger, Chopped",
       "1 Red Chilli",
       "Green Onion/Scallion, Cut Into Long Pieces",
-      "Serve with 120-140g (5oz) Cooked Jasmine Rice per Serving",
-      "2.\t Chop your vegetables, then prepare the stir-fry sauce in a bowl by mixing soy sauce, oyster sauce, rice vinegar, water, and cornstarch until smooth.",
-      "3.\t Heat a pan on high and spray with oil. Add the marinated beef in batches, cooking 1–2 minutes per side until browned. Avoid overcrowding the pan. Remove and set aside.",
-      "4.\t In the same pan, add a small amount of olive oil, followed by garlic, ginger, red chilli, and green onion. Stirfry for 2–3 minutes until fragrant, then pour in the prepared sauce. Let it cook for another minute or so until it thickens.",
-      "5.\t Return the beef to the pan, toss everything together until well coated, and serve with hot jasmine rice. Garnish with sesame seeds and extra green onion, then enjoy!"
+      "Serve with 120-140g (5oz) Cooked Jasmine Rice per Serving"
     ],
-    "steps": [],
+    "steps": [
+      "Chop your vegetables, then prepare the stir-fry sauce in a bowl by mixing soy sauce, oyster sauce, rice vinegar, water, and cornstarch until smooth.",
+      "Heat a pan on high and spray with oil. Add the marinated beef in batches, cooking 1–2 minutes per side until browned. Avoid overcrowding the pan. Remove and set aside.",
+      "In the same pan, add a small amount of olive oil, followed by garlic, ginger, red chilli, and green onion. Stirfry for 2–3 minutes until fragrant, then pour in the prepared sauce. Let it cook for another minute or so until it thickens.",
+      "Return the beef to the pan, toss everything together until well coated, and serve with hot jasmine rice. Garnish with sesame seeds and extra green onion, then enjoy!"
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CcTNL0vjOmq/?utm_source=ig_web_copy_link",
@@ -4964,13 +4967,14 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Pepper",
       "1 Tbsp Garlic Powder or Fresh Garlic, Chopped",
       "1 Tbsp Ginger Powder or Fresh Ginger, Crushed",
-      "1 Tsp Olive Oil or Cooking",
-      "2.\t Heat a pan over medium heat and add a bit of olive oil. Add diced carrots, broccoli, bell pepper, and cashews. Season with soy sauce and Worcestershire sauce, then cook for about 5 minutes until the vegetables are slightly soft. Remove from the pan and set aside.",
-      "3.\t Increase the heat to high and cook the marinated beef in the same pan. Let it sear for about 5 minutes until browned and most of the liquid has evaporated.",
-      "4.\t Once the beef is browned, return the cooked vegetables to the pan. Mix everything together and let it simmer for a minute so the flavors combine.",
-      "5.\t Serve hot with steamed rice and enjoy! If you’re allergic to nuts then remove or substitute with sesame seeds. Use cooking spray to reduce fat and calories. If you’re looking to gain weight you can use 10% fat beef, olive oil for extra calories"
+      "1 Tsp Olive Oil or Cooking"
     ],
-    "steps": [],
+    "steps": [
+      "Heat a pan over medium heat and add a bit of olive oil. Add diced carrots, broccoli, bell pepper, and cashews. Season with soy sauce and Worcestershire sauce, then cook for about 5 minutes until the vegetables are slightly soft. Remove from the pan and set aside.",
+      "Increase the heat to high and cook the marinated beef in the same pan. Let it sear for about 5 minutes until browned and most of the liquid has evaporated.",
+      "Once the beef is browned, return the cooked vegetables to the pan. Mix everything together and let it simmer for a minute so the flavors combine.",
+      "Serve hot with steamed rice and enjoy! If you’re allergic to nuts then remove or substitute with sesame seeds. Use cooking spray to reduce fat and calories. If you’re looking to gain weight you can use 10% fat beef, olive oil for extra calories"
+    ],
     "tags": [],
     "links": {},
     "isVegetarian": false,
@@ -5149,7 +5153,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Crispy Salmon Fried Rice",
     "page": 91,
     "image": "media/recipes/jalal-crispy-salmon-fried-rice.jpg",
-    "description": "700g (24.7oz) Skinless Raw Salmon, cut into cubes",
+    "description": "",
     "macros": {
       "calories": 531,
       "protein": 45,
@@ -5526,21 +5530,20 @@ window.COOKBOOK_RECIPES = [
       "1 Tbsp Dijon Mustard",
       "4 Garlic Cloves, Crushed",
       "1/2 Lemon Juice",
-      "1 Tsp Paprika,",
-      "1 Tsp Dried Parsley",
-      "1/2 Tsp Chilli Flakes,",
-      "1 Tsp Salt & Pepper",
+      "1 Tsp Paprika, 1 Tsp Dried Parsley",
+      "1/2 Tsp Chilli Flakes, 1 Tsp Salt & Pepper",
       "1 Tsp Honey",
       "Veggies:",
       "Broccoli & Asparagus",
       "Season With Salt & Pepper, Garlic Powder & Lemon juice",
-      "Serve With 100-120g (4.2oz) of Cooked Jasmine Rice",
-      "2.\t Preheat your oven to 220°C (430°F). Line a baking tray with parchment paper and place the salmon fillets on top. Spoon the marinade evenly over each piece, spreading it to coat fully.",
-      "3.\t Switch your oven setting to broil. Place the salmon in the oven and broil for 6–10 minutes, depending on thickness. Keep an eye on it to avoid overcooking.",
-      "4.\t While the salmon cooks, stir-fry your choice of vegetables in a hot pan, or roast them alongside the salmon in the oven if you prefer.",
-      "5.\t Once everything is ready, plate the salmon with your veggies and a portion of jasmine rice. Serve immediately and enjoy! If you use skinless salmon the calories will be lower!"
+      "Serve With 100-120g (4.2oz) of Cooked Jasmine Rice"
     ],
-    "steps": [],
+    "steps": [
+      "Preheat your oven to 220°C (430°F). Line a baking tray with parchment paper and place the salmon fillets on top. Spoon the marinade evenly over each piece, spreading it to coat fully.",
+      "Switch your oven setting to broil. Place the salmon in the oven and broil for 6–10 minutes, depending on thickness. Keep an eye on it to avoid overcooking.",
+      "While the salmon cooks, stir-fry your choice of vegetables in a hot pan, or roast them alongside the salmon in the oven if you prefer.",
+      "Once everything is ready, plate the salmon with your veggies and a portion of jasmine rice. Serve immediately and enjoy! If you use skinless salmon the calories will be lower!"
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CaSo38_D4_D/?utm_source=ig_web_copy_link",
@@ -5630,13 +5633,14 @@ window.COOKBOOK_RECIPES = [
       "Dressing/Marinade:",
       "1 Tbsp Soya Sauce",
       "1 Tbsp Sriracha",
-      "1 Lime, Juiced",
-      "2.\t Heat a pan over medium heat and add a little oil or cooking spray. Cook the salmon cubes for about 2 minutes on each side until golden and just cooked through. Set aside.",
-      "3.\t In a large serving bowl, start by adding your cooked rice as the base.",
-      "4.\t Arrange the cooked salmon along with the avocado, cucumber, edamame, mango, and carrots, and place evenly around the rice.",
-      "5.\t Drizzle some extra dressing over the top and sprinkle with sesame seeds. Serve immediately and enjoy! Use skinless salmon for less fat and you can add or replace with any veg or fruit you’d prefer!"
+      "1 Lime, Juiced"
     ],
-    "steps": [],
+    "steps": [
+      "Heat a pan over medium heat and add a little oil or cooking spray. Cook the salmon cubes for about 2 minutes on each side until golden and just cooked through. Set aside.",
+      "In a large serving bowl, start by adding your cooked rice as the base.",
+      "Arrange the cooked salmon along with the avocado, cucumber, edamame, mango, and carrots, and place evenly around the rice.",
+      "Drizzle some extra dressing over the top and sprinkle with sesame seeds. Serve immediately and enjoy! Use skinless salmon for less fat and you can add or replace with any veg or fruit you’d prefer!"
+    ],
     "tags": [],
     "links": {},
     "isVegetarian": false,
@@ -6639,11 +6643,12 @@ window.COOKBOOK_RECIPES = [
       "Filling:",
       "1 Tsp Instant Coffee (mixed in water)",
       "150g (5.3oz) Fat Free Vanilla Greek Yogurt (any yogurt works with some vanilla extract)",
-      "Sprinkle of Cocoa Powder",
-      "2.\t Heat a non-stick pan over medium-low heat and lightly spray with oil. Pour in 1/4 cup of the pancake batter and cook for about 2 minutes until bubbles form and the edges are set. Flip and cook for another minute. Repeat with the remaining batter to make 4 pancakes.",
-      "3.\t Once all pancakes are done, stack them layer by layer—starting with a pancake, then a drizzle of coffee, followed by a spoonful of yogurt. Repeat for all layers. On the final pancake, dust with cocoa powder and enjoy!"
+      "Sprinkle of Cocoa Powder"
     ],
-    "steps": [],
+    "steps": [
+      "Heat a non-stick pan over medium-low heat and lightly spray with oil. Pour in 1/4 cup of the pancake batter and cook for about 2 minutes until bubbles form and the edges are set. Flip and cook for another minute. Repeat with the remaining batter to make 4 pancakes.",
+      "Once all pancakes are done, stack them layer by layer—starting with a pancake, then a drizzle of coffee, followed by a spoonful of yogurt. Repeat for all layers. On the final pancake, dust with cocoa powder and enjoy!"
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CanJkbGIakz/?utm_source=ig_web_copy_link",
@@ -6677,11 +6682,12 @@ window.COOKBOOK_RECIPES = [
       "1 Whole Egg + 2 Egg Whites",
       "125g (4.4oz) Low Fat Vanilla Greek Yogurt (High Protein)",
       "1 Tsp Vanilla Extract",
-      "1 Tsp Baking Powder",
-      "2.\t Heat a non-stick pan over low heat and lightly spray with oil if needed. Pour in about 1/3 or 1/4 cup of the batter per pancake. Cook each one for 1 to 1.5 minutes per side, flipping once the edges are set and bubbles appear on the surface.",
-      "3.\t Stack the pancakes on a plate and top with fresh blueberries, sliced strawberries, and a drizzle of sugar-free syrup. Serve and enjoy!"
+      "1 Tsp Baking Powder"
     ],
-    "steps": [],
+    "steps": [
+      "Heat a non-stick pan over low heat and lightly spray with oil if needed. Pour in about 1/3 or 1/4 cup of the batter per pancake. Cook each one for 1 to 1.5 minutes per side, flipping once the edges are set and bubbles appear on the surface.",
+      "Stack the pancakes on a plate and top with fresh blueberries, sliced strawberries, and a drizzle of sugar-free syrup. Serve and enjoy!"
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CZkIhYMjQz-/?utm_source=ig_web_copy_link",
@@ -7210,12 +7216,13 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Vanilla Extract",
       "Toppings:",
       "Mixed Merries",
-      "Low Sugar Maple Syrup",
-      "2.\t Heat a non-stick pan over medium heat. Pour in about 1/4 cup of the pancake batter.",
-      "3.\t Cook for around 2 minutes or until the edges are set and the bottom is golden, then flip and cook the other side.",
-      "4.\t Stack the cooked pancakes on a plate. Top with fresh berries and a drizzle of low-sugar maple syrup— ready to enjoy!"
+      "Low Sugar Maple Syrup"
     ],
-    "steps": [],
+    "steps": [
+      "Heat a non-stick pan over medium heat. Pour in about 1/4 cup of the pancake batter.",
+      "Cook for around 2 minutes or until the edges are set and the bottom is golden, then flip and cook the other side.",
+      "Stack the cooked pancakes on a plate. Top with fresh berries and a drizzle of low-sugar maple syrup— ready to enjoy!"
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/p/CKWtTyBjELp/?utm_source=ig_web_button_share_sheet&igsh=MzRlODBiNWFlZA==",
@@ -7587,7 +7594,9 @@ window.COOKBOOK_RECIPES = [
       "1/2 Lime juice - Helps Breakdown Food For Better Digestion",
       "Ice + 1/2 Cup (4oz) Water"
     ],
-    "steps": [],
+    "steps": [
+      "Add all ingredients to a blender. Blend until smooth, adjusting liquid/ice to taste. Pour and serve immediately."
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CfC0YT1DY0w/?utm_source=ig_web_copy_link",
@@ -7613,7 +7622,9 @@ window.COOKBOOK_RECIPES = [
       "Mint leaves: Contains Menthol and Helps Soothe Bloating and Digestion Issues",
       "Coconut water: Very Hydrating and Contains Electrolytes Like Potassium and Magnesium Which Help Your Gut and Digestion This drink may not be as sweet so you can add half a banana to add sweetness and also benefit from the banana’s great properties to reduce bloating."
     ],
-    "steps": [],
+    "steps": [
+      "Add all ingredients to a blender. Blend until smooth, adjusting liquid/ice to taste. Pour and serve immediately."
+    ],
     "tags": [],
     "links": {},
     "isVegetarian": true,
@@ -7636,7 +7647,9 @@ window.COOKBOOK_RECIPES = [
       "Turmeric - Anti-Inflammatory Properties Can Contribute to Healthy Digestion",
       "Coconut Water - Contains Potassium & Magnesium Which Helps Digestion and Gut Health"
     ],
-    "steps": [],
+    "steps": [
+      "Add all ingredients to a blender. Blend until smooth, adjusting liquid/ice to taste. Pour and serve immediately."
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CcYk4SED4FU/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
@@ -7663,7 +7676,9 @@ window.COOKBOOK_RECIPES = [
       "Collagen protein - Strengthens Skin and Improves Skin Hydration and Elasticity",
       "Coconut water - Reduces Wrinkles and Fine Lines"
     ],
-    "steps": [],
+    "steps": [
+      "Add all ingredients to a blender. Blend until smooth, adjusting liquid/ice to taste. Pour and serve immediately."
+    ],
     "tags": [],
     "links": {},
     "isVegetarian": true,
@@ -7685,7 +7700,9 @@ window.COOKBOOK_RECIPES = [
       "Apple - Rich in Pectin, Nourishes Good Gut Bacteria",
       "Cranberry Juice - Boosts Gut Lining Integrity & Immune System, Fights Inflammation"
     ],
-    "steps": [],
+    "steps": [
+      "Add all ingredients to a blender. Blend until smooth, adjusting liquid/ice to taste. Pour and serve immediately."
+    ],
     "tags": [],
     "links": {},
     "isVegetarian": true,
@@ -7712,10 +7729,11 @@ window.COOKBOOK_RECIPES = [
       "60ml (2.1oz) Almond Milk",
       "1 Tbsp Greek Yogurt",
       "1 Tbsp Peaut or Almond Butter",
-      "1 Scoop Protein Powder (Vanilla Flavoured)",
-      "2.\t Pour the smoothie into a glass, top with the reserved strawberries (sliced if you like), and enjoy it fresh and chilled!"
+      "1 Scoop Protein Powder (Vanilla Flavoured)"
     ],
-    "steps": [],
+    "steps": [
+      "Pour the smoothie into a glass, top with the reserved strawberries (sliced if you like), and enjoy it fresh and chilled!"
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/COGGLbzDvK7/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==",
@@ -7773,10 +7791,11 @@ window.COOKBOOK_RECIPES = [
       "Handful Ice Cubes",
       "Toppings:",
       "Sugar Free Chocolate Syrup or Melted Dark Chocolate",
-      "Crushed Peanuts",
-      "2.\t Pour into a glass, drizzle with sugar-free chocolate syrup, and finish with a sprinkle of crushed peanuts on top. Serve immediately and enjoy!"
+      "Crushed Peanuts"
     ],
-    "steps": [],
+    "steps": [
+      "Pour into a glass, drizzle with sugar-free chocolate syrup, and finish with a sprinkle of crushed peanuts on top. Serve immediately and enjoy!"
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CVNvp_9j6tp/?utm_source=ig_web_copy_link",
@@ -7842,11 +7861,12 @@ window.COOKBOOK_RECIPES = [
       "1 Cup (8oz) Frozen Mango",
       "1 Cup (8oz) Frozen Strawberries",
       "1 Cup (8oz) Low Fat Greek Yogurt",
-      "1-2 Scoops Vanilla Protein Powder (Optional)",
-      "2.\t Pour the blended mixture into a container and spread it out evenly. Place it in the freezer for 3–4 hours to set.",
-      "3.\t Once frozen, scoop and serve with your favorite toppings—enjoy!"
+      "1-2 Scoops Vanilla Protein Powder (Optional)"
     ],
-    "steps": [],
+    "steps": [
+      "Pour the blended mixture into a container and spread it out evenly. Place it in the freezer for 3–4 hours to set.",
+      "Once frozen, scoop and serve with your favorite toppings—enjoy!"
+    ],
     "tags": [],
     "links": {
       "instagram": "https://www.instagram.com/reel/CNQE6ICjZvI/?utm_source=ig_web_copy_link",
@@ -8031,10 +8051,11 @@ window.COOKBOOK_RECIPES = [
       "Toppings:",
       "1 Tsp Chia Seeds",
       "1 Tsp Cacao Nibs or Granola",
-      "1/2 Cup Blueberries",
-      "2.\t Pour the smoothie into a bowl and top with chia seeds, cacao nibs, and blueberries—or any toppings you like. Grab a spoon and enjoy!"
+      "1/2 Cup Blueberries"
     ],
-    "steps": [],
+    "steps": [
+      "Pour the smoothie into a bowl and top with chia seeds, cacao nibs, and blueberries—or any toppings you like. Grab a spoon and enjoy!"
+    ],
     "tags": [],
     "links": {},
     "isVegetarian": true,
@@ -8203,7 +8224,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey Garlic Butter Chicken Mac n Cheese",
     "page": 16,
     "image": "media/recipes/mealprep-honey-garlic-butter-chicken-mac-n-cheese.jpg",
-    "description": "– 1 Tsp Chilli Flakes (omit for milder flavour)",
+    "description": "",
     "macros": {
       "protein": 59,
       "carbs": 52,
@@ -8217,12 +8238,10 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Chilli Flakes (omit for milder flavour)",
       "1.5 Tsp Garlic Powder",
       "1.5 Tsp Onion Powder",
-      "1.5 Tsp Paprika (or Smoked Paprika)",
       "2 Tsp Olive Oil Cooking & Final Glaze",
       "40g (1.5oz) Reduced Fat Butter",
       "20g (1.5 Tbsp) Minced Garlic",
       "30g (2 Tbsp) Honey",
-      "1.5 Tbsp Fresh Parsley, chopped",
       "Garlic Mac n Cheese",
       "30g (2 Tbsp) Minced Garlic",
       "300g (10.5oz) 1% Milk (or any milk)",
@@ -8235,13 +8254,13 @@ window.COOKBOOK_RECIPES = [
       "220g (8oz) Uncooked Macaroni Pasta (or pasta of choice)"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes. In a bowl, season with salt, pepper, chili flakes, garlic powder, onion powder, paprika and olive oil. Mix until evenly coated, then set aside.",
-      "S T E P 2 Bring a pot of water to a boil and add the macaroni. Cook for 8 minutes until the pasta is al dente, then drain immediately and set aside, as the pasta will finish cooking in the sauce.",
-      "S T E P 3 Heat a large pan over medium heat and melt 10g of butter. Add half of the chicken cubes in a single layer and cook for 5 minutes per side until golden brown and crispy",
-      "S T E P 4 Now lower the heat, add an extra 10g of butter, minced garlic, a drizzle of honey, and freshly chopped parsley. »» » Continue Toss the chicken until it’s well coated in these vibrant flavours. Remove the chicken and set aside. Repeat for the second batch.",
-      "S T E P 5 In the same pan on low heat with the flavorful butter left behind, add more minced garlic and sauté until fragrant, about 2 minutes. Stir in milk and cream cheese, then season with salt, black pepper, smoked paprika, and a pinch of nutmeg. Mix until the sauce is smooth.",
-      "S T E P 6 Stir in grated cheddar cheese until it melts into the sauce and thickens slightly. Add the drained macaroni and gently toss to ensure everything is evenly coated.",
-      "S T E P 7 Portion the mac n cheese with the juicy honey garlic chicken into 4 servings and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into cubes. In a bowl, season with salt, pepper, chili flakes, garlic powder, onion powder, paprika and olive oil. Mix until evenly coated, then set aside.",
+      "Step 2: Bring a pot of water to a boil and add the macaroni. Cook for 8 minutes until the pasta is al dente, then drain immediately and set aside, as the pasta will finish cooking in the sauce.",
+      "Step 3: Heat a large pan over medium heat and melt 10g of butter. Add half of the chicken cubes in a single layer and cook for 5 minutes per side until golden brown and crispy",
+      "Step 4: Now lower the heat, add an extra 10g of butter, minced garlic, a drizzle of honey, and freshly chopped parsley. Toss the chicken until it’s well coated in these vibrant flavours. Remove the chicken and set aside. Repeat for the second batch.",
+      "Step 5: In the same pan on low heat with the flavorful butter left behind, add more minced garlic and sauté until fragrant, about 2 minutes. Stir in milk and cream cheese, then season with salt, black pepper, smoked paprika, and a pinch of nutmeg. Mix until the sauce is smooth.",
+      "Step 6: Stir in grated cheddar cheese until it melts into the sauce and thickens slightly. Add the drained macaroni and gently toss to ensure everything is evenly coated.",
+      "Step 7: Portion the mac n cheese with the juicy honey garlic chicken into 4 servings and ENJOY! IMPORTANT COOKING NOTES",
       "Preheat a pan over medium heat, melt butter, then add chicken. Avoid overcrowding for even cooking.",
       "Sear for 4-5 minutes on one side until golden brown, then flip and cook for another 3 minutes.",
       "Lower heat completely then add butter, garlic, and honey. Stir until chicken is well coated and sticky."
@@ -8267,7 +8286,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Crispy Salt N Pepper Chicken & Chips",
     "page": 18,
     "image": "media/recipes/mealprep-crispy-salt-n-pepper-chicken-chips.jpg",
-    "description": "– 800g (28oz) Raw Potatoes, cut into chips »» » Continue",
+    "description": "",
     "macros": {
       "protein": 40,
       "carbs": 47,
@@ -8294,11 +8313,11 @@ window.COOKBOOK_RECIPES = [
       "50g (1.8oz) Green Onion, chopped"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes. In a bowl, marinate the cubes with soy sauce, black pepper, garlic powder, and cornflour. Mix thoroughly until the color changes; if needed, add more soy sauce and spices.",
-      "S T E P 2 Slice your washed potatoes into chips. Arrange them on a lined baking tray (use baking paper) and season with salt, pepper, garlic powder, paprika, and olive oil until evenly coated. Oven bake at 210°C/420°F for 25 minutes or air fry for 15 minutes.",
-      "S T E P 3 While the chips are cooking, heat a pan over medium heat and add olive oil. Cook the marinated chicken for 4-5 minutes on each side until a golden-brown, »» » Continue crispy crust forms. If needed, cook a few extra minutes. Remove the chicken and set aside, cooking in batches if necessary.",
-      "S T E P 4 In the same pan, over medium heat, add the chopped onions and bell peppers. Sauté for 2-4 minutes until softened. Then add extra salt, pepper, garlic powder, paprika, chilli flakes, a drizzle of honey, the cooked chips, and chopped green onion.",
-      "S T E P 5 Mix everything together until well incorporated and let cook for an additional 1-2 minutes. Finally, divide into 4 equal servings and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into cubes. In a bowl, marinate the cubes with soy sauce, black pepper, garlic powder, and cornflour. Mix thoroughly until the color changes; if needed, add more soy sauce and spices.",
+      "Step 2: Slice your washed potatoes into chips. Arrange them on a lined baking tray (use baking paper) and season with salt, pepper, garlic powder, paprika, and olive oil until evenly coated. Oven bake at 210°C/420°F for 25 minutes or air fry for 15 minutes.",
+      "Step 3: While the chips are cooking, heat a pan over medium heat and add olive oil. Cook the marinated chicken for 4-5 minutes on each side until a golden-brown, crispy crust forms. If needed, cook a few extra minutes. Remove the chicken and set aside, cooking in batches if necessary.",
+      "Step 4: In the same pan, over medium heat, add the chopped onions and bell peppers. Sauté for 2-4 minutes until softened. Then add extra salt, pepper, garlic powder, paprika, chilli flakes, a drizzle of honey, the cooked chips, and chopped green onion.",
+      "Step 5: Mix everything together until well incorporated and let cook for an additional 1-2 minutes. Finally, divide into 4 equal servings and ENJOY! IMPORTANT COOKING NOTES",
       "Mix chicken thoroughly until dark and rich in color. Add more spices or soy sauce if needed.",
       "Avoid overcrowding the pan to ensure a crispy crust on the chicken.",
       "Bake fries for 25 minutes or air fry for 15 minutes at 210°C (420°F).",
@@ -8325,7 +8344,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Chipotle Steak & Potatoes",
     "page": 20,
     "image": "media/recipes/mealprep-creamy-chipotle-steak-potatoes.jpg",
-    "description": "12g FAT One of the best meal preps you can make! So easy and simple - Juicy seasoned steak paired with creamy chipotle potatoes",
+    "description": "One of the best meal preps you can make! So easy and simple - Juicy seasoned steak paired with creamy chipotle potatoes",
     "macros": {
       "protein": 60,
       "carbs": 47,
@@ -8341,7 +8360,6 @@ window.COOKBOOK_RECIPES = [
       "1 Whole Lime Juice",
       "2 Tsp Olive Oil Cooking and Final Glaze",
       "20g (1oz) Reduced Fat Butter",
-      "1.5 Tbsp Fresh Parsley, chopped Seasoned Potatoes",
       "2 Tsp Italian Herbs",
       "1.5 Tsp Garlic Powder",
       "1.5 Tsp Paprika",
@@ -8357,14 +8375,13 @@ window.COOKBOOK_RECIPES = [
       "1 Tbsp Fresh Parsley, chopped"
     ],
     "steps": [
-      "S T E P 1 Slice the steaks into 1 inch cubes. Season with salt, garlic powder, parsley, cumin, smoked paprika, lime juice, and olive oil. Mix thoroughly until each piece is well coated.",
-      "S T E P 2 Wash the potatoes and cut into small cubes. Place them in a bowl and mix with Italian herbs, garlic powder, paprika, salt, and olive oil until evenly coated.",
-      "S T E P 3 Arrange the seasoned potatoes on a lined baking tray (use baking paper). Oven bake or air fry at 200°C/400°F for 20-22 minutes until golden and crispy.",
-      "S T E P 4 While the potatoes are cooking, heat a pan over medium-high heat and add 5g of butter. Cook half of the steak bites for about 2-3 minutes per side until a beautiful brown crust forms.",
-      "S T E P 5 Once cooked, lower the heat completely, then add",
-      "5g extra butter and freshly chopped parsley to the pan. Toss the steak bites until each piece is well coated, then set aside. Repeat for the second batch.",
-      "S T E P 6 In the same pan over medium-low heat, add chopped garlic and red onion. Sauté for 5 minutes until softened, then stir in Italian herbs and chipotle paste for 2-3 minutes. Next, add evaporated milk, cream cheese, and grated parmesan; stir until the sauce is smooth and creamy.",
-      "S T E P 7 Drop the crispy potatoes and fold into the sauce, ensuring every piece is well coated. Divide the dish evenly with the steak bites, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the steaks into 1 inch cubes. Season with salt, garlic powder, parsley, cumin, smoked paprika, lime juice, and olive oil. Mix thoroughly until each piece is well coated.",
+      "Step 2: Wash the potatoes and cut into small cubes. Place them in a bowl and mix with Italian herbs, garlic powder, paprika, salt, and olive oil until evenly coated.",
+      "Step 3: Arrange the seasoned potatoes on a lined baking tray (use baking paper). Oven bake or air fry at 200°C/400°F for 20-22 minutes until golden and crispy.",
+      "Step 4: While the potatoes are cooking, heat a pan over medium-high heat and add 5g of butter. Cook half of the steak bites for about 2-3 minutes per side until a beautiful brown crust forms.",
+      "Step 5: Once cooked, lower the heat completely, then add 5g extra butter and freshly chopped parsley to the pan. Toss the steak bites until each piece is well coated, then set aside. Repeat for the second batch.",
+      "Step 6: In the same pan over medium-low heat, add chopped garlic and red onion. Sauté for 5 minutes until softened, then stir in Italian herbs and chipotle paste for 2-3 minutes. Next, add evaporated milk, cream cheese, and grated parmesan; stir until the sauce is smooth and creamy.",
+      "Step 7: Drop the crispy potatoes and fold into the sauce, ensuring every piece is well coated. Divide the dish evenly with the steak bites, and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate steak bites for at least 10-15 minutes for deeper flavor.",
       "Cook on medium-high heat for 2-3 minutes per side in butter until nicely charred. Avoid overcrowding for a proper crust.",
       "Oven-bake or air-fry potatoes for 20-22 minutes at 200°C (400°F).",
@@ -8391,7 +8408,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Lemon Pepper Chicken Rice Bowls",
     "page": 22,
     "image": "media/recipes/mealprep-lemon-pepper-chicken-rice-bowls.jpg",
-    "description": "17g FAT The flavours in this are absolutely incredible, so simple and perfect to meal prep for the week ahead!",
+    "description": "The flavours in this are absolutely incredible, so simple and perfect to meal prep for the week ahead!",
     "macros": {
       "protein": 46,
       "carbs": 46,
@@ -8433,12 +8450,12 @@ window.COOKBOOK_RECIPES = [
       "Juice of ½ Lemon"
     ],
     "steps": [
-      "S T E P 1 Trim any excess fat from the chicken thighs and cut them into cubes. Season with salt, black pepper, oregano, chilli flakes, garlic powder, paprika, lemon zest & juice, and olive oil.",
-      "S T E P 2 Mix the chicken thoroughly until the color deepens, then set aside to marinate. Meanwhile, prepare your white basmati rice for later use.",
-      "S T E P 3 In a bowl, combine yogurt, mayo, Dijon mustard, garlic & onion powder, salt, pepper, lemon juice, and parsley. Mix until smooth, then fold in the chopped tomato and cucumber. Give it one final mix till creamy and well coated.",
-      "S T E P 4 Heat a pan over medium-high heat and melt butter. »» » Continue Sear the marinated chicken for 6-7 minutes until golden brown. Lower the heat, then drizzle with lemon juice and honey. Toss until the chicken is well glazed, then set aside.",
-      "S T E P 5 In the same pan on low heat, add chopped garlic and onion. Sauté for 5 minutes until fragrant, then stir in turmeric, paprika, salt, and oregano. Cook for an additional 2 minutes.",
-      "S T E P 6 Add the cooked basmati rice and fresh parsley to the pan. Mix well until the rice turns a vibrant golden yellow. Drizzle with a little more lemon juice, toss, and serve alongside the lemon pepper chicken and ranch salad then ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Trim any excess fat from the chicken thighs and cut them into cubes. Season with salt, black pepper, oregano, chilli flakes, garlic powder, paprika, lemon zest & juice, and olive oil.",
+      "Step 2: Mix the chicken thoroughly until the color deepens, then set aside to marinate. Meanwhile, prepare your white basmati rice for later use.",
+      "Step 3: In a bowl, combine yogurt, mayo, Dijon mustard, garlic & onion powder, salt, pepper, lemon juice, and parsley. Mix until smooth, then fold in the chopped tomato and cucumber. Give it one final mix till creamy and well coated.",
+      "Step 4: Heat a pan over medium-high heat and melt butter. Sear the marinated chicken for 6-7 minutes until golden brown. Lower the heat, then drizzle with lemon juice and honey. Toss until the chicken is well glazed, then set aside.",
+      "Step 5: In the same pan on low heat, add chopped garlic and onion. Sauté for 5 minutes until fragrant, then stir in turmeric, paprika, salt, and oregano. Cook for an additional 2 minutes.",
+      "Step 6: Add the cooked basmati rice and fresh parsley to the pan. Mix well until the rice turns a vibrant golden yellow. Drizzle with a little more lemon juice, toss, and serve alongside the lemon pepper chicken and ranch salad then ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken for at least 30 minutes; trim excess fat from the thighs for a leaner finish.",
       "For a higher-protein, lower-fat option, use chicken breast instead.",
       "Cook on medium-high heat for 4 minutes per side until a golden crust forms.",
@@ -8466,7 +8483,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Cheesy Beef Taco Potato Bowls",
     "page": 24,
     "image": "media/recipes/mealprep-cheesy-beef-taco-potato-bowls.jpg",
-    "description": "13g FAT This is without a doubt THE BEST recipe i’ve made this year so far! The flavours are INCREDIBLE!",
+    "description": "This is without a doubt THE BEST recipe i’ve made this year so far! The flavours are INCREDIBLE!",
     "macros": {
       "protein": 56,
       "carbs": 54,
@@ -8479,7 +8496,6 @@ window.COOKBOOK_RECIPES = [
       "2 tsp Olive Oil Taco Beef",
       "800g (28oz) Raw 95% Ground/Mince Beef",
       "40g (1.4oz) Tomato Paste",
-      "1.5 Serving Taco Spice Mix",
       "40g (1.4oz) Shredded Mozzarella (or any low fat cheese / 10g per serving)",
       "20g (0.7oz) Grass Fed Butter (or butter of choice) Chipotle Spicy Sauce",
       "100g (3.5oz) 0% Greek Yogurt (or yogurt of choice)",
@@ -8497,11 +8513,11 @@ window.COOKBOOK_RECIPES = [
       "Juice of 1 Whole Lime"
     ],
     "steps": [
-      "S T E P 1 Slice the potatoes into small cubes and place them in a mixing bowl. Season with 1 serving of taco spice mix and a drizzle of olive oil. Toss until evenly coated, then spread them on a lined baking sheet (use baking paper). Bake or air fry at 200°C/400°F for 20-22 minutes until golden and crispy.",
-      "S T E P 2 For the chipotle spicy sauce, blend yogurt, mayo, chipotle paste, buffalo hot sauce, honey, salt, paprika, and garlic powder until smooth and creamy. Store in a bottle to use throughout the week.",
-      "S T E P 3 For the pico de gallo, combine chopped tomatoes, red onion, red and green bell peppers, and coriander in a large bowl. »» » Continue Season with salt, pepper, garlic powder, cumin, paprika, and lime juice. Mix well, then store in a separate container for the week.",
-      "S T E P 4 Heat a pan over medium-high heat and melt the butter. Add the ground beef and cook for 8 minutes, breaking it up with a spatula until fully browned. Stir in tomato paste and 1.5 servings of taco spice mix, then cook for another 4 minutes until juicy and golden.",
-      "S T E P 5 Top the taco beef with shredded mozzarella and serve with crispy potatoes, pico de gallo, and a generous drizzle of chipotle spicy sauce. Enjoy! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the potatoes into small cubes and place them in a mixing bowl. Season with 1 serving of taco spice mix and a drizzle of olive oil. Toss until evenly coated, then spread them on a lined baking sheet (use baking paper). Bake or air fry at 200°C/400°F for 20-22 minutes until golden and crispy.",
+      "Step 2: For the chipotle spicy sauce, blend yogurt, mayo, chipotle paste, buffalo hot sauce, honey, salt, paprika, and garlic powder until smooth and creamy. Store in a bottle to use throughout the week.",
+      "Step 3: For the pico de gallo, combine chopped tomatoes, red onion, red and green bell peppers, and coriander in a large bowl. Season with salt, pepper, garlic powder, cumin, paprika, and lime juice. Mix well, then store in a separate container for the week.",
+      "Step 4: Heat a pan over medium-high heat and melt the butter. Add the ground beef and cook for 8 minutes, breaking it up with a spatula until fully browned. Stir in tomato paste and 1.5 servings of taco spice mix, then cook for another 4 minutes until juicy and golden.",
+      "Step 5: Top the taco beef with shredded mozzarella and serve with crispy potatoes, pico de gallo, and a generous drizzle of chipotle spicy sauce. Enjoy! IMPORTANT COOKING NOTES",
       "Season potatoes thoroughly and mix well to ensure every piece is evenly coated.",
       "Prepare the sauce in advance and store in a bottle for future meals.",
       "Keep the pico/salsa in a separate container and serve fresh when ready to eat.",
@@ -8529,7 +8545,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Grilled Chicken Alfredo Pasta",
     "page": 26,
     "image": "media/recipes/mealprep-grilled-chicken-alfredo-pasta.jpg",
-    "description": "– 20g (1oz) Reduced Fat Butter Creamy Tomato Alfredo Sauce",
+    "description": "",
     "macros": {
       "protein": 59,
       "carbs": 50,
@@ -8556,14 +8572,14 @@ window.COOKBOOK_RECIPES = [
       "210g (7.4oz)Uncooked Fettuccine Pasta (or pasta of choice)"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes. In a bowl, season with salt, Italian herbs, parsley, chilli flakes, garlic powder, paprika, and olive oil. Mix thoroughly until evenly coated, then set aside.",
-      "S T E P 2 Bring a pot of water to a boil. Add the pasta and cook for 7-8 minutes until al dente. Before draining, reserve 1/4 cup of pasta water, then set the pasta aside.",
-      "S T E P 3 Heat a large pan over medium-high heat and melt",
+      "Step 1: Slice the chicken breasts into cubes. In a bowl, season with salt, Italian herbs, parsley, chilli flakes, garlic powder, paprika, and olive oil. Mix thoroughly until evenly coated, then set aside.",
+      "Step 2: Bring a pot of water to a boil. Add the pasta and cook for 7-8 minutes until al dente. Before draining, reserve 1/4 cup of pasta water, then set the pasta aside.",
+      "Step 3: Heat a large pan over medium-high heat and melt",
       "5g of butter. Add half of the seasoned chicken in a single layer and sear for 3-4 minutes per side, allowing a rich golden crust to form.",
-      "S T E P 4 Reduce the heat to low, then add 10g extra butter and gently stir the chicken until glossy and well coated. Remove from the pan and »» » Continue repeat for the second batch.",
-      "S T E P 5 In the same pan on low heat add chopped garlic and onion. Sauté for 5 minutes until soft and aromatic, then mix in additional seasoning (salt, Italian herbs, parsley, chilli flakes, paprika) to enhance the depth of flavor.",
-      "S T E P 6 Pour in tomato passata and let it simmer on low heat for 5 minutes, allowing the sauce to thicken and intensify in flavor. Stir in evaporated milk, cream cheese, and grated parmesan, mixing until smooth and velvety.",
-      "S T E P 7 Gently fold in the cooked pasta, ensuring it’s well coated in the creamy, flavorful sauce. Serve with the succulent grilled chicken, divide into 4 portions, and enjoy this rich, high-protein meal! IMPORTANT COOKING NOTES",
+      "Step 4: Reduce the heat to low, then add 10g extra butter and gently stir the chicken until glossy and well coated. Remove from the pan and repeat for the second batch.",
+      "Step 5: In the same pan on low heat add chopped garlic and onion. Sauté for 5 minutes until soft and aromatic, then mix in additional seasoning (salt, Italian herbs, parsley, chilli flakes, paprika) to enhance the depth of flavor.",
+      "Step 6: Pour in tomato passata and let it simmer on low heat for 5 minutes, allowing the sauce to thicken and intensify in flavor. Stir in evaporated milk, cream cheese, and grated parmesan, mixing until smooth and velvety.",
+      "Step 7: Gently fold in the cooked pasta, ensuring it’s well coated in the creamy, flavorful sauce. Serve with the succulent grilled chicken, divide into 4 portions, and enjoy this rich, high-protein meal! IMPORTANT COOKING NOTES",
       "Cook garlic and onion for 5-6 minutes until soft, then mix in the spices for 1 minute before adding tomato sauce.",
       "Let the sauce simmer on low heat for at least 5 minutes until it bubbles and slightly separates.",
       "Add milk and cream cheese on low heat, stirring continuously until smooth and thick.",
@@ -8590,7 +8606,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Garlic Butter Steak Bites & Cajun Mac n Cheese",
     "page": 28,
     "image": "media/recipes/mealprep-garlic-butter-steak-bites-cajun-mac-n-cheese.jpg",
-    "description": "14g FAT Another incredible combo! Juicy & flavourful Steak Bites paired with creamy well seasoned Mac n Cheese. So simple and easy to make, great for meal prep!",
+    "description": "Another incredible combo! Juicy & flavourful Steak Bites paired with creamy well seasoned Mac n Cheese. So simple and easy to make, great for meal prep!",
     "macros": {
       "protein": 62,
       "carbs": 42,
@@ -8616,12 +8632,12 @@ window.COOKBOOK_RECIPES = [
       "200g (7oz) Uncooked Macaroni Pasta (or pasta of choice)"
     ],
     "steps": [
-      "S T E P 1 Cut the steaks into 1 inch cubes. In a bowl, season the cubes with salt, black pepper, garlic powder, parsley, chilli powder and olive oil. Mix well, then let the meat marinate for 10 minutes.",
-      "S T E P 2 Bring a pot of water to a boil and add the macaroni pasta. Cook for 8 minutes until al dente. While the pasta is boiling, begin cooking the steak bites. Once the pasta is ready, drain and set it aside.",
-      "S T E P 3 Heat a large pan over medium-high heat and melt 10g of butter. Sear half of the steak bites for about 3 minutes on each side until a golden brown crust forms.",
-      "S T E P 4 Lower the heat to low, add extra 10g of butter, minced garlic, and chopped parsley to the pan. Toss the steak bites in this flavorful butter until each piece is well coated. Remove the beef from the pan and keep warm. Repeat this for the second batch.",
-      "S T E P 5 Using the same pan on low heat, add the milk, cream cheese, cheddar, mozzarella, and the Cajun spice mix. Stir continuously until the sauce becomes smooth and indulgently creamy.",
-      "S T E P 6 Now add the cooked pasta in the sauce, give it a good mix till combined. Garnish with parsley then serve with the delicious steak bites and your high protein meals are ready for the week! IMPORTANT COOKING NOTES",
+      "Step 1: Cut the steaks into 1 inch cubes. In a bowl, season the cubes with salt, black pepper, garlic powder, parsley, chilli powder and olive oil. Mix well, then let the meat marinate for 10 minutes.",
+      "Step 2: Bring a pot of water to a boil and add the macaroni pasta. Cook for 8 minutes until al dente. While the pasta is boiling, begin cooking the steak bites. Once the pasta is ready, drain and set it aside.",
+      "Step 3: Heat a large pan over medium-high heat and melt 10g of butter. Sear half of the steak bites for about 3 minutes on each side until a golden brown crust forms.",
+      "Step 4: Lower the heat to low, add extra 10g of butter, minced garlic, and chopped parsley to the pan. Toss the steak bites in this flavorful butter until each piece is well coated. Remove the beef from the pan and keep warm. Repeat this for the second batch.",
+      "Step 5: Using the same pan on low heat, add the milk, cream cheese, cheddar, mozzarella, and the Cajun spice mix. Stir continuously until the sauce becomes smooth and indulgently creamy.",
+      "Step 6: Now add the cooked pasta in the sauce, give it a good mix till combined. Garnish with parsley then serve with the delicious steak bites and your high protein meals are ready for the week! IMPORTANT COOKING NOTES",
       "Sear steak bites over medium-high heat for 3-4 minutes per side until golden brown.",
       "Lower heat, add butter, garlic, and parsley. Stir for 1 minute until well coated, then set aside.",
       "On low heat, stir sauce until smooth. Once cheese melts, mix in macaroni, adding pasta water or milk if needed."
@@ -8651,7 +8667,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey Chipotle Chicken Rice",
     "page": 30,
     "image": "media/recipes/mealprep-honey-chipotle-chicken-rice.jpg",
-    "description": "15g FAT There’s no reason to be meal prepping plain chicken & rice! This is an incredibly delicious meal prep and so simple to make",
+    "description": "There’s no reason to be meal prepping plain chicken & rice! This is an incredibly delicious meal prep and so simple to make",
     "macros": {
       "protein": 46,
       "carbs": 56,
@@ -8688,14 +8704,14 @@ window.COOKBOOK_RECIPES = [
       "I like to pair this with a nice side salsa consisting of chopped tomatoes, red onion, bell peppers, cucumber, salt, pepper and pickle juice"
     ],
     "steps": [
-      "S T E P 1 Place the boneless, skinless chicken thighs in a bowl and season with salt, oregano, garlic powder, smoked paprika, cumin, chipotle paste, honey, and fresh lime juice. Mix thoroughly until the chicken is fully coated and deeply coloured, then set aside to marinate.",
-      "S T E P 2 While the chicken marinates, heat a pan over medium heat, melt a knob of butter, then add chopped onions. Cook for 5-6 minutes until soft, golden, and fragrant.",
-      "S T E P 3 Add the seasoning blend: salt, turmeric, garlic powder, smoked paprika, and cumin. Stir well to coat the onions and let the spices toast for 1-2 minutes to deepen the flavour and aroma.",
-      "S T E P 4 Add your cooked basmati rice to the pan. Gently fold it in using a spatula, mixing thoroughly until every grain is coated and turn a bright yellow colour.",
-      "S T E P 5 Turn off the heat, then add a generous handful of fresh chopped coriander (cilantro) and a squeeze of lime juice. Mix to finish the rice - vibrant, fluffy, and fragrant.",
-      "S T E P 6 Lay the marinated chicken thighs evenly on a lined sheet pan. Oven bake or air fry at 200°C (400°F) for 20-23 minutes, or until golden, juicy, and slightly charred at the edges.",
-      "S T E P 7 While the chicken rests make the sauce. In a blender cup add yogurt, mayo, chipotle paste, pineapple chunks, salt, garlic & onion powder and lime juice. Blend for 30-60 seconds until completely smooth and creamy.",
-      "S T E P 8 Bottle up the sauce for the week (great for wraps, bowls). Slice the rested chicken into bite-sized cubes, then serve with the golden rice and a generous drizzle of the pineapple chipotle sauce.Your flavourpacked high protein meals are ready to ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Place the boneless, skinless chicken thighs in a bowl and season with salt, oregano, garlic powder, smoked paprika, cumin, chipotle paste, honey, and fresh lime juice. Mix thoroughly until the chicken is fully coated and deeply coloured, then set aside to marinate.",
+      "Step 2: While the chicken marinates, heat a pan over medium heat, melt a knob of butter, then add chopped onions. Cook for 5-6 minutes until soft, golden, and fragrant.",
+      "Step 3: Add the seasoning blend: salt, turmeric, garlic powder, smoked paprika, and cumin. Stir well to coat the onions and let the spices toast for 1-2 minutes to deepen the flavour and aroma.",
+      "Step 4: Add your cooked basmati rice to the pan. Gently fold it in using a spatula, mixing thoroughly until every grain is coated and turn a bright yellow colour.",
+      "Step 5: Turn off the heat, then add a generous handful of fresh chopped coriander (cilantro) and a squeeze of lime juice. Mix to finish the rice - vibrant, fluffy, and fragrant.",
+      "Step 6: Lay the marinated chicken thighs evenly on a lined sheet pan. Oven bake or air fry at 200°C (400°F) for 20-23 minutes, or until golden, juicy, and slightly charred at the edges.",
+      "Step 7: While the chicken rests make the sauce. In a blender cup add yogurt, mayo, chipotle paste, pineapple chunks, salt, garlic & onion powder and lime juice. Blend for 30-60 seconds until completely smooth and creamy.",
+      "Step 8: Bottle up the sauce for the week (great for wraps, bowls). Slice the rested chicken into bite-sized cubes, then serve with the golden rice and a generous drizzle of the pineapple chipotle sauce.Your flavourpacked high protein meals are ready to ENJOY! IMPORTANT COOKING NOTES",
       "Oven bake or air fry for 20-23 mins at 200C / 400F - you can broil at the end for 2-3 mins to get the top nicely crispy and charred"
     ],
     "tags": [],
@@ -8719,7 +8735,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey Chilli Lime Chicken",
     "page": 32,
     "image": "media/recipes/mealprep-honey-chilli-lime-chicken.jpg",
-    "description": "16g FAT This has to be one of the most flavorful easy chicken recipes i’ve made! Packed with nutrients, perfect for muscle gains and easy to make!",
+    "description": "This has to be one of the most flavorful easy chicken recipes i’ve made! Packed with nutrients, perfect for muscle gains and easy to make!",
     "macros": {
       "protein": 45,
       "carbs": 52,
@@ -8730,7 +8746,6 @@ window.COOKBOOK_RECIPES = [
       "Chicken Marinade",
       "800g (28oz) Raw Chicken Breast, cubed",
       "25g (2 Tbsp) Minced Garlic",
-      "1.5 Servings Chilli Lime Spice Mix",
       "20g (1.5 Tbsp) Honey",
       "Juice of 1 Whole Lime",
       "1 Tbsp Fresh Coriander, chopped Cooking & Final Glaze",
@@ -8747,13 +8762,13 @@ window.COOKBOOK_RECIPES = [
       "200g (7oz) Avocado, thinly sliced (50g or 1.75oz per serving)"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes. Place them in a bowl and add minced garlic, 1.5 servings chilli lime spice mix, drizzle of honey, freshly squeezed lime juice, and chopped coriander. Mix well until the color deepens and every cube is evenly coated.",
-      "S T E P 2 For the chilli lime sauce, combine yoghurt, mayonnaise, your favorite hot sauce, honey, chilli powder, garlic powder, and a squeeze of lime juice in a blender. Blend until velvety and completely smooth!",
-      "S T E P 3 (Optional) Bottle the sauce in batches and refrigerate for future meals.",
-      "S T E P 4 Bring a pot of water to a boil and add the basmati rice. Simmer until the rice »» » Continue is fluffy and tender, then drain and set aside.",
-      "S T E P 5 Meanwhile, slice the avocado into delicate pieces. Heat a pan over medium heat, melt some butter, and add the marinated chicken. Sauté for 6-8 minutes until the chicken turns golden brown with a slight char.",
-      "S T E P 6 Once cooked, Lower the heat and add extra butter with a drizzle of honey. Stir for 1-2 minutes until the chicken is beautifully glazed. Repeat until all the chicken is cooked",
-      "S T E P 7 Finally serve distribute the chicken evenly with a side of rice, avocado and top with the chilli lime sauce and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into cubes. Place them in a bowl and add minced garlic, 1.5 servings chilli lime spice mix, drizzle of honey, freshly squeezed lime juice, and chopped coriander. Mix well until the color deepens and every cube is evenly coated.",
+      "Step 2: For the chilli lime sauce, combine yoghurt, mayonnaise, your favorite hot sauce, honey, chilli powder, garlic powder, and a squeeze of lime juice in a blender. Blend until velvety and completely smooth!",
+      "Step 3 (Optional) Bottle the sauce in batches and refrigerate for future meals.",
+      "Step 4: Bring a pot of water to a boil and add the basmati rice. Simmer until the rice is fluffy and tender, then drain and set aside.",
+      "Step 5: Meanwhile, slice the avocado into delicate pieces. Heat a pan over medium heat, melt some butter, and add the marinated chicken. Sauté for 6-8 minutes until the chicken turns golden brown with a slight char.",
+      "Step 6: Once cooked, Lower the heat and add extra butter with a drizzle of honey. Stir for 1-2 minutes until the chicken is beautifully glazed. Repeat until all the chicken is cooked",
+      "Step 7: Finally serve distribute the chicken evenly with a side of rice, avocado and top with the chilli lime sauce and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken for 10-15 minutes before cooking for better flavor.",
       "Make the sauce in batches and store it in the fridge for the week.",
       "Lower the heat before adding butter and honey. Stir until each piece is well coated."
@@ -8779,7 +8794,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Garlic Butter Chicken & Creamy Potatoes",
     "page": 34,
     "image": "media/recipes/mealprep-garlic-butter-chicken-creamy-potatoes.jpg",
-    "description": "– 1.5 Tbsp Fresh Parsley, chopped Creamy Garlic Herb Potatoes",
+    "description": "",
     "macros": {
       "protein": 51,
       "carbs": 43,
@@ -8796,7 +8811,6 @@ window.COOKBOOK_RECIPES = [
       "2 Tsp Olive Oil Cooking and Final Glaze",
       "30g (1.1oz) Reduced Fat Butter",
       "30g (2 Tbsp) Minced Garlic",
-      "1.5 Tbsp Fresh Parsley, chopped Creamy Garlic Herb Potatoes",
       "800g (28oz) Raw Potatoes, cubed",
       "1 Tsp Salt",
       "1 Tsp Parsley",
@@ -8809,13 +8823,13 @@ window.COOKBOOK_RECIPES = [
       "150g (5.3oz) Garlic & Herb Cream Cheese"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes. In a bowl, season them with salt, parsley, chilli flakes, garlic & onion powder, paprika, and olive oil. Mix thoroughly until the color deepens and all cubes are well coated.",
-      "S T E P 2 Wash and dice the potatoes into small, even cubes. In another bowl, season them with the same spices and a light drizzle of olive oil. Toss until every piece is evenly coated.",
-      "S T E P 3 Place the seasoned potatoes on a lined sheet pan (use baking paper) and bake or air fry at 200°C/400°F for 20-22 minutes until golden and crispy.",
-      "S T E P 4 Meanwhile, heat a pan over medium-high heat and melt 10g of butter. Add half of the marinated chicken in a single layer »» » Continue and cook for 3-4 minutes per side until a goldenbrown crust forms.",
-      "S T E P 5 Once cooked, lower the heat and add 5g extra butter, minced garlic, and parsley. Stir until each piece is evenly coated in the rich, garlic butter, then transfer to a plate. Repeat this process for the remaining chicken.",
-      "S T E P 6 Back to the pan on low heat, add evaporated milk with garlic & herb cream cheese. Stir until the cheese melts and the sauce thickens slightly for about 5 minutes. Add the crispy potatoes in the sauce, gently mix until well combined and creamy",
-      "S T E P 7 Finally serve and distribute into equal servings with the delicious chicken and your high protein meals are ready for the week, ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into cubes. In a bowl, season them with salt, parsley, chilli flakes, garlic & onion powder, paprika, and olive oil. Mix thoroughly until the color deepens and all cubes are well coated.",
+      "Step 2: Wash and dice the potatoes into small, even cubes. In another bowl, season them with the same spices and a light drizzle of olive oil. Toss until every piece is evenly coated.",
+      "Step 3: Place the seasoned potatoes on a lined sheet pan (use baking paper) and bake or air fry at 200°C/400°F for 20-22 minutes until golden and crispy.",
+      "Step 4: Meanwhile, heat a pan over medium-high heat and melt 10g of butter. Add half of the marinated chicken in a single layer and cook for 3-4 minutes per side until a goldenbrown crust forms.",
+      "Step 5: Once cooked, lower the heat and add 5g extra butter, minced garlic, and parsley. Stir until each piece is evenly coated in the rich, garlic butter, then transfer to a plate. Repeat this process for the remaining chicken.",
+      "Step 6: Back to the pan on low heat, add evaporated milk with garlic & herb cream cheese. Stir until the cheese melts and the sauce thickens slightly for about 5 minutes. Add the crispy potatoes in the sauce, gently mix until well combined and creamy",
+      "Step 7: Finally serve and distribute into equal servings with the delicious chicken and your high protein meals are ready for the week, ENJOY! IMPORTANT COOKING NOTES",
       "Cook chicken on medium-high heat for 3-4 minutes per side until golden brown. Avoid overcrowding.",
       "Lower heat before adding butter, garlic, and parsley. Stir for 1 minute to coat evenly.",
       "Keep pan on low heat when adding milk and cream cheese.",
@@ -8843,7 +8857,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Philly Cheese Steak Mac n Cheese",
     "page": 36,
     "image": "media/recipes/mealprep-philly-cheese-steak-mac-n-cheese.jpg",
-    "description": "– 20g (0.7oz) Grass Fed Butter (or any butter for cooking)",
+    "description": "",
     "macros": {
       "protein": 62,
       "carbs": 48,
@@ -8857,7 +8871,6 @@ window.COOKBOOK_RECIPES = [
       "75g (2.7oz) Red Bell Peppers, chopped",
       "75g (2.7oz) Green Bell Peppers, chopped",
       "75g (2.7oz) Yellow Bell Peppers, chopped",
-      "1.5 Tsp each Salt, Pepper, Paprika, Chilli Flakes Mac N Cheese Sauce",
       "140g (5oz) 50% Fat Cream Cheese",
       "50g (1.8oz) Shredded Mozzarella",
       "3 to 4 (19g each) Light Cheese Slices",
@@ -8866,11 +8879,11 @@ window.COOKBOOK_RECIPES = [
       "240g (8.5oz) Uncooked Macaroni Pasta"
     ],
     "steps": [
-      "S T E P 1 Bring a large pot of water to a boil. Add the macaroni and cook for 7-8 minutes until slightly underdone. Before draining, reserve 1 cup of pasta water (keep extra on hand if needed). Drain the pasta and set it aside.",
-      "S T E P 2 While the pasta cooks, heat a pan over medium heat. Melt the butter, then add the minced garlic, chopped onion, and mixed bell peppers. Sauté for 5-6 minutes until the vegetables become soft and fragrant.",
-      "S T E P 3 Push the vegetables to the edges of the pan to create a central well. Add the minced beef along with salt, pepper, paprika, and chilli flakes. Break the beef into small pieces with a spatula »» » Continue and cook on high heat for 6-8 minutes until it is fully browned. Once browned, mix the beef with the vegetables.",
-      "S T E P 4 Reduce the heat to low and add the cream cheese, shredded mozzarella, cheese slices, and the reserved pasta water. Stir continuously until the cheese melts and the sauce becomes smooth, creamy, and well combined with the beef and vegetables.",
-      "S T E P 5 Lastly add the cooked macaroni into the sauce, mixing thoroughly to ensure everything is well coated. If needed, add extra pasta water to adjust the consistency. Finally, distribute the dish evenly into 4 servings, garnish with parsley, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Bring a large pot of water to a boil. Add the macaroni and cook for 7-8 minutes until slightly underdone. Before draining, reserve 1 cup of pasta water (keep extra on hand if needed). Drain the pasta and set it aside.",
+      "Step 2: While the pasta cooks, heat a pan over medium heat. Melt the butter, then add the minced garlic, chopped onion, and mixed bell peppers. Sauté for 5-6 minutes until the vegetables become soft and fragrant.",
+      "Step 3: Push the vegetables to the edges of the pan to create a central well. Add the minced beef along with salt, pepper, paprika, and chilli flakes. Break the beef into small pieces with a spatula and cook on high heat for 6-8 minutes until it is fully browned. Once browned, mix the beef with the vegetables.",
+      "Step 4: Reduce the heat to low and add the cream cheese, shredded mozzarella, cheese slices, and the reserved pasta water. Stir continuously until the cheese melts and the sauce becomes smooth, creamy, and well combined with the beef and vegetables.",
+      "Step 5: Lastly add the cooked macaroni into the sauce, mixing thoroughly to ensure everything is well coated. If needed, add extra pasta water to adjust the consistency. Finally, distribute the dish evenly into 4 servings, garnish with parsley, and ENJOY! IMPORTANT COOKING NOTES",
       "Remove the veggies when cooking the beef or make a well in the center as instructed in Step 3.",
       "Cook the beef thoroughly (add an extra 2-3 minutes if needed) before mixing in the cream cheese and mozzarella."
     ],
@@ -8895,7 +8908,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Honey Garlic Steak Noodles",
     "page": 38,
     "image": "media/recipes/mealprep-creamy-honey-garlic-steak-noodles.jpg",
-    "description": "15g FAT An absolute incredible combo, perfect balance of savoury, sweet and spicy! Every bite is packed with flavour, great on the reheat too!",
+    "description": "An absolute incredible combo, perfect balance of savoury, sweet and spicy! Every bite is packed with flavour, great on the reheat too!",
     "macros": {
       "protein": 59,
       "carbs": 48,
@@ -8927,14 +8940,14 @@ window.COOKBOOK_RECIPES = [
       "Garnish Green Onion, Sesame Seeds, Parmesan Cheese"
     ],
     "steps": [
-      "S T E P 1 Dice the beef into 1-inch cubes. Season with salt, black pepper, garlic powder, onion powder, smoked paprika, and olive oil. Mix thoroughly until evenly coated, then set aside to marinate.",
-      "S T E P 2 Bring a pot of water to a boil, then add raw noodles and cook for 4-5 minutes or according to packet",
-      "S T E P 3 Reserve 1 cup of noodle water, then drain and rinse noodles under cold water to stop cooking. Set aside.",
-      "S T E P 4 Heat a pan on medium heat, melt butter, and sear the steak bites for 3-4 minutes per side until golden and charred.",
-      "S T E P 5 Lower the heat, then add more butter, minced garlic, »» » Continue a drizzle of honey, and chopped parsley. Mix for 1 minute until the steak is coated and juicy. Set aside and repeat for remaining steak.",
-      "S T E P 6 In the same pan on low heat, sauté minced garlic in the leftover butter for 2 minutes until fragrant. Add gochujang paste and stir for 1-2 minutes until combined.",
-      "S T E P 7 Pour in milk, cream cheese, and grated parmesan. Stir continuously until melted and smooth, then add reserved noodle water and mix again. Let the sauce thicken for 1-2 minutes, then add the cooked noodles. Gently mix to coat well.",
-      "S T E P 8 Serve the creamy gochujang noodles with the juicy steak bites. Garnish as desired and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Dice the beef into 1-inch cubes. Season with salt, black pepper, garlic powder, onion powder, smoked paprika, and olive oil. Mix thoroughly until evenly coated, then set aside to marinate.",
+      "Step 2: Bring a pot of water to a boil, then add raw noodles and cook for 4-5 minutes or according to packet",
+      "Step 3: Reserve 1 cup of noodle water, then drain and rinse noodles under cold water to stop cooking. Set aside.",
+      "Step 4: Heat a pan on medium heat, melt butter, and sear the steak bites for 3-4 minutes per side until golden and charred.",
+      "Step 5: Lower the heat, then add more butter, minced garlic, a drizzle of honey, and chopped parsley. Mix for 1 minute until the steak is coated and juicy. Set aside and repeat for remaining steak.",
+      "Step 6: In the same pan on low heat, sauté minced garlic in the leftover butter for 2 minutes until fragrant. Add gochujang paste and stir for 1-2 minutes until combined.",
+      "Step 7: Pour in milk, cream cheese, and grated parmesan. Stir continuously until melted and smooth, then add reserved noodle water and mix again. Let the sauce thicken for 1-2 minutes, then add the cooked noodles. Gently mix to coat well.",
+      "Step 8: Serve the creamy gochujang noodles with the juicy steak bites. Garnish as desired and ENJOY! IMPORTANT COOKING NOTES",
       "Cook/boil the noodles first as you’ll need noodle water for the creamy sauce.",
       "To reheat, simply place in a pot or pan on low heat for 5 mins. Add a little milk or water to the noodles to help liquify the sauce."
     ],
@@ -8967,7 +8980,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Garlic Cheesy Chicken & Potatoes",
     "page": 40,
     "image": "media/recipes/mealprep-creamy-garlic-cheesy-chicken-potatoes.jpg",
-    "description": "15g FAT This might just be the best chicken recipe i’ve made! Creamy Garlic Parm Chicken with Cheesy Potatoes all in one pan perfect for weight loss!",
+    "description": "This might just be the best chicken recipe i’ve made! Creamy Garlic Parm Chicken with Cheesy Potatoes all in one pan perfect for weight loss!",
     "macros": {
       "protein": 53,
       "carbs": 38,
@@ -8994,13 +9007,13 @@ window.COOKBOOK_RECIPES = [
       "2 Tsp Olive Oil (Optional)"
     ],
     "steps": [
-      "S T E P 1 Cut the chicken breasts into cubes. In a bowl, combine with minced garlic, onion powder, mixed herbs, chilli flakes, paprika, salt, and olive oil. Mix well until evenly coated, then set aside.",
-      "S T E P 2 Slice the potatoes into cubes and place them in a mixing bowl. Season with salt, garlic powder, mixed herbs, chilli flakes, paprika, and olive oil. Toss thoroughly to coat each piece.",
-      "S T E P 3 Spread the seasoned potatoes onto a lined baking sheet (use baking paper). Oven bake or air fry at 200°C/400°F for 20-23 minutes until golden brown and crispy.",
-      "S T E P 4 While the potatoes cook, heat a large pan over medium-high heat and melt the butter. Cook the chicken in batches, stirring occasionally, for 6-8 minutes until golden brown. »» » Continue Once all the chicken is cooked, lower the heat and return all the chicken to the pan.",
-      "S T E P 5 With the heat on low, add milk, cream cheese, parmesan, salt, garlic, and mixed herbs to the pan. Stir continuously until it all melts into a smooth sauce, then let it simmer for 3-4 minutes until slightly thickened.",
-      "S T E P 6 By now, the potatoes should be ready. Add them to the pan with the creamy chicken and mix thoroughly until creamy and well combined.",
-      "S T E P 7 Sprinkle shredded mozzarella and fresh parsley over the dish. Cover with a lid and let it sit on low heat for 3-4 minutes until the cheese melts. Divide into 4 servings and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Cut the chicken breasts into cubes. In a bowl, combine with minced garlic, onion powder, mixed herbs, chilli flakes, paprika, salt, and olive oil. Mix well until evenly coated, then set aside.",
+      "Step 2: Slice the potatoes into cubes and place them in a mixing bowl. Season with salt, garlic powder, mixed herbs, chilli flakes, paprika, and olive oil. Toss thoroughly to coat each piece.",
+      "Step 3: Spread the seasoned potatoes onto a lined baking sheet (use baking paper). Oven bake or air fry at 200°C/400°F for 20-23 minutes until golden brown and crispy.",
+      "Step 4: While the potatoes cook, heat a large pan over medium-high heat and melt the butter. Cook the chicken in batches, stirring occasionally, for 6-8 minutes until golden brown. Once all the chicken is cooked, lower the heat and return all the chicken to the pan.",
+      "Step 5: With the heat on low, add milk, cream cheese, parmesan, salt, garlic, and mixed herbs to the pan. Stir continuously until it all melts into a smooth sauce, then let it simmer for 3-4 minutes until slightly thickened.",
+      "Step 6: By now, the potatoes should be ready. Add them to the pan with the creamy chicken and mix thoroughly until creamy and well combined.",
+      "Step 7: Sprinkle shredded mozzarella and fresh parsley over the dish. Cover with a lid and let it sit on low heat for 3-4 minutes until the cheese melts. Divide into 4 servings and ENJOY! IMPORTANT COOKING NOTES",
       "Avoid burning or drying out the potatoes. Use cooking spray instead of olive oil if preferred.",
       "After cooking the chicken, lower the heat before adding milk and cream cheese to prevent overheating."
     ],
@@ -9025,7 +9038,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Cajun Chicken & Rice",
     "page": 42,
     "image": "media/recipes/mealprep-creamy-cajun-chicken-rice.jpg",
-    "description": "15g FAT There’s no reason for you to be eating plain chicken and rice!",
+    "description": "There’s no reason for you to be eating plain chicken and rice!",
     "macros": {
       "protein": 53,
       "carbs": 43,
@@ -9035,7 +9048,6 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp each: Salt, Black Pepper, Garlic Powder, Onion Powder, Oregano, Thyme, Paprika, Chilli Powder",
       "Chicken Marinade",
       "800g (28oz) Raw Chicken Breast, butterflied halves",
-      "1.5 Serving Cajun Seasoning Mix",
       "2 Tsp Olive Oil",
       "25g (1oz) Grass Fed Butter (or any butter) Fluffy Cajun Rice",
       "20g (1.5 Tbsp) Garlic Cloves chopped",
@@ -9050,13 +9062,13 @@ window.COOKBOOK_RECIPES = [
       "40g (1.4oz) Parmigiano Reggiano, grated"
     ],
     "steps": [
-      "S T E P 1 Butterfly the chicken breasts into thinner halves. Season with 1.5 servings of Cajun spice mix and olive oil. Mix until both sides are fully coated, then let it marinate.",
-      "S T E P 2 Cook the plain white rice for later. Bring a pot of water to a boil, add basmati rice, and cook for 8-10 minutes until fully cooked and fluffy. Drain and set aside.",
-      "S T E P 3 Heat a pan over medium heat, melt butter, and cook the chicken fillets in batches for 3-4 minutes per side until golden and charred, then set aside.",
-      "S T E P 4 Using the same pan with the flavorful butter left behind, keep the heat on medium and add chopped onion and garlic. Sauté for 5 minutes until fragrant, then stir in ½ serving of Cajun spice mix. »» » Continue Cook for 2-3 minutes until the spices are toasted and aromatic.",
-      "S T E P 5 Add the cooked rice to the pan and mix thoroughly until every grain is coated and takes on the color of the spices. Stir in fresh parsley, then set aside.",
-      "S T E P 6 For the creamy sauce, on low heat melt butter in a pan, then stir in ½ serving of Cajun spice mix. Toast for 1-2 minutes before adding milk, cream cheese, and parmesan. Stir over low heat for 4-5 minutes until smooth and slightly thickened.",
-      "S T E P 7 Slice the cooked chicken into strips and serve over the spiced rice. Drizzle with the creamy sauce, garnish with fresh parsley, and enjoy your highprotein meals for the week! IMPORTANT COOKING NOTES",
+      "Step 1: Butterfly the chicken breasts into thinner halves. Season with 1.5 servings of Cajun spice mix and olive oil. Mix until both sides are fully coated, then let it marinate.",
+      "Step 2: Cook the plain white rice for later. Bring a pot of water to a boil, add basmati rice, and cook for 8-10 minutes until fully cooked and fluffy. Drain and set aside.",
+      "Step 3: Heat a pan over medium heat, melt butter, and cook the chicken fillets in batches for 3-4 minutes per side until golden and charred, then set aside.",
+      "Step 4: Using the same pan with the flavorful butter left behind, keep the heat on medium and add chopped onion and garlic. Sauté for 5 minutes until fragrant, then stir in ½ serving of Cajun spice mix. Cook for 2-3 minutes until the spices are toasted and aromatic.",
+      "Step 5: Add the cooked rice to the pan and mix thoroughly until every grain is coated and takes on the color of the spices. Stir in fresh parsley, then set aside.",
+      "Step 6: For the creamy sauce, on low heat melt butter in a pan, then stir in ½ serving of Cajun spice mix. Toast for 1-2 minutes before adding milk, cream cheese, and parmesan. Stir over low heat for 4-5 minutes until smooth and slightly thickened.",
+      "Step 7: Slice the cooked chicken into strips and serve over the spiced rice. Drizzle with the creamy sauce, garnish with fresh parsley, and enjoy your highprotein meals for the week! IMPORTANT COOKING NOTES",
       "Marinate the chicken overnight for maximum flavor, ensuring each piece is well coated on both sides.",
       "Cook on medium-high heat to develop a crispy crust, then let it rest before slicing.",
       "Keep the heat low when making the sauce. Store separately and serve with the chicken and rice when ready to eat."
@@ -9082,7 +9094,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Garlic Butter Steak Bites",
     "page": 44,
     "image": "media/recipes/mealprep-garlic-butter-steak-bites.jpg",
-    "description": "13g FAT Truly one of the best combos, so much flavor and absolutely takes no time to make!",
+    "description": "Truly one of the best combos, so much flavor and absolutely takes no time to make!",
     "macros": {
       "protein": 50,
       "carbs": 39,
@@ -9110,11 +9122,11 @@ window.COOKBOOK_RECIPES = [
       "Juice of ¼ Lemon"
     ],
     "steps": [
-      "S T E P 1 Cut the steaks into 1-inch cubes. Season with salt, black pepper, garlic powder, parsley, and olive oil. Mix thoroughly until evenly coated, then set aside.",
-      "S T E P 2 Dice the uncooked potatoes into small cubes and place them in a bowl. Season with salt, black pepper, smoked paprika, garlic powder, parsley, and a drizzle of olive oil (optional). Mix well, then spread them on a lined baking sheet (use baking paper). Oven bake or air fry at 200°C/400°F for 2022 minutes until crispy and golden.",
-      "S T E P 3 While the potatoes cook, heat a pan over mediumhigh heat and melt 10g butter. Sear the half of the »» » Continue steak bites for 2-3 minutes per side until a rich, golden crust forms.",
-      "S T E P 4 Lower the heat and add 10g extra butter, minced garlic, and chopped parsley. Stir for 1-2 minutes until the steak bites are fully coated in this garlic butter, then remove from heat. Repeat for the second batches.",
-      "S T E P 5 Prepare the spicy mayo by mixing light mayo, sriracha, and lemon juice in a bowl. Serve the steak bites with the crispy potatoes, drizzle with the spicy mayo, and enjoy your high-protein meals for the week! IMPORTANT COOKING NOTES",
+      "Step 1: Cut the steaks into 1-inch cubes. Season with salt, black pepper, garlic powder, parsley, and olive oil. Mix thoroughly until evenly coated, then set aside.",
+      "Step 2: Dice the uncooked potatoes into small cubes and place them in a bowl. Season with salt, black pepper, smoked paprika, garlic powder, parsley, and a drizzle of olive oil (optional). Mix well, then spread them on a lined baking sheet (use baking paper). Oven bake or air fry at 200°C/400°F for 2022 minutes until crispy and golden.",
+      "Step 3: While the potatoes cook, heat a pan over mediumhigh heat and melt 10g butter. Sear the half of the steak bites for 2-3 minutes per side until a rich, golden crust forms.",
+      "Step 4: Lower the heat and add 10g extra butter, minced garlic, and chopped parsley. Stir for 1-2 minutes until the steak bites are fully coated in this garlic butter, then remove from heat. Repeat for the second batches.",
+      "Step 5: Prepare the spicy mayo by mixing light mayo, sriracha, and lemon juice in a bowl. Serve the steak bites with the crispy potatoes, drizzle with the spicy mayo, and enjoy your high-protein meals for the week! IMPORTANT COOKING NOTES",
       "Slice beef into 1-inch cubes to keep it juicy and develop a nice crust.",
       "Air fry steak bites for 12-15 minutes at 200°C (400°F) as an alternative.",
       "Use store-bought spicy mayo or make your own.",
@@ -9141,7 +9153,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Crispy Garlic Chicken Fried Rice",
     "page": 46,
     "image": "media/recipes/mealprep-crispy-garlic-chicken-fried-rice.jpg",
-    "description": "– 1000g (35oz) Raw Boneless Skinless Chicken Thighs, cubed",
+    "description": "",
     "macros": {
       "protein": 48,
       "carbs": 53,
@@ -9180,14 +9192,14 @@ window.COOKBOOK_RECIPES = [
       "Sesame Seeds"
     ],
     "steps": [
-      "S T E P 1 Slice the boneless, skinless chicken thighs into bite-sized cubes. Season with black pepper, chilli flakes, garlic powder, onion powder, light and dark soy sauce, and olive oil. Mix thoroughly until well coated and the colour deepens. Set aside to marinate.",
-      "S T E P 2 To make the Garlic Yum Yum sauce, combine light mayo, ketchup, sriracha, minced garlic, ginger powder, and rice vinegar in a bowl. Mix until completely smooth. Add a splash of milk or water to adjust the consistency if needed. Bottle and store in the fridge to use throughout the week.",
-      "S T E P 3 Heat a pan over medium heat and melt a little butter. Cook the marinated chicken for about 5 minutes per side until golden, crispy, and cooked through. Add a handful of freshly chopped parsley, stir to coat the chicken well, then set aside to rest.",
-      "S T E P 4 In the same pan, add a knob of butter and the chopped onion. Cook on medium heat for 8 to 10 minutes, »» » Continue stirring halfway through, until softened and caramelised.",
-      "S T E P 5 Add chopped green onion (white part) and finely chopped carrots. Season with black pepper, onion powder, and parsley. Stir everything together until fragrant, then push the vegetables to one side of the pan.",
-      "S T E P 6 In the empty side of the pan, pour in the beaten eggs. Stir continuously until scrambled and fully cooked, then mix in with the sautéed vegetables.",
-      "S T E P 7 Add your leftover cooked rice to the pan, followed by soy sauce, oyster sauce, and chopped green onion (green part). Mix everything thoroughly until well combined and each grain of rice catches a deep colour. Add more soy sauce, if needed.",
-      "S T E P 8 Serve the fried rice with the crispy chicken in 5 equal portions. Drizzle with Garlic Yum Yum sauce, garnish with sesame seeds, and ENJOY!"
+      "Step 1: Slice the boneless, skinless chicken thighs into bite-sized cubes. Season with black pepper, chilli flakes, garlic powder, onion powder, light and dark soy sauce, and olive oil. Mix thoroughly until well coated and the colour deepens. Set aside to marinate.",
+      "Step 2: To make the Garlic Yum Yum sauce, combine light mayo, ketchup, sriracha, minced garlic, ginger powder, and rice vinegar in a bowl. Mix until completely smooth. Add a splash of milk or water to adjust the consistency if needed. Bottle and store in the fridge to use throughout the week.",
+      "Step 3: Heat a pan over medium heat and melt a little butter. Cook the marinated chicken for about 5 minutes per side until golden, crispy, and cooked through. Add a handful of freshly chopped parsley, stir to coat the chicken well, then set aside to rest.",
+      "Step 4: In the same pan, add a knob of butter and the chopped onion. Cook on medium heat for 8 to 10 minutes, stirring halfway through, until softened and caramelised.",
+      "Step 5: Add chopped green onion (white part) and finely chopped carrots. Season with black pepper, onion powder, and parsley. Stir everything together until fragrant, then push the vegetables to one side of the pan.",
+      "Step 6: In the empty side of the pan, pour in the beaten eggs. Stir continuously until scrambled and fully cooked, then mix in with the sautéed vegetables.",
+      "Step 7: Add your leftover cooked rice to the pan, followed by soy sauce, oyster sauce, and chopped green onion (green part). Mix everything thoroughly until well combined and each grain of rice catches a deep colour. Add more soy sauce, if needed.",
+      "Step 8: Serve the fried rice with the crispy chicken in 5 equal portions. Drizzle with Garlic Yum Yum sauce, garnish with sesame seeds, and ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -9238,7 +9250,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey BBQ Chicken & Garlic Parmesan Potatoes",
     "page": 48,
     "image": "media/recipes/mealprep-honey-bbq-chicken-garlic-parmesan-potatoes.jpg",
-    "description": "– 30g (1.1oz) Light Butter (for cooking all batches)",
+    "description": "",
     "macros": {
       "protein": 55,
       "carbs": 50,
@@ -9270,12 +9282,12 @@ window.COOKBOOK_RECIPES = [
       "40g (1.4oz) Grated Parmigiano Reggiano"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into bite-sized cubes. Season with garlic powder, smoked paprika, cumin, salt, black pepper, and olive oil. Mix thoroughly until the chicken is well coated and the colour deepens. Set aside to marinate while you prepare the potatoes",
-      "S T E P 2 Slice the raw potatoes into small, even cubes and place them in a large mixing bowl. Season with salt, Italian herbs, smoked paprika, garlic powder, onion powder, grated parmesan, and olive oil. Mix well until all the potatoes are evenly coated. Spread them out in a single layer on a lined baking tray (use baking paper for easy cleanup). Oven bake or air fry at 200°C (400°F) for 20-22 minutes until golden and crispy.",
-      "S T E P 3 Heat a pan over medium heat and melt some butter. Add the marinated chicken and cook for 5 minutes per side, or until seared and golden brown. Once cooked, lower the heat and stir in a drizzle of honey, BBQ sauce, and freshly chopped parsley. »» » Continue Mix everything together until the chicken is well coated and juicy. Set aside.",
-      "S T E P 4 In a blender, combine cottage cheese and milk. Blend for 2 minutes until completely smooth. Pour the mixture into the same pan on low heat. Add Italian herbs, garlic powder, and grated parmesan. Stir gently as the sauce warms through and begins to thicken slightly. Do not boil the sauce overheating will cause it to split.",
-      "S T E P 5 Add the crispy roasted potatoes to the sauce. Stir gently to coat each piece in the creamy mixture. If the sauce is too thick, adjust with a splash of milk until you reach your desired consistency.",
-      "S T E P 6 Serve the creamy potatoes with the BBQ chicken, dividing evenly into 5 portions. Your high-protein meal prep is ready to ENJOY!"
+      "Step 1: Slice the chicken breasts into bite-sized cubes. Season with garlic powder, smoked paprika, cumin, salt, black pepper, and olive oil. Mix thoroughly until the chicken is well coated and the colour deepens. Set aside to marinate while you prepare the potatoes",
+      "Step 2: Slice the raw potatoes into small, even cubes and place them in a large mixing bowl. Season with salt, Italian herbs, smoked paprika, garlic powder, onion powder, grated parmesan, and olive oil. Mix well until all the potatoes are evenly coated. Spread them out in a single layer on a lined baking tray (use baking paper for easy cleanup). Oven bake or air fry at 200°C (400°F) for 20-22 minutes until golden and crispy.",
+      "Step 3: Heat a pan over medium heat and melt some butter. Add the marinated chicken and cook for 5 minutes per side, or until seared and golden brown. Once cooked, lower the heat and stir in a drizzle of honey, BBQ sauce, and freshly chopped parsley. Mix everything together until the chicken is well coated and juicy. Set aside.",
+      "Step 4: In a blender, combine cottage cheese and milk. Blend for 2 minutes until completely smooth. Pour the mixture into the same pan on low heat. Add Italian herbs, garlic powder, and grated parmesan. Stir gently as the sauce warms through and begins to thicken slightly. Do not boil the sauce overheating will cause it to split.",
+      "Step 5: Add the crispy roasted potatoes to the sauce. Stir gently to coat each piece in the creamy mixture. If the sauce is too thick, adjust with a splash of milk until you reach your desired consistency.",
+      "Step 6: Serve the creamy potatoes with the BBQ chicken, dividing evenly into 5 portions. Your high-protein meal prep is ready to ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -9298,7 +9310,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Garlic Alfredo Steak & Mashed Potatoes",
     "page": 50,
     "image": "media/recipes/mealprep-garlic-alfredo-steak-mashed-potatoes.jpg",
-    "description": "– 1000g (35oz) Raw Topside/ Top Sirloin Beef, 1 inch cubed",
+    "description": "",
     "macros": {
       "protein": 59,
       "carbs": 46,
@@ -9332,12 +9344,12 @@ window.COOKBOOK_RECIPES = [
       "250-250g (7-8.8oz) 1% Milk"
     ],
     "steps": [
-      "S T E P 1 Slice the beef steaks into 1-inch cubes. Season generously with salt, black pepper, garlic powder, parsley, and olive oil. Mix thoroughly until the steak bites are evenly coated, then set aside to marinate while you prep the potatoes.",
-      "S T E P 2 Wash, peel, and chop the potatoes into thick, even chunks. Place them in a pot of cold water, bring to a boil, and cook for 12-14 minutes until just forktender. Drain the water, then cover the pot with a lid and let the potatoes steam for 5 minutes- this helps soften them further for a smooth mash.",
-      "S T E P 3 Use a potato masher to mash the steamed potatoes gently until smooth and fluffy. Avoid over-mashing to keep the texture light. Add a knob of butter, cream cheese, milk, garlic powder, salt, and black pepper. Mix gently until fully combined and creamy.",
-      "S T E P 4 Heat a pan over medium-high heat, add butter, »» » Continue and sear the marinated steak bites for 2-3 minutes on each side until golden brown and crusted. Lower the heat, then add more butter, minced garlic, chilli flakes, and chopped parsley. Toss the steak bites in the buttery glaze until coated and aromatic, then set aside",
-      "S T E P 5 In a blender, combine cottage cheese and milk. Blend for 2 minutes until smooth. Back in the same pan over low heat, melt a small amount of butter. Add smoked paprika, chilli flakes, salt, mustard, plenty of minced garlic, and parsley. Sauté for 5 minutes until fragrant. Pour in the blended cottage cheese and stir until the Alfredo sauce becomes creamy and slightly thick. Remove from heat.",
-      "S T E P 6 To serve, portion the creamy mash and steak bites into 5 meal prep containers. Drizzle generously with the homemade Alfredo sauce. Your flavour-packed highprotein meals are ready to ENJOY!"
+      "Step 1: Slice the beef steaks into 1-inch cubes. Season generously with salt, black pepper, garlic powder, parsley, and olive oil. Mix thoroughly until the steak bites are evenly coated, then set aside to marinate while you prep the potatoes.",
+      "Step 2: Wash, peel, and chop the potatoes into thick, even chunks. Place them in a pot of cold water, bring to a boil, and cook for 12-14 minutes until just forktender. Drain the water, then cover the pot with a lid and let the potatoes steam for 5 minutes- this helps soften them further for a smooth mash.",
+      "Step 3: Use a potato masher to mash the steamed potatoes gently until smooth and fluffy. Avoid over-mashing to keep the texture light. Add a knob of butter, cream cheese, milk, garlic powder, salt, and black pepper. Mix gently until fully combined and creamy.",
+      "Step 4: Heat a pan over medium-high heat, add butter, and sear the marinated steak bites for 2-3 minutes on each side until golden brown and crusted. Lower the heat, then add more butter, minced garlic, chilli flakes, and chopped parsley. Toss the steak bites in the buttery glaze until coated and aromatic, then set aside",
+      "Step 5: In a blender, combine cottage cheese and milk. Blend for 2 minutes until smooth. Back in the same pan over low heat, melt a small amount of butter. Add smoked paprika, chilli flakes, salt, mustard, plenty of minced garlic, and parsley. Sauté for 5 minutes until fragrant. Pour in the blended cottage cheese and stir until the Alfredo sauce becomes creamy and slightly thick. Remove from heat.",
+      "Step 6: To serve, portion the creamy mash and steak bites into 5 meal prep containers. Drizzle generously with the homemade Alfredo sauce. Your flavour-packed highprotein meals are ready to ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -9360,7 +9372,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Shawarma Rice Bowls",
     "page": 52,
     "image": "media/recipes/mealprep-chicken-shawarma-rice-bowls.jpg",
-    "description": "19g FAT One of the tastiest and most flavorful recipes I’ve made! Perfect for meal prep and weight loss.",
+    "description": "One of the tastiest and most flavorful recipes I’ve made! Perfect for meal prep and weight loss.",
     "macros": {
       "protein": 46,
       "carbs": 48,
@@ -9400,12 +9412,12 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Sumac"
     ],
     "steps": [
-      "S T E P 1 Place boneless, skinless chicken thighs into a large mixing bowl. Add minced garlic, your homemade shawarma spice mix, tomato paste, olive oil, and a squeeze of fresh lemon juice. Mix thoroughly until the chicken is evenly coated and vibrant in colour. Set aside to marinate for at least 30 minutes-or longer for deeper flavour. Be patient-it’s worth it!",
-      "S T E P 2 For the garlic white sauce, combine yogurt, light mayo, honey, salt, black pepper, garlic powder, and a splash of pickle juice for added tang. Mix until smooth and creamy, then bottle it up and store in the fridge. It’ll keep well for multiple meals throughout the week.",
-      "S T E P 3 Heat a pan on medium, melt a knob of butter, then sauté minced garlic and chopped onions for 5-6 minutes until softened and fragrant. Add turmeric, smoked paprika, and salt, then stir until the onions take on a deep yellow colour. Add washed basmati rice and toast for 2-3 minutes to build flavour. Pour in double the amount of water (e.g. 1 cup rice = 2 cups water),bring to a gentle bubble, stir once, »» » Continue cover with a lid, and reduce to a low simmer for 1012 minutes. Check halfway and gently mix to avoid sticking and ensure even cooking.",
-      "S T E P 4 Spread the marinated chicken thighs evenly on a lined sheet pan. Bake or air fry at 200°C (400°F) for 20-23 minutes until golden, slightly charred, and juicy. Once cooked, let the chicken rest for 5 minutes before slicing into bite-size cubes.",
-      "S T E P 5 To make the slaw, combine thinly sliced red onion, halved cherry tomatoes, chopped pickled gherkins, and fresh parsley in a bowl. Season with salt, black pepper, sumac, and a drizzle of olive oil. Toss until fully combined. For meal prep, store this slaw in a separate container to keep it crisp and fresh.",
-      "S T E P 6 To serve, divide the golden turmeric rice into 5 meal prep containers with the juicy shawarma chicken, a portion of the fresh slaw, and finish with a generous drizzle of the garlic white sauce. Your high-protein shawarma bowls are prepped and ready to ENJOY!"
+      "Step 1: Place boneless, skinless chicken thighs into a large mixing bowl. Add minced garlic, your homemade shawarma spice mix, tomato paste, olive oil, and a squeeze of fresh lemon juice. Mix thoroughly until the chicken is evenly coated and vibrant in colour. Set aside to marinate for at least 30 minutes-or longer for deeper flavour. Be patient-it’s worth it!",
+      "Step 2: For the garlic white sauce, combine yogurt, light mayo, honey, salt, black pepper, garlic powder, and a splash of pickle juice for added tang. Mix until smooth and creamy, then bottle it up and store in the fridge. It’ll keep well for multiple meals throughout the week.",
+      "Step 3: Heat a pan on medium, melt a knob of butter, then sauté minced garlic and chopped onions for 5-6 minutes until softened and fragrant. Add turmeric, smoked paprika, and salt, then stir until the onions take on a deep yellow colour. Add washed basmati rice and toast for 2-3 minutes to build flavour. Pour in double the amount of water (e.g. 1 cup rice = 2 cups water),bring to a gentle bubble, stir once, cover with a lid, and reduce to a low simmer for 1012 minutes. Check halfway and gently mix to avoid sticking and ensure even cooking.",
+      "Step 4: Spread the marinated chicken thighs evenly on a lined sheet pan. Bake or air fry at 200°C (400°F) for 20-23 minutes until golden, slightly charred, and juicy. Once cooked, let the chicken rest for 5 minutes before slicing into bite-size cubes.",
+      "Step 5: To make the slaw, combine thinly sliced red onion, halved cherry tomatoes, chopped pickled gherkins, and fresh parsley in a bowl. Season with salt, black pepper, sumac, and a drizzle of olive oil. Toss until fully combined. For meal prep, store this slaw in a separate container to keep it crisp and fresh.",
+      "Step 6: To serve, divide the golden turmeric rice into 5 meal prep containers with the juicy shawarma chicken, a portion of the fresh slaw, and finish with a generous drizzle of the garlic white sauce. Your high-protein shawarma bowls are prepped and ready to ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -9428,7 +9440,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Fajita Mac n Cheese",
     "page": 54,
     "image": "media/recipes/mealprep-chicken-fajita-mac-n-cheese.jpg",
-    "description": "– 2 Tbsp Fresh Parsley, chopped Fajita Veggie Mix (Half for Chicken/Half for Mac)",
+    "description": "",
     "macros": {
       "protein": 58,
       "carbs": 56,
@@ -9466,13 +9478,13 @@ window.COOKBOOK_RECIPES = [
       "275g (9.7oz) Uncooked Macaroni Pasta"
     ],
     "steps": [
-      "S T E P 1 Slice boneless, skinless chicken breasts into bitesize cubes and place them in a mixing bowl. Season with salt, oregano, smoked paprika, garlic powder, onion powder, cumin, and a drizzle of olive oil. Mix thoroughly until the chicken is evenly coated and takes on a deep reddish hue. Set aside to marinate for at least 20-30 minutes.",
-      "S T E P 2 Bring a pot of water to a boil and cook the macaroni pasta for 8-10 minutes, or until al dente. Once cooked, reserve a little pasta water (optional), drain the rest, and set the pasta aside for later.",
-      "S T E P 3 Heat a large pan over medium-high heat, melt a little butter, then add finely chopped onions and red, yellow, and green bell peppers. Cook for 5-6 minutes until softened and fragrant. Add a generous amount of fajita seasoning and minced garlic, and continue cooking for another 4-5 minutes, stirring occasionally, until the veggies are golden and slightly caramelised. Transfer this fajita veggie mix to a bowl and set aside.",
-      "S T E P 4 In the same pan, melt a bit more butter and cook the marinated chicken on medium heat for 5 minutes per side, »» » Continue or until golden brown and seared. Lower the heat, then add a few spoonfuls of the fajita veggie mix, a drizzle of honey, and fresh chopped parsley. Toss the chicken until well coated in the sweet, savoury mixture. Set aside and repeat if cooking in batches.",
-      "S T E P 5 To the same pan on medium-low heat, return the remaining fajita veggie mix. Pour in the blended cheese sauce (made from milk, cream cheese, and cottage cheese, blended until smooth). Stir continuously until the sauce is warm and velvety, then add low-fat cheddar cheese. Let it melt and thicken slightly, stirring as needed.",
-      "S T E P 6 Add your cooked macaroni to the pan and gently fold it through the sauce until every piece is coated and the mac is ultra creamy. Let it simmer for a minute if needed to reach your preferred consistency.",
-      "S T E P 7 Serve into 5 meal prep containers, topping each with the juicy fajita chicken. Garnish with fresh parsley or a sprinkle of cheese (optional), and your highprotein Chicken Fajita Mac N Cheese is ready to ENJOY all week long!"
+      "Step 1: Slice boneless, skinless chicken breasts into bitesize cubes and place them in a mixing bowl. Season with salt, oregano, smoked paprika, garlic powder, onion powder, cumin, and a drizzle of olive oil. Mix thoroughly until the chicken is evenly coated and takes on a deep reddish hue. Set aside to marinate for at least 20-30 minutes.",
+      "Step 2: Bring a pot of water to a boil and cook the macaroni pasta for 8-10 minutes, or until al dente. Once cooked, reserve a little pasta water (optional), drain the rest, and set the pasta aside for later.",
+      "Step 3: Heat a large pan over medium-high heat, melt a little butter, then add finely chopped onions and red, yellow, and green bell peppers. Cook for 5-6 minutes until softened and fragrant. Add a generous amount of fajita seasoning and minced garlic, and continue cooking for another 4-5 minutes, stirring occasionally, until the veggies are golden and slightly caramelised. Transfer this fajita veggie mix to a bowl and set aside.",
+      "Step 4: In the same pan, melt a bit more butter and cook the marinated chicken on medium heat for 5 minutes per side, or until golden brown and seared. Lower the heat, then add a few spoonfuls of the fajita veggie mix, a drizzle of honey, and fresh chopped parsley. Toss the chicken until well coated in the sweet, savoury mixture. Set aside and repeat if cooking in batches.",
+      "Step 5: To the same pan on medium-low heat, return the remaining fajita veggie mix. Pour in the blended cheese sauce (made from milk, cream cheese, and cottage cheese, blended until smooth). Stir continuously until the sauce is warm and velvety, then add low-fat cheddar cheese. Let it melt and thicken slightly, stirring as needed.",
+      "Step 6: Add your cooked macaroni to the pan and gently fold it through the sauce until every piece is coated and the mac is ultra creamy. Let it simmer for a minute if needed to reach your preferred consistency.",
+      "Step 7: Serve into 5 meal prep containers, topping each with the juicy fajita chicken. Garnish with fresh parsley or a sprinkle of cheese (optional), and your highprotein Chicken Fajita Mac N Cheese is ready to ENJOY all week long!"
     ],
     "tags": [],
     "links": {
@@ -9495,7 +9507,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Orange Chicken Rice Bowls",
     "page": 56,
     "image": "media/recipes/mealprep-orange-chicken-rice-bowls.jpg",
-    "description": "14g FAT There’s absolutely no reason to be eating plain chicken & rice for weight loss! These taste ridiculously good and are ideal for meal prepping.",
+    "description": "There’s absolutely no reason to be eating plain chicken & rice for weight loss! These taste ridiculously good and are ideal for meal prepping.",
     "macros": {
       "protein": 46,
       "carbs": 59,
@@ -9527,11 +9539,11 @@ window.COOKBOOK_RECIPES = [
       "20g (1.5 Tbsp) Honey"
     ],
     "steps": [
-      "S T E P 1 Slice the boneless, skinless chicken thighs into bite-size cubes and place them in a mixing bowl. Season with black pepper, garlic and ginger paste, red pepper flakes, honey, sriracha, freshly squeezed orange juice, orange zest, and dark soy sauce. Mix thoroughly until the chicken is fully coated and the colour deepens. Set aside to marinate for at least 30 minutes (or overnight for best flavour).",
-      "S T E P 2 Heat a large pan on medium heat, melt a small amount of butter, then add sesame seeds. Toast for 5 minutes, stirring occasionally until golden and nutty. Add minced garlic and cook for another 2 minutes until fragrant. Season lightly with salt, then add leftover cooked rice and stir well. Cook for 2-3 minutes until fluffy, toasted, and aromatic. Garnish with chopped green onion and more sesame seeds, then set aside.",
-      "S T E P 3 While the rice cooks, finely slice your vegetables: »» » Continue cucumber, red onion, carrots, cabbage, and green onion. Place in a large bowl and add rice vinegar, red pepper flakes, and a light drizzle of honey. Toss everything together until well combined. Store this crunchy slaw in a separate airtight container in the fridge - it stays crisp and tangy throughout the week.",
-      "S T E P 4 Line a baking tray with baking paper, then evenly spread out the marinated chicken. Oven bake or air fry at 200°C (400°F) for 19-22 minutes until golden brown and slightly charred on the edges. Let it rest for a few minutes before serving with all its juices.",
-      "S T E P 5 Assemble your meal prep: divide the sesame garlic rice, orange-glazed chicken, and crunchy slaw into 5 meal prep containers. Keep the slaw separate if reheating. Your high-protein orange chicken bowls are ready to ENJOY all week!"
+      "Step 1: Slice the boneless, skinless chicken thighs into bite-size cubes and place them in a mixing bowl. Season with black pepper, garlic and ginger paste, red pepper flakes, honey, sriracha, freshly squeezed orange juice, orange zest, and dark soy sauce. Mix thoroughly until the chicken is fully coated and the colour deepens. Set aside to marinate for at least 30 minutes (or overnight for best flavour).",
+      "Step 2: Heat a large pan on medium heat, melt a small amount of butter, then add sesame seeds. Toast for 5 minutes, stirring occasionally until golden and nutty. Add minced garlic and cook for another 2 minutes until fragrant. Season lightly with salt, then add leftover cooked rice and stir well. Cook for 2-3 minutes until fluffy, toasted, and aromatic. Garnish with chopped green onion and more sesame seeds, then set aside.",
+      "Step 3: While the rice cooks, finely slice your vegetables: cucumber, red onion, carrots, cabbage, and green onion. Place in a large bowl and add rice vinegar, red pepper flakes, and a light drizzle of honey. Toss everything together until well combined. Store this crunchy slaw in a separate airtight container in the fridge - it stays crisp and tangy throughout the week.",
+      "Step 4: Line a baking tray with baking paper, then evenly spread out the marinated chicken. Oven bake or air fry at 200°C (400°F) for 19-22 minutes until golden brown and slightly charred on the edges. Let it rest for a few minutes before serving with all its juices.",
+      "Step 5: Assemble your meal prep: divide the sesame garlic rice, orange-glazed chicken, and crunchy slaw into 5 meal prep containers. Keep the slaw separate if reheating. Your high-protein orange chicken bowls are ready to ENJOY all week!"
     ],
     "tags": [],
     "links": {
@@ -9554,7 +9566,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Cajun Steak & Parmesan Potatoes",
     "page": 58,
     "image": "media/recipes/mealprep-creamy-cajun-steak-parmesan-potatoes.jpg",
-    "description": "17g FAT An absolutely phenomenal meal prep, incredibly delicious & easy to make! Every bite is bursting with flavor.",
+    "description": "An absolutely phenomenal meal prep, incredibly delicious & easy to make! Every bite is bursting with flavor.",
     "macros": {
       "protein": 62,
       "carbs": 44,
@@ -9594,12 +9606,12 @@ window.COOKBOOK_RECIPES = [
       "40g (1.4oz) Parmigiano Reggiano, grated"
     ],
     "steps": [
-      "S T E P 1 Slice the beef sirloin steaks into 1-inch cubes, then place them in a large mixing bowl. Season with salt, Italian herbs, chilli flakes, garlic powder, onion powder, parsley, smoked paprika, and olive oil. Mix thoroughly until each piece is evenly coated and the colour deepens. Set aside to marinate while you prep the veg.",
-      "S T E P 2 Slice the washed, uncooked potatoes into small cubes. Place them on a large tray along with chopped red onion, broccoli florets, and red bell peppers. Season generously with Italian herbs, garlic powder, paprika, parsley, and grated parmesan. Use clean hands to toss everything thoroughly until all the vegetables are well coated. Add more seasoning if needed.",
-      "S T E P 3 Transfer the seasoned vegetables onto a lined baking tray. Oven bake or air fry at 180°C (360°F) for 20-24 minutes, or until the potatoes and vegetables are tender, golden, and lightly crisped on the edges. Once done, set aside.",
-      "S T E P 4 Heat a pan over medium-high heat, melt a little butter, then add the marinated steak bites in a single layer. Cook for 3-4 minutes per side until golden brown and seared. Avoid overcrowding the pan - work in batches if needed. Once cooked, lower the heat and add minced garlic and fresh parsley, stirring until the beef is coated in a garlicky glaze. Set aside to rest.",
-      "S T E P 5 In the same pan over medium-low heat, melt a bit more butter and toast the extra seasonings for 1-2 minutes until aromatic. Then pour in milk, followed by cream cheese and grated parmesan. Stir continuously until the sauce becomes smooth, melted, and creamy.",
-      "S T E P 6 Let the sauce simmer gently for 2-3 minutes until it thickens slightly. Then assemble your meals: divide the roasted parmesan potatoes and veggies evenly into 5 portions, top with the juicy steak bites, and drizzle with the creamy sauce. Garnish with extra parsley if desired-and your high-protein meal prep is ready to ENJOY all week!"
+      "Step 1: Slice the beef sirloin steaks into 1-inch cubes, then place them in a large mixing bowl. Season with salt, Italian herbs, chilli flakes, garlic powder, onion powder, parsley, smoked paprika, and olive oil. Mix thoroughly until each piece is evenly coated and the colour deepens. Set aside to marinate while you prep the veg.",
+      "Step 2: Slice the washed, uncooked potatoes into small cubes. Place them on a large tray along with chopped red onion, broccoli florets, and red bell peppers. Season generously with Italian herbs, garlic powder, paprika, parsley, and grated parmesan. Use clean hands to toss everything thoroughly until all the vegetables are well coated. Add more seasoning if needed.",
+      "Step 3: Transfer the seasoned vegetables onto a lined baking tray. Oven bake or air fry at 180°C (360°F) for 20-24 minutes, or until the potatoes and vegetables are tender, golden, and lightly crisped on the edges. Once done, set aside.",
+      "Step 4: Heat a pan over medium-high heat, melt a little butter, then add the marinated steak bites in a single layer. Cook for 3-4 minutes per side until golden brown and seared. Avoid overcrowding the pan - work in batches if needed. Once cooked, lower the heat and add minced garlic and fresh parsley, stirring until the beef is coated in a garlicky glaze. Set aside to rest.",
+      "Step 5: In the same pan over medium-low heat, melt a bit more butter and toast the extra seasonings for 1-2 minutes until aromatic. Then pour in milk, followed by cream cheese and grated parmesan. Stir continuously until the sauce becomes smooth, melted, and creamy.",
+      "Step 6: Let the sauce simmer gently for 2-3 minutes until it thickens slightly. Then assemble your meals: divide the roasted parmesan potatoes and veggies evenly into 5 portions, top with the juicy steak bites, and drizzle with the creamy sauce. Garnish with extra parsley if desired-and your high-protein meal prep is ready to ENJOY all week!"
     ],
     "tags": [],
     "links": {
@@ -9622,7 +9634,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Caramelized Onion Creamy Chicken",
     "page": 60,
     "image": "media/recipes/mealprep-caramelized-onion-creamy-chicken.jpg",
-    "description": "– 10g (2 Tsp) Reduced Fat Butter (for cooking) Caramelized Onion Creamy Sauce",
+    "description": "",
     "macros": {
       "protein": 56,
       "carbs": 56,
@@ -9658,13 +9670,13 @@ window.COOKBOOK_RECIPES = [
       "Juice of 1/2 Lemon"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into bite-sized cubes and transfer to a mixing bowl. Season with salt, black pepper, garlic powder, oregano, smoked paprika, dried basil, and a drizzle of olive oil. Mix thoroughly until each piece is evenly coated and the colour deepens. Set aside to marinate.",
-      "S T E P 2 Heat a large pan over medium heat, melt down a little butter, then add the chicken in a single layer. Sear for 4-5 minutes per side until golden brown and slightly charred. Work in batches if needed. Once cooked, set aside to rest.",
-      "S T E P 3 In the same pan, reduce heat to medium-low. Add more butter and toss in all the sliced onions. Cook slowly for 15 minutes or longer, stirring occasionally until deep golden and caramelised-this step builds flavour, so take your time. Meanwhile, boil and cook your white basmati rice in a separate pot for later use. Once onions are caramelised, season with salt, black pepper, paprika, and chilli flakes. Then add minced garlic and sun-dried tomatoes, cooking for an additional 2 minutes until fragrant..",
-      "S T E P 4 Lower the heat fully and pour in milk, followed by cream cheese and grated parmesan. Stir gently and continuously until the mixture is smooth, creamy, and well combined. Now return the seared chicken to the pan along with a handful of freshly chopped parsley, giving everything a final stir until the chicken is coated in the creamy, savoury sauce.",
-      "S T E P 5 For the rice, use a clean pan or the same one if large enough. On medium heat, melt a small amount of butter, then sauté minced garlic for 2 minutes until aromatic. Add salt to taste and a generous pinch of mixed or Italian herbs. Toast the herbs briefly for 30 seconds to release their oils, then add in the cooked rice.",
-      "S T E P 6 Mix the rice well so the flavours fully combine. Remove from the heat, then grate over some fresh lemon zest and add a squeeze of lemon juice. Stir one last time until the rice is light, fragrant, and herby.",
-      "S T E P 7 Evenly portion the lemon butter herb rice and creamy chicken into 5 meal prep containers. Garnish with more parsley if desired, and your highprotein meals are ready to ENJOY all week long!"
+      "Step 1: Slice the chicken breasts into bite-sized cubes and transfer to a mixing bowl. Season with salt, black pepper, garlic powder, oregano, smoked paprika, dried basil, and a drizzle of olive oil. Mix thoroughly until each piece is evenly coated and the colour deepens. Set aside to marinate.",
+      "Step 2: Heat a large pan over medium heat, melt down a little butter, then add the chicken in a single layer. Sear for 4-5 minutes per side until golden brown and slightly charred. Work in batches if needed. Once cooked, set aside to rest.",
+      "Step 3: In the same pan, reduce heat to medium-low. Add more butter and toss in all the sliced onions. Cook slowly for 15 minutes or longer, stirring occasionally until deep golden and caramelised-this step builds flavour, so take your time. Meanwhile, boil and cook your white basmati rice in a separate pot for later use. Once onions are caramelised, season with salt, black pepper, paprika, and chilli flakes. Then add minced garlic and sun-dried tomatoes, cooking for an additional 2 minutes until fragrant..",
+      "Step 4: Lower the heat fully and pour in milk, followed by cream cheese and grated parmesan. Stir gently and continuously until the mixture is smooth, creamy, and well combined. Now return the seared chicken to the pan along with a handful of freshly chopped parsley, giving everything a final stir until the chicken is coated in the creamy, savoury sauce.",
+      "Step 5: For the rice, use a clean pan or the same one if large enough. On medium heat, melt a small amount of butter, then sauté minced garlic for 2 minutes until aromatic. Add salt to taste and a generous pinch of mixed or Italian herbs. Toast the herbs briefly for 30 seconds to release their oils, then add in the cooked rice.",
+      "Step 6: Mix the rice well so the flavours fully combine. Remove from the heat, then grate over some fresh lemon zest and add a squeeze of lemon juice. Stir one last time until the rice is light, fragrant, and herby.",
+      "Step 7: Evenly portion the lemon butter herb rice and creamy chicken into 5 meal prep containers. Garnish with more parsley if desired, and your highprotein meals are ready to ENJOY all week long!"
     ],
     "tags": [],
     "links": {
@@ -9687,7 +9699,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Sweet & Sour Chicken Fried Rice",
     "page": 62,
     "image": "media/recipes/mealprep-sweet-sour-chicken-fried-rice.jpg",
-    "description": "14g FAT There’s NO REASON to be eating plain chicken and rice to lose weight! Packed with flavour, better than takeout and ideal for meal prepping big batches.",
+    "description": "There’s NO REASON to be eating plain chicken and rice to lose weight! Packed with flavour, better than takeout and ideal for meal prepping big batches.",
     "macros": {
       "protein": 50,
       "carbs": 66,
@@ -9721,13 +9733,13 @@ window.COOKBOOK_RECIPES = [
       "Garnish Sesame Seeds & Red Pepper Flakes"
     ],
     "steps": [
-      "S T E P 1 Slice boneless, skinless chicken thighs into bitesized cubes and place them into a mixing bowl. Season with black pepper, onion powder, minced garlic, ketchup, pineapple juice, rice vinegar, and soy sauce. Mix thoroughly until the chicken is fully coated and vibrant in colour. Set aside to marinate while prepping the rest.",
-      "S T E P 2 If you’re not using leftover rice, start by boiling a pot of water. Add raw white rice and cook for 8-10 minutes until fluffy and fully cooked. Drain if needed and set aside to cool (cooling prevents clumping later). Meanwhile, dice your fresh pineapple (or drain canned pineapple), and chop red onion and red, yellow, and green bell peppers into small cubes.",
-      "S T E P 3 Spread the marinated chicken evenly on a lined sheet pan, followed by the chopped pineapple and vegetables. Arrange in a single layer to ensure even cooking-don’t overcrowd the tray. If needed, bake in batches. Note: Bell peppers and pineapple will release liquid during baking, so avoid overloading. Drizzle honey lightly across the top for extra glaze and sweetness.",
-      "S T E P 4 Oven bake at 200°C (400°F) for 30 minutes until the chicken is golden and tender. If using an air fryer, cook at 200°C for 25-30 minutes. If the chicken hasn’t browned to your liking, broil for an extra 3-5 minutes, keeping a close eye to avoid burning. The juices in the tray should reduce and create a sticky, caramelised glaze.",
-      "S T E P 5 Heat a large pan over medium-high heat, melt some butter, then sauté chopped garlic, the white part of green onion, and diced carrots. Cook for 5-6 minutes until soft and fragrant. Push the veggies to one side of the pan.",
-      "S T E P 6 On the empty side, pour in beaten eggs and stir continuously until fully scrambled. Mix the eggs together with the sautéed vegetables. Add in the leftover cooked rice, a splash of soy sauce, chopped kimchi, and kimchi juice. Finish with the green part of the green onion and stir everything together until well incorporated, fluffy, and full of colour.",
-      "S T E P 7 Garnish with sesame seeds and red pepper flakes, then distribute the kimchi fried rice and sweet & sour chicken evenly into 5 meal prep containers. Your high-protein, flavour-packed meals are ready to ENJOY all week!"
+      "Step 1: Slice boneless, skinless chicken thighs into bitesized cubes and place them into a mixing bowl. Season with black pepper, onion powder, minced garlic, ketchup, pineapple juice, rice vinegar, and soy sauce. Mix thoroughly until the chicken is fully coated and vibrant in colour. Set aside to marinate while prepping the rest.",
+      "Step 2: If you’re not using leftover rice, start by boiling a pot of water. Add raw white rice and cook for 8-10 minutes until fluffy and fully cooked. Drain if needed and set aside to cool (cooling prevents clumping later). Meanwhile, dice your fresh pineapple (or drain canned pineapple), and chop red onion and red, yellow, and green bell peppers into small cubes.",
+      "Step 3: Spread the marinated chicken evenly on a lined sheet pan, followed by the chopped pineapple and vegetables. Arrange in a single layer to ensure even cooking-don’t overcrowd the tray. If needed, bake in batches. Note: Bell peppers and pineapple will release liquid during baking, so avoid overloading. Drizzle honey lightly across the top for extra glaze and sweetness.",
+      "Step 4: Oven bake at 200°C (400°F) for 30 minutes until the chicken is golden and tender. If using an air fryer, cook at 200°C for 25-30 minutes. If the chicken hasn’t browned to your liking, broil for an extra 3-5 minutes, keeping a close eye to avoid burning. The juices in the tray should reduce and create a sticky, caramelised glaze.",
+      "Step 5: Heat a large pan over medium-high heat, melt some butter, then sauté chopped garlic, the white part of green onion, and diced carrots. Cook for 5-6 minutes until soft and fragrant. Push the veggies to one side of the pan.",
+      "Step 6: On the empty side, pour in beaten eggs and stir continuously until fully scrambled. Mix the eggs together with the sautéed vegetables. Add in the leftover cooked rice, a splash of soy sauce, chopped kimchi, and kimchi juice. Finish with the green part of the green onion and stir everything together until well incorporated, fluffy, and full of colour.",
+      "Step 7: Garnish with sesame seeds and red pepper flakes, then distribute the kimchi fried rice and sweet & sour chicken evenly into 5 meal prep containers. Your high-protein, flavour-packed meals are ready to ENJOY all week!"
     ],
     "tags": [],
     "links": {
@@ -9799,7 +9811,6 @@ window.COOKBOOK_RECIPES = [
       "1200g (42oz)  Uncooked Potatoes, cubed",
       "2 Tsp Garlic Powder",
       "2 Tsp Onion Powder",
-      "1.5 Tsp Chipotle Chilli Flakes (Omit for less heat)",
       "2 Tsp Parsley",
       "2 Tsp Smoked Paprika",
       "Salt To Taste (after cooking)",
@@ -9814,16 +9825,15 @@ window.COOKBOOK_RECIPES = [
       "150g (5.3oz) Red Onion, chopped",
       "100g (3.5oz) Red Bell Pepper, chopped",
       "100g (3.5oz) Green Bell Pepper, chopped",
-      "1.5 Tbsp Fresh Coriander, finely chopped",
       "1/2 Tsp each: Salt, Black Pepper",
       "Juice of 1/2 Lime"
     ],
     "steps": [
-      "S T E P 1 Slice the potatoes into small cubes. Season with garlic powder, onion powder, regular or chipotle chilli flakes, parsley, smoked paprika, cumin, and a drizzle of olive oil. Use your hands to mix well until every piece is evenly coated.",
-      "S T E P 2 Spread the seasoned potatoes on a lined sheet pan and oven bake or air fry at 200°C (400°F) for 2023 minutes until golden and crispy. Once cooked, sprinkle salt to taste.",
-      "S T E P 3 While the potatoes cook, prepare the creamy chipotle sauce. In a blender, combine low-fat yogurt, light mayo, chipotle paste, honey, lime juice, salt, garlic powder, and paprika. Blend until smooth, then bottle and refrigerate to use throughout the week.",
-      "S T E P 4 Heat a pan over high heat, melt butter, and cook the ground beef for 6-8 minutes until browned and fully cooked. Lower the heat to medium, then add salt, garlic powder, onion powder, parsley, paprika, cumin, and chipotle paste. Mix thoroughly. If too dry, add a splash of water, then finish with a drizzle of honey and cook until juicy and golden. Remove from heat.",
-      "S T E P 5 For the salsa, combine chopped tomatoes, red onion, red and green bell peppers, coriander, salt, pepper, and lime juice in a large bowl. Mix well and store separately to keep fresh and make reheating easier.",
+      "Step 1: Slice the potatoes into small cubes. Season with garlic powder, onion powder, regular or chipotle chilli flakes, parsley, smoked paprika, cumin, and a drizzle of olive oil. Use your hands to mix well until every piece is evenly coated.",
+      "Step 2: Spread the seasoned potatoes on a lined sheet pan and oven bake or air fry at 200°C (400°F) for 2023 minutes until golden and crispy. Once cooked, sprinkle salt to taste.",
+      "Step 3: While the potatoes cook, prepare the creamy chipotle sauce. In a blender, combine low-fat yogurt, light mayo, chipotle paste, honey, lime juice, salt, garlic powder, and paprika. Blend until smooth, then bottle and refrigerate to use throughout the week.",
+      "Step 4: Heat a pan over high heat, melt butter, and cook the ground beef for 6-8 minutes until browned and fully cooked. Lower the heat to medium, then add salt, garlic powder, onion powder, parsley, paprika, cumin, and chipotle paste. Mix thoroughly. If too dry, add a splash of water, then finish with a drizzle of honey and cook until juicy and golden. Remove from heat.",
+      "Step 5: For the salsa, combine chopped tomatoes, red onion, red and green bell peppers, coriander, salt, pepper, and lime juice in a large bowl. Mix well and store separately to keep fresh and make reheating easier.",
       "STEP 6 Serve into 5 even portions. Store in the fridge and reheat in a microwave or pan when ready to enjoy!"
     ],
     "tags": [],
@@ -9847,7 +9857,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Harissa Chicken Rice Bowls",
     "page": 66,
     "image": "media/recipes/mealprep-harissa-chicken-rice-bowls.jpg",
-    "description": "17g FAT This is one of the best chicken recipes i’ve made! Such a simple marinade that requires very little effort for maximum flavour. Ideal for meal prep and weight loss and great for family gatherings",
+    "description": "This is one of the best chicken recipes i’ve made! Such a simple marinade that requires very little effort for maximum flavour. Ideal for meal prep and weight loss and great for family gatherings",
     "macros": {
       "protein": 50,
       "carbs": 54,
@@ -9885,11 +9895,11 @@ window.COOKBOOK_RECIPES = [
       "Handful Fresh Parsley, finely chopped"
     ],
     "steps": [
-      "S T E P 1 In a blender or food processor, add roughly chopped tomatoes, a handful of parsley, garlic cloves, onion, red bell pepper, yogurt, harissa paste, salt, smoked paprika, oregano, cumin, and a drizzle of olive oil. Blend in short pulses for 5-8 seconds until slightly chunky - you want texture, not a completely smooth paste.",
-      "S T E P 2 Add the marinade to the boneless chicken thighs and mix thoroughly with your hands until fully coated. Set aside to marinate while you prepare the rice.",
-      "S T E P 3 Boil uncooked basmati rice in a pot for 8-10 minutes until fluffy. Meanwhile, heat a pan over medium heat, melt butter, and sauté chopped onions for 5 minutes until soft. Add salt, turmeric, parsley, paprika, and cumin. Toast for 2 minutes, then stir in the cooked rice until it turns golden and fluffy. Set aside.",
-      "S T E P 4 Spread the marinated chicken evenly on a lined sheet pan. Oven bake or air fry at 200°C (400°F) for 20-25 minutes until golden and juicy. Broil for 2-3 minutes at the end if needed for extra char.",
-      "S T E P 5 While the chicken cooks, make the creamy harissa sauce: blend low-fat yogurt, light mayo, harissa paste, and a splash of pickle juice until smooth. Bottle and refrigerate. For the salad, combine chopped tomatoes, cucumber, red onion, and parsley in a large bowl. Store separately to keep fresh and make reheating easier.",
+      "Step 1: In a blender or food processor, add roughly chopped tomatoes, a handful of parsley, garlic cloves, onion, red bell pepper, yogurt, harissa paste, salt, smoked paprika, oregano, cumin, and a drizzle of olive oil. Blend in short pulses for 5-8 seconds until slightly chunky - you want texture, not a completely smooth paste.",
+      "Step 2: Add the marinade to the boneless chicken thighs and mix thoroughly with your hands until fully coated. Set aside to marinate while you prepare the rice.",
+      "Step 3: Boil uncooked basmati rice in a pot for 8-10 minutes until fluffy. Meanwhile, heat a pan over medium heat, melt butter, and sauté chopped onions for 5 minutes until soft. Add salt, turmeric, parsley, paprika, and cumin. Toast for 2 minutes, then stir in the cooked rice until it turns golden and fluffy. Set aside.",
+      "Step 4: Spread the marinated chicken evenly on a lined sheet pan. Oven bake or air fry at 200°C (400°F) for 20-25 minutes until golden and juicy. Broil for 2-3 minutes at the end if needed for extra char.",
+      "Step 5: While the chicken cooks, make the creamy harissa sauce: blend low-fat yogurt, light mayo, harissa paste, and a splash of pickle juice until smooth. Bottle and refrigerate. For the salad, combine chopped tomatoes, cucumber, red onion, and parsley in a large bowl. Store separately to keep fresh and make reheating easier.",
       "STEP 6 Once the chicken is done, let it rest for 2-3 minutes, then chop into bite-size pieces. Serve into 5 portions with the golden rice, salad, and creamy harissa sauce. Enjoy your high-protein meals!"
     ],
     "tags": [],
@@ -9913,7 +9923,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey Butter Chicken Alfredo Pasta",
     "page": 68,
     "image": "media/recipes/mealprep-honey-butter-chicken-alfredo-pasta.jpg",
-    "description": "18g FAT One of the most indulgent meal preps i’ve made! The rich, sweet & savoury flavour of the chicken pairs beautifully with the light, fragrant creaminess of the pasta",
+    "description": "One of the most indulgent meal preps i’ve made! The rich, sweet & savoury flavour of the chicken pairs beautifully with the light, fragrant creaminess of the pasta",
     "macros": {
       "protein": 60,
       "carbs": 55,
@@ -9944,11 +9954,11 @@ window.COOKBOOK_RECIPES = [
       "Garnish with Parsley"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into small cubes and place in a mixing bowl. Season with salt, chilli flakes, parsley, garlic powder, onion powder, smoked paprika, and a drizzle of olive oil. Mix thoroughly with your hands until the colour deepens and the chicken is evenly coated. Set aside to marinate.",
-      "S T E P 2 Bring a pot of water to a boil and add your pasta of choice - linguine works great. Cook for 8 minutes or until al dente. Drain the pasta and set it aside.",
-      "S T E P 3 Heat a pan on medium heat and melt some butter. Cook the chicken cubes for 3-4 minutes per side until golden brown and crispy. Once cooked, lower the heat and add a little more butter, a drizzle of honey, soy sauce, and fresh parsley. Mix everything well until the chicken is fully glazed and coated in the sauce. Set aside and repeat for the remaining chicken if needed.",
-      "S T E P 4 In the same pan on medium-low heat, add lots of minced garlic and chopped sun-dried tomatoes. Cook for 3 minutes until soft and fragrant. Then add Italian herbs, salt, low-fat milk, light cream cheese, grated parmesan, and a couple of parmesan rind pieces (optional for depth of flavour). Keep stirring gently until the sauce is completely smooth and slightly thickened.",
-      "S T E P 5 Add the cooked pasta along with more fresh parsley. Gently mix everything together until the sauce coats each strand and the pasta is creamy and indulgent.",
+      "Step 1: Slice the chicken breasts into small cubes and place in a mixing bowl. Season with salt, chilli flakes, parsley, garlic powder, onion powder, smoked paprika, and a drizzle of olive oil. Mix thoroughly with your hands until the colour deepens and the chicken is evenly coated. Set aside to marinate.",
+      "Step 2: Bring a pot of water to a boil and add your pasta of choice - linguine works great. Cook for 8 minutes or until al dente. Drain the pasta and set it aside.",
+      "Step 3: Heat a pan on medium heat and melt some butter. Cook the chicken cubes for 3-4 minutes per side until golden brown and crispy. Once cooked, lower the heat and add a little more butter, a drizzle of honey, soy sauce, and fresh parsley. Mix everything well until the chicken is fully glazed and coated in the sauce. Set aside and repeat for the remaining chicken if needed.",
+      "Step 4: In the same pan on medium-low heat, add lots of minced garlic and chopped sun-dried tomatoes. Cook for 3 minutes until soft and fragrant. Then add Italian herbs, salt, low-fat milk, light cream cheese, grated parmesan, and a couple of parmesan rind pieces (optional for depth of flavour). Keep stirring gently until the sauce is completely smooth and slightly thickened.",
+      "Step 5: Add the cooked pasta along with more fresh parsley. Gently mix everything together until the sauce coats each strand and the pasta is creamy and indulgent.",
       "F I N A L S T E P Serve and distribute evenly into 5 meal prep containers with the honey butter chicken. Garnish if desired - your high-protein meals are ready to ENJOY!"
     ],
     "tags": [],
@@ -9972,7 +9982,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Philly Cheesesteak Rice Bowls",
     "page": 70,
     "image": "media/recipes/mealprep-philly-cheesesteak-rice-bowls.jpg",
-    "description": "– 1000g (35oz) Raw Top Sirloin Beef, sliced into thin strips",
+    "description": "",
     "macros": {
       "protein": 67,
       "carbs": 52,
@@ -10003,11 +10013,11 @@ window.COOKBOOK_RECIPES = [
       "60g (2.1oz) Grated Parmesan"
     ],
     "steps": [
-      "S T E P 1 Slice the beef steaks into extra thin strips and place in a mixing bowl. Season with salt, black pepper, garlic powder, onion powder, Worcestershire sauce, and olive oil. Mix well with your hands until evenly coated, then set aside to marinate.",
-      "S T E P 2 Heat a pan over medium heat and melt some butter. Add sliced onions and mixed bell peppers, then cook for 5-7 minutes until softened and fragrant. Season with a pinch of salt and pepper, mix well, then set aside.",
-      "S T E P 3 In the same pan, melt a little more butter on medium heat. Sauté minced garlic for 30 seconds, then add in your leftover cooked rice along with chilli flakes, plenty of grated parmesan, and freshly chopped »» » Continue parsley. Mix everything until fluffy, golden, and aromatic. Set aside once done.",
-      "S T E P 4 Bring the heat up to medium-high, then add the marinated steak strips in a single layer. Sear for 4-6 minutes until browned and slightly charred. Once cooked, add the sautéed onions and peppers back in. Then add light cheese slices, a splash of milk, and low-fat cheddar cheese. Mix thoroughly until the cheese is melted, creamy, and well combined with the steak and veggies.",
-      "S T E P 5 Serve and divide the garlic parmesan rice and Philly cheesy steak mix into 5 equal portions. Your high-protein meals are ready to ENJOY!"
+      "Step 1: Slice the beef steaks into extra thin strips and place in a mixing bowl. Season with salt, black pepper, garlic powder, onion powder, Worcestershire sauce, and olive oil. Mix well with your hands until evenly coated, then set aside to marinate.",
+      "Step 2: Heat a pan over medium heat and melt some butter. Add sliced onions and mixed bell peppers, then cook for 5-7 minutes until softened and fragrant. Season with a pinch of salt and pepper, mix well, then set aside.",
+      "Step 3: In the same pan, melt a little more butter on medium heat. Sauté minced garlic for 30 seconds, then add in your leftover cooked rice along with chilli flakes, plenty of grated parmesan, and freshly chopped parsley. Mix everything until fluffy, golden, and aromatic. Set aside once done.",
+      "Step 4: Bring the heat up to medium-high, then add the marinated steak strips in a single layer. Sear for 4-6 minutes until browned and slightly charred. Once cooked, add the sautéed onions and peppers back in. Then add light cheese slices, a splash of milk, and low-fat cheddar cheese. Mix thoroughly until the cheese is melted, creamy, and well combined with the steak and veggies.",
+      "Step 5: Serve and divide the garlic parmesan rice and Philly cheesy steak mix into 5 equal portions. Your high-protein meals are ready to ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -10030,7 +10040,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Crispy Nashville Hot Chicken Mac n Cheese",
     "page": 72,
     "image": "media/recipes/mealprep-crispy-nashville-hot-chicken-mac-n-cheese.jpg",
-    "description": "– 1000g (35oz) Boneless Skinless Chicken Thighs, cubed",
+    "description": "",
     "macros": {
       "protein": 57,
       "carbs": 52,
@@ -10055,15 +10065,14 @@ window.COOKBOOK_RECIPES = [
       "100g (3.5oz) Low Fat Sharp Cheddar",
       "1.5 Tbsp Mustard",
       "1 Tsp Each: Smoked Paprika, Garlic & Onion Powder",
-      "1/2 Tsp each: Black Pepper, Chilli Powder",
-      "1.5 Tbsp Fresh Parsley, chopped"
+      "1/2 Tsp each: Black Pepper, Chilli Powder"
     ],
     "steps": [
-      "S T E P 1 Slice the boneless chicken thighs into cubes and place in a mixing bowl. Season with black pepper, smoked paprika, garlic powder, onion powder, chilli powder, baking powder, dark brown sugar, and a drizzle of olive oil. Mix thoroughly with your hands until well coated, then set aside to marinate.",
-      "S T E P 2 Bring a pot of water to a boil, add the uncooked macaroni, and cook for 8 minutes until al dente. Drain and set aside for later.",
-      "S T E P 3 Heat a pan on medium heat, melt some butter, then cook the marinated chicken for 5 minutes on each side (don’t over crowd the pan) until golden brown with a crispy crust. Lower the heat, add a little more butter, a dry spice mix (smoked paprika, garlic »» » Continue powder, onion powder), and fresh parsley. Stir until the chicken is juicy and well coated, then set aside. Repeat for any remaining chicken.",
-      "S T E P 4 Using the same pan on low heat, add low fat milk, light cream cheese, low fat cheddar, dijon mustard, smoked paprika, garlic powder, onion powder, black pepper, chilli powder, and chopped parsley. Stir continuously until the sauce is smooth, melted, and creamy.",
-      "S T E P 5 Add the cooked macaroni to the sauce and gently fold until evenly combined and creamy. Divide the mac and cheese with the crispy Nashville chicken into 5 portions - your high protein meals are ready to ENJOY!"
+      "Step 1: Slice the boneless chicken thighs into cubes and place in a mixing bowl. Season with black pepper, smoked paprika, garlic powder, onion powder, chilli powder, baking powder, dark brown sugar, and a drizzle of olive oil. Mix thoroughly with your hands until well coated, then set aside to marinate.",
+      "Step 2: Bring a pot of water to a boil, add the uncooked macaroni, and cook for 8 minutes until al dente. Drain and set aside for later.",
+      "Step 3: Heat a pan on medium heat, melt some butter, then cook the marinated chicken for 5 minutes on each side (don’t over crowd the pan) until golden brown with a crispy crust. Lower the heat, add a little more butter, a dry spice mix (smoked paprika, garlic powder, onion powder), and fresh parsley. Stir until the chicken is juicy and well coated, then set aside. Repeat for any remaining chicken.",
+      "Step 4: Using the same pan on low heat, add low fat milk, light cream cheese, low fat cheddar, dijon mustard, smoked paprika, garlic powder, onion powder, black pepper, chilli powder, and chopped parsley. Stir continuously until the sauce is smooth, melted, and creamy.",
+      "Step 5: Add the cooked macaroni to the sauce and gently fold until evenly combined and creamy. Divide the mac and cheese with the crispy Nashville chicken into 5 portions - your high protein meals are ready to ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -10117,11 +10126,11 @@ window.COOKBOOK_RECIPES = [
       "150g (5.3oz) Garlic & Herb Cream Cheese"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes and place in a mixing bowl. Season with salt, black pepper, garlic powder, onion powder, paprika, oregano, chilli flakes, and a drizzle of olive oil. Mix well until fully coated and the colour deepens, then set aside to marinate.",
-      "S T E P 2 Cut the uncooked potatoes into small cubes and place in a separate bowl. Season with garlic powder, Italian herbs, paprika, and olive oil. Mix thoroughly, then lay them flat on a lined sheet pan. Oven bake or air fry at 200°C (400°F) for 20-22 minutes until golden and crispy.",
-      "S T E P 3 While the potatoes cook, heat a pan on medium, melt a little butter, and cook the seasoned chicken for 6-8 minutes until golden. Lower the heat, then add extra butter, this seasoning mix (garlic & »» » Continue onion powder, paprika, oregano), a drizzle of honey, and fresh parsley. Mix well until fully glazed and juicy, then set aside. Repeat if needed for remaining chicken.",
-      "S T E P 4 In the same pan, add chopped onion and cook for 5 minutes until soft. Stir in tomato paste and cook for another 2 minutes until fragrant. Lower the heat, then pour in evaporated milk and add garlic & herb cream cheese. Stir continuously until the sauce is smooth and slightly thickened.",
-      "S T E P 5 Once the potatoes are cooked, fold them into the creamy sauce gently until fully coated and indulgent. Divide the creamy potatoes and honey butter chicken into 5 even portions - your high-protein meals are ready to ENJOY!"
+      "Step 1: Slice the chicken breasts into cubes and place in a mixing bowl. Season with salt, black pepper, garlic powder, onion powder, paprika, oregano, chilli flakes, and a drizzle of olive oil. Mix well until fully coated and the colour deepens, then set aside to marinate.",
+      "Step 2: Cut the uncooked potatoes into small cubes and place in a separate bowl. Season with garlic powder, Italian herbs, paprika, and olive oil. Mix thoroughly, then lay them flat on a lined sheet pan. Oven bake or air fry at 200°C (400°F) for 20-22 minutes until golden and crispy.",
+      "Step 3: While the potatoes cook, heat a pan on medium, melt a little butter, and cook the seasoned chicken for 6-8 minutes until golden. Lower the heat, then add extra butter, this seasoning mix (garlic & onion powder, paprika, oregano), a drizzle of honey, and fresh parsley. Mix well until fully glazed and juicy, then set aside. Repeat if needed for remaining chicken.",
+      "Step 4: In the same pan, add chopped onion and cook for 5 minutes until soft. Stir in tomato paste and cook for another 2 minutes until fragrant. Lower the heat, then pour in evaporated milk and add garlic & herb cream cheese. Stir continuously until the sauce is smooth and slightly thickened.",
+      "Step 5: Once the potatoes are cooked, fold them into the creamy sauce gently until fully coated and indulgent. Divide the creamy potatoes and honey butter chicken into 5 even portions - your high-protein meals are ready to ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -10144,7 +10153,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Street Corn Chicken Bowls",
     "page": 76,
     "image": "media/recipes/mealprep-street-corn-chicken-bowls.jpg",
-    "description": "– 1000g (35oz) Raw Chicken Breast, cut into cubes",
+    "description": "",
     "macros": {
       "protein": 50,
       "carbs": 40,
@@ -10176,11 +10185,11 @@ window.COOKBOOK_RECIPES = [
       "Optional Squeeze of Lime, i didn’t add it as the other components already have lime juice"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes and place them in a mixing bowl. Season with salt, garlic powder, onion powder, smoked paprika, cumin, parsley, olive oil, and a good squeeze of lime juice. Toss until evenly coated and set aside to marinate while you prep the rice.",
-      "S T E P 2 In a pot, add water using a 1:2 rice-to-water ratio. Add the washed uncooked rice, bring to a light boil, then reduce to a simmer for 10-12 minutes or until almost fully cooked. Once slightly underdone, remove from heat, drain any excess water, and cover with a lid to let the rice steam and ﬂuff up. Stir in a big handful of chopped fresh coriander and a pinch of salt. Mix gently to combine.",
-      "S T E P 3 Heat a pan over medium heat and melt some butter. Add the marinated chicken and cook for 4-5 minutes per side until golden and seared. Lower the heat, then stir in extra butter, minced garlic, and chopped fresh parsley. Toss the chicken to coat it in the buttery, fragrant glaze.",
-      "S T E P 4 In a large bowl, combine sweetcorn, light mayo, Greek yogurt, chopped and deseeded jalapeños, fresh coriander, Cholula hot sauce, Tajín, lime juice, and crumbled feta. Mix until creamy and well combined. Store in a separate container for best freshness.",
-      "S T E P 5 Divide the chicken, coriander rice, and creamy corn salad into 5 equal portions. Your high-protein meals are now ready to fuel your week! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into cubes and place them in a mixing bowl. Season with salt, garlic powder, onion powder, smoked paprika, cumin, parsley, olive oil, and a good squeeze of lime juice. Toss until evenly coated and set aside to marinate while you prep the rice.",
+      "Step 2: In a pot, add water using a 1:2 rice-to-water ratio. Add the washed uncooked rice, bring to a light boil, then reduce to a simmer for 10-12 minutes or until almost fully cooked. Once slightly underdone, remove from heat, drain any excess water, and cover with a lid to let the rice steam and ﬂuff up. Stir in a big handful of chopped fresh coriander and a pinch of salt. Mix gently to combine.",
+      "Step 3: Heat a pan over medium heat and melt some butter. Add the marinated chicken and cook for 4-5 minutes per side until golden and seared. Lower the heat, then stir in extra butter, minced garlic, and chopped fresh parsley. Toss the chicken to coat it in the buttery, fragrant glaze.",
+      "Step 4: In a large bowl, combine sweetcorn, light mayo, Greek yogurt, chopped and deseeded jalapeños, fresh coriander, Cholula hot sauce, Tajín, lime juice, and crumbled feta. Mix until creamy and well combined. Store in a separate container for best freshness.",
+      "Step 5: Divide the chicken, coriander rice, and creamy corn salad into 5 equal portions. Your high-protein meals are now ready to fuel your week! IMPORTANT COOKING NOTES",
       "Let the chicken marinate for at least 20 mins for better ﬂavour.",
       "Cook chicken on medium heat for 6-8 mins till golden. Lower the heat when adding minced garlic and parsley.",
       "Store the corn salsa in a separate container to make reheating easier."
@@ -10206,7 +10215,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chilli Lime Chicken Potato Bowls",
     "page": 78,
     "image": "media/recipes/mealprep-chilli-lime-chicken-potato-bowls.jpg",
-    "description": "– 1000g (35oz) Raw Boneless Skinless Chicken Thighs",
+    "description": "",
     "macros": {
       "protein": 46,
       "carbs": 53,
@@ -10246,12 +10255,12 @@ window.COOKBOOK_RECIPES = [
       "1 Tbsp Fresh Coriander/Cilantro, finely chopped"
     ],
     "steps": [
-      "S T E P 1 Trim excess fat from the chicken thighs and place them in a large mixing bowl. Season with salt, black pepper, lots of minced garlic, chilli flakes, smoked paprika, a drizzle of honey, lime zest and juice, and a splash of light soy sauce. Mix thoroughly with your hands until well coated and the colour deepens. Set aside to marinate.",
-      "S T E P 2 Slice the uncooked potatoes into small cubes and place on a lined sheet pan. Season with black pepper, smoked paprika, cumin, parsley, garlic powder, shredded coconut, and olive oil. Toss well until evenly coated, then spread out on the tray.Oven bake or air fry at 200°C / 400°F for 20-24 minutes until golden, crispy, and aromatic. Sprinkle with salt once cooked and set aside.",
-      "S T E P 3 In a blender, combine Greek yogurt, light mayo, honey, 1 deseeded green chilli, a large handful of fresh coriander, »» » Continue salt, and pepper. Blend until smooth, then bottle and refrigerate.",
-      "S T E P 4 In a large bowl, add finely chopped cucumber (deseeded), red onion, ripe mango, red and green bell peppers, and fresh coriander. Mix until well combined. Optionally, sprinkle chilli flakes or Tajín seasoning. Store in a separate container and refrigerate.",
-      "S T E P 5 Spread the marinated chicken thighs evenly on a lined sheet pan. Oven bake or air fry at 200°C / 400°F for 20-22 minutes until juicy and lightly charred.",
-      "S T E P 6 Let the chicken rest for 5 minutes before slicing into cubes. Distribute the chicken, potatoes, sauce, and salad into 5 portions - and your high protein meals are ready for the week! IMPORTANT COOKING NOTES",
+      "Step 1: Trim excess fat from the chicken thighs and place them in a large mixing bowl. Season with salt, black pepper, lots of minced garlic, chilli flakes, smoked paprika, a drizzle of honey, lime zest and juice, and a splash of light soy sauce. Mix thoroughly with your hands until well coated and the colour deepens. Set aside to marinate.",
+      "Step 2: Slice the uncooked potatoes into small cubes and place on a lined sheet pan. Season with black pepper, smoked paprika, cumin, parsley, garlic powder, shredded coconut, and olive oil. Toss well until evenly coated, then spread out on the tray.Oven bake or air fry at 200°C / 400°F for 20-24 minutes until golden, crispy, and aromatic. Sprinkle with salt once cooked and set aside.",
+      "Step 3: In a blender, combine Greek yogurt, light mayo, honey, 1 deseeded green chilli, a large handful of fresh coriander, salt, and pepper. Blend until smooth, then bottle and refrigerate.",
+      "Step 4: In a large bowl, add finely chopped cucumber (deseeded), red onion, ripe mango, red and green bell peppers, and fresh coriander. Mix until well combined. Optionally, sprinkle chilli flakes or Tajín seasoning. Store in a separate container and refrigerate.",
+      "Step 5: Spread the marinated chicken thighs evenly on a lined sheet pan. Oven bake or air fry at 200°C / 400°F for 20-22 minutes until juicy and lightly charred.",
+      "Step 6: Let the chicken rest for 5 minutes before slicing into cubes. Distribute the chicken, potatoes, sauce, and salad into 5 portions - and your high protein meals are ready for the week! IMPORTANT COOKING NOTES",
       "Marinate for as long as you can.",
       "Spread evenly on a lined sheet pan, make sure it fills the pan well.",
       "Store the mango salsa in a separate container to make reheating easier."
@@ -10277,7 +10286,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Garlic Butter Steak Bites",
     "page": 80,
     "image": "media/recipes/mealprep-creamy-garlic-butter-steak-bites.jpg",
-    "description": "14g FAT Easily the best steak recipe i’ve made, the rice alone is incredibly flavorful. This meal prep is a game changer!",
+    "description": "Easily the best steak recipe i’ve made, the rice alone is incredibly flavorful. This meal prep is a game changer!",
     "macros": {
       "protein": 60,
       "carbs": 49,
@@ -10306,11 +10315,11 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Mixed Herbs"
     ],
     "steps": [
-      "S T E P 1 Slice the beef steaks into 1-inch cubes and place them in a mixing bowl. Season with salt, black pepper, Italian herbs, garlic powder, paprika, and a drizzle of olive oil. Mix thoroughly with your hands until evenly coated, then set aside to marinate.",
-      "S T E P 2 In a large pan over low heat, melt a little butter or spray lightly with oil. Add chopped sun-dried tomatoes and a sprinkle of Italian herbs. Sauté for 2 minutes until fragrant. Add the cooked white rice and mix well until everything is incorporated. Remove from heat, stir in plenty of grated parmesan and freshly chopped parsley, then fluff until rich, cheesy, and aromatic.",
-      "S T E P 3 Heat a separate large pan over medium heat and melt a little butter. Add the marinated steak bites »» » Continue and sear for 3-4 minutes on each side until browned and juicy. Reduce the heat, then add a bit more butter, minced garlic, and chopped parsley. Toss until the beef is coated in the garlicky butter glaze. Cook in batches if needed to avoid overcrowding.",
-      "S T E P 4 Using the same pan on low heat, add low-fat milk, light cream cheese, paprika, and mixed herbs. Stir continuously until the cream cheese is fully melted and the sauce is smooth. Let it bubble gently to thicken to your desired consistency. Store separately for the best texture and taste when reheating.",
-      "S T E P 5 Distribute the Tuscan-style rice and steak bites evenly into 5 meal prep containers. Your high-protein meals are now ready to enjoy throughout the week!"
+      "Step 1: Slice the beef steaks into 1-inch cubes and place them in a mixing bowl. Season with salt, black pepper, Italian herbs, garlic powder, paprika, and a drizzle of olive oil. Mix thoroughly with your hands until evenly coated, then set aside to marinate.",
+      "Step 2: In a large pan over low heat, melt a little butter or spray lightly with oil. Add chopped sun-dried tomatoes and a sprinkle of Italian herbs. Sauté for 2 minutes until fragrant. Add the cooked white rice and mix well until everything is incorporated. Remove from heat, stir in plenty of grated parmesan and freshly chopped parsley, then fluff until rich, cheesy, and aromatic.",
+      "Step 3: Heat a separate large pan over medium heat and melt a little butter. Add the marinated steak bites and sear for 3-4 minutes on each side until browned and juicy. Reduce the heat, then add a bit more butter, minced garlic, and chopped parsley. Toss until the beef is coated in the garlicky butter glaze. Cook in batches if needed to avoid overcrowding.",
+      "Step 4: Using the same pan on low heat, add low-fat milk, light cream cheese, paprika, and mixed herbs. Stir continuously until the cream cheese is fully melted and the sauce is smooth. Let it bubble gently to thicken to your desired consistency. Store separately for the best texture and taste when reheating.",
+      "Step 5: Distribute the Tuscan-style rice and steak bites evenly into 5 meal prep containers. Your high-protein meals are now ready to enjoy throughout the week!"
     ],
     "tags": [],
     "links": {
@@ -10328,7 +10337,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Korean BBQ Chicken Mac n Cheese",
     "page": 82,
     "image": "media/recipes/mealprep-korean-bbq-chicken-mac-n-cheese.jpg",
-    "description": "16g FAT Two comfort food classics that taste absolutely indulgent and fit your goals",
+    "description": "Two comfort food classics that taste absolutely indulgent and fit your goals",
     "macros": {
       "protein": 56,
       "carbs": 49,
@@ -10340,7 +10349,6 @@ window.COOKBOOK_RECIPES = [
       "2 Tsp Black Pepper",
       "2 Tsp Garlic Powder",
       "2 Tsp Onion Powder",
-      "1.5 Tsp Red Pepper Flakes or Chilli Flakes",
       "2-3 Tsp Olive Oil",
       "25g (1oz) Light Butter (for cooking) After Cooking Glaze",
       "20g (1oz) Minced Garlic",
@@ -10365,13 +10373,13 @@ window.COOKBOOK_RECIPES = [
       "20g (1oz) Rice Vinegar"
     ],
     "steps": [
-      "S T E P 1 Trim excess fat from the boneless chicken thighs and place them in a large mixing bowl. Season with salt, black pepper, garlic powder, onion powder, red pepper flakes, and olive oil. Mix until evenly coated, then set aside to marinate.",
-      "S T E P 2 Bring a pot of water to a boil. Add macaroni or your preferred pasta and cook for 8-10 minutes until al dente. Drain and set aside.",
-      "S T E P 3 In a mixing bowl, combine thinly sliced cucumbers, red onion, green onion, red pepper flakes, garlic powder, sesame seeds, gochujang sauce, light soy sauce, and rice vinegar. Mix thoroughly, then store in a separate container and refrigerate.",
-      "S T E P 4 Heat a pan over medium-high heat and melt a little butter. Cook the marinated chicken thighs for 4-5 minutes on each side until golden and crispy. Remove from the pan and set aside.",
-      "S T E P 5 In the same pan over low heat, add minced garlic, gochujang hot sauce, a drizzle of honey, and rice vinegar. Stir to form a rich, vibrant glaze. Add the chicken back to the pan and coat evenly until glossy and golden. Remove from heat and set aside.",
-      "S T E P 6 In the same pan over medium-low heat, add milk, cream cheese, salt, black pepper, paprika, and a pinch of nutmeg. Stir until smooth, then add lowfat cheddar and mix until melted. Add the cooked macaroni and stir until fully coated and creamy.",
-      "S T E P 7 Slice the glazed Korean chicken into bite-sized cubes. Distribute evenly across 5 servings along with the mac & cheese and cucumber gochujang salad. Your high-protein meals are ready to ENJOY!"
+      "Step 1: Trim excess fat from the boneless chicken thighs and place them in a large mixing bowl. Season with salt, black pepper, garlic powder, onion powder, red pepper flakes, and olive oil. Mix until evenly coated, then set aside to marinate.",
+      "Step 2: Bring a pot of water to a boil. Add macaroni or your preferred pasta and cook for 8-10 minutes until al dente. Drain and set aside.",
+      "Step 3: In a mixing bowl, combine thinly sliced cucumbers, red onion, green onion, red pepper flakes, garlic powder, sesame seeds, gochujang sauce, light soy sauce, and rice vinegar. Mix thoroughly, then store in a separate container and refrigerate.",
+      "Step 4: Heat a pan over medium-high heat and melt a little butter. Cook the marinated chicken thighs for 4-5 minutes on each side until golden and crispy. Remove from the pan and set aside.",
+      "Step 5: In the same pan over low heat, add minced garlic, gochujang hot sauce, a drizzle of honey, and rice vinegar. Stir to form a rich, vibrant glaze. Add the chicken back to the pan and coat evenly until glossy and golden. Remove from heat and set aside.",
+      "Step 6: In the same pan over medium-low heat, add milk, cream cheese, salt, black pepper, paprika, and a pinch of nutmeg. Stir until smooth, then add lowfat cheddar and mix until melted. Add the cooked macaroni and stir until fully coated and creamy.",
+      "Step 7: Slice the glazed Korean chicken into bite-sized cubes. Distribute evenly across 5 servings along with the mac & cheese and cucumber gochujang salad. Your high-protein meals are ready to ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -10394,7 +10402,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Korean BBQ Beef Bowls",
     "page": 84,
     "image": "media/recipes/mealprep-korean-bbq-beef-bowls.jpg",
-    "description": "– 50g (1.7oz) Green Onion, chopped Creamy Gochujang Sauce",
+    "description": "",
     "macros": {
       "protein": 56,
       "carbs": 66,
@@ -10430,12 +10438,12 @@ window.COOKBOOK_RECIPES = [
       "2 Tbsp Sesame Seeds"
     ],
     "steps": [
-      "S T E P 1 In a bowl, combine light and dark soy sauce, garlic and ginger paste, gochujang, honey, oyster sauce, rice vinegar, and sesame seeds. Mix until fully combined, then set aside.",
-      "S T E P 2 Heat a pan on medium, melt some butter, and cook chopped onions for 5 minutes until soft. Increase heat to high, add lean ground beef, and cook for 8 minutes until browned, using a spatula to break it up.",
-      "S T E P 3 Lower the heat to medium, pour in the prepared sauce, and cook for 4-5 minutes until the beef turns golden and slightly caramelised. Finish with chopped green onion and sesame seeds, then set aside.",
-      "S T E P 4 For the Korean spicy sauce, mix low-fat yogurt, gochujang, and honey in a bowl. Add a splash of milk to loosen the consistency if needed. Bottle and store for future use.",
-      "S T E P 5 In a large bowl, combine thinly sliced cucumber, grated carrots, red onion, green onion, light soy sauce, sriracha, rice vinegar, and garlic powder. Toss gently until evenly coated. Store separately to keep fresh and make reheating easier.",
-      "S T E P 6 Serve and divide the Korean beef, white rice, crunchy slaw, and spicy sauce into 5 portions. Your high-protein Korean-style meals are ready to ENJOY!"
+      "Step 1: In a bowl, combine light and dark soy sauce, garlic and ginger paste, gochujang, honey, oyster sauce, rice vinegar, and sesame seeds. Mix until fully combined, then set aside.",
+      "Step 2: Heat a pan on medium, melt some butter, and cook chopped onions for 5 minutes until soft. Increase heat to high, add lean ground beef, and cook for 8 minutes until browned, using a spatula to break it up.",
+      "Step 3: Lower the heat to medium, pour in the prepared sauce, and cook for 4-5 minutes until the beef turns golden and slightly caramelised. Finish with chopped green onion and sesame seeds, then set aside.",
+      "Step 4: For the Korean spicy sauce, mix low-fat yogurt, gochujang, and honey in a bowl. Add a splash of milk to loosen the consistency if needed. Bottle and store for future use.",
+      "Step 5: In a large bowl, combine thinly sliced cucumber, grated carrots, red onion, green onion, light soy sauce, sriracha, rice vinegar, and garlic powder. Toss gently until evenly coated. Store separately to keep fresh and make reheating easier.",
+      "Step 6: Serve and divide the Korean beef, white rice, crunchy slaw, and spicy sauce into 5 portions. Your high-protein Korean-style meals are ready to ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -10458,7 +10466,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey Chilli Crisp Chicken Bowl",
     "page": 86,
     "image": "media/recipes/mealprep-honey-chilli-crisp-chicken-bowl.jpg",
-    "description": "19g FAT Every bite is bursting with flavor - Savoury, sweet and a lil spice. Crispy, juicy chicken, seasoned rice, and a bright pineapple avo salsa that cuts through with freshness. A combo that’s seriously next level",
+    "description": "Every bite is bursting with flavor - Savoury, sweet and a lil spice. Crispy, juicy chicken, seasoned rice, and a bright pineapple avo salsa that cuts through with freshness. A combo that’s seriously next level",
     "macros": {
       "protein": 48,
       "carbs": 52,
@@ -10485,11 +10493,11 @@ window.COOKBOOK_RECIPES = [
       "Chilli & Garlic Salt"
     ],
     "steps": [
-      "S T E P 1 Trim any excess fat from the boneless chicken thighs and place them in a mixing bowl. Season with salt, black pepper, garlic powder, paprika, chilli crisp, and a drizzle of honey. Mix well with your hands until the colour deepens and the chicken is fully coated. Set aside to marinate.",
-      "S T E P 2 In a large bowl, combine diced pineapple (fresh or canned), cucumber, red onion, red bell pepper, avocado, and plenty of chopped coriander. Season with salt, black pepper, and a squeeze of fresh lime juice. Mix gently until well combined. Transfer to a separate container and refrigerate to keep it fresh and crisp for the week.",
-      "S T E P 3 Add washed uncooked basmati rice to a pot of water (use your preferred rice-towater ratio). »» » Continue Bring to a boil, then reduce to a simmer for 8-10 minutes or until the rice is cooked through and fluffy. Once cooked, stir in freshly chopped coriander, dried oregano, and a few cracks of chilli garlic salt. Mix gently and set aside.",
-      "S T E P 4 Spread the marinated chicken thighs evenly on a lined sheet pan. Oven bake or air fry at 190°C / 385°F for 16-18 minutes until golden brown and juicy.",
-      "S T E P 5 Let the chicken rest for 5 minutes, then slice into juicy cubes. Toss the pieces back onto the tray to soak up all those resting juices. Serve with the herby seasoned rice and the vibrant pineapple avocado salsa. Enjoy your flavour packed, high protein meals! IMPORTANT COOKING NOTES",
+      "Step 1: Trim any excess fat from the boneless chicken thighs and place them in a mixing bowl. Season with salt, black pepper, garlic powder, paprika, chilli crisp, and a drizzle of honey. Mix well with your hands until the colour deepens and the chicken is fully coated. Set aside to marinate.",
+      "Step 2: In a large bowl, combine diced pineapple (fresh or canned), cucumber, red onion, red bell pepper, avocado, and plenty of chopped coriander. Season with salt, black pepper, and a squeeze of fresh lime juice. Mix gently until well combined. Transfer to a separate container and refrigerate to keep it fresh and crisp for the week.",
+      "Step 3: Add washed uncooked basmati rice to a pot of water (use your preferred rice-towater ratio). Bring to a boil, then reduce to a simmer for 8-10 minutes or until the rice is cooked through and fluffy. Once cooked, stir in freshly chopped coriander, dried oregano, and a few cracks of chilli garlic salt. Mix gently and set aside.",
+      "Step 4: Spread the marinated chicken thighs evenly on a lined sheet pan. Oven bake or air fry at 190°C / 385°F for 16-18 minutes until golden brown and juicy.",
+      "Step 5: Let the chicken rest for 5 minutes, then slice into juicy cubes. Toss the pieces back onto the tray to soak up all those resting juices. Serve with the herby seasoned rice and the vibrant pineapple avocado salsa. Enjoy your flavour packed, high protein meals! IMPORTANT COOKING NOTES",
       "Spread evenly on a lined sheet pan, oven bake or air fry for 16-18 mins at 190C/ 385F until golden brown and juicy",
       "Once cooked, rest for 5 mins then slice into delicious cubes and mix in all the resting juices",
       "Mix thoroughly till well combined then store in separate containers and refrigerate. Makes reheating the chicken and rice easier and keeps salsa fresh"
@@ -10552,12 +10560,12 @@ window.COOKBOOK_RECIPES = [
       "Chilli Garlic seasoning (optional)"
     ],
     "steps": [
-      "S T E P 1 In a large bowl, combine a generous amount of thick yogurt (I used Skyr for its high protein content), minced garlic, dried or fresh mint, a pinch of salt, and a good squeeze of lemon juice. Stir until smooth and creamy. Transfer to a separate container and refrigerate to keep it fresh for the week.",
-      "S T E P 2 Bring a pot of water to a boil. Add your pasta of choice (I used a mix of conchiglie and fusilli) and cook for about 8 minutes or until al dente. Reserve some of the pasta water, drain the rest, and set the pasta aside.",
-      "S T E P 3 Heat a pan over medium heat and add avocado oil spray. Sauté chopped onions for 8-10 minutes until soft and golden brown. Then add salt, black pepper, paprika, cumin, minced garlic, and tomato paste. Cook for another 3-4 minutes until fragrant and well combined.",
-      "S T E P 4 Increase the heat to high, add the lean ground beef to the pan, and use a spatula to break it up. Cook for about 8 minutes until browned and fully cooked through. Season again to taste with salt, pepper, and spices. Mix well until juicy and flavourful, then set aside.",
-      "S T E P 5 In a small pan over low heat, melt a little light butter. Add paprika, chilli flakes, tomato paste, a pinch of salt, and a splash of the reserved pasta water. Stir until smooth and let it simmer gently until rich and glossy.",
-      "S T E P 6 Divide the pasta and juicy beef into 5 equal portions. Top each with a few spoonfuls of the garlic mint yogurt and a drizzle of the chilli butter sauce. Garnish with chopped cherry tomatoes, fresh mint and chilli garlic seasoning. Your delicious high protein meals are ready to ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: In a large bowl, combine a generous amount of thick yogurt (I used Skyr for its high protein content), minced garlic, dried or fresh mint, a pinch of salt, and a good squeeze of lemon juice. Stir until smooth and creamy. Transfer to a separate container and refrigerate to keep it fresh for the week.",
+      "Step 2: Bring a pot of water to a boil. Add your pasta of choice (I used a mix of conchiglie and fusilli) and cook for about 8 minutes or until al dente. Reserve some of the pasta water, drain the rest, and set the pasta aside.",
+      "Step 3: Heat a pan over medium heat and add avocado oil spray. Sauté chopped onions for 8-10 minutes until soft and golden brown. Then add salt, black pepper, paprika, cumin, minced garlic, and tomato paste. Cook for another 3-4 minutes until fragrant and well combined.",
+      "Step 4: Increase the heat to high, add the lean ground beef to the pan, and use a spatula to break it up. Cook for about 8 minutes until browned and fully cooked through. Season again to taste with salt, pepper, and spices. Mix well until juicy and flavourful, then set aside.",
+      "Step 5: In a small pan over low heat, melt a little light butter. Add paprika, chilli flakes, tomato paste, a pinch of salt, and a splash of the reserved pasta water. Stir until smooth and let it simmer gently until rich and glossy.",
+      "Step 6: Divide the pasta and juicy beef into 5 equal portions. Top each with a few spoonfuls of the garlic mint yogurt and a drizzle of the chilli butter sauce. Garnish with chopped cherry tomatoes, fresh mint and chilli garlic seasoning. Your delicious high protein meals are ready to ENJOY! IMPORTANT COOKING NOTES",
       "Pan on medium heat, cooking spray, cook chopped onion 8-10mins till golden and soft. Add initial seasoning mix with garlic and tomato paste. Cook for 3-4 mins till fragrant",
       "Add lean ground beef, increase heat to high. Use spatula to break up the meat, cooking spray 8 mins or till fully brown. Add extra seasoning to taste",
       "Once pasta is cooked, reserve some pasta water to use for later",
@@ -10584,7 +10592,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Bang Bang Chicken Rice Bowls",
     "page": 90,
     "image": "media/recipes/mealprep-bang-bang-chicken-rice-bowls.jpg",
-    "description": "22g FAT Pure indulgence in every bite - taking chicken and rice to the next level!",
+    "description": "Pure indulgence in every bite - taking chicken and rice to the next level!",
     "macros": {
       "protein": 46,
       "carbs": 51,
@@ -10615,11 +10623,11 @@ window.COOKBOOK_RECIPES = [
       "1/2 Lemon Juice"
     ],
     "steps": [
-      "S T E P 1 Slice the boneless, skinless chicken thighs into bitesized cubes. Place them in a large bowl and season with salt, black pepper, garlic powder, onion powder, smoked paprika, ginger powder, and olive oil. Mix thoroughly until the chicken is evenly coated and the colour deepens. Set aside to marinate.",
-      "S T E P 2 To make the bang bang sauce, combine light mayo, yogurt, sweet chilli sauce, sriracha, rice vinegar, and freshly chopped parsley in a bowl. Mix until smooth. Separate a small amount of this sauce into another bowl-this will be used to baste the chicken during cooking.",
-      "S T E P 3 Spread the marinated chicken cubes in a single layer on a lined sheet pan. Use a brush to lightly coat each piece with the reserved bang bang sauce. Bake or »» » Continue air fry at 200°C (400°F) for 22-25 minutes until golden and slightly crispy. Once cooked, while the chicken is still hot, brush over a final layer of bang bang sauce to create a glossy, flavour-packed glaze.",
-      "S T E P 4 In a large pan over medium heat, melt a knob of butter. Add chopped garlic and onion, and sauté for 5 minutes until soft and fragrant. Add salt, oregano, parsley, chilli flakes, and shredded coconut. Stir well and cook for another 3 minutes to toast the coconut slightly. Add your cooked rice, mix thoroughly, then finish with lemon zest and a squeeze of lemon juice. Stir until the rice is fluffy and aromatic.",
-      "S T E P 5 Serve and divide the bang bang chicken and fragrant coconut rice evenly into 5 portions. Your highprotein meals for the week are ready to ENJOY!"
+      "Step 1: Slice the boneless, skinless chicken thighs into bitesized cubes. Place them in a large bowl and season with salt, black pepper, garlic powder, onion powder, smoked paprika, ginger powder, and olive oil. Mix thoroughly until the chicken is evenly coated and the colour deepens. Set aside to marinate.",
+      "Step 2: To make the bang bang sauce, combine light mayo, yogurt, sweet chilli sauce, sriracha, rice vinegar, and freshly chopped parsley in a bowl. Mix until smooth. Separate a small amount of this sauce into another bowl-this will be used to baste the chicken during cooking.",
+      "Step 3: Spread the marinated chicken cubes in a single layer on a lined sheet pan. Use a brush to lightly coat each piece with the reserved bang bang sauce. Bake or air fry at 200°C (400°F) for 22-25 minutes until golden and slightly crispy. Once cooked, while the chicken is still hot, brush over a final layer of bang bang sauce to create a glossy, flavour-packed glaze.",
+      "Step 4: In a large pan over medium heat, melt a knob of butter. Add chopped garlic and onion, and sauté for 5 minutes until soft and fragrant. Add salt, oregano, parsley, chilli flakes, and shredded coconut. Stir well and cook for another 3 minutes to toast the coconut slightly. Add your cooked rice, mix thoroughly, then finish with lemon zest and a squeeze of lemon juice. Stir until the rice is fluffy and aromatic.",
+      "Step 5: Serve and divide the bang bang chicken and fragrant coconut rice evenly into 5 portions. Your highprotein meals for the week are ready to ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -10642,7 +10650,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Orange Pepper Chicken Rice Bowls",
     "page": 92,
     "image": "media/recipes/mealprep-orange-pepper-chicken-rice-bowls.jpg",
-    "description": "12g FAT Perfect sweet and savoury balance, chicken is crispy & juicy with that signature orange pepper flavour, paired with garlic herb infused rice and a tangy cucumber salad",
+    "description": "Perfect sweet and savoury balance, chicken is crispy & juicy with that signature orange pepper flavour, paired with garlic herb infused rice and a tangy cucumber salad",
     "macros": {
       "protein": 49,
       "carbs": 55,
@@ -10667,16 +10675,15 @@ window.COOKBOOK_RECIPES = [
       "220g (8oz) Uncooked Basmati Rice",
       "20g (1oz) Light Butter",
       "30g (1.1oz) Garlic, finely chopped",
-      "1.5 Tbsp Fresh Parsley, chopped",
       "Pinch of Salt & Chilli Flakes"
     ],
     "steps": [
-      "S T E P 1 Trim any excess fat from the chicken thighs, then place them in a large mixing bowl. Season with salt, black pepper, and garlic powder, then add a drizzle of honey, sriracha, fresh orange juice, orange",
+      "Step 1: Trim any excess fat from the chicken thighs, then place them in a large mixing bowl. Season with salt, black pepper, and garlic powder, then add a drizzle of honey, sriracha, fresh orange juice, orange",
       "est (add extra orange pulp for more texture when cooking), and light soy sauce. Mix thoroughly until fully combined and the colour changes. Set aside to marinate for at least 30 minutes.",
-      "S T E P 2 Slice all the vegetables for the crunchy cucumber salad. In a large bowl or dish, add thinly sliced cucumbers, red onion, grated carrots, chopped red bell pepper, green onion/scallion, and sesame seeds, followed by a drizzle of honey and rice vinegar. Mix thoroughly until well combined, then store in separate containers and refrigerate to keep fresh and crisp for the week.",
-      "S T E P 3 Bring a pot of salted water to a boil. Add the uncooked basmati rice (rinsed and drained beforehand) and cook for 8-10 minutes, until tender and fluffy. Drain any excess water and set aside.»» » Continue At the same time, line a sheet pan with parchment paper and spread the marinated chicken evenly in a single layer. Sprinkle a little extra garlic powder and black pepper over the top, then add additional orange juice and orange zest. This will help create a sticky, caramelized glaze as it cooks. Air fry or oven bake for 25-27 minutes at 200C / 400F, until golden brown and sizzling.",
-      "S T E P 4 While the chicken cooks, heat a large pan over medium-low heat and melt light butter. Add plenty of chopped garlic and cook for about 4 minutes, until fragrant and infused into the butter. Add the leftover cooked rice, mix well, and allow it to heat through. Let the rice cool slightly before adding freshly chopped parsley, a pinch of salt, and chilli flakes. Mix until fluffy.",
-      "S T E P 5 Once the chicken is cooked, slice it into juicy cubes, mixing it with the resting juices in the sheet pan for extra flavour. Serve and portion with the fluffy garlic rice and crunchy cucumber salad, then ENJOY! IMPORTANT COOKING NOTES",
+      "Step 2: Slice all the vegetables for the crunchy cucumber salad. In a large bowl or dish, add thinly sliced cucumbers, red onion, grated carrots, chopped red bell pepper, green onion/scallion, and sesame seeds, followed by a drizzle of honey and rice vinegar. Mix thoroughly until well combined, then store in separate containers and refrigerate to keep fresh and crisp for the week.",
+      "Step 3: Bring a pot of salted water to a boil. Add the uncooked basmati rice (rinsed and drained beforehand) and cook for 8-10 minutes, until tender and fluffy. Drain any excess water and set aside. At the same time, line a sheet pan with parchment paper and spread the marinated chicken evenly in a single layer. Sprinkle a little extra garlic powder and black pepper over the top, then add additional orange juice and orange zest. This will help create a sticky, caramelized glaze as it cooks. Air fry or oven bake for 25-27 minutes at 200C / 400F, until golden brown and sizzling.",
+      "Step 4: While the chicken cooks, heat a large pan over medium-low heat and melt light butter. Add plenty of chopped garlic and cook for about 4 minutes, until fragrant and infused into the butter. Add the leftover cooked rice, mix well, and allow it to heat through. Let the rice cool slightly before adding freshly chopped parsley, a pinch of salt, and chilli flakes. Mix until fluffy.",
+      "Step 5: Once the chicken is cooked, slice it into juicy cubes, mixing it with the resting juices in the sheet pan for extra flavour. Serve and portion with the fluffy garlic rice and crunchy cucumber salad, then ENJOY! IMPORTANT COOKING NOTES",
       "Aim for at least 30 minutes of marinating, but longer (up to a few hours in the fridge) will deepen the sweet spicy citrus flavour and help keep the chicken juicy and tender.",
       "Spread evenly on a lined sheet pan, squeeze extra orange juice and zest. This will caramelize while cooking and create a sticky glaze. To achieve a good crust, you can broil for 2-3 mins at the end",
       "When making the garlic butter rice, keep the heat medium low and cook the garlic gently. If it browns too much, it will turn bitter and overpower the dish.",
@@ -10705,7 +10712,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey Chipotle Chicken Mac n Cheese",
     "page": 94,
     "image": "media/recipes/mealprep-honey-chipotle-chicken-mac-n-cheese.jpg",
-    "description": "– 1100g / 2.43 lbs Boneless Skinless Chicken Thighs, fat trimmed and cubed",
+    "description": "",
     "macros": {
       "protein": 61,
       "carbs": 54,
@@ -10736,13 +10743,13 @@ window.COOKBOOK_RECIPES = [
       "Fresh Parsley, finely chopped"
     ],
     "steps": [
-      "S T E P 1 : Season the Chicken Trim any excess fat from the boneless chicken thighs and slice into evenly sized cubes. Place in a large mixing bowl and season with salt, oregano, smoked paprika, garlic powder, cumin, and a drizzle of olive oil. Mix thoroughly with your hands until every piece is evenly coated and the chicken develops a rich colour. Set aside to marinate while you prepare the macaroni.",
-      "S T E P 2 : Cook the Macaroni Bring a large pot of water to a boil, then add the uncooked macaroni. Cook for approximately 8 minutes or until al dente, stirring occasionally to prevent sticking. Reserve a little pasta water before draining, then set the macaroni aside for later.",
-      "S T E P 3 : Sear the Chicken Heat a large pan over medium-high heat and melt the light butter. Add the seasoned chicken cubes in a single layer and cook for approximately 4-5 minutes per side until beautifully golden brown, crispy on the outside, and fully cooked through. Cook in batches if necessary to avoid overcrowding and achieve a perfect sear.",
-      "S T E P 4 : Make the Honey Chipotle Glaze Reduce the heat to low, then add a little extra light butter, freshly minced garlic, honey, Cholula Chipotle Hot Sauce, and plenty of finely chopped fresh parsley. Stir for 1-2 minutes until the garlic becomes fragrant and the sauce develops a rich, glossy consistency. Toss the chicken thoroughly until every piece is coated in the sweet, smoky chipotle glaze, then remove from the pan and set aside.",
-      "S T E P 5 : Prepare the Smoky Chipotle Cheese Sauce Using the same pan over low heat, melt the remaining light butter and add garlic powder, onion powder, smoked paprika, and salt. Stir for approximately 30 seconds to gently toast the spices until fragrant. Pour in the fat-free evaporated milk or skimmed milk, followed by the Cholula Chipotle Hot Sauce and light cream cheese. Stir continuously until smooth, then gradually add the grated low-fat cheddar cheese and mix until completely melted and creamy.",
-      "S T E P 6 : Combine the Mac & Cheese Add the cooked macaroni directly into the creamy chipotle cheese sauce along with freshly chopped parsley. Gently stir over low heat until every piece of pasta is evenly coated and the sauce becomes beautifully silky and smooth. Add a splash of reserved pasta water or milk if needed to adjust the consistency.",
-      "S T E P 7 : Portion & Serve Divide the honey chipotle chicken and creamy mac & cheese evenly into 5 meal prep containers. Garnish with extra fresh parsley, and your delicious, highprotein meals are ready to ENJOY throughout the week!"
+      "Step 1 : Season the Chicken Trim any excess fat from the boneless chicken thighs and slice into evenly sized cubes. Place in a large mixing bowl and season with salt, oregano, smoked paprika, garlic powder, cumin, and a drizzle of olive oil. Mix thoroughly with your hands until every piece is evenly coated and the chicken develops a rich colour. Set aside to marinate while you prepare the macaroni.",
+      "Step 2 : Cook the Macaroni Bring a large pot of water to a boil, then add the uncooked macaroni. Cook for approximately 8 minutes or until al dente, stirring occasionally to prevent sticking. Reserve a little pasta water before draining, then set the macaroni aside for later.",
+      "Step 3 : Sear the Chicken Heat a large pan over medium-high heat and melt the light butter. Add the seasoned chicken cubes in a single layer and cook for approximately 4-5 minutes per side until beautifully golden brown, crispy on the outside, and fully cooked through. Cook in batches if necessary to avoid overcrowding and achieve a perfect sear.",
+      "Step 4 : Make the Honey Chipotle Glaze Reduce the heat to low, then add a little extra light butter, freshly minced garlic, honey, Cholula Chipotle Hot Sauce, and plenty of finely chopped fresh parsley. Stir for 1-2 minutes until the garlic becomes fragrant and the sauce develops a rich, glossy consistency. Toss the chicken thoroughly until every piece is coated in the sweet, smoky chipotle glaze, then remove from the pan and set aside.",
+      "Step 5 : Prepare the Smoky Chipotle Cheese Sauce Using the same pan over low heat, melt the remaining light butter and add garlic powder, onion powder, smoked paprika, and salt. Stir for approximately 30 seconds to gently toast the spices until fragrant. Pour in the fat-free evaporated milk or skimmed milk, followed by the Cholula Chipotle Hot Sauce and light cream cheese. Stir continuously until smooth, then gradually add the grated low-fat cheddar cheese and mix until completely melted and creamy.",
+      "Step 6 : Combine the Mac & Cheese Add the cooked macaroni directly into the creamy chipotle cheese sauce along with freshly chopped parsley. Gently stir over low heat until every piece of pasta is evenly coated and the sauce becomes beautifully silky and smooth. Add a splash of reserved pasta water or milk if needed to adjust the consistency.",
+      "Step 7 : Portion & Serve Divide the honey chipotle chicken and creamy mac & cheese evenly into 5 meal prep containers. Garnish with extra fresh parsley, and your delicious, highprotein meals are ready to ENJOY throughout the week!"
     ],
     "tags": [],
     "links": {
@@ -10765,7 +10772,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Middle Eastern Honey Garlic Chicken Bowls",
     "page": 96,
     "image": "media/recipes/mealprep-middle-eastern-honey-garlic-chicken-bowls.jpg",
-    "description": "– 1100g Raw Boneless Chicken Thighs, cubed (39oz)",
+    "description": "",
     "macros": {
       "protein": 49,
       "carbs": 47,
@@ -10786,7 +10793,6 @@ window.COOKBOOK_RECIPES = [
       "200g Red Onions, thinly sliced (7.1oz)",
       "200g Red Onions, thinly sliced (7.1oz)",
       "Big Handful Fresh Parsley, chopped",
-      "1.5 Tbsp Sumac (Middle Eastern spice)",
       "Pinch of Salt",
       "1 Whole Lemon Juiced Golden Aromatic Rice",
       "250g Uncooked Basmati Rice (cook in advance) (8.8oz / ~1.5 cups uncooked)",
@@ -10798,13 +10804,12 @@ window.COOKBOOK_RECIPES = [
       "1 Tbsp Fresh Parsley, chopped"
     ],
     "steps": [
-      "S T E P 1 Trim any excess fat from the boneless chicken thighs, then slice into cubes and place in a mixing bowl. Season with salt, black pepper, paprika, garlic powder, onion powder, cinnamon, and coriander powder, then add a drizzle of olive oil, yogurt, and honey. Mix until fully coated and the colour deepens, then set aside to marinate.",
-      "S T E P 2 In a large mixing bowl, add sliced red onion, plenty of freshly chopped parsley, sumac, a pinch of salt, and a squeeze of lemon juice. Mix well, then store in a separate container and refrigerate.",
-      "S T E P 3 Rinse the uncooked basmati rice, then place it in a pot of water and bring to a boil. Reduce to a medium »» » Continue low simmer and cook until fully tender and fluffy. Meanwhile, line a sheet pan with parchment paper and spread the marinated chicken in a single, even layer. Oven bake or air fry for 25 minutes, until golden orange with crispy edges.",
-      "S T E P 4 In a large pan over low heat, melt butter, then add a few cinnamon sticks. Cook for 2-3 minutes, until fragrant, before adding the cooked basmati rice, along with turmeric, salt, paprika, and freshly chopped parsley. Mix until every grain is golden yellow, fluffy, and aromatic.",
-      "S T E P 5 Serve the crispy, juicy honey garlic chicken with the pickled red onions, then ENJOY! IMPORTANT COOKING NOTES",
-      "Marinate the chicken for longer if possible. The yogurt, spices, and honey help tenderise the",
-      "meat and deepen the flavour.",
+      "Step 1: Trim any excess fat from the boneless chicken thighs, then slice into cubes and place in a mixing bowl. Season with salt, black pepper, paprika, garlic powder, onion powder, cinnamon, and coriander powder, then add a drizzle of olive oil, yogurt, and honey. Mix until fully coated and the colour deepens, then set aside to marinate.",
+      "Step 2: In a large mixing bowl, add sliced red onion, plenty of freshly chopped parsley, sumac, a pinch of salt, and a squeeze of lemon juice. Mix well, then store in a separate container and refrigerate.",
+      "Step 3: Rinse the uncooked basmati rice, then place it in a pot of water and bring to a boil. Reduce to a medium low simmer and cook until fully tender and fluffy. Meanwhile, line a sheet pan with parchment paper and spread the marinated chicken in a single, even layer. Oven bake or air fry for 25 minutes, until golden orange with crispy edges.",
+      "Step 4: In a large pan over low heat, melt butter, then add a few cinnamon sticks. Cook for 2-3 minutes, until fragrant, before adding the cooked basmati rice, along with turmeric, salt, paprika, and freshly chopped parsley. Mix until every grain is golden yellow, fluffy, and aromatic.",
+      "Step 5: Serve the crispy, juicy honey garlic chicken with the pickled red onions, then ENJOY! IMPORTANT COOKING NOTES",
+      "Marinate the chicken for longer if possible. The yogurt, spices, and honey help tenderise the meat and deepen the flavour.",
       "Infuse the butter properly with cinnamon sticks over low heat. Rushing this step reduces aroma and depth of flavour in the rice.",
       "Rest the chicken briefly before serving, then mix with any tray juices for extra flavour and"
     ],
@@ -10829,7 +10834,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Honey Butter Steak & Potatoes",
     "page": 98,
     "image": "media/recipes/mealprep-creamy-honey-butter-steak-potatoes.jpg",
-    "description": "– 1000g (35.2oz) Raw Sirloin or Top Sirloin Steaks, cut into cubes",
+    "description": "",
     "macros": {
       "protein": 54,
       "carbs": 53,
@@ -10861,11 +10866,11 @@ window.COOKBOOK_RECIPES = [
       "2 Tbsp Parsley"
     ],
     "steps": [
-      "S T E P 1 Slice the sirloin steaks into 1-inch cubes and place them in a mixing bowl. Season generously with salt, black pepper, parsley, chilli flakes, paprika, and garlic powder, then drizzle with olive oil. Mix well until fully coated and the colour deepens.",
-      "S T E P 2 Slice the potatoes into small cubes. Place them in a large tray and season with salt, paprika, mixed herbs, and garlic powder, followed by a drizzle of olive oil. Mix until well coated, then spread them in an even layer on a lined sheet pan. Oven bake or air fry for 20 minutes at 200°C / 400°F, until golden yellow and crispy.",
-      "S T E P 3 Heat a pan over medium heat and melt butter. Cook the steak bites for 3-4 minutes per side, until perfectly seared. Lower the heat, then add extra »» » Continue butter, a drizzle of honey, and fresh parsley. Mix until all steak pieces are coated in this rich honey butter glaze, then set aside. Repeat with the remaining steak bites.",
-      "S T E P 4 In the same pan over low heat, add the chopped sun-dried tomatoes, along with salt and mixed herbs. Cook for about 2 minutes, then add evaporated milk, light cream cheese, Dijon mustard, and freshly chopped parsley. Stir continuously until the sauce becomes smooth, rich, and creamy.",
-      "S T E P 5 Keeping the heat on low, add the crispy potatoes to the pan. Fold gently to coat the potatoes evenly in the creamy sauce. Serve and portion with the honey butter steak bites, then ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the sirloin steaks into 1-inch cubes and place them in a mixing bowl. Season generously with salt, black pepper, parsley, chilli flakes, paprika, and garlic powder, then drizzle with olive oil. Mix well until fully coated and the colour deepens.",
+      "Step 2: Slice the potatoes into small cubes. Place them in a large tray and season with salt, paprika, mixed herbs, and garlic powder, followed by a drizzle of olive oil. Mix until well coated, then spread them in an even layer on a lined sheet pan. Oven bake or air fry for 20 minutes at 200°C / 400°F, until golden yellow and crispy.",
+      "Step 3: Heat a pan over medium heat and melt butter. Cook the steak bites for 3-4 minutes per side, until perfectly seared. Lower the heat, then add extra butter, a drizzle of honey, and fresh parsley. Mix until all steak pieces are coated in this rich honey butter glaze, then set aside. Repeat with the remaining steak bites.",
+      "Step 4: In the same pan over low heat, add the chopped sun-dried tomatoes, along with salt and mixed herbs. Cook for about 2 minutes, then add evaporated milk, light cream cheese, Dijon mustard, and freshly chopped parsley. Stir continuously until the sauce becomes smooth, rich, and creamy.",
+      "Step 5: Keeping the heat on low, add the crispy potatoes to the pan. Fold gently to coat the potatoes evenly in the creamy sauce. Serve and portion with the honey butter steak bites, then ENJOY! IMPORTANT COOKING NOTES",
       "Pat the steak dry before seasoning for a better sear. Moisture on the surface prevents browning and can cause the steak to steam instead of caramelise.",
       "Do not overcrowd the pan when searing. Cook the steak bites in batches to maintain high heat and achieve a deep golden crust.",
       "Use medium heat for searing, then reduce to low before adding butter, honey, and parsley. This prevents the glaze from burning and helps it thicken into a sticky coating.",
@@ -10887,7 +10892,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Mushroom Steak & Mashed Potatoes",
     "page": 100,
     "image": "media/recipes/mealprep-creamy-mushroom-steak-mashed-potatoes.jpg",
-    "description": "– 1000g (35.2oz) Raw Sirloin or Topside Beef, cut into 1 inch cubes",
+    "description": "",
     "macros": {
       "protein": 65,
       "carbs": 52,
@@ -10922,13 +10927,13 @@ window.COOKBOOK_RECIPES = [
       "Avocado Oil Cooking Spray"
     ],
     "steps": [
-      "S T E P 1 Slice the steaks into 1-inch cubes and place them in a mixing bowl. Season generously with salt, black pepper, Italian herbs, garlic powder, parsley, and a drizzle of olive oil. Mix until evenly coated, then set aside to marinate briefly.",
-      "S T E P 2 Wash and peel the potatoes, then slice them into thick chunks. Place them in a pot of cold water and bring to a boil. Cook for about 20 minutes, or until fork-tender. Drain the water, then cover the pot with a lid and let the potatoes steam for 5 minutes.",
-      "S T E P 3 Once steamed, use a potato masher to mash the potatoes gently until smooth and free of clumps. While still steaming hot, add a knob of butter, warm milk, and a good pinch of salt. Use a spatula to mix thoroughly until perfectly smooth and fluffy, then set aside.",
-      "S T E P 4 Line a sheet pan with chopped broccoli florets, red onion, grated Parmesan, Italian herbs, garlic powder, »» » Continue salt, and chilli flakes, then spray with avocado cooking oil. Mix well with your hands until fully coated and spread into an even layer. Oven roast or air fry for 18 minutes at 180°C / 370°F, until golden and crispy.",
-      "S T E P 5 Heat a pan over medium high heat and spray with cooking oil. Cook the steak bites for 3-4 minutes per side, until seared and golden. Set aside and repeat with the remaining steak.",
-      "S T E P 6 In the same pan over medium heat, add the sliced brown mushrooms. Cook for about 5 minutes, until softened. Reduce the heat, then add fresh thyme, salt, black pepper, Dijon mustard, light cream cheese, and evaporated milk. Stir continuously with a spatula until melted, smooth, and richly creamy.",
-      "S T E P 7 Serve the steak bites alongside the mashed potatoes and Parmesan roasted broccoli, then top with the creamy mushroom sauce and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the steaks into 1-inch cubes and place them in a mixing bowl. Season generously with salt, black pepper, Italian herbs, garlic powder, parsley, and a drizzle of olive oil. Mix until evenly coated, then set aside to marinate briefly.",
+      "Step 2: Wash and peel the potatoes, then slice them into thick chunks. Place them in a pot of cold water and bring to a boil. Cook for about 20 minutes, or until fork-tender. Drain the water, then cover the pot with a lid and let the potatoes steam for 5 minutes.",
+      "Step 3: Once steamed, use a potato masher to mash the potatoes gently until smooth and free of clumps. While still steaming hot, add a knob of butter, warm milk, and a good pinch of salt. Use a spatula to mix thoroughly until perfectly smooth and fluffy, then set aside.",
+      "Step 4: Line a sheet pan with chopped broccoli florets, red onion, grated Parmesan, Italian herbs, garlic powder, salt, and chilli flakes, then spray with avocado cooking oil. Mix well with your hands until fully coated and spread into an even layer. Oven roast or air fry for 18 minutes at 180°C / 370°F, until golden and crispy.",
+      "Step 5: Heat a pan over medium high heat and spray with cooking oil. Cook the steak bites for 3-4 minutes per side, until seared and golden. Set aside and repeat with the remaining steak.",
+      "Step 6: In the same pan over medium heat, add the sliced brown mushrooms. Cook for about 5 minutes, until softened. Reduce the heat, then add fresh thyme, salt, black pepper, Dijon mustard, light cream cheese, and evaporated milk. Stir continuously with a spatula until melted, smooth, and richly creamy.",
+      "Step 7: Serve the steak bites alongside the mashed potatoes and Parmesan roasted broccoli, then top with the creamy mushroom sauce and ENJOY! IMPORTANT COOKING NOTES",
       "Start the potatoes in cold water. This ensures they cook evenly from the inside out and prevents a gluey texture.",
       "Always steam the potatoes after draining (5 minutes covered). This removes excess moisture, helping the mash become light and fluffy instead of watery.",
       "Mash the potatoes while hot, before they cool. Adding butter and warm milk at this stage allows them to absorb properly for a smooth, creamy consistency.",
@@ -10958,7 +10963,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Crispy Tandoori Chicken & Chips",
     "page": 102,
     "image": "media/recipes/mealprep-crispy-tandoori-chicken-chips.jpg",
-    "description": "16g FAT Pure comfort in each bite - crispy juicy chicken paired with salt n pepper fries and a creamy homemade coleslaw. An incredible combo you have to try!",
+    "description": "Pure comfort in each bite - crispy juicy chicken paired with salt n pepper fries and a creamy homemade coleslaw. An incredible combo you have to try!",
     "macros": {
       "protein": 52,
       "carbs": 54,
@@ -10990,12 +10995,12 @@ window.COOKBOOK_RECIPES = [
       "3/4 Lemon Juice"
     ],
     "steps": [
-      "S T E P 1 Trim any excess fat from the boneless chicken thighs, then place them in a large mixing bowl. Season with tandoori masala, black pepper, smoked paprika, garlic powder, cumin, and coriander powder, then add olive oil, yogurt, and a squeeze of lemon juice. Mix well until fully combined and the colour deepens. Set aside to marinate - the longer it rests, the more intense the flavour will be.",
-      "S T E P 2 While the chicken marinates, slice and chop the vegetables for the coleslaw. In a large bowl, add shredded cabbage, grated carrots, sliced red onion, freshly chopped coriander, a pinch of salt and pepper, yogurt, light mayo, a drizzle of honey, and a squeeze of lemon juice. Mix thoroughly until creamy and fully combined, then store in separate containers and refrigerate for the week.",
-      "S T E P 3 Line a sheet pan with parchment paper. Spread the marinated chicken thighs in a single layer and »» » Continue sprinkle a little extra tandoori seasoning on top. Oven bake or air fry for 20-25 minutes, until cooked through, golden, crispy and absolutely delicious.",
-      "S T E P 4 While the chicken cooks, slice the washed potatoes into fries. Season with black pepper and garlic powder, then spray with cooking oil (such as avocado oil spray). Mix until well coated.",
-      "S T E P 5 Once the chicken is cooked, set it aside to rest. Then oven bake or air fry the fries for 22-27 minutes at 200C / 400F, until golden and crispy. Once cooked, sprinkle salt over them to taste.",
-      "S T E P 6 Slice the tandoori chicken into juicy cubes, making sure to mix it with the resting juices left in the sheet pan for extra flavour. Serve and portion with the crispy fries and creamy coleslaw, then ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Trim any excess fat from the boneless chicken thighs, then place them in a large mixing bowl. Season with tandoori masala, black pepper, smoked paprika, garlic powder, cumin, and coriander powder, then add olive oil, yogurt, and a squeeze of lemon juice. Mix well until fully combined and the colour deepens. Set aside to marinate - the longer it rests, the more intense the flavour will be.",
+      "Step 2: While the chicken marinates, slice and chop the vegetables for the coleslaw. In a large bowl, add shredded cabbage, grated carrots, sliced red onion, freshly chopped coriander, a pinch of salt and pepper, yogurt, light mayo, a drizzle of honey, and a squeeze of lemon juice. Mix thoroughly until creamy and fully combined, then store in separate containers and refrigerate for the week.",
+      "Step 3: Line a sheet pan with parchment paper. Spread the marinated chicken thighs in a single layer and sprinkle a little extra tandoori seasoning on top. Oven bake or air fry for 20-25 minutes, until cooked through, golden, crispy and absolutely delicious.",
+      "Step 4: While the chicken cooks, slice the washed potatoes into fries. Season with black pepper and garlic powder, then spray with cooking oil (such as avocado oil spray). Mix until well coated.",
+      "Step 5: Once the chicken is cooked, set it aside to rest. Then oven bake or air fry the fries for 22-27 minutes at 200C / 400F, until golden and crispy. Once cooked, sprinkle salt over them to taste.",
+      "Step 6: Slice the tandoori chicken into juicy cubes, making sure to mix it with the resting juices left in the sheet pan for extra flavour. Serve and portion with the crispy fries and creamy coleslaw, then ENJOY! IMPORTANT COOKING NOTES",
       "The yogurt, lemon juice, and spices in the marinade help tenderise the chicken and infuse flavour. For the best results, marinate for at least 1 hour, or overnight if possible.",
       "Make sure the chicken thighs are not overlapping. Air circulation is key for crispy edges and caramelisation.",
       "Once cooked, rest the chicken for 5 minutes before slicing into cubes. Make sure to mix with all the resting juices from the pan - no flavour gets wasted!",
@@ -11025,7 +11030,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Fajita Mac n Cheese",
     "page": 104,
     "image": "media/recipes/mealprep-chicken-fajita-mac-n-cheese-104.jpg",
-    "description": "– 1 Tsp each: Salt, Oregano, Garlic Powder, Onion Powder, Paprika, Chilli Powder, Cumin",
+    "description": "",
     "macros": {
       "protein": 56,
       "carbs": 54,
@@ -11035,7 +11040,6 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp each: Salt, Oregano, Garlic Powder, Onion Powder, Paprika, Chilli Powder, Cumin",
       "Chicken Marinade",
       "750g (27oz) Raw Chicken Breast, cubed",
-      "1.5 Serving Fajita Spice Mix",
       "2 Tsp Olive Oil",
       "Juice of 1 Whole Lime",
       "For Cooking",
@@ -11053,11 +11057,11 @@ window.COOKBOOK_RECIPES = [
       "Juice of ½ Lime"
     ],
     "steps": [
-      "S T E P 1 First slice your chicken breasts into cubes, then add 1.5 serving fajita spice mix with olive oil and lime juice. Mix till you lose patience then set the chicken aside to marinate!",
-      "S T E P 2 Now cook your pasta. Fill a pot with water, bring to a boil then add the macaroni pasta and boil for 8 mins till aldente then drain and set aside. While the pasta is cooking get a pan on medium heat, melt down butter then cook the chicken for 3-4 mins each side till golden brown then set aside. Repeat till all the chicken is cooked",
-      "S T E P 3 In the same pan in the remaining butter on medium heat add your chopped onions »» » Continue and bell peppers with ½ serving fajita spice mix Give it a good mix in then cook for 5 mins till soft and fragrant",
-      "S T E P 4 Then lower the heat completely and add the milk, cream cheese, grated cheddar and shredded mozzarella. Mix till the cheese melts and the sauce is cheesy and creamy",
-      "S T E P 5 Now add the cooked macaroni in the creamy sauce, give it a good mix till well incorporated, add the cooked chicken with a squeeze of lime juice. Give it one final mix then distribute evenly into 4 servings and your high protein meal are ready to ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: First slice your chicken breasts into cubes, then add 1.5 serving fajita spice mix with olive oil and lime juice. Mix till you lose patience then set the chicken aside to marinate!",
+      "Step 2: Now cook your pasta. Fill a pot with water, bring to a boil then add the macaroni pasta and boil for 8 mins till aldente then drain and set aside. While the pasta is cooking get a pan on medium heat, melt down butter then cook the chicken for 3-4 mins each side till golden brown then set aside. Repeat till all the chicken is cooked",
+      "Step 3: In the same pan in the remaining butter on medium heat add your chopped onions and bell peppers with ½ serving fajita spice mix Give it a good mix in then cook for 5 mins till soft and fragrant",
+      "Step 4: Then lower the heat completely and add the milk, cream cheese, grated cheddar and shredded mozzarella. Mix till the cheese melts and the sauce is cheesy and creamy",
+      "Step 5: Now add the cooked macaroni in the creamy sauce, give it a good mix till well incorporated, add the cooked chicken with a squeeze of lime juice. Give it one final mix then distribute evenly into 4 servings and your high protein meal are ready to ENJOY! IMPORTANT COOKING NOTES",
       "Cook onions and peppers on medium heat for at least 5 minutes until soft and fragrant.",
       "Keep heat on low when adding milk and cream cheese to prevent the sauce from splitting.",
       "Reheat in a microwave or pan on low heat for 5 minutes. Add a splash of milk to loosen and restore creaminess."
@@ -11083,7 +11087,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Shawarma Loaded Fries",
     "page": 106,
     "image": "media/recipes/mealprep-chicken-shawarma-loaded-fries.jpg",
-    "description": "14g FAT This combo is truly INCREDIBLE! Chicken is so flavorful, served on top of seasoned fries and topped with pickled onions and a delicious white sauce!",
+    "description": "This combo is truly INCREDIBLE! Chicken is so flavorful, served on top of seasoned fries and topped with pickled onions and a delicious white sauce!",
     "macros": {
       "protein": 46,
       "carbs": 40,
@@ -11095,7 +11099,6 @@ window.COOKBOOK_RECIPES = [
       "800g (28oz) Raw Chicken Breast, thinly sliced",
       "2-3 Tsp Olive Oil",
       "15g (1 Tbsp) Minced Garlic",
-      "1.5 Serving Shawarma Spice Mix",
       "Juice of ½ Lemon White Sauce",
       "100g (3.5oz) 50% Fat Mayonnaise",
       "10g (1.5 Tsp) Minced Garlic",
@@ -11108,10 +11111,10 @@ window.COOKBOOK_RECIPES = [
       "Feta Cheese Crumble"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into thin strips and place them in a bowl. Add olive oil, minced garlic, 1.5 servings of shawarma spice mix, and a squeeze of lemon juice. Mix thoroughly until well coated-if the color isn’t vibrant, add more seasoning. Let marinate while prepping the fries.",
-      "S T E P 2 Slice the potatoes into thin fries and season with salt, pepper, paprika, cumin, and olive oil. Toss until evenly coated, then spread on a lined baking tray (use baking paper). Bake or air fry at 200°C/400°F for 20 minutes, flipping halfway, until golden and crispy.",
-      "S T E P 3 Place the marinated chicken on a separate lined »» » Continue baking tray. Bake or air fry at 200°C/400°F for 15 minutes, until golden brown with slightly charred edges. If possible, cook the chicken and fries at the same time to save time, or cook separately if needed.",
-      "S T E P 4 While the chicken and fries cook, prepare the white sauce. In a bowl, whisk together sour cream, mayo, minced garlic, black pepper, and a squeeze of lemon juice until smooth. Transfer to a bottle and refrigerate for meal prep use.",
+      "Step 1: Slice the chicken breasts into thin strips and place them in a bowl. Add olive oil, minced garlic, 1.5 servings of shawarma spice mix, and a squeeze of lemon juice. Mix thoroughly until well coated-if the color isn’t vibrant, add more seasoning. Let marinate while prepping the fries.",
+      "Step 2: Slice the potatoes into thin fries and season with salt, pepper, paprika, cumin, and olive oil. Toss until evenly coated, then spread on a lined baking tray (use baking paper). Bake or air fry at 200°C/400°F for 20 minutes, flipping halfway, until golden and crispy.",
+      "Step 3: Place the marinated chicken on a separate lined baking tray. Bake or air fry at 200°C/400°F for 15 minutes, until golden brown with slightly charred edges. If possible, cook the chicken and fries at the same time to save time, or cook separately if needed.",
+      "Step 4: While the chicken and fries cook, prepare the white sauce. In a bowl, whisk together sour cream, mayo, minced garlic, black pepper, and a squeeze of lemon juice until smooth. Transfer to a bottle and refrigerate for meal prep use.",
       "To assemble, layer the shawarma-spiced chicken over the crispy fries. Top with pickled red onions, crumbled feta cheese, and a generous drizzle of white sauce. Serve and ENJOY! IMPORTANT COOKING NOTES",
       "Pan-fry the chicken in light butter or air fry-both methods offer great results.",
       "Make the white sauce in bulk and store it in the fridge for other meals.",
@@ -11138,7 +11141,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Shawarma Rice Bowls",
     "page": 108,
     "image": "media/recipes/mealprep-chicken-shawarma-rice-bowls-108.jpg",
-    "description": "14g FAT This might just be the best chicken & rice recipe i’ve made, juicy shawarma chicken paired with golden fluffy rice, my delicious spicy samurai sauce and yogurt cucumber mix.",
+    "description": "This might just be the best chicken & rice recipe i’ve made, juicy shawarma chicken paired with golden fluffy rice, my delicious spicy samurai sauce and yogurt cucumber mix.",
     "macros": {
       "protein": 45,
       "carbs": 42,
@@ -11171,11 +11174,11 @@ window.COOKBOOK_RECIPES = [
       "20g (1 oz) Reduced Fat Butter"
     ],
     "steps": [
-      "S T E P 1 Butterfly slice the chicken breasts into thinner fillet halves. Season both sides with salt, black pepper, onion powder, parsley, smoked paprika, cumin, minced garlic, and lemon juice. Rub the spices in thoroughly, ensuring even coverage, then set aside to marinate.",
-      "S T E P 2 For the golden rice, heat a pot over medium heat and melt butter. Add the spice blend (turmeric, paprika, salt, cumin) and toast for 1-2 minutes until fragrant. Stir in the washed basmati rice, mixing until each grain is coated in the spices. Pour in 400g water (double the rice weight), bring to a light boil, then reduce the heat to low. Cover and simmer for 7-8 minutes until fully cooked and fluffy. Drain any excess water and set aside.",
-      "S T E P 3 While the rice cooks, prepare the samurai sauce and cucumber salad. »» » Continue Samurai Sauce: In a bowl, whisk together yogurt, mayo, hot sauce, lemon juice, salt, black pepper, garlic powder, onion powder, and paprika until smooth. Store in a squeeze bottle for easy use. Cucumber Salad: In another bowl, combine yogurt, chopped cucumbers, tomatoes, and fresh parsley. Season with salt, garlic powder, and cumin to taste. Mix well and store separately for easier reheating.",
-      "S T E P 4 Heat a pan over medium heat and melt butter. Cook the chicken fillets for 3-4 minutes per side, ensuring a golden-brown crust without burning the spices. Set aside to rest and repeat until all chicken is cooked.",
-      "S T E P 5 Once everything is ready, slice the chicken into bitesized cubes. Serve with golden rice, cucumber salad, and a generous drizzle of samurai sauce. Garnish with fresh parsley and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Butterfly slice the chicken breasts into thinner fillet halves. Season both sides with salt, black pepper, onion powder, parsley, smoked paprika, cumin, minced garlic, and lemon juice. Rub the spices in thoroughly, ensuring even coverage, then set aside to marinate.",
+      "Step 2: For the golden rice, heat a pot over medium heat and melt butter. Add the spice blend (turmeric, paprika, salt, cumin) and toast for 1-2 minutes until fragrant. Stir in the washed basmati rice, mixing until each grain is coated in the spices. Pour in 400g water (double the rice weight), bring to a light boil, then reduce the heat to low. Cover and simmer for 7-8 minutes until fully cooked and fluffy. Drain any excess water and set aside.",
+      "Step 3: While the rice cooks, prepare the samurai sauce and cucumber salad. Samurai Sauce: In a bowl, whisk together yogurt, mayo, hot sauce, lemon juice, salt, black pepper, garlic powder, onion powder, and paprika until smooth. Store in a squeeze bottle for easy use. Cucumber Salad: In another bowl, combine yogurt, chopped cucumbers, tomatoes, and fresh parsley. Season with salt, garlic powder, and cumin to taste. Mix well and store separately for easier reheating.",
+      "Step 4: Heat a pan over medium heat and melt butter. Cook the chicken fillets for 3-4 minutes per side, ensuring a golden-brown crust without burning the spices. Set aside to rest and repeat until all chicken is cooked.",
+      "Step 5: Once everything is ready, slice the chicken into bitesized cubes. Serve with golden rice, cucumber salad, and a generous drizzle of samurai sauce. Garnish with fresh parsley and ENJOY! IMPORTANT COOKING NOTES",
       "Cook chicken over medium heat to prevent spices burning and develop a golden brown crust.",
       "Prepare the samurai sauce and cucumber salad in bulk and store separately. Serve fresh when ready to eat.",
       "Reheat chicken and rice in a pan on low heat, covered, for 5 minutes."
@@ -11201,7 +11204,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey Buffalo Chicken Rice Bowls",
     "page": 110,
     "image": "media/recipes/mealprep-honey-buffalo-chicken-rice-bowls.jpg",
-    "description": "16g FAT An incredible combo, packed with flavour and perfect for weight loss.",
+    "description": "An incredible combo, packed with flavour and perfect for weight loss.",
     "macros": {
       "protein": 44,
       "carbs": 49,
@@ -11234,11 +11237,11 @@ window.COOKBOOK_RECIPES = [
       "200g Uncooked Basmati Rice/Approx 135g Cooked Rice per serving"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes and place them in a bowl. Add minced garlic, black pepper, onion powder, paprika, salt, and olive oil. Toss until evenly coated, then set aside to marinate.",
-      "S T E P 2 Prepare the honey buffalo sauce by blending mayo, buffalo hot sauce, honey, lemon juice, garlic powder, paprika, and black pepper until smooth and creamy. Transfer to a bottle for easy use throughout the week. (Tip: Start cooking the white rice now so it’s ready by the time everything else is done)",
-      "S T E P 3 For the crunchy slaw, combine thinly sliced red cabbage, grated carrots, chopped green onion, and fresh cilantro in a bowl. Add mayo, honey, salt, »» » Continue and black pepper, then toss until well incorporated. Store separately for easier reheating.",
-      "S T E P 4 Heat a pan over medium-high heat and melt butter. Add the marinated chicken and cook for 4 minutes per side until golden brown and crispy. Lower the heat, then drizzle in honey and buffalo sauce, stirring until the chicken is well coated and the sauce thickens slightly. Set aside and repeat for any remaining chicken.",
-      "S T E P 5 Assemble the meal by serving the hot rice with crispy honey buffalo chicken and crunchy slaw on the side. Drizzle with extra sauce, garnish with fresh cilantro, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into cubes and place them in a bowl. Add minced garlic, black pepper, onion powder, paprika, salt, and olive oil. Toss until evenly coated, then set aside to marinate.",
+      "Step 2: Prepare the honey buffalo sauce by blending mayo, buffalo hot sauce, honey, lemon juice, garlic powder, paprika, and black pepper until smooth and creamy. Transfer to a bottle for easy use throughout the week. (Tip: Start cooking the white rice now so it’s ready by the time everything else is done)",
+      "Step 3: For the crunchy slaw, combine thinly sliced red cabbage, grated carrots, chopped green onion, and fresh cilantro in a bowl. Add mayo, honey, salt, and black pepper, then toss until well incorporated. Store separately for easier reheating.",
+      "Step 4: Heat a pan over medium-high heat and melt butter. Add the marinated chicken and cook for 4 minutes per side until golden brown and crispy. Lower the heat, then drizzle in honey and buffalo sauce, stirring until the chicken is well coated and the sauce thickens slightly. Set aside and repeat for any remaining chicken.",
+      "Step 5: Assemble the meal by serving the hot rice with crispy honey buffalo chicken and crunchy slaw on the side. Drizzle with extra sauce, garnish with fresh cilantro, and ENJOY! IMPORTANT COOKING NOTES",
       "Lower the heat before adding honey and buffalo sauce. Let it simmer for 1-2 minutes until the glaze thickens.",
       "Store the sauce and crunchy slaw separately from the chicken for easier reheating. Serve fresh when ready to eat."
     ],
@@ -11263,7 +11266,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Tuscan Chicken",
     "page": 112,
     "image": "media/recipes/mealprep-creamy-tuscan-chicken.jpg",
-    "description": "13g FAT There’s no reason to be eating plain chicken & rice! One of the best tasting chicken recipes i’ve made, the sauce has so much flavour, macro friendly & perfect for meal prep!",
+    "description": "There’s no reason to be eating plain chicken & rice! One of the best tasting chicken recipes i’ve made, the sauce has so much flavour, macro friendly & perfect for meal prep!",
     "macros": {
       "protein": 49,
       "carbs": 45,
@@ -11290,11 +11293,11 @@ window.COOKBOOK_RECIPES = [
       "Sprinkle Mixed Herbs and Salt to taste"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes and place them in a bowl. Add minced garlic, dried basil, chili flakes, salt, smoked paprika, and a drizzle of olive oil. Toss until well coated, then set aside to marinate.",
-      "S T E P 2 For the creamy sauce, blend milk, cream cheese, grated Parmesan, tomato paste, dried basil, and salt to taste until completely smooth. Set aside. (Tip: Start cooking the rice now so it’s ready when serving the creamy chicken)",
-      "S T E P 3 Heat a pan over medium-high heat and add a little olive oil or butter. Cook the chicken for 4 minutes »» » Continue on one side, then flip. Lower the heat and pour in the creamy sauce, followed by cherry tomatoes and spinach. Stir lightly, cover with a lid, and let it simmer on low heat for 5-7 minutes.",
-      "S T E P 4 Remove the lid halfway through and stir gently to prevent sticking while allowing the sauce to thicken. By now, the chicken will be coated in the creamy sauce, the spinach will have wilted, and the cherry tomatoes will be soft and bursting with flavor.",
-      "S T E P 5 Serve the creamy chicken over hot herb-seasoned rice, distribute evenly, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into cubes and place them in a bowl. Add minced garlic, dried basil, chili flakes, salt, smoked paprika, and a drizzle of olive oil. Toss until well coated, then set aside to marinate.",
+      "Step 2: For the creamy sauce, blend milk, cream cheese, grated Parmesan, tomato paste, dried basil, and salt to taste until completely smooth. Set aside. (Tip: Start cooking the rice now so it’s ready when serving the creamy chicken)",
+      "Step 3: Heat a pan over medium-high heat and add a little olive oil or butter. Cook the chicken for 4 minutes on one side, then flip. Lower the heat and pour in the creamy sauce, followed by cherry tomatoes and spinach. Stir lightly, cover with a lid, and let it simmer on low heat for 5-7 minutes.",
+      "Step 4: Remove the lid halfway through and stir gently to prevent sticking while allowing the sauce to thicken. By now, the chicken will be coated in the creamy sauce, the spinach will have wilted, and the cherry tomatoes will be soft and bursting with flavor.",
+      "Step 5: Serve the creamy chicken over hot herb-seasoned rice, distribute evenly, and ENJOY! IMPORTANT COOKING NOTES",
       "Lower the heat after cooking the chicken for 4 minutes before adding the creamy sauce to prevent splitting.",
       "Cook rice in advance so it’s ready to serve with the chicken and sauce."
     ],
@@ -11319,7 +11322,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Korean Beef Rice Bowls",
     "page": 114,
     "image": "media/recipes/mealprep-korean-beef-rice-bowls.jpg",
-    "description": "7g FAT My take on a very popular Korean dish! Genuinely one of the tastiest meal preps i’ve made.",
+    "description": "My take on a very popular Korean dish! Genuinely one of the tastiest meal preps i’ve made.",
     "macros": {
       "protein": 50,
       "carbs": 52,
@@ -11352,11 +11355,11 @@ window.COOKBOOK_RECIPES = [
       "Sesame Seeds"
     ],
     "steps": [
-      "S T E P 1 In a bowl, combine dark soy sauce, light soy sauce, honey, minced garlic, gochujang paste, and sesame seeds. Whisk until well mixed and set aside. (Tip: Start cooking the rice now so it’s ready when serving)",
-      "S T E P 2 Heat a pan over high heat and melt butter. Add the ground beef and cook for 6-8 minutes, using a spatula to break it up as it browns. Once fully cooked, pour in the prepared sauce along with chopped green onion. Stir and cook for another 5 minutes until well combined, golden brown, and slightly crispy. Remove from heat.",
-      "S T E P 3 For the quick pickled cucumber slaw, combine »» » Continue sliced cucumber, grated carrot, soy sauce, rice vinegar, garlic powder, chili flakes, and sesame seeds in a large bowl. Mix well with a spoon, then store separately to keep the texture fresh.",
-      "S T E P 4 To make the spicy mayo, whisk together mayo, sriracha, garlic powder, and lemon juice until smooth. Transfer to a squeeze bottle for easy use throughout the week.",
-      "S T E P 5 Assemble the meal by serving the flavorful beef with the hot rice, adding a side of pickled cucumber slaw and a generous drizzle of spicy sauce. Garnish with extra green onion and sesame seeds, then ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: In a bowl, combine dark soy sauce, light soy sauce, honey, minced garlic, gochujang paste, and sesame seeds. Whisk until well mixed and set aside. (Tip: Start cooking the rice now so it’s ready when serving)",
+      "Step 2: Heat a pan over high heat and melt butter. Add the ground beef and cook for 6-8 minutes, using a spatula to break it up as it browns. Once fully cooked, pour in the prepared sauce along with chopped green onion. Stir and cook for another 5 minutes until well combined, golden brown, and slightly crispy. Remove from heat.",
+      "Step 3: For the quick pickled cucumber slaw, combine sliced cucumber, grated carrot, soy sauce, rice vinegar, garlic powder, chili flakes, and sesame seeds in a large bowl. Mix well with a spoon, then store separately to keep the texture fresh.",
+      "Step 4: To make the spicy mayo, whisk together mayo, sriracha, garlic powder, and lemon juice until smooth. Transfer to a squeeze bottle for easy use throughout the week.",
+      "Step 5: Assemble the meal by serving the flavorful beef with the hot rice, adding a side of pickled cucumber slaw and a generous drizzle of spicy sauce. Garnish with extra green onion and sesame seeds, then ENJOY! IMPORTANT COOKING NOTES",
       "Store pickled cucumbers separately and keep the sauce in a squeezy bottle for easier reheating. Serve when ready to eat.",
       "Reheat beef and rice in a pan or pot on low heat, covered, for 5 minutes. Add a splash of water if it’s too dry."
     ],
@@ -11411,13 +11414,13 @@ window.COOKBOOK_RECIPES = [
       "15g (1 Tbsp) Milk"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes and place them in a bowl. Add minced garlic, smoked paprika, turmeric, garam masala, chili powder, salt, black pepper, yogurt, and lemon juice. Mix until evenly coated, then set aside to marinate.",
-      "S T E P 2 Heat a pan over medium heat and melt butter. Add thinly sliced onion and cook for 5 minutes until soft and fragrant. Stir in the spice mix, ensuring the onions are well coated, then add canned chopped tomatoes and cashew nuts.",
-      "S T E P 3 Mix well and let everything cook for another 5 minutes on medium-low heat. Turn off the heat and stir in yogurt, then let the mixture cool for 5 minutes. (Tip: Transfer to a large dish for faster cooling)",
-      "S T E P 4 While the sauce cools, bring a pot of water to a boil and cook the penne pasta for 7-8 minutes until al dente. Once cooked, reserve 1 cup of pasta water, then drain the rest.",
-      "S T E P 5 Transfer the cooled sauce to a blender, add ½ cup of pasta water, and blend for 2-3 minutes until completely smooth and creamy.",
-      "S T E P 6 Reheat the pan over medium-high heat, melt butter, and cook the marinated chicken for 4 minutes per side until golden brown. Lower the heat, then pour in the butter chicken sauce and add the cooked pasta. Stir until well combined and heated through.",
-      "S T E P 7 Garnish with fresh coriander and white sauce, then evenly portion, serve and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into cubes and place them in a bowl. Add minced garlic, smoked paprika, turmeric, garam masala, chili powder, salt, black pepper, yogurt, and lemon juice. Mix until evenly coated, then set aside to marinate.",
+      "Step 2: Heat a pan over medium heat and melt butter. Add thinly sliced onion and cook for 5 minutes until soft and fragrant. Stir in the spice mix, ensuring the onions are well coated, then add canned chopped tomatoes and cashew nuts.",
+      "Step 3: Mix well and let everything cook for another 5 minutes on medium-low heat. Turn off the heat and stir in yogurt, then let the mixture cool for 5 minutes. (Tip: Transfer to a large dish for faster cooling)",
+      "Step 4: While the sauce cools, bring a pot of water to a boil and cook the penne pasta for 7-8 minutes until al dente. Once cooked, reserve 1 cup of pasta water, then drain the rest.",
+      "Step 5: Transfer the cooled sauce to a blender, add ½ cup of pasta water, and blend for 2-3 minutes until completely smooth and creamy.",
+      "Step 6: Reheat the pan over medium-high heat, melt butter, and cook the marinated chicken for 4 minutes per side until golden brown. Lower the heat, then pour in the butter chicken sauce and add the cooked pasta. Stir until well combined and heated through.",
+      "Step 7: Garnish with fresh coriander and white sauce, then evenly portion, serve and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken overnight for the best flavor, but 10-15 minutes works if short on time.",
       "Use fresh tomatoes instead of canned to reduce acidity and add natural sweetness.",
       "Let the sauce cool before blending to prevent pressure buildup and spills.",
@@ -11444,7 +11447,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Crispy Potatoes & Creamy Eggs",
     "page": 118,
     "image": "media/recipes/mealprep-crispy-potatoes-creamy-eggs.jpg",
-    "description": "17g FAT One of the best breakfast combos, so much flavour, filling and easy to meal prep for busy mornings!",
+    "description": "One of the best breakfast combos, so much flavour, filling and easy to meal prep for busy mornings!",
     "macros": {
       "protein": 28,
       "carbs": 39,
@@ -11469,11 +11472,11 @@ window.COOKBOOK_RECIPES = [
       "Cook eggs on medium-low heat for a soft, fluffy texture. Stir in cream cheese until fully melted and combined."
     ],
     "steps": [
-      "S T E P 1 Cut the potatoes into small cubes and season with oregano, garlic powder, salt, and black pepper. Toss until evenly coated, then spread them on a plate and microwave for 5 minutes until soft and fork-tender.",
-      "S T E P 2 Heat a pan over medium heat and add olive oil. Cook the microwaved potatoes for 4 minutes to crisp them up slightly, then add paprika, chopped red onion, red bell pepper, and chopped turkey bacon.",
-      "S T E P 3 Stir everything together until the potatoes are well »» » Continue mixed with the vegetables and turkey bacon. Cook for another 5 minutes until golden brown and crispy, then set aside.",
-      "S T E P 4 In the same pan over low heat, pour in the whisked eggs. Stir gently with a spatula for 4-5 minutes, scrambling them slowly. Just before they fully cook, add cream cheese and fold it in gently until melted, creating a fluffy, creamy texture.",
-      "S T E P 5 Serve the creamy scrambled eggs alongside the crispy potato mix, drizzle with spicy mayo, garnish with fresh parsley, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Cut the potatoes into small cubes and season with oregano, garlic powder, salt, and black pepper. Toss until evenly coated, then spread them on a plate and microwave for 5 minutes until soft and fork-tender.",
+      "Step 2: Heat a pan over medium heat and add olive oil. Cook the microwaved potatoes for 4 minutes to crisp them up slightly, then add paprika, chopped red onion, red bell pepper, and chopped turkey bacon.",
+      "Step 3: Stir everything together until the potatoes are well mixed with the vegetables and turkey bacon. Cook for another 5 minutes until golden brown and crispy, then set aside.",
+      "Step 4: In the same pan over low heat, pour in the whisked eggs. Stir gently with a spatula for 4-5 minutes, scrambling them slowly. Just before they fully cook, add cream cheese and fold it in gently until melted, creating a fluffy, creamy texture.",
+      "Step 5: Serve the creamy scrambled eggs alongside the crispy potato mix, drizzle with spicy mayo, garnish with fresh parsley, and ENJOY! IMPORTANT COOKING NOTES",
       "Microwave potatoes in batches for 4-5 minutes, laying them flat for even softening and quicker cooking."
     ],
     "tags": [],
@@ -11525,7 +11528,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Garlic Beef Pasta",
     "page": 120,
     "image": "media/recipes/mealprep-creamy-garlic-beef-pasta.jpg",
-    "description": "9g FAT One of the easiest and most delicious pastas, perfect for meal prep & incredibly easy to make!",
+    "description": "One of the easiest and most delicious pastas, perfect for meal prep & incredibly easy to make!",
     "macros": {
       "protein": 47,
       "carbs": 51,
@@ -11553,13 +11556,13 @@ window.COOKBOOK_RECIPES = [
       "125g (½ Cup) Pasta Water"
     ],
     "steps": [
-      "S T E P 1 Chop the garlic cloves, red bell pepper, and tomatoes. Heat a pan over medium heat, add olive oil, and sauté the garlic for 2 minutes until fragrant. Then, add the chopped bell peppers and tomatoes.",
-      "S T E P 2 Season with Italian herbs, paprika, salt, and black pepper, then cook for 5 minutes until soft and fragrant. Transfer the mixture to a dish and let it cool while preparing the next step.",
-      "S T E P 3 Bring a pot of salted water to a boil. Add the fusilli pasta and cook for 8 minutes until al dente. Reserve ½ cup of pasta water, then drain the rest and set the pasta aside.",
-      "S T E P 4 In a blender cup, combine the cooled vegetable mixture, cream cheese, »» » Continue and reserved pasta water. Blend for 2 minutes until completely smooth and creamy. The sauce should be a vibrant orange color.",
-      "S T E P 5 Return the pan to high heat, add a drizzle of olive oil, and cook the ground beef with extra seasoning (Italian herbs, paprika, salt, black pepper) for 6-8 minutes. Use a spatula to break up the meat while cooking until fully browned with no pink bits remaining.",
-      "S T E P 6 Lower the heat and pour the creamy sauce over the beef, followed by the cooked pasta. Stir gently until well combined and indulgent. Let it simmer on low heat for 3-4 minutes until the sauce thickens slightly.",
-      "S T E P 7 Garnish with fresh parsley and parmesan, then serve and distribute evenly. ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Chop the garlic cloves, red bell pepper, and tomatoes. Heat a pan over medium heat, add olive oil, and sauté the garlic for 2 minutes until fragrant. Then, add the chopped bell peppers and tomatoes.",
+      "Step 2: Season with Italian herbs, paprika, salt, and black pepper, then cook for 5 minutes until soft and fragrant. Transfer the mixture to a dish and let it cool while preparing the next step.",
+      "Step 3: Bring a pot of salted water to a boil. Add the fusilli pasta and cook for 8 minutes until al dente. Reserve ½ cup of pasta water, then drain the rest and set the pasta aside.",
+      "Step 4: In a blender cup, combine the cooled vegetable mixture, cream cheese, and reserved pasta water. Blend for 2 minutes until completely smooth and creamy. The sauce should be a vibrant orange color.",
+      "Step 5: Return the pan to high heat, add a drizzle of olive oil, and cook the ground beef with extra seasoning (Italian herbs, paprika, salt, black pepper) for 6-8 minutes. Use a spatula to break up the meat while cooking until fully browned with no pink bits remaining.",
+      "Step 6: Lower the heat and pour the creamy sauce over the beef, followed by the cooked pasta. Stir gently until well combined and indulgent. Let it simmer on low heat for 3-4 minutes until the sauce thickens slightly.",
+      "Step 7: Garnish with fresh parsley and parmesan, then serve and distribute evenly. ENJOY! IMPORTANT COOKING NOTES",
       "Let the tomato mixture cool completely before blending to prevent pressure buildup and spills.",
       "After combining pasta and sauce, let it simmer for 3-4 minutes to thicken and coat the pasta.",
       "Freeze for later and reheat on low heat for 5 minutes. Add a splash of milk, cover, and heat until creamy again."
@@ -11585,7 +11588,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Fajita Rice",
     "page": 122,
     "image": "media/recipes/mealprep-chicken-fajita-rice.jpg",
-    "description": "9g FAT There’s no reason to be eating plain Chicken & Rice! This One Pan Chicken Fajita Rice is a game changer for meal prep!",
+    "description": "There’s no reason to be eating plain Chicken & Rice! This One Pan Chicken Fajita Rice is a game changer for meal prep!",
     "macros": {
       "protein": 39,
       "carbs": 41,
@@ -11615,12 +11618,12 @@ window.COOKBOOK_RECIPES = [
       "Juice of ¼ Lemon"
     ],
     "steps": [
-      "S T E P 1 Butterfly slice the chicken breasts into thinner fillets/cutlets. Season both sides evenly with oregano, garlic powder, cumin, smoked paprika, salt, black pepper, and olive oil. Rub the spices into the chicken until fully coated, then set aside.",
-      "S T E P 2 Thinly slice the onions and bell peppers for later. For the creamy green sauce, blend yogurt, mayo, garlic cloves, fresh coriander, salt, black pepper, and lemon juice until smooth. Adjust seasoning to taste and set aside.",
-      "S T E P 3 Heat a pan over medium heat and add olive oil. Cook the chicken cutlets for 3-4 minutes per side until golden brown and fully cooked. Set aside and repeat until all the chicken is done.",
-      "S T E P 4 In the same pan over medium heat, add the sliced onions and bell peppers. Sauté for 4-5 minutes until soft and fragrant. Stir in the washed uncooked rice along with the spice mix (salt, paprika, cumin, garlic powder, turmeric).",
-      "S T E P 5 Mix everything well and toast the rice for 2 minutes, then add water or stock. Bring to a gentle simmer, cover, and cook on low heat for 8-10 minutes until the rice is fluffy and fully cooked.",
-      "S T E P 6 Slice the chicken cutlets into thin strips, then serve over the fajita-seasoned rice. Drizzle generously with the creamy green sauce and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Butterfly slice the chicken breasts into thinner fillets/cutlets. Season both sides evenly with oregano, garlic powder, cumin, smoked paprika, salt, black pepper, and olive oil. Rub the spices into the chicken until fully coated, then set aside.",
+      "Step 2: Thinly slice the onions and bell peppers for later. For the creamy green sauce, blend yogurt, mayo, garlic cloves, fresh coriander, salt, black pepper, and lemon juice until smooth. Adjust seasoning to taste and set aside.",
+      "Step 3: Heat a pan over medium heat and add olive oil. Cook the chicken cutlets for 3-4 minutes per side until golden brown and fully cooked. Set aside and repeat until all the chicken is done.",
+      "Step 4: In the same pan over medium heat, add the sliced onions and bell peppers. Sauté for 4-5 minutes until soft and fragrant. Stir in the washed uncooked rice along with the spice mix (salt, paprika, cumin, garlic powder, turmeric).",
+      "Step 5: Mix everything well and toast the rice for 2 minutes, then add water or stock. Bring to a gentle simmer, cover, and cook on low heat for 8-10 minutes until the rice is fluffy and fully cooked.",
+      "Step 6: Slice the chicken cutlets into thin strips, then serve over the fajita-seasoned rice. Drizzle generously with the creamy green sauce and ENJOY! IMPORTANT COOKING NOTES",
       "Season the chicken thoroughly on both sides to ensure even flavor in every bite.",
       "Toast the rice with the veggies and spices for a deeper, more aromatic flavor before adding water.",
       "Let the rice come to a gentle boil, then cover and simmer for 8-10 minutes until fully cooked and fluffy."
@@ -11646,7 +11649,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Spicy Chipotle Chicken Pasta",
     "page": 124,
     "image": "media/recipes/mealprep-creamy-spicy-chipotle-chicken-pasta.jpg",
-    "description": "13g FAT This will guarantee be your new favourite pasta meal prep! Perfect balance of sweet and spicy",
+    "description": "This will guarantee be your new favourite pasta meal prep! Perfect balance of sweet and spicy",
     "macros": {
       "protein": 55,
       "carbs": 50,
@@ -11658,7 +11661,6 @@ window.COOKBOOK_RECIPES = [
       "20g (1.5 Tbsp) Minced Garlic",
       "25g (1oz) Honey",
       "Juice of 1 Whole Lime",
-      "1.5 tsp each: Salt, Cumin, Smoked Paprika",
       "25g (1oz) Reduced Fat Butter (for cooking)",
       "200g (7oz) Uncooked Penne Pasta (or pasta of choice) Creamy Sauce",
       "300g (10.6oz) 1% Milk (or any milk)",
@@ -11671,11 +11673,11 @@ window.COOKBOOK_RECIPES = [
       "Garnish Fresh Parsley chopped"
     ],
     "steps": [
-      "S T E P 1 Start by slicing the chicken breasts into cubes, then season with chipotle paste, minced garlic, honey, lime juice, salt, cumin and smoked paprika. Mix till the color changes then set aside to marinate",
-      "S T E P 2 Now cook your pasta. Get water in a pot, bring to a boil then add your pasta and boil for 8-9 mins till al dente. Once cooked, remove ½ cup pasta water and drain the rest then set aside",
-      "S T E P 3 Next for the creamy sauce, in a blender cup add milk, cream cheese, parmesan,chipotle paste, chili flakes, salt, pasta water. Blend till »» » Continue smooth and creamy!",
-      "S T E P 4 Then get a pan on medium heat, melt down butter and cook the chicken for 8-10 min (4-5 mins each side) till golden brown and charred",
-      "S T E P 5 Once the chicken is cooked, lower the heat then add the cooked pasta with the creamy sauce over it and give it all a thorough gentle mix till well incorporated. Let it simmer for 1-2 mins to thicken the sauce then you’re ready to serve and distribute evenly, garnish with fresh parsley and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Start by slicing the chicken breasts into cubes, then season with chipotle paste, minced garlic, honey, lime juice, salt, cumin and smoked paprika. Mix till the color changes then set aside to marinate",
+      "Step 2: Now cook your pasta. Get water in a pot, bring to a boil then add your pasta and boil for 8-9 mins till al dente. Once cooked, remove ½ cup pasta water and drain the rest then set aside",
+      "Step 3: Next for the creamy sauce, in a blender cup add milk, cream cheese, parmesan,chipotle paste, chili flakes, salt, pasta water. Blend till smooth and creamy!",
+      "Step 4: Then get a pan on medium heat, melt down butter and cook the chicken for 8-10 min (4-5 mins each side) till golden brown and charred",
+      "Step 5: Once the chicken is cooked, lower the heat then add the cooked pasta with the creamy sauce over it and give it all a thorough gentle mix till well incorporated. Let it simmer for 1-2 mins to thicken the sauce then you’re ready to serve and distribute evenly, garnish with fresh parsley and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken for at least 30 minutes or overnight for deeper flavor.",
       "Swap chipotle paste for other chili pastes or tomato paste if needed.",
       "Ensure the sauce isn’t too watery before blending; it will thicken when heated in the pan.",
@@ -11702,7 +11704,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Garlic Herb Chicken Rice Bowls",
     "page": 126,
     "image": "media/recipes/mealprep-garlic-herb-chicken-rice-bowls.jpg",
-    "description": "13g FAT No more boring chicken & rice! This is some of the best tasting chicken i’ve made. Packed with flavor, so juicy & perfect with fragrant garlic herb rice.",
+    "description": "No more boring chicken & rice! This is some of the best tasting chicken i’ve made. Packed with flavor, so juicy & perfect with fragrant garlic herb rice.",
     "macros": {
       "protein": 48,
       "carbs": 43,
@@ -11732,12 +11734,12 @@ window.COOKBOOK_RECIPES = [
       "1 Tbsp Fresh Parsley, chopped (Optional)"
     ],
     "steps": [
-      "S T E P 1 Place the chicken thighs in a mixing bowl. Add garlic paste, salt, black pepper, mixed herbs, parsley, paprika, chili flakes, and olive oil. Mix thoroughly until well coated, then set aside to marinate.",
-      "S T E P 2 While the chicken marinates, cook the rice by boiling it in a pot of water for 8-10 minutes. Once done, drain any excess water and set aside. While the rice cooks, chop the garlic, red onion, and bell peppers.",
-      "S T E P 3 Heat a pan over medium heat, melt butter, and cook the chicken thighs for 5-6 minutes per side until a deep golden crust forms. Once cooked, set aside to rest. Repeat for the rest of the chicken.",
-      "S T E P 4 In the same pan over medium-low heat, sauté the chopped garlic, onion, and bell peppers for 5-6 minutes until soft and fragrant. Stir in extra seasoning (salt, pepper, mixed herbs, parsley, paprika) till the the onions and peppers catch colour",
-      "S T E P 5 Add the cooked basmati rice and mix well until every grain is coated in the spices and takes on a vibrant orange color.",
-      "S T E P 6 Garnish the rice with freshly chopped parsley. Slice the chicken thighs into cubes, serve with the rice, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Place the chicken thighs in a mixing bowl. Add garlic paste, salt, black pepper, mixed herbs, parsley, paprika, chili flakes, and olive oil. Mix thoroughly until well coated, then set aside to marinate.",
+      "Step 2: While the chicken marinates, cook the rice by boiling it in a pot of water for 8-10 minutes. Once done, drain any excess water and set aside. While the rice cooks, chop the garlic, red onion, and bell peppers.",
+      "Step 3: Heat a pan over medium heat, melt butter, and cook the chicken thighs for 5-6 minutes per side until a deep golden crust forms. Once cooked, set aside to rest. Repeat for the rest of the chicken.",
+      "Step 4: In the same pan over medium-low heat, sauté the chopped garlic, onion, and bell peppers for 5-6 minutes until soft and fragrant. Stir in extra seasoning (salt, pepper, mixed herbs, parsley, paprika) till the the onions and peppers catch colour",
+      "Step 5: Add the cooked basmati rice and mix well until every grain is coated in the spices and takes on a vibrant orange color.",
+      "Step 6: Garnish the rice with freshly chopped parsley. Slice the chicken thighs into cubes, serve with the rice, and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken for at least 30 minutes or overnight for the best flavor.",
       "Cook the chicken thighs over medium heat with a little butter or cooking spray for 5-6 minutes per side until a deep golden crust forms.",
       "Mix the cooked rice thoroughly to ensure every grain is coated in seasoning and vibrant in color. Add extra paprika and salt if needed.",
@@ -11764,7 +11766,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Teriyaki Beef Fried Rice",
     "page": 128,
     "image": "media/recipes/mealprep-teriyaki-beef-fried-rice.jpg",
-    "description": "10g FAT Truly one of the best and tastiest meal preps, flavours are incredible, easy to make and very filling!",
+    "description": "Truly one of the best and tastiest meal preps, flavours are incredible, easy to make and very filling!",
     "macros": {
       "protein": 57,
       "carbs": 62,
@@ -11799,16 +11801,16 @@ window.COOKBOOK_RECIPES = [
       "1 Tbsp Sesame Seeds"
     ],
     "steps": [
-      "S T E P 1 First chop up all your vegetables, this includes green onions, white onion, garlic and coriander/cilantro. And also cook your rice by boiling in a pot or use leftover rice",
-      "S T E P 2 Get a pan on high heat, melt down some butter then cook all your ground beef for 6-8 mins till completely brown and no pink bits remain. Use a spatula to break up the meat to cook quicker",
-      "S T E P 3 Once cooked lower the heat to medium heat, add lots of minced garlic, soy sauce, honey or maple syrup, rice vinegar, green part of the green onion and sesame seeds",
-      "S T E P 4 Mix till well incorporated then cook the beef for another 5 mins till golden brown and slightly crispy. Once cooked set the beef aside",
-      "S T E P 5 Now in the same pan add chopped garlic white onion and the white part of green onion. »» » Continue Cook these for 5-6 mins on medium heat till soft and fragrant then push to the side of the pan",
-      "S T E P 6 Add in your whisked eggs and use a spatula to keep stirring gently till the eggs are scrambled. Once ready, mix with all the veg",
-      "S T E P 7 Now make a well in the middle and add in your cooked rice with more soy sauce, chilli garlic sauce, green onion, coriander and sesame seeds.",
-      "S T E P 8 Mix everything till well combined and every grain of rice is coloured",
-      "S T E P 9 For the Yum Yum sauce, In a bowl combine yogurt, light mayo, ketchup, sriracha, garlic powder and a dash of milk. Mix till smooth then bottle this up!",
-      "S T E P 1 0 Finally serve with the beef and the fried rice then ENJOY your high protein meals for the week! IMPORTANT COOKING NOTES",
+      "Step 1: First chop up all your vegetables, this includes green onions, white onion, garlic and coriander/cilantro. And also cook your rice by boiling in a pot or use leftover rice",
+      "Step 2: Get a pan on high heat, melt down some butter then cook all your ground beef for 6-8 mins till completely brown and no pink bits remain. Use a spatula to break up the meat to cook quicker",
+      "Step 3: Once cooked lower the heat to medium heat, add lots of minced garlic, soy sauce, honey or maple syrup, rice vinegar, green part of the green onion and sesame seeds",
+      "Step 4: Mix till well incorporated then cook the beef for another 5 mins till golden brown and slightly crispy. Once cooked set the beef aside",
+      "Step 5: Now in the same pan add chopped garlic white onion and the white part of green onion. Cook these for 5-6 mins on medium heat till soft and fragrant then push to the side of the pan",
+      "Step 6: Add in your whisked eggs and use a spatula to keep stirring gently till the eggs are scrambled. Once ready, mix with all the veg",
+      "Step 7: Now make a well in the middle and add in your cooked rice with more soy sauce, chilli garlic sauce, green onion, coriander and sesame seeds.",
+      "Step 8: Mix everything till well combined and every grain of rice is coloured",
+      "Step 9: For the Yum Yum sauce, In a bowl combine yogurt, light mayo, ketchup, sriracha, garlic powder and a dash of milk. Mix till smooth then bottle this up!",
+      "Step 1 0 Finally serve with the beef and the fried rice then ENJOY your high protein meals for the week! IMPORTANT COOKING NOTES",
       "Cook the beef on high heat for 6-8 mins to develop a good brown colour",
       "Lower the heat to medium when adding the garlic, soy sauce and maple syrup",
       "Let the beef cook for another 5 mins to get crispy then set aside",
@@ -11865,7 +11867,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Garlic Parmesan Steak Alfredo Pasta",
     "page": 130,
     "image": "media/recipes/mealprep-garlic-parmesan-steak-alfredo-pasta.jpg",
-    "description": "15g FAT One of the most indulgent combos, bursting with flavour, easy to make and great for meal prep! The garlic parmesan steak goes SO WELL with the creamy Alfredo.",
+    "description": "One of the most indulgent combos, bursting with flavour, easy to make and great for meal prep! The garlic parmesan steak goes SO WELL with the creamy Alfredo.",
     "macros": {
       "protein": 65,
       "carbs": 50,
@@ -11878,7 +11880,6 @@ window.COOKBOOK_RECIPES = [
       "2 Tsp Italian Herbs",
       "1.5 Tsp Parsley",
       "1.5 Tsp Garlic Powder",
-      "1.5 Tsp Smoked Paprika or Paprika",
       "2 Tsp Olive Oil",
       "For Cooking & Final Coating",
       "40g (1.4oz) Reduced Fat Butter",
@@ -11894,13 +11895,13 @@ window.COOKBOOK_RECIPES = [
       "50g (¼ Cup) Pasta Water (Optional for sauce consistency)"
     ],
     "steps": [
-      "S T E P 1 Slice the beef steaks into bite-sized cubes. Season with salt, black pepper, Italian herbs, parsley, garlic powder, smoked paprika, and olive oil. Mix well until evenly coated.",
-      "S T E P 2 Bring a pot of water to a boil, then add your pasta of choice. Cook for 8-10 minutes until al dente. Reserve 1/4 cup pasta water, then drain the rest and set aside.",
-      "S T E P 3 Heat a pan over medium-high heat, add butter, and sear the steak bites for 2 minutes per side until a golden-brown crust forms.",
-      "S T E P 4 Once cooked, lower the heat and add extra butter, minced garlic, and grated parmesan. Stir until the »» » Continue steak bites are well coated in this flavourful butter, then set aside. Repeat for the remaining steak bites.",
-      "S T E P 5 In the same pan over low heat, sauté chopped garlic and onion for 5 minutes until soft and fragrant. Stir in the extra seasonings (salt, pepper, Italian herbs, parsley, smoked paprika).",
-      "S T E P 6 Mix until the spices are well combined, then add evaporated milk, cream cheese, parmesan, and reserved pasta water. Stir gently until smooth and thickened.",
-      "S T E P 7 Add the cooked pasta into the creamy sauce, stirring until fully combined and coated. Serve with the juicy steak bites, and your high-protein meal prep is ready for the week! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the beef steaks into bite-sized cubes. Season with salt, black pepper, Italian herbs, parsley, garlic powder, smoked paprika, and olive oil. Mix well until evenly coated.",
+      "Step 2: Bring a pot of water to a boil, then add your pasta of choice. Cook for 8-10 minutes until al dente. Reserve 1/4 cup pasta water, then drain the rest and set aside.",
+      "Step 3: Heat a pan over medium-high heat, add butter, and sear the steak bites for 2 minutes per side until a golden-brown crust forms.",
+      "Step 4: Once cooked, lower the heat and add extra butter, minced garlic, and grated parmesan. Stir until the steak bites are well coated in this flavourful butter, then set aside. Repeat for the remaining steak bites.",
+      "Step 5: In the same pan over low heat, sauté chopped garlic and onion for 5 minutes until soft and fragrant. Stir in the extra seasonings (salt, pepper, Italian herbs, parsley, smoked paprika).",
+      "Step 6: Mix until the spices are well combined, then add evaporated milk, cream cheese, parmesan, and reserved pasta water. Stir gently until smooth and thickened.",
+      "Step 7: Add the cooked pasta into the creamy sauce, stirring until fully combined and coated. Serve with the juicy steak bites, and your high-protein meal prep is ready for the week! IMPORTANT COOKING NOTES",
       "Marinate steak bites for at least 30 minutes for deeper flavor.",
       "Sear on medium-high heat with butter for 2 minutes per side until a golden crust forms.",
       "Add milk and cream cheese on low heat to prevent splitting. Stir until smooth, let it bubble slightly to thicken, then mix in cooked pasta.",
@@ -11922,7 +11923,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey BBQ Chicken Mac & Cheese",
     "page": 132,
     "image": "media/recipes/mealprep-honey-bbq-chicken-mac-cheese.jpg",
-    "description": "10g FAT Truly one of the best combos, the perfect balance of sweet, savoury and spicy! Also another great way to add variety to your weekly meal preps.",
+    "description": "Truly one of the best combos, the perfect balance of sweet, savoury and spicy! Also another great way to add variety to your weekly meal preps.",
     "macros": {
       "protein": 50,
       "carbs": 55,
@@ -11946,12 +11947,12 @@ window.COOKBOOK_RECIPES = [
       "Store in the fridge for up to 4 days or freeze for later. Reheat in a pan or microwave when ready to eat."
     ],
     "steps": [
-      "S T E P 1 Cut the chicken breast into bite-sized cubes. In a bowl, mix with minced garlic, black pepper, paprika, salt, and olive oil until evenly coated. Adjust seasoning if you need a deeper color.",
-      "S T E P 2 Meanwhile, cook the macaroni pasta in a pot of water for 8 mins until al dente. Drain and set aside.",
-      "S T E P 3 Heat a pan over medium-high heat and lightly coat with cooking spray. Sear the chicken cubes for 3-4 minutes per side until they are golden brown and nicely charred.",
-      "S T E P 4 Turn off the heat completely, then drizzle honey »» » Continue and BBQ sauce over the chicken. Toss well until every piece is coated and juicy, then transfer to a bowl. Repeat for the remaining chicken.",
-      "S T E P 5 In the same pan over low heat, add milk, hot sauce (such as buffalo sauce), cream cheese, and shredded cheddar cheese. Whisk gently until the mixture is smooth and creamy.",
-      "S T E P 6 Stir the cooked macaroni into the cheese sauce until thoroughly combined. Garnish with chopped parsley, then serve with the delicious BBQ chicken, divide into 4 equal servings and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Cut the chicken breast into bite-sized cubes. In a bowl, mix with minced garlic, black pepper, paprika, salt, and olive oil until evenly coated. Adjust seasoning if you need a deeper color.",
+      "Step 2: Meanwhile, cook the macaroni pasta in a pot of water for 8 mins until al dente. Drain and set aside.",
+      "Step 3: Heat a pan over medium-high heat and lightly coat with cooking spray. Sear the chicken cubes for 3-4 minutes per side until they are golden brown and nicely charred.",
+      "Step 4: Turn off the heat completely, then drizzle honey and BBQ sauce over the chicken. Toss well until every piece is coated and juicy, then transfer to a bowl. Repeat for the remaining chicken.",
+      "Step 5: In the same pan over low heat, add milk, hot sauce (such as buffalo sauce), cream cheese, and shredded cheddar cheese. Whisk gently until the mixture is smooth and creamy.",
+      "Step 6: Stir the cooked macaroni into the cheese sauce until thoroughly combined. Garnish with chopped parsley, then serve with the delicious BBQ chicken, divide into 4 equal servings and ENJOY! IMPORTANT COOKING NOTES",
       "Cook chicken on medium-high heat for 3-4 minutes per side until golden brown.",
       "Turn off the heat before adding honey and BBQ sauce to prevent burning."
     ],
@@ -11976,7 +11977,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Garlic Parm Chicken & Creamy Mashed Potatoes",
     "page": 134,
     "image": "media/recipes/mealprep-garlic-parm-chicken-creamy-mashed-potatoes.jpg",
-    "description": "17g FAT Macro friendly comfort food at its best! Welcome to my new series where i will be making the world’s best comfort foods healthier and still packed with flavour!",
+    "description": "Macro friendly comfort food at its best! Welcome to my new series where i will be making the world’s best comfort foods healthier and still packed with flavour!",
     "macros": {
       "protein": 57,
       "carbs": 46,
@@ -12002,13 +12003,13 @@ window.COOKBOOK_RECIPES = [
       "Additional seasoning to taste"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into thinner halves. In a bowl, season with garlic powder, Italian herbs, salt, paprika, olive oil, and grated parmesan. Rub in thoroughly to ensure both sides are evenly coated, then set aside to marinate.",
-      "S T E P 2 Cut the washed potatoes into 1-inch cubes. Place them in a pot of water and boil for 12-14 minutes until fork-tender. Drain the water and allow the remaining steam to evaporate any excess moisture.",
-      "S T E P 3 Using a potato masher, mash the potatoes until smooth and fluffy. Be careful not to over-mash; you want to maintain a pleasant texture.",
-      "S T E P 4 Stir in a knob of butter, evaporated milk, garlic powder, salt, and freshly cracked black pepper. Mix until the mash is smooth and well combined.",
-      "S T E P 5 Heat a pan over medium-low heat and cook the marinated chicken for 4 minutes per side until golden and crispy, forming a flavor-packed crust. Once cooked, set the chicken aside. Repeat for the remaining chicken cutlets.",
-      "S T E P 6 In the same pan on low heat, add the same spices used for the chicken to toast in the remaining oil. Then, stir in milk, light cream cheese, and parmesan until the sauce is smooth and well blended.",
-      "S T E P 7 Continue stirring the sauce until it becomes completely smooth and creamy, letting it bubble slightly to thicken. Chop the rested chicken into bite-sized pieces, then serve by layering the creamy mash with the sauce and topping with the chopped chicken. ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into thinner halves. In a bowl, season with garlic powder, Italian herbs, salt, paprika, olive oil, and grated parmesan. Rub in thoroughly to ensure both sides are evenly coated, then set aside to marinate.",
+      "Step 2: Cut the washed potatoes into 1-inch cubes. Place them in a pot of water and boil for 12-14 minutes until fork-tender. Drain the water and allow the remaining steam to evaporate any excess moisture.",
+      "Step 3: Using a potato masher, mash the potatoes until smooth and fluffy. Be careful not to over-mash; you want to maintain a pleasant texture.",
+      "Step 4: Stir in a knob of butter, evaporated milk, garlic powder, salt, and freshly cracked black pepper. Mix until the mash is smooth and well combined.",
+      "Step 5: Heat a pan over medium-low heat and cook the marinated chicken for 4 minutes per side until golden and crispy, forming a flavor-packed crust. Once cooked, set the chicken aside. Repeat for the remaining chicken cutlets.",
+      "Step 6: In the same pan on low heat, add the same spices used for the chicken to toast in the remaining oil. Then, stir in milk, light cream cheese, and parmesan until the sauce is smooth and well blended.",
+      "Step 7: Continue stirring the sauce until it becomes completely smooth and creamy, letting it bubble slightly to thicken. Chop the rested chicken into bite-sized pieces, then serve by layering the creamy mash with the sauce and topping with the chopped chicken. ENJOY! IMPORTANT COOKING NOTES",
       "Coat the chicken evenly with seasoning on both sides; add more if needed.",
       "Cook on medium-low heat for 3-4 minutes in a non-stick pan (no butter or oil) until a golden crust forms.",
       "(Optional) Peel potatoes, boil until fork-tender (12-14 minutes), then drain and mash until smooth.",
@@ -12067,11 +12068,11 @@ window.COOKBOOK_RECIPES = [
       "Handful Sesame Seeds"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes. In a bowl, marinate with black pepper, garlic & ginger paste, chilli flakes, onion powder, sriracha, and soy sauce. Mix until the color deepens, then set aside.",
-      "S T E P 2 While the chicken marinates, cook the noodles for 5-6 minutes (or follow package instructions). Reserve some noodle water, then drain and rinse the noodles under cold water.",
-      "S T E P 3 Heat a pan over medium heat and add butter. Cook the chicken cubes for 3-4 minutes per side until golden and crispy. Once cooked, add extra butter »» » Continue and chopped coriander, tossing until well coated. Set aside.",
-      "S T E P 4 In the same pan over low heat, combine peanut butter, soy sauce, sriracha, rice vinegar, optional chilli flakes, and a splash of reserved noodle water. Stir continuously for 3-4 minutes until the sauce is silky smooth.",
-      "S T E P 5 Toss the cooked noodles in the sauce along with chopped green onions, additional coriander, and sesame seeds. Mix thoroughly, then serve alongside the juicy chicken and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into cubes. In a bowl, marinate with black pepper, garlic & ginger paste, chilli flakes, onion powder, sriracha, and soy sauce. Mix until the color deepens, then set aside.",
+      "Step 2: While the chicken marinates, cook the noodles for 5-6 minutes (or follow package instructions). Reserve some noodle water, then drain and rinse the noodles under cold water.",
+      "Step 3: Heat a pan over medium heat and add butter. Cook the chicken cubes for 3-4 minutes per side until golden and crispy. Once cooked, add extra butter and chopped coriander, tossing until well coated. Set aside.",
+      "Step 4: In the same pan over low heat, combine peanut butter, soy sauce, sriracha, rice vinegar, optional chilli flakes, and a splash of reserved noodle water. Stir continuously for 3-4 minutes until the sauce is silky smooth.",
+      "Step 5: Toss the cooked noodles in the sauce along with chopped green onions, additional coriander, and sesame seeds. Mix thoroughly, then serve alongside the juicy chicken and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken for at least 30 minutes, or overnight, for deeper flavor.",
       "Cook on medium heat for 3-4 minutes per side, avoiding overcrowding for a golden-brown crust. Lower heat before adding butter and coriander.",
       "Boil the noodles first, reserving some pasta water for the peanut sauce.",
@@ -12108,7 +12109,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Korean BBQ Chicken Rice Bowls",
     "page": 138,
     "image": "media/recipes/mealprep-korean-bbq-chicken-rice-bowls.jpg",
-    "description": "10g FAT The flavours are phenomenal! Truly one of the tastiest chicken I’ve made using NO OIL! So simple, low effort and incredibly easy to meal prep.",
+    "description": "The flavours are phenomenal! Truly one of the tastiest chicken I’ve made using NO OIL! So simple, low effort and incredibly easy to meal prep.",
     "macros": {
       "protein": 49,
       "carbs": 50,
@@ -12134,12 +12135,12 @@ window.COOKBOOK_RECIPES = [
       "Garnish with Black Sesame Seeds (Optional)"
     ],
     "steps": [
-      "S T E P 1 Trim any excess fat from your boneless chicken thighs. In a mixing bowl, marinate the chicken with black pepper, garlic & ginger paste, gochujang, sriracha, sesame seeds, and light soy sauce. Mix thoroughly then set aside to marinate.",
-      "S T E P 2 While the chicken marinates, cook your rice by boiling it or use leftover rice as a time-saving option.",
-      "S T E P 3 Thinly slice the cucumbers and place them in a bowl. Add salt, minced garlic, gochujang, honey, rice vinegar, sesame seeds, red pepper flakes (optional), and soy sauce. »» » Continue Toss well until evenly combined.",
-      "S T E P 4 Transfer the cucumber salad to a separate container and refrigerate-it will keep fresh for the week.",
-      "S T E P 5 Spread the marinated chicken thighs evenly on a lined sheet pan (use baking paper). Oven bake or air fry at 200°C/400°F for 16-18 minutes until the chicken has a beautifully golden char and juicy.",
-      "S T E P 6 Let the chicken thighs rest for 3-4 minutes, then slice them into bite-sized cubes. Serve with the rice and cucumber salad, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Trim any excess fat from your boneless chicken thighs. In a mixing bowl, marinate the chicken with black pepper, garlic & ginger paste, gochujang, sriracha, sesame seeds, and light soy sauce. Mix thoroughly then set aside to marinate.",
+      "Step 2: While the chicken marinates, cook your rice by boiling it or use leftover rice as a time-saving option.",
+      "Step 3: Thinly slice the cucumbers and place them in a bowl. Add salt, minced garlic, gochujang, honey, rice vinegar, sesame seeds, red pepper flakes (optional), and soy sauce. Toss well until evenly combined.",
+      "Step 4: Transfer the cucumber salad to a separate container and refrigerate-it will keep fresh for the week.",
+      "Step 5: Spread the marinated chicken thighs evenly on a lined sheet pan (use baking paper). Oven bake or air fry at 200°C/400°F for 16-18 minutes until the chicken has a beautifully golden char and juicy.",
+      "Step 6: Let the chicken thighs rest for 3-4 minutes, then slice them into bite-sized cubes. Serve with the rice and cucumber salad, and ENJOY! IMPORTANT COOKING NOTES",
       "Swap for chicken breast if preferred-slice into thin fillets before marinating.",
       "Marinate overnight for the best flavor, but you can cook immediately if needed.",
       "Make the cucumber salad in batches and store separately-it gets better over time.",
@@ -12201,15 +12202,15 @@ window.COOKBOOK_RECIPES = [
       "20-25ml (0.7-0.9oz) Any Milk (adjust to desired consistency)"
     ],
     "steps": [
-      "S T E P 1 Trim any excess fat from the chicken thighs and cut into cubes. In a bowl, marinate the chicken with minced garlic, salt, garam masala, paprika, turmeric, chilli powder, yogurt, and lemon juice.",
-      "S T E P 2 Mix the chicken thoroughly until its color deepens, then set aside. Next, slice the potatoes into small cubes and season with salt, paprika, garam masala, garlic powder, and olive oil.",
-      "S T E P 3 Mix the potatoes till well coated then place on a sheet pan/tray and oven or air fry for 20-23mins at 200C/400F till golden and crispy",
-      "S T E P 4 Spread the marinated chicken on a separate sheet pan or tray and cook in the oven or air fryer at 200°C/400°F for 18-20 minutes until golden and juicy. (Tip: You can cook the chicken and potatoes simultaneously if your equipment allows)",
-      "S T E P 5 In a pan over medium heat, melt butter and add sliced onions, »» » Continue salt, garam masala, paprika, and turmeric. Sauté for 5-6 minutes until the onions are soft and fragrant.",
-      "S T E P 6 Make a well in the center of the pan and add minced garlic, cashew nuts, and the tomatoes (canned or fresh). Stir thoroughly, then cover with a lid and let it simmer on low heat for 6-8 minutes.",
-      "S T E P 7 Stir the mixture, then allow it to cool before transferring to a blender. Blend for 2-3 minutes until completely smooth.",
-      "S T E P 8 Return the blended sauce to the pan and add yogurt, evaporated milk, and a few small cubes of butter. Stir gently until the sauce becomes creamy.",
-      "S T E P 9 Fold in the cooked chicken, mixing thoroughly so each piece is well coated. Finally, distribute the butter chicken with the masala potatoes into 4 portions and drizzle with the white sauce then ENJOY!"
+      "Step 1: Trim any excess fat from the chicken thighs and cut into cubes. In a bowl, marinate the chicken with minced garlic, salt, garam masala, paprika, turmeric, chilli powder, yogurt, and lemon juice.",
+      "Step 2: Mix the chicken thoroughly until its color deepens, then set aside. Next, slice the potatoes into small cubes and season with salt, paprika, garam masala, garlic powder, and olive oil.",
+      "Step 3: Mix the potatoes till well coated then place on a sheet pan/tray and oven or air fry for 20-23mins at 200C/400F till golden and crispy",
+      "Step 4: Spread the marinated chicken on a separate sheet pan or tray and cook in the oven or air fryer at 200°C/400°F for 18-20 minutes until golden and juicy. (Tip: You can cook the chicken and potatoes simultaneously if your equipment allows)",
+      "Step 5: In a pan over medium heat, melt butter and add sliced onions, salt, garam masala, paprika, and turmeric. Sauté for 5-6 minutes until the onions are soft and fragrant.",
+      "Step 6: Make a well in the center of the pan and add minced garlic, cashew nuts, and the tomatoes (canned or fresh). Stir thoroughly, then cover with a lid and let it simmer on low heat for 6-8 minutes.",
+      "Step 7: Stir the mixture, then allow it to cool before transferring to a blender. Blend for 2-3 minutes until completely smooth.",
+      "Step 8: Return the blended sauce to the pan and add yogurt, evaporated milk, and a few small cubes of butter. Stir gently until the sauce becomes creamy.",
+      "Step 9: Fold in the cooked chicken, mixing thoroughly so each piece is well coated. Finally, distribute the butter chicken with the masala potatoes into 4 portions and drizzle with the white sauce then ENJOY!"
     ],
     "tags": [],
     "links": {
@@ -12232,7 +12233,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Nacho Cheese Beef Loaded Fries",
     "page": 142,
     "image": "media/recipes/mealprep-nacho-cheese-beef-loaded-fries.jpg",
-    "description": "17g FAT Every bite is bursting with flavour! Taste is absolutely incredible for how simple and low calorie.",
+    "description": "Every bite is bursting with flavour! Taste is absolutely incredible for how simple and low calorie.",
     "macros": {
       "protein": 61,
       "carbs": 50,
@@ -12266,13 +12267,13 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Black Pepper"
     ],
     "steps": [
-      "S T E P 1 Slice the washed potatoes into thin French fries. Mix with 1 serving of taco spice mix and a drizzle of olive oil until evenly coated.",
-      "S T E P 2 Arrange the fries on a lined sheet pan and oven bake or air fry at 200°C/400°F for 20-25 minutes until golden and crispy.",
-      "S T E P 3 Heat a pan over medium-high heat, add butter, and cook all the ground beef for 5-7 minutes, breaking it up with a spatula until browned",
-      "S T E P 4 Once the beef is browned, stir in 1 serving of taco spice mix, tomato paste, chopped jalapeños, and jalapeño juice. Cook for 2 more minutes until the mixture is juicy and flavours intensify then set aside",
-      "S T E P 5 Using the same pan on low heat, add evaporated milk, American cheese slices, sharp cheddar, and a splash of jalapeño juice. Stir until the cheeses melt and the sauce becomes silky smooth. (This sauce can be stored in a container and refrigerated for later use)",
-      "S T E P 6 Prepare the side salad by combining chopped tomatoes, red onion, red and green bell peppers, avocado, coriander, lime juice, honey, salt, and black pepper in a bowl. Toss until well combined and store separately.",
-      "S T E P 7 To serve, distribute the crispy taco fries evenly and top with the juicy jalapeño beef. Drizzle generously with the nacho cheese sauce and serve alongside the fresh salad. ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the washed potatoes into thin French fries. Mix with 1 serving of taco spice mix and a drizzle of olive oil until evenly coated.",
+      "Step 2: Arrange the fries on a lined sheet pan and oven bake or air fry at 200°C/400°F for 20-25 minutes until golden and crispy.",
+      "Step 3: Heat a pan over medium-high heat, add butter, and cook all the ground beef for 5-7 minutes, breaking it up with a spatula until browned",
+      "Step 4: Once the beef is browned, stir in 1 serving of taco spice mix, tomato paste, chopped jalapeños, and jalapeño juice. Cook for 2 more minutes until the mixture is juicy and flavours intensify then set aside",
+      "Step 5: Using the same pan on low heat, add evaporated milk, American cheese slices, sharp cheddar, and a splash of jalapeño juice. Stir until the cheeses melt and the sauce becomes silky smooth. (This sauce can be stored in a container and refrigerated for later use)",
+      "Step 6: Prepare the side salad by combining chopped tomatoes, red onion, red and green bell peppers, avocado, coriander, lime juice, honey, salt, and black pepper in a bowl. Toss until well combined and store separately.",
+      "Step 7: To serve, distribute the crispy taco fries evenly and top with the juicy jalapeño beef. Drizzle generously with the nacho cheese sauce and serve alongside the fresh salad. ENJOY! IMPORTANT COOKING NOTES",
       "Prepare the nacho cheese sauce on low heat, stirring until thick and smooth. Store in a bottle and reheat before use, as it will harden when cooled.",
       "Keep the side salad in a separate container-it stays fresh for 4-5 days.",
       "For reheating, warm the beef and fries in a pan, or air fry the fries for 4-5 minutes for extra crispiness."
@@ -12298,7 +12299,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Garlic Herb Cajun Chicken",
     "page": 144,
     "image": "media/recipes/mealprep-creamy-garlic-herb-cajun-chicken.jpg",
-    "description": "14g FAT Easily the best chicken i’ve made, so easy, low effort and simple to meal prep! Paired perfectly with a side of fluffy mash and creamy sauce.",
+    "description": "Easily the best chicken i’ve made, so easy, low effort and simple to meal prep! Paired perfectly with a side of fluffy mash and creamy sauce.",
     "macros": {
       "protein": 53,
       "carbs": 45,
@@ -12317,7 +12318,6 @@ window.COOKBOOK_RECIPES = [
       "20g Room Temperature Light Butter",
       "125ml (½ Cup) Warm Skimmed Milk",
       "1.5 Tsp Salt or to taste",
-      "1.5 Tsp Garlic Powder Creamy Cajun Sauce",
       "10g Light Butter",
       "¾ Tsp Each Salt, Italian Herbs, Chilli Flakes, Garlic, Onion Powder, Parsley, Paprika",
       "250ml (1 Cup) Skimmed Milk",
@@ -12325,14 +12325,14 @@ window.COOKBOOK_RECIPES = [
       "Good Handful Chopped Spinach"
     ],
     "steps": [
-      "S T E P 1 First get your boneless skinless chicken thighs, season with salt, Italian herbs, chilli flakes, parsley, garlic and onion powder, paprika and olive oil. Mix till well coated and combined",
-      "S T E P 2 Next peel all your potatoes then slice into chunks. Place them in a pot of cold water then boil for 12-14 mins until fork tender. Drain all the water then cover with a lid for 5 mins to steam",
-      "S T E P 3 Uncover then mash the potatoes using a masher or ricer till smooth and fluffy. Note - don’t overly mash them!",
-      "S T E P 4 Next add a knob of room temperature butter with warm milk, salt and garlic powder. Use a spatula to mix everything till smooth and combined",
-      "S T E P 5 Now place all your chicken thighs flat and evenly spread on a lined sheet pan. Now oven bake or air fry for 22-25mins at 200C / 400F. The chicken should come out golden and charred!",
-      "S T E P 6 For the cream sauce get a pan on low heat, melt down some butter then add the spice mix consisting of the same spices used for the chicken. Toast the spices for 2 mins in the butter",
-      "S T E P 7 Add milk followed by cream cheese, parmesan cheese and chopped spinach. Mix gently till everything is melted, thickened and the spinach wilted",
-      "S T E P 8 Finally when the sauce is ready, chop your chicken into delicious cubes then serve with the mashed potatoes topped with the sauce and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: First get your boneless skinless chicken thighs, season with salt, Italian herbs, chilli flakes, parsley, garlic and onion powder, paprika and olive oil. Mix till well coated and combined",
+      "Step 2: Next peel all your potatoes then slice into chunks. Place them in a pot of cold water then boil for 12-14 mins until fork tender. Drain all the water then cover with a lid for 5 mins to steam",
+      "Step 3: Uncover then mash the potatoes using a masher or ricer till smooth and fluffy. Note - don’t overly mash them!",
+      "Step 4: Next add a knob of room temperature butter with warm milk, salt and garlic powder. Use a spatula to mix everything till smooth and combined",
+      "Step 5: Now place all your chicken thighs flat and evenly spread on a lined sheet pan. Now oven bake or air fry for 22-25mins at 200C / 400F. The chicken should come out golden and charred!",
+      "Step 6: For the cream sauce get a pan on low heat, melt down some butter then add the spice mix consisting of the same spices used for the chicken. Toast the spices for 2 mins in the butter",
+      "Step 7: Add milk followed by cream cheese, parmesan cheese and chopped spinach. Mix gently till everything is melted, thickened and the spinach wilted",
+      "Step 8: Finally when the sauce is ready, chop your chicken into delicious cubes then serve with the mashed potatoes topped with the sauce and ENJOY! IMPORTANT COOKING NOTES",
       "Oven Bake or Air Fry for 22-25mins at 200C / 400F. You can cook these on a pan in some butter too for 4-5 mins each side on medium heat",
       "Toast the spices in butter for 2mins on low heat then add milk, cream cheese, parmesan and spinach. Keep stirring till smooth, creamy and slightly thick. Let this warm up for 3-4 mins and your sauce is ready",
       "Slice your chicken into cubes then serve with the fluffy mash. I recommend storing the creamy sauce separately and serving when ready to eat"
@@ -12358,7 +12358,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Halal Cart Chicken Rice Bowls",
     "page": 146,
     "image": "media/recipes/mealprep-halal-cart-chicken-rice-bowls.jpg",
-    "description": "15g FAT There’s no reason to meal prep boring and plain chicken & rice!",
+    "description": "There’s no reason to meal prep boring and plain chicken & rice!",
     "macros": {
       "protein": 46,
       "carbs": 43,
@@ -12398,13 +12398,13 @@ window.COOKBOOK_RECIPES = [
       "Dash of Chilli Flakes (Optional)"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into small ½‑inch cubes. In a bowl, combine with minced garlic, salt, oregano, smoked paprika, chilli flakes, cumin, olive oil, and lemon juice. Mix thoroughly until well coated.",
-      "S T E P 2 Prepare the white sauce by whisking together yogurt, mayo, salt, black pepper, garlic powder, and a squeeze of lemon juice until smooth. Transfer to a bottle and refrigerate.",
-      "S T E P 3 Cook the white rice according to package",
-      "S T E P 4 Heat a pan over medium-high heat with a knob of butter. Cook the marinated chicken for 3-4 »» » Continue minutes per side until golden brown and juicy.",
-      "S T E P 5 Reduce the heat to low and add extra butter and freshly chopped coriander to the chicken. Stir until the chicken is evenly coated, then remove from heat and set aside. Repeat for all the chicken.",
-      "S T E P 6 In the same pan, add chopped garlic and either harissa or tomato paste. Sauté for 2 minutes, then add additional spices with a dash of water. Stir for another minute until well combined.",
-      "S T E P 7 Add the cooked rice to the pan and mix thoroughly until every grain is infused with the vibrant spice mix. Finally, serve the red rice alongside the chicken and salad, drizzle with the white sauce, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into small ½‑inch cubes. In a bowl, combine with minced garlic, salt, oregano, smoked paprika, chilli flakes, cumin, olive oil, and lemon juice. Mix thoroughly until well coated.",
+      "Step 2: Prepare the white sauce by whisking together yogurt, mayo, salt, black pepper, garlic powder, and a squeeze of lemon juice until smooth. Transfer to a bottle and refrigerate.",
+      "Step 3: Cook the white rice according to package",
+      "Step 4: Heat a pan over medium-high heat with a knob of butter. Cook the marinated chicken for 3-4 minutes per side until golden brown and juicy.",
+      "Step 5: Reduce the heat to low and add extra butter and freshly chopped coriander to the chicken. Stir until the chicken is evenly coated, then remove from heat and set aside. Repeat for all the chicken.",
+      "Step 6: In the same pan, add chopped garlic and either harissa or tomato paste. Sauté for 2 minutes, then add additional spices with a dash of water. Stir for another minute until well combined.",
+      "Step 7: Add the cooked rice to the pan and mix thoroughly until every grain is infused with the vibrant spice mix. Finally, serve the red rice alongside the chicken and salad, drizzle with the white sauce, and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken for at least 30 minutes-or overnight for deeper flavor.",
       "Cook the chicken in a little butter over medium-high heat for 3-4 minutes per side until a rich, golden-brown crust forms.",
       "Store the sauce in a bottle in the fridge for future meals-double the batch if needed.",
@@ -12431,7 +12431,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Buffalo Chicken Potato Bowls",
     "page": 148,
     "image": "media/recipes/mealprep-buffalo-chicken-potato-bowls.jpg",
-    "description": "17g FAT Packed full of fresh flavours, with a rich buffalo sauce taste paired perfectly with crispy potatoes and salsa",
+    "description": "Packed full of fresh flavours, with a rich buffalo sauce taste paired perfectly with crispy potatoes and salsa",
     "macros": {
       "protein": 44,
       "carbs": 46,
@@ -12468,13 +12468,13 @@ window.COOKBOOK_RECIPES = [
       "Juice of ½ Lemon"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into small ½‑inch cubes. Season with salt, parsley, garlic powder, cumin, smoked paprika, and olive oil. Toss until evenly coated, then set aside.",
-      "S T E P 2 Chop the potatoes into small cubes and spread them on a lined sheet pan (use baking paper). Season with salt, smoked paprika, garlic powder, cumin, and parsley, then drizzle with olive oil or lightly coat with cooking spray. Mix till well coated.",
-      "S T E P 3 Air fry or bake the seasoned potatoes in a preheated oven at 200°C/400°F for 18-20 minutes until golden and crispy.",
-      "S T E P 4 While the potatoes cook, prepare the creamy buffalo sauce. »» » Continue In a bowl, combine buffalo hot sauce, yogurt, mayo, and honey. Mix until the sauce is smooth and slightly thick.",
-      "S T E P 5 For the fresh salad, combine chopped tomatoes, red onions, cucumber, green onions, and parsley in a large bowl. Season with your preferred spices and a squeeze of lemon juice; toss thoroughly.",
-      "S T E P 6 Heat a pan over medium-high heat and add butter. Cook the marinated chicken for 3-4 minutes per side until golden and charred. Once cooked, lower the heat and add additional buffalo hot sauce and a bit more butter, stirring to coat the chicken evenly.",
-      "S T E P 7 Ensure the chicken is well coated, then serve it alongside the crispy potatoes and fresh salad. Drizzle with the creamy buffalo sauce, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into small ½‑inch cubes. Season with salt, parsley, garlic powder, cumin, smoked paprika, and olive oil. Toss until evenly coated, then set aside.",
+      "Step 2: Chop the potatoes into small cubes and spread them on a lined sheet pan (use baking paper). Season with salt, smoked paprika, garlic powder, cumin, and parsley, then drizzle with olive oil or lightly coat with cooking spray. Mix till well coated.",
+      "Step 3: Air fry or bake the seasoned potatoes in a preheated oven at 200°C/400°F for 18-20 minutes until golden and crispy.",
+      "Step 4: While the potatoes cook, prepare the creamy buffalo sauce. In a bowl, combine buffalo hot sauce, yogurt, mayo, and honey. Mix until the sauce is smooth and slightly thick.",
+      "Step 5: For the fresh salad, combine chopped tomatoes, red onions, cucumber, green onions, and parsley in a large bowl. Season with your preferred spices and a squeeze of lemon juice; toss thoroughly.",
+      "Step 6: Heat a pan over medium-high heat and add butter. Cook the marinated chicken for 3-4 minutes per side until golden and charred. Once cooked, lower the heat and add additional buffalo hot sauce and a bit more butter, stirring to coat the chicken evenly.",
+      "Step 7: Ensure the chicken is well coated, then serve it alongside the crispy potatoes and fresh salad. Drizzle with the creamy buffalo sauce, and ENJOY! IMPORTANT COOKING NOTES",
       "Slice the chicken into smaller cubes than usual and season thoroughly-add extra if needed.",
       "Prepare the buffalo sauce and side salad in advance-store the sauce in a bottle in the fridge and keep the salad separate for easier reheating.",
       "Reheat chicken and potatoes in an air fryer at 200°C for 5-6 minutes to restore crispiness.",
@@ -12501,7 +12501,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Garlic Cheesy Chicken & Potatoes V2",
     "page": 150,
     "image": "media/recipes/mealprep-creamy-garlic-cheesy-chicken-potatoes-v2.jpg",
-    "description": "– 1.5 Tsp Chilli Flakes (Optional if you don’t like spicy)",
+    "description": "",
     "macros": {
       "protein": 54,
       "carbs": 43,
@@ -12515,7 +12515,6 @@ window.COOKBOOK_RECIPES = [
       "2 Tsp Mixed Herbs (Oregano, Parsley, Basil)",
       "2 Tsp Smoked Paprika",
       "2 Tsp Onion Powder",
-      "1.5 Tsp Chilli Flakes (Optional if you don’t like spicy)",
       "3 Tsp Olive Oil",
       "20g Light Butter For Cooking",
       "160g Garlic & Herb Cream Cheese",
@@ -12528,14 +12527,14 @@ window.COOKBOOK_RECIPES = [
       "(Optional) 2 Tsp Olive Oill"
     ],
     "steps": [
-      "S T E P 1 First slice your chicken breasts into cubes then add minced garlic, salt, mixed herbs, smoked paprika, onion powder, chilli flakes and olive oil. Mix till the colour changes!",
-      "S T E P 2 Now slice your raw potatoes into small cubes and place in a bowl. Season with salt, garlic powder, mixed herbs, paprika and olive oil. Mix till everything is well coated",
-      "S T E P 3 Place them on a lined sheet pan then oven bake or air fry for 20-22 mins till golden and crispy then set aside",
-      "S T E P 4 Next get a pan on medium heat, melt down butter then cook your chicken for 4-5 mins each side till golden and juicy. You want to develop a golden brown crust! »» » Continue Note You will need to cook off all the chicken first before moving with the rest of the recipe",
-      "S T E P 5 Now lower the heat and add milk and garlic and herb cream cheese. Give this a mix till everything melts and is well combined",
-      "S T E P 6 Bring the sauce to a light bubble then add all your crispy potatoes in the pan with the chicken. Give it a gentle but thorough mix till fully incorporated",
-      "S T E P 7 Final touch, add a layer of shredded mozzarella over the top then cover the pan with a lid for 3-4 mins to let the cheese melt!",
-      "S T E P 8 Finally distribute into 5 even servings and your high protein meals are ready to enjoy for the week! IMPORTANT COOKING NOTES",
+      "Step 1: First slice your chicken breasts into cubes then add minced garlic, salt, mixed herbs, smoked paprika, onion powder, chilli flakes and olive oil. Mix till the colour changes!",
+      "Step 2: Now slice your raw potatoes into small cubes and place in a bowl. Season with salt, garlic powder, mixed herbs, paprika and olive oil. Mix till everything is well coated",
+      "Step 3: Place them on a lined sheet pan then oven bake or air fry for 20-22 mins till golden and crispy then set aside",
+      "Step 4: Next get a pan on medium heat, melt down butter then cook your chicken for 4-5 mins each side till golden and juicy. You want to develop a golden brown crust! Note You will need to cook off all the chicken first before moving with the rest of the recipe",
+      "Step 5: Now lower the heat and add milk and garlic and herb cream cheese. Give this a mix till everything melts and is well combined",
+      "Step 6: Bring the sauce to a light bubble then add all your crispy potatoes in the pan with the chicken. Give it a gentle but thorough mix till fully incorporated",
+      "Step 7: Final touch, add a layer of shredded mozzarella over the top then cover the pan with a lid for 3-4 mins to let the cheese melt!",
+      "Step 8: Finally distribute into 5 even servings and your high protein meals are ready to enjoy for the week! IMPORTANT COOKING NOTES",
       "Cook the chicken on medium heat till you get a good sear. Don’t overcrowd the pan and cook in batches"
     ],
     "tags": [],
@@ -12559,7 +12558,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chimichurri Garlic Steak Bites & Cheesy Mashed Potatoes",
     "page": 152,
     "image": "media/recipes/mealprep-chimichurri-garlic-steak-bites-cheesy-mashed-potatoes.jpg",
-    "description": "15g FAT Comfort food at its finest. Buttery chimichurri steak bites, tender, juicy & incredibly flavorful, paired with the smoothest cheesy mashed potatoes.",
+    "description": "Comfort food at its finest. Buttery chimichurri steak bites, tender, juicy & incredibly flavorful, paired with the smoothest cheesy mashed potatoes.",
     "macros": {
       "protein": 63,
       "carbs": 41,
@@ -12587,12 +12586,12 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Black Pepper"
     ],
     "steps": [
-      "S T E P 1 Slice the beef steaks into cubes. In a bowl, season with salt, black pepper, parsley, oregano, garlic powder, smoked paprika, and olive oil. Mix until evenly coated.",
-      "S T E P 2 Peel the potatoes and cut them into thick chunks. Place them in a pot of water and boil for 12-14 minutes until fork-tender. Drain then cover with a lid for 5 minutes to allow the remaining steam to evaporate any excess moisture.",
-      "S T E P 3 Using a potato masher, mash the potatoes until smooth. Stir in evaporated milk, shredded mozzarella, garlic powder, salt, and pepper until the mash is creamy and cheesy.",
-      "S T E P 4 Heat a pan over medium-high heat and add a little light butter. Sear the steak bites for about 2 minutes per side until they develop a golden, charred crust.",
-      "S T E P 5 Lower the heat to low, then add extra butter, minced garlic, plenty of parsley, chilli flakes, and a squeeze of lemon juice. Stir until the beef is thoroughly coated in this chimichurri flavoured butter.",
-      "S T E P 6 Serve the juicy steak bites alongside the cheesy mashed potatoes. Divide evenly into 4 containers for your high-protein meal prep, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the beef steaks into cubes. In a bowl, season with salt, black pepper, parsley, oregano, garlic powder, smoked paprika, and olive oil. Mix until evenly coated.",
+      "Step 2: Peel the potatoes and cut them into thick chunks. Place them in a pot of water and boil for 12-14 minutes until fork-tender. Drain then cover with a lid for 5 minutes to allow the remaining steam to evaporate any excess moisture.",
+      "Step 3: Using a potato masher, mash the potatoes until smooth. Stir in evaporated milk, shredded mozzarella, garlic powder, salt, and pepper until the mash is creamy and cheesy.",
+      "Step 4: Heat a pan over medium-high heat and add a little light butter. Sear the steak bites for about 2 minutes per side until they develop a golden, charred crust.",
+      "Step 5: Lower the heat to low, then add extra butter, minced garlic, plenty of parsley, chilli flakes, and a squeeze of lemon juice. Stir until the beef is thoroughly coated in this chimichurri flavoured butter.",
+      "Step 6: Serve the juicy steak bites alongside the cheesy mashed potatoes. Divide evenly into 4 containers for your high-protein meal prep, and ENJOY! IMPORTANT COOKING NOTES",
       "Season steak bites generously; topside beef is a great lean option.",
       "Peel and cut potatoes into evenly sized chunks for even cooking. Boil for 12-14 minutes until fork-tender, then drain and let steam before mashing.",
       "After adding cheese and milk, mix well until the mash is smooth and the cheese is fully melted.",
@@ -12620,7 +12619,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Butter Chicken Loaded Fries",
     "page": 154,
     "image": "media/recipes/mealprep-butter-chicken-loaded-fries.jpg",
-    "description": "18g FAT This is without a doubt one of the greatest fusion combos! EXCLUSIVE MEAL PREP",
+    "description": "This is without a doubt one of the greatest fusion combos! EXCLUSIVE MEAL PREP",
     "macros": {
       "protein": 53,
       "carbs": 49,
@@ -12656,13 +12655,13 @@ window.COOKBOOK_RECIPES = [
       "100g (3.5oz) Fat Free Yogurt"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken into cubes and place in a bowl. Add fresh garlic, butter chicken spice mix, yogurt, and lemon juice. Toss until evenly coated and set aside to marinate.",
-      "S T E P 2 Wash the potatoes and cut them into fries. Season with salt, garlic, paprika, cumin, garam masala, and olive oil. Toss well, then spread on a baking tray. Air fry at 200°C (400°F) for 20 minutes until golden and crispy.",
-      "S T E P 3 While the fries are cooking, heat a pan over mediumhigh heat and melt butter. Add sliced onions and sauté for 5 minutes until soft and fragrant.",
-      "S T E P 4 Stir in chopped tomatoes, extra butter chicken spice mix, and cashew nuts. »» » Continue Simmer for 8-10 minutes until the mixture reduces to a sauce-like consistency.",
-      "S T E P 5 Turn off the heat and stir in yogurt. Let the mixture cool slightly before transferring it to a blender. Blend for 2-3 minutes until smooth. Allow the sauce to cool further if needed.",
-      "S T E P 6 In a clean pan over high heat, cook the marinated chicken for 8 minutes until golden. Reduce the heat to medium and add the blended butter chicken sauce. Stir until the chicken is well coated.",
-      "S T E P 7 Gently combine the chicken with the crispy fries. Top with cheese and cover the pan for 2 minutes to allow the cheese to melt. Garnish with freshly chopped coriander and a sprinkle of chilli flakes. Serve and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken into cubes and place in a bowl. Add fresh garlic, butter chicken spice mix, yogurt, and lemon juice. Toss until evenly coated and set aside to marinate.",
+      "Step 2: Wash the potatoes and cut them into fries. Season with salt, garlic, paprika, cumin, garam masala, and olive oil. Toss well, then spread on a baking tray. Air fry at 200°C (400°F) for 20 minutes until golden and crispy.",
+      "Step 3: While the fries are cooking, heat a pan over mediumhigh heat and melt butter. Add sliced onions and sauté for 5 minutes until soft and fragrant.",
+      "Step 4: Stir in chopped tomatoes, extra butter chicken spice mix, and cashew nuts. Simmer for 8-10 minutes until the mixture reduces to a sauce-like consistency.",
+      "Step 5: Turn off the heat and stir in yogurt. Let the mixture cool slightly before transferring it to a blender. Blend for 2-3 minutes until smooth. Allow the sauce to cool further if needed.",
+      "Step 6: In a clean pan over high heat, cook the marinated chicken for 8 minutes until golden. Reduce the heat to medium and add the blended butter chicken sauce. Stir until the chicken is well coated.",
+      "Step 7: Gently combine the chicken with the crispy fries. Top with cheese and cover the pan for 2 minutes to allow the cheese to melt. Garnish with freshly chopped coriander and a sprinkle of chilli flakes. Serve and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken for at least 30 minutes-or overnight for maximum flavor.",
       "If you don’t have an air fryer, bake the fries in a preheated oven at 200°C/400°F for 20 minutes.",
       "Use fresh chopped tomatoes instead of canned for a brighter, fresher butter chicken sauce.",
@@ -12685,7 +12684,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Beef Shawarma Mac n Cheese",
     "page": 156,
     "image": "media/recipes/mealprep-beef-shawarma-mac-n-cheese.jpg",
-    "description": "13g FAT Combining 2 of the best comfort foods, the flavours will blow you away!",
+    "description": "Combining 2 of the best comfort foods, the flavours will blow you away!",
     "macros": {
       "protein": 63,
       "carbs": 45,
@@ -12717,13 +12716,13 @@ window.COOKBOOK_RECIPES = [
       "Juice of 1 Lemon"
     ],
     "steps": [
-      "S T E P 1 Slice your sirloin beef into extra thin strips. Place in a bowl and add 2 servings of shawarma spice mix, olive oil, and lemon juice. Mix in thoroughly and set aside to marinate.",
-      "S T E P 2 Bring a pot of water to a boil and add your macaroni pasta. Cook for 8 minutes until al dente, then reserve some pasta water, drain the rest, and set the pasta aside.",
-      "S T E P 3 Prepare the red onion mix by thinly slicing 2 large red onions and combining them in a bowl with chopped parsley, sumac, and lemon juice. Mix well and set aside.",
-      "S T E P 4 Heat a pan on high heat with some butter. Sear the marinated beef for 1-2 minutes, then reduce the heat to medium and add extra butter and parsley. »» » Continue Mix well for 1-2 minutes until evenly coated and golden brown. Remove the beef from the pan and set aside. Repeat for the remaining beef.",
-      "S T E P 5 In the same pan, add extra shawarma spice mix to the leftover oil and toast for 2 minutes. Stir in evaporated milk, cream cheese, cheddar, and some reserved pasta water.",
-      "S T E P 6 Keep the heat at medium-low and stir the sauce until it’s smooth and creamy, letting it bubble slightly. Then add the cooked pasta and toss until creamy and well combined.",
-      "S T E P 7 Divide the mac n cheese with the shawarma beef and sumac onion mix evenly into 4 containers, serve, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice your sirloin beef into extra thin strips. Place in a bowl and add 2 servings of shawarma spice mix, olive oil, and lemon juice. Mix in thoroughly and set aside to marinate.",
+      "Step 2: Bring a pot of water to a boil and add your macaroni pasta. Cook for 8 minutes until al dente, then reserve some pasta water, drain the rest, and set the pasta aside.",
+      "Step 3: Prepare the red onion mix by thinly slicing 2 large red onions and combining them in a bowl with chopped parsley, sumac, and lemon juice. Mix well and set aside.",
+      "Step 4: Heat a pan on high heat with some butter. Sear the marinated beef for 1-2 minutes, then reduce the heat to medium and add extra butter and parsley. Mix well for 1-2 minutes until evenly coated and golden brown. Remove the beef from the pan and set aside. Repeat for the remaining beef.",
+      "Step 5: In the same pan, add extra shawarma spice mix to the leftover oil and toast for 2 minutes. Stir in evaporated milk, cream cheese, cheddar, and some reserved pasta water.",
+      "Step 6: Keep the heat at medium-low and stir the sauce until it’s smooth and creamy, letting it bubble slightly. Then add the cooked pasta and toss until creamy and well combined.",
+      "Step 7: Divide the mac n cheese with the shawarma beef and sumac onion mix evenly into 4 containers, serve, and ENJOY! IMPORTANT COOKING NOTES",
       "Slice the beef very thinly for quick cooking, tenderness, and maximum flavor absorption.",
       "Make sumac onions in batches and store them separately in the fridge for future meals.",
       "Toast the spices in the beef’s residual oil for 1-2 minutes before adding milk to the mac sauce. Let it bubble, then lower the heat before mixing in the pasta.",
@@ -12750,7 +12749,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Peri Peri Chicken & Spicy Rice",
     "page": 158,
     "image": "media/recipes/mealprep-peri-peri-chicken-spicy-rice.jpg",
-    "description": "16g FAT There’s no reason for you to be eating plain chicken and rice - This is one of the best chicken recipes you will ever try!",
+    "description": "There’s no reason for you to be eating plain chicken and rice - This is one of the best chicken recipes you will ever try!",
     "macros": {
       "protein": 44,
       "carbs": 47,
@@ -12765,7 +12764,6 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Cumin",
       "1 Tsp Oregano Peri Peri Chicken",
       "800g (28oz) Raw Boneless Skinless Chicken Thighs",
-      "1.5 Servings Peri Peri Spice Mix",
       "100g (3.5oz) Nando’s Marinade",
       "Juice of ½ Lemon",
       "20g (1oz) Reduced Fat Butter (for cooking) Peri-naise Sauce",
@@ -12783,12 +12781,12 @@ window.COOKBOOK_RECIPES = [
       "1 Tbsp Fresh Parsley, chopped"
     ],
     "steps": [
-      "S T E P 1 Trim any excess fat from the chicken thighs. In a bowl, combine with peri-peri spice mix, Nando’s marinade, and a squeeze of lemon juice. Toss until well coated, then let it marinate for at least 30 minutes-or overnight for best flavor.",
-      "S T E P 2 Prepare the peri-naise by mixing mayo, Nando’s hot sauce, garlic powder, smoked paprika, and a squeeze of lemon juice until completely smooth. Transfer to a bottle and store in the fridge.",
-      "S T E P 3 Heat a pan over medium-high heat and add a little butter. Cook the marinated chicken for about 5 minutes on each side until golden and juicy. Remove from the pan and set aside. »» » Continue Repeat for the remaining chicken.",
-      "S T E P 4 In the same pan, add chopped garlic, onion, and bell pepper. Sauté for 3-4 minutes until soft, then stir in salt, cumin, smoked paprika, chilli powder, and turmeric.",
-      "S T E P 5 Mix in the tomato paste and cook for another 3-4 minutes. Then add the cooked white rice and fresh parsley, stirring well until every grain of rice turns a bright yellow-orange color.",
-      "S T E P 6 Serve and distribute the spicy rice evenly with the chicken and a generous drizzle of peri-naise then ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Trim any excess fat from the chicken thighs. In a bowl, combine with peri-peri spice mix, Nando’s marinade, and a squeeze of lemon juice. Toss until well coated, then let it marinate for at least 30 minutes-or overnight for best flavor.",
+      "Step 2: Prepare the peri-naise by mixing mayo, Nando’s hot sauce, garlic powder, smoked paprika, and a squeeze of lemon juice until completely smooth. Transfer to a bottle and store in the fridge.",
+      "Step 3: Heat a pan over medium-high heat and add a little butter. Cook the marinated chicken for about 5 minutes on each side until golden and juicy. Remove from the pan and set aside. Repeat for the remaining chicken.",
+      "Step 4: In the same pan, add chopped garlic, onion, and bell pepper. Sauté for 3-4 minutes until soft, then stir in salt, cumin, smoked paprika, chilli powder, and turmeric.",
+      "Step 5: Mix in the tomato paste and cook for another 3-4 minutes. Then add the cooked white rice and fresh parsley, stirring well until every grain of rice turns a bright yellow-orange color.",
+      "Step 6: Serve and distribute the spicy rice evenly with the chicken and a generous drizzle of peri-naise then ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken overnight for optimal flavor; chicken breast is a leaner alternative.",
       "Cook on medium high heat for 5 mins each side to develop that golden colour",
       "Prepare the Perinaise sauce ahead of time, bottle it, and refrigerate until needed.",
@@ -12815,7 +12813,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Black Pepper Beef & Garlic Fried Rice",
     "page": 160,
     "image": "media/recipes/mealprep-black-pepper-beef-garlic-fried-rice.jpg",
-    "description": "– 800g (28oz) Raw Topside/Top Sirloin Beef, thinly sliced",
+    "description": "",
     "macros": {
       "protein": 52,
       "carbs": 56,
@@ -12848,13 +12846,13 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Red Pepper Flakes to garnish"
     ],
     "steps": [
-      "S T E P 1 Slice the beef steaks into extra thin strips. In a bowl, combine with dark and light soy sauce, black pepper, garlic powder, baking soda, cornflour, and olive oil. Toss the beef until velvety, then set aside to marinate.",
-      "S T E P 2 Prepare the black pepper sauce by whisking together beef broth, light and dark soy sauce, hoisin sauce, rice vinegar, black pepper, and cornflour in a separate bowl until smooth.",
-      "S T E P 3 Heat a pan over high heat and add a little butter. Cook the marinated beef strips for 1-2 minutes per side until a golden, crispy crust forms. Remove the beef from the pan and set aside. Repeat for the remaining beef.",
-      "S T E P 4 In the same pan, add sliced onions and bell peppers. »» » Continue Sauté for about 5 minutes until soft and fragrant, then return the crispy beef to the pan and pour in the black pepper sauce.",
-      "S T E P 5 Stir the mixture and let it come to a gentle bubble so the sauce thickens slightly. Simmer on low heat for 3-5 minutes until everything is heated through, then remove from the heat and set aside.",
-      "S T E P 6 For the garlic fried rice, heat another pan (or reuse the cleaned pan) over medium heat and melt a bit of butter. Sauté chopped garlic until golden and slightly crispy.",
-      "S T E P 7 Add the leftover cooked rice along with a dash of soy sauce and red pepper flakes. Toss thoroughly until well combined. Serve the garlic rice alongside the black pepper beef and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the beef steaks into extra thin strips. In a bowl, combine with dark and light soy sauce, black pepper, garlic powder, baking soda, cornflour, and olive oil. Toss the beef until velvety, then set aside to marinate.",
+      "Step 2: Prepare the black pepper sauce by whisking together beef broth, light and dark soy sauce, hoisin sauce, rice vinegar, black pepper, and cornflour in a separate bowl until smooth.",
+      "Step 3: Heat a pan over high heat and add a little butter. Cook the marinated beef strips for 1-2 minutes per side until a golden, crispy crust forms. Remove the beef from the pan and set aside. Repeat for the remaining beef.",
+      "Step 4: In the same pan, add sliced onions and bell peppers. Sauté for about 5 minutes until soft and fragrant, then return the crispy beef to the pan and pour in the black pepper sauce.",
+      "Step 5: Stir the mixture and let it come to a gentle bubble so the sauce thickens slightly. Simmer on low heat for 3-5 minutes until everything is heated through, then remove from the heat and set aside.",
+      "Step 6: For the garlic fried rice, heat another pan (or reuse the cleaned pan) over medium heat and melt a bit of butter. Sauté chopped garlic until golden and slightly crispy.",
+      "Step 7: Add the leftover cooked rice along with a dash of soy sauce and red pepper flakes. Toss thoroughly until well combined. Serve the garlic rice alongside the black pepper beef and ENJOY! IMPORTANT COOKING NOTES",
       "Use the “velveting” technique to tenderize the beef, helping it crisp up during cooking.",
       "Preheat the pan with a little butter, sear the beef on high heat for 1-2 minutes per side until golden, then set aside.",
       "After adding the sauce, let it simmer until thickened, ensuring the beef is well coated.",
@@ -12882,7 +12880,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Crispy Spicy Beef Noodles",
     "page": 162,
     "image": "media/recipes/mealprep-crispy-spicy-beef-noodles.jpg",
-    "description": "– 150g (5.3oz) Red Bell Pepper, thinly sliced Noodles",
+    "description": "",
     "macros": {
       "protein": 54,
       "carbs": 56,
@@ -12909,12 +12907,12 @@ window.COOKBOOK_RECIPES = [
       "20g (1oz) Water"
     ],
     "steps": [
-      "S T E P 1 Prepare the sauce by combining light soy sauce, dark soy sauce, honey, sweet chilli sauce, rice vinegar, chilli garlic paste, red pepper flakes, sesame seeds, and water in a bowl. Stir until well blended.",
-      "S T E P 2 Heat a pan over medium-high heat and melt a little butter. Add all the ground beef and cook for 6-8 minutes until browned and most of the liquid evaporates, breaking it up with a spatula while it cooks.",
-      "S T E P 3 Reduce the heat to medium and stir in half of the prepared sauce along with chopped green onions. Continue cooking for 5 minutes until the beef becomes golden and crispy, then transfer to a plate.",
-      "S T E P 4 Cook the noodles by placing them in boiling water for 5 minutes. Drain immediately to prevent overcooking.",
-      "S T E P 5 In the same pan, add chopped garlic, ginger, and green onions. Sauté for 3-4 minutes until fragrant, then add sliced red onions and bell peppers. Cook for an additional 5 minutes until the vegetables are soft.",
-      "S T E P 6 Return the crispy beef to the pan and add the remaining sauce along with the cooked noodles and extra green onions. Toss gently until everything is evenly coated and heated through. Serve and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Prepare the sauce by combining light soy sauce, dark soy sauce, honey, sweet chilli sauce, rice vinegar, chilli garlic paste, red pepper flakes, sesame seeds, and water in a bowl. Stir until well blended.",
+      "Step 2: Heat a pan over medium-high heat and melt a little butter. Add all the ground beef and cook for 6-8 minutes until browned and most of the liquid evaporates, breaking it up with a spatula while it cooks.",
+      "Step 3: Reduce the heat to medium and stir in half of the prepared sauce along with chopped green onions. Continue cooking for 5 minutes until the beef becomes golden and crispy, then transfer to a plate.",
+      "Step 4: Cook the noodles by placing them in boiling water for 5 minutes. Drain immediately to prevent overcooking.",
+      "Step 5: In the same pan, add chopped garlic, ginger, and green onions. Sauté for 3-4 minutes until fragrant, then add sliced red onions and bell peppers. Cook for an additional 5 minutes until the vegetables are soft.",
+      "Step 6: Return the crispy beef to the pan and add the remaining sauce along with the cooked noodles and extra green onions. Toss gently until everything is evenly coated and heated through. Serve and ENJOY! IMPORTANT COOKING NOTES",
       "Cook the beef over medium-high heat for 6-8 minutes until most of the liquid evaporates, allowing a good sear before adding the sauce.",
       "After adding the sauce, cook for another 5 minutes until golden brown and crispy, then set aside.",
       "This dish tastes even better after a day in the fridge. Reheat in the microwave or in a pan with a splash of water to restore moisture."
@@ -12948,7 +12946,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Cheesy Beef Bolognaise & Potato Skillet",
     "page": 164,
     "image": "media/recipes/mealprep-cheesy-beef-bolognaise-potato-skillet.jpg",
-    "description": "12g FAT If you love a classic bolognaise and love crispy potatoes, this dish is for you! The flavours are just incredible, the potatoes go So well with the beef. EXCLUSIVE MEAL PREP",
+    "description": "If you love a classic bolognaise and love crispy potatoes, this dish is for you! The flavours are just incredible, the potatoes go So well with the beef. EXCLUSIVE MEAL PREP",
     "macros": {
       "protein": 59,
       "carbs": 52,
@@ -12979,14 +12977,14 @@ window.COOKBOOK_RECIPES = [
       "2 Tsp Olive Oil"
     ],
     "steps": [
-      "S T E P 1 Wash the potatoes and cut them into small cubes. Finely chop the onions, celery, and garlic, and grate 2 medium carrots.",
-      "S T E P 2 Place the potato cubes on a lined baking tray. Season with garlic powder, chilli flakes, paprika, oregano, basil, and a drizzle of olive oil. Toss until well coated.",
-      "S T E P 3 Air fry or oven-bake the potatoes at 200°C (400°F) for 20 minutes. Meanwhile, heat a pan over medium heat, add light butter, and sauté the chopped onions, celery, garlic, and grated carrots for 5-6 minutes until soft.",
-      "S T E P 4 Season the vegetable mix with salt and pepper, cook for another 2 minutes, then remove from the pan and set aside.",
-      "S T E P 5 In the same pan, add a little extra light butter and increase the heat to medium-high. Cook the ground beef for 5-7 minutes, breaking it up with a spatula until slightly charred and fully cooked.",
-      "S T E P 6 Stir in tomato paste, salt, basil, oregano, chilli flakes, and paprika, then add ½ cans of chopped tomatoes. Let the sauce simmer on low for 5 minutes, then stir in the reserved vegetable mix.",
-      "S T E P 7 Mix thoroughly and add grated Parmesan. Cover the pan and simmer for 8-10 minutes to meld the flavors. Adjust seasoning and add a splash of water if needed.",
-      "S T E P 8 Finally, add the crispy potatoes to the pan and gently fold them in until evenly combined. Top with mozzarella cheese and fresh parsley, cover until the cheese melts, then serve and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Wash the potatoes and cut them into small cubes. Finely chop the onions, celery, and garlic, and grate 2 medium carrots.",
+      "Step 2: Place the potato cubes on a lined baking tray. Season with garlic powder, chilli flakes, paprika, oregano, basil, and a drizzle of olive oil. Toss until well coated.",
+      "Step 3: Air fry or oven-bake the potatoes at 200°C (400°F) for 20 minutes. Meanwhile, heat a pan over medium heat, add light butter, and sauté the chopped onions, celery, garlic, and grated carrots for 5-6 minutes until soft.",
+      "Step 4: Season the vegetable mix with salt and pepper, cook for another 2 minutes, then remove from the pan and set aside.",
+      "Step 5: In the same pan, add a little extra light butter and increase the heat to medium-high. Cook the ground beef for 5-7 minutes, breaking it up with a spatula until slightly charred and fully cooked.",
+      "Step 6: Stir in tomato paste, salt, basil, oregano, chilli flakes, and paprika, then add ½ cans of chopped tomatoes. Let the sauce simmer on low for 5 minutes, then stir in the reserved vegetable mix.",
+      "Step 7: Mix thoroughly and add grated Parmesan. Cover the pan and simmer for 8-10 minutes to meld the flavors. Adjust seasoning and add a splash of water if needed.",
+      "Step 8: Finally, add the crispy potatoes to the pan and gently fold them in until evenly combined. Top with mozzarella cheese and fresh parsley, cover until the cheese melts, then serve and ENJOY! IMPORTANT COOKING NOTES",
       "Sauté the onions, carrots, and celery over medium heat for 5 minutes until softened, then set aside.",
       "Sear the beef over medium-high heat for 5-6 minutes until browned; then stir in tomato paste, spices, and chopped tomatoes.",
       "Return the sautéed celery mixture to the beef and simmer on low heat for 8-10 minutes to meld the flavors.",
@@ -13010,7 +13008,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Garlic Shrimp Fried Rice",
     "page": 166,
     "image": "media/recipes/mealprep-garlic-shrimp-fried-rice.jpg",
-    "description": "– 800g (28oz) Raw Argentinian Shrimp (or any shrimp)",
+    "description": "",
     "macros": {
       "protein": 46,
       "carbs": 47,
@@ -13043,13 +13041,13 @@ window.COOKBOOK_RECIPES = [
       "Garnish Green Onion, chopped"
     ],
     "steps": [
-      "S T E P 1 Wash and devein the shrimp. In a bowl, marinate them with soy sauce, black pepper, garlic & onion powder, and chilli flakes. Toss until evenly coated, then set aside.",
-      "S T E P 2 Prepare the yum yum sauce by combining light mayo, ketchup, sriracha, rice vinegar, ginger powder, and paprika. Mix until completely smooth. (You can bottle and store this sauce for later use)",
-      "S T E P 3 Heat a pan over medium heat and add a little light butter. Cook the marinated raw shrimp for 1-2 minutes per side until golden and juicy, then set aside.",
-      "S T E P 4 In the same pan, add chopped garlic and green onion; sauté for 2 minutes. Then add peas and carrots, »» » Continue cooking for another 2 minutes until the vegetables are tender.",
-      "S T E P 5 Push the vegetables to one side of the pan, add the whisked eggs, and stir continuously until scrambled. Once the eggs are softly cooked, combine them with the vegetables.",
-      "S T E P 6 Add your day-old cooked rice along with extra soy sauce, oyster sauce, and a dab of light butter. Toss well, then return the cooked shrimp and additional green onion to the pan. Mix until everything is evenly combined.",
-      "S T E P 7 Give the dish a final toss, then divide into 4 servings. Drizzle generously with the yum yum sauce and serve. ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Wash and devein the shrimp. In a bowl, marinate them with soy sauce, black pepper, garlic & onion powder, and chilli flakes. Toss until evenly coated, then set aside.",
+      "Step 2: Prepare the yum yum sauce by combining light mayo, ketchup, sriracha, rice vinegar, ginger powder, and paprika. Mix until completely smooth. (You can bottle and store this sauce for later use)",
+      "Step 3: Heat a pan over medium heat and add a little light butter. Cook the marinated raw shrimp for 1-2 minutes per side until golden and juicy, then set aside.",
+      "Step 4: In the same pan, add chopped garlic and green onion; sauté for 2 minutes. Then add peas and carrots, cooking for another 2 minutes until the vegetables are tender.",
+      "Step 5: Push the vegetables to one side of the pan, add the whisked eggs, and stir continuously until scrambled. Once the eggs are softly cooked, combine them with the vegetables.",
+      "Step 6: Add your day-old cooked rice along with extra soy sauce, oyster sauce, and a dab of light butter. Toss well, then return the cooked shrimp and additional green onion to the pan. Mix until everything is evenly combined.",
+      "Step 7: Give the dish a final toss, then divide into 4 servings. Drizzle generously with the yum yum sauce and serve. ENJOY! IMPORTANT COOKING NOTES",
       "Use raw or par-cooked shrimp; if par-cooked, reduce the cooking time.",
       "Marinate for at least 30 minutes for enhanced flavor.",
       "If you don’t have day-old rice, cook fresh rice and chill it in the freezer until cooled.",
@@ -13105,7 +13103,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Roasted Creamy Garlic Chicken & Broccoli",
     "page": 168,
     "image": "media/recipes/mealprep-roasted-creamy-garlic-chicken-broccoli.jpg",
-    "description": "– 800g (28oz) Raw Chicken Breast, butterflied halves",
+    "description": "",
     "macros": {
       "protein": 53,
       "carbs": 16,
@@ -13123,7 +13121,6 @@ window.COOKBOOK_RECIPES = [
       "600g (21oz) Raw Broccoli, chopped florets",
       "1.5 Tsp Chilli Flakes",
       "1.5 Tsp Garlic Powder",
-      "1.5 Tsp Black Pepper 40g (1.4oz) Grated Parmigiano Reggiano",
       "100g (3.5oz) Red Onion, chopped",
       "2 Tsp Olive Oil",
       "5 Whole Garlic Cloves (to roast for the white sauce)",
@@ -13136,12 +13133,12 @@ window.COOKBOOK_RECIPES = [
       "Juice of ¼ Lemon"
     ],
     "steps": [
-      "S T E P 1 Butterfly cut the chicken breasts and season both sides evenly with oregano, garlic powder, chilli flakes, paprika, and olive oil. Set aside to marinate.",
-      "S T E P 2 Wash and chop the broccoli into small florets. Place on a tray and toss with chilli flakes, garlic powder, salt, pepper, grated Parmesan, thinly sliced red onion, and olive oil.",
-      "S T E P 3 Arrange 5 whole garlic cloves in the center of the tray. Air fry or oven bake the broccoli for 15-16 minutes at 200°C (400°F).",
-      "S T E P 4 While the broccoli cooks, heat a pan over medium »» » Continue heat and cook the seasoned chicken for 5-6 minutes per side until golden and juicy. Let the chicken rest, then cut it into cubes.",
-      "S T E P 5 Remove the roasted garlic cloves from the tray. In a blender, combine yogurt, mayo, the roasted garlic, crumbled feta, honey, and lemon juice. Blend until completely smooth to create your white sauce.",
-      "S T E P 6 Layer the broccoli on a serving dish, top with the chicken cubes, and drizzle with the white sauce. Gently mix with two large spoons until well combined. Garnish with crushed walnuts and serve. ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Butterfly cut the chicken breasts and season both sides evenly with oregano, garlic powder, chilli flakes, paprika, and olive oil. Set aside to marinate.",
+      "Step 2: Wash and chop the broccoli into small florets. Place on a tray and toss with chilli flakes, garlic powder, salt, pepper, grated Parmesan, thinly sliced red onion, and olive oil.",
+      "Step 3: Arrange 5 whole garlic cloves in the center of the tray. Air fry or oven bake the broccoli for 15-16 minutes at 200°C (400°F).",
+      "Step 4: While the broccoli cooks, heat a pan over medium heat and cook the seasoned chicken for 5-6 minutes per side until golden and juicy. Let the chicken rest, then cut it into cubes.",
+      "Step 5: Remove the roasted garlic cloves from the tray. In a blender, combine yogurt, mayo, the roasted garlic, crumbled feta, honey, and lemon juice. Blend until completely smooth to create your white sauce.",
+      "Step 6: Layer the broccoli on a serving dish, top with the chicken cubes, and drizzle with the white sauce. Gently mix with two large spoons until well combined. Garnish with crushed walnuts and serve. ENJOY! IMPORTANT COOKING NOTES",
       "For the juiciest chicken, cook on medium heat for 5-6 minutes per side, then let it rest before chopping into cubes.",
       "Oven-bake or air-fry the broccoli at 200°C/400°F for 15-16 minutes, taking care not to burn it to avoid a bitter flavor.",
       "This dish stores well in the fridge and tastes great cold, or reheat in the air fryer at 180°C/370°F for 5 minutes. It pairs wonderfully with sourdough bread."
@@ -13167,7 +13164,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Lemon Garlic Shrimp Linguine",
     "page": 170,
     "image": "media/recipes/mealprep-creamy-lemon-garlic-shrimp-linguine.jpg",
-    "description": "– 40g (1.4oz) Reduced Fat Butter (for cooking)",
+    "description": "",
     "macros": {
       "protein": 51,
       "carbs": 45,
@@ -13198,11 +13195,11 @@ window.COOKBOOK_RECIPES = [
       "230g (8.1oz) Uncooked Linguine Pasta (or pasta of choice)"
     ],
     "steps": [
-      "S T E P 1 Marinate the raw shrimp by mixing with minced garlic, Italian herbs, chilli flakes, smoked paprika, salt, lemon juice, and olive oil. Mix thoroughly and set aside.",
-      "S T E P 2 Cook your linguine (or pasta of your choice) in boiling water for 7-8 minutes until al dente. Reserve some pasta water for the sauce, then drain the pasta.",
-      "S T E P 3 Heat a pan over medium heat and add a little light butter. Sauté the marinated shrimp for about 2 minutes per side until golden. Lower the heat, then add a bit more butter, fresh parsley, and a »» » Continue squeeze of lemon juice. Toss to coat, then remove the shrimp from the pan and set aside.",
-      "S T E P 4 In the same pan on low heat, combine milk, light cream cheese, Parmesan, extra seasoning, and some reserved pasta water. Stir continuously until the sauce thickens and becomes creamy.",
-      "S T E P 5 Add the cooked pasta along with a handful of spinach, the cooked shrimp, extra parsley, and another squeeze of lemon juice. Toss everything until well combined, top with additional Parmesan, and serve. ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Marinate the raw shrimp by mixing with minced garlic, Italian herbs, chilli flakes, smoked paprika, salt, lemon juice, and olive oil. Mix thoroughly and set aside.",
+      "Step 2: Cook your linguine (or pasta of your choice) in boiling water for 7-8 minutes until al dente. Reserve some pasta water for the sauce, then drain the pasta.",
+      "Step 3: Heat a pan over medium heat and add a little light butter. Sauté the marinated shrimp for about 2 minutes per side until golden. Lower the heat, then add a bit more butter, fresh parsley, and a squeeze of lemon juice. Toss to coat, then remove the shrimp from the pan and set aside.",
+      "Step 4: In the same pan on low heat, combine milk, light cream cheese, Parmesan, extra seasoning, and some reserved pasta water. Stir continuously until the sauce thickens and becomes creamy.",
+      "Step 5: Add the cooked pasta along with a handful of spinach, the cooked shrimp, extra parsley, and another squeeze of lemon juice. Toss everything until well combined, top with additional Parmesan, and serve. ENJOY! IMPORTANT COOKING NOTES",
       "Marinate shrimp with garlic powder (if desired) and skip olive oil for lower calories..",
       "After cooking, reduce heat and add butter, fresh parsley, and a squeeze of lemon for extra flavor.",
       "When preparing the sauce, keep the heat low before adding milk and cream cheese; stir slowly until thickened, then fold in the pasta."
@@ -13228,7 +13225,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Tikka Masala & Veggie Garlic Rice",
     "page": 172,
     "image": "media/recipes/mealprep-chicken-tikka-masala-veggie-garlic-rice.jpg",
-    "description": "12g FAT Such an indulgent and homey meal, way better than takeout! EXCLUSIVE MEAL PREP",
+    "description": "Such an indulgent and homey meal, way better than takeout! EXCLUSIVE MEAL PREP",
     "macros": {
       "protein": 51,
       "carbs": 48,
@@ -13243,7 +13240,6 @@ window.COOKBOOK_RECIPES = [
       "Chicken Marinade",
       "800g (28oz) Raw Chicken Breast, cubed",
       "100g (3.5oz) Natural Yogurt (or any yogurt)",
-      "1.5 Serving Tikka Masala Spice Mix",
       "20g (1.5 Tbsp) Minced Garlic",
       "20g (1.5 Tbsp) Fresh Ginger Paste",
       "20g (1oz) Reduced Fat Butter (for cooking) Fragrant Vegetable Rice",
@@ -13262,12 +13258,12 @@ window.COOKBOOK_RECIPES = [
       "Fresh Coriander/Cilantro for Garnish"
     ],
     "steps": [
-      "S T E P 1 Cut the chicken breast into cubes. In a mixing bowl, combine the chicken with yogurt, tikka masala spice mix, fresh minced garlic, and ginger. Mix thoroughly, then set aside to marinate.",
-      "S T E P 2 Place the chicken cubes on a lined baking tray and air fry at 200°C for 20 minutes until golden and charred. Meanwhile, prepare the rice and sauce.",
-      "S T E P 3 In a pot over medium heat, add butter and mixed vegetables. Sauté for 3-4 minutes until softened, then stir in fresh garlic, salt, turmeric, and cumin seeds. Cook for an additional 5 minutes until fragrant.",
-      "S T E P 4 Add the washed, uncooked rice to the pot and »» » Continue stir to combine. Pour in water, bring to a gentle boil, then reduce the heat and simmer for 8 minutes until the rice is fully cooked and fluffy.",
-      "S T E P 5 In a separate pan over medium heat, melt butter and sauté chopped onions for 2 minutes. Stir in extra tikka masala spice mix and blended tomatoes, then cook for 8 minutes until the sauce thickens into a curry consistency.",
-      "S T E P 6 Remove the sauce from the heat and stir in cream cheese until silky smooth and creamy. Fold in the cooked chicken, mixing well. Garnish with fresh coriander, then serve with the fragrant vegetable rice and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Cut the chicken breast into cubes. In a mixing bowl, combine the chicken with yogurt, tikka masala spice mix, fresh minced garlic, and ginger. Mix thoroughly, then set aside to marinate.",
+      "Step 2: Place the chicken cubes on a lined baking tray and air fry at 200°C for 20 minutes until golden and charred. Meanwhile, prepare the rice and sauce.",
+      "Step 3: In a pot over medium heat, add butter and mixed vegetables. Sauté for 3-4 minutes until softened, then stir in fresh garlic, salt, turmeric, and cumin seeds. Cook for an additional 5 minutes until fragrant.",
+      "Step 4: Add the washed, uncooked rice to the pot and stir to combine. Pour in water, bring to a gentle boil, then reduce the heat and simmer for 8 minutes until the rice is fully cooked and fluffy.",
+      "Step 5: In a separate pan over medium heat, melt butter and sauté chopped onions for 2 minutes. Stir in extra tikka masala spice mix and blended tomatoes, then cook for 8 minutes until the sauce thickens into a curry consistency.",
+      "Step 6: Remove the sauce from the heat and stir in cream cheese until silky smooth and creamy. Fold in the cooked chicken, mixing well. Garnish with fresh coriander, then serve with the fragrant vegetable rice and ENJOY! IMPORTANT COOKING NOTES",
       "Cook the chicken in an air fryer or oven for 20 minutes until juicy and golden; pan-cooking works too.",
       "For a smoother sauce, blend the tomatoes thoroughly before adding to the pan.",
       "Prepare the rice in advance or cook it simultaneously with the chicken.",
@@ -13290,7 +13286,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Cheeseburger Potato Bowls",
     "page": 174,
     "image": "media/recipes/mealprep-cheeseburger-potato-bowls.jpg",
-    "description": "– 30g (1.1oz) Reduced Fat Butter (for cooking)",
+    "description": "",
     "macros": {
       "protein": 50,
       "carbs": 37,
@@ -13321,12 +13317,12 @@ window.COOKBOOK_RECIPES = [
       "100g (3.5oz) Pickled Gherkins, chopped"
     ],
     "steps": [
-      "S T E P 1 Wash and slice the sweet potatoes into small cubes. Arrange them on a tray and season with salt, black pepper, garlic & onion powder, smoked paprika, and olive oil.",
-      "S T E P 2 Toss the potatoes until evenly coated, then bake or air fry at 200°C (400°F) for 25-30 minutes until golden crispy.",
-      "S T E P 3 Meanwhile, prepare the special sauce. In a bowl, combine light mayo, ketchup, yellow mustard, onion powder, black pepper, smoked paprika, and pickle juice. Mix until smooth. (You can bottle and refrigerate the sauce for later use)",
-      "S T E P 4 For the pickle salad, shred the lettuce and combine it in a bowl with chopped red onion, tomatoes, and pickles. Toss well and set aside.",
-      "S T E P 5 Heat a pan over medium-high heat and add butter. Cook the ground beef for 6-8 minutes until a deep, brown crust forms, stirring with a spatula to break up the meat. Season with salt and pepper.",
-      "S T E P 6 Once the beef is cooked, add a little more butter to the pan and mix it through. Serve the beef (topped with a sprinkle of cheese, if desired) alongside the crispy sweet potatoes, fresh salad, and a generous drizzle of the special sauce. ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Wash and slice the sweet potatoes into small cubes. Arrange them on a tray and season with salt, black pepper, garlic & onion powder, smoked paprika, and olive oil.",
+      "Step 2: Toss the potatoes until evenly coated, then bake or air fry at 200°C (400°F) for 25-30 minutes until golden crispy.",
+      "Step 3: Meanwhile, prepare the special sauce. In a bowl, combine light mayo, ketchup, yellow mustard, onion powder, black pepper, smoked paprika, and pickle juice. Mix until smooth. (You can bottle and refrigerate the sauce for later use)",
+      "Step 4: For the pickle salad, shred the lettuce and combine it in a bowl with chopped red onion, tomatoes, and pickles. Toss well and set aside.",
+      "Step 5: Heat a pan over medium-high heat and add butter. Cook the ground beef for 6-8 minutes until a deep, brown crust forms, stirring with a spatula to break up the meat. Season with salt and pepper.",
+      "Step 6: Once the beef is cooked, add a little more butter to the pan and mix it through. Serve the beef (topped with a sprinkle of cheese, if desired) alongside the crispy sweet potatoes, fresh salad, and a generous drizzle of the special sauce. ENJOY! IMPORTANT COOKING NOTES",
       "While the potatoes are cooking, prepare both the special sauce and salad to save time.",
       "Be sure to include the pickle juice in the sauce-it adds a fantastic flavor. Bottle the sauce and store it in the fridge.",
       "For the salad, store the lettuce separately from the other vegetables to prevent sogginess; combine them just before serving.",
@@ -13353,7 +13349,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Buttery Garlic Steak & Eggs",
     "page": 176,
     "image": "media/recipes/mealprep-buttery-garlic-steak-eggs.jpg",
-    "description": "23g FAT My twist on an absolute classic dish packed with lots of flavour, super simple to make with great",
+    "description": "My twist on an absolute classic dish packed with lots of flavour, super simple to make with great",
     "macros": {
       "protein": 64,
       "carbs": 34,
@@ -13384,13 +13380,12 @@ window.COOKBOOK_RECIPES = [
       "Pinch of Salt & Black Pepper"
     ],
     "steps": [
-      "S T E P 1 Slice the steaks into 1-inch cubes then season with salt, black pepper, garlic powder, parsley, and olive oil. Mix thoroughly until evenly coated then set aside.",
-      "S T E P 2 Cut the potatoes into small cubes and season with salt, black pepper, cumin, paprika, and garlic powder. Add a drizzle of olive oil or use cooking spray. Toss well, then spread them on a lined baking sheet. Oven-bake or air-fry at 200°C (400°F) for 20-22 minutes until golden and crispy.",
-      "S T E P 3 For the spicy sauce, blend together yogurt, light mayo, chipotle chilli paste, salt, paprika, and garlic powder until smooth and creamy. Transfer to a squeezy bottle for easy storage.",
-      "S T E P 4 Heat a pan over high heat, melt some butter, and sear the seasoned steak bites for 2-3 minutes per side until golden brown and charred. Lower the heat, add fresh minced garlic and fresh parsley, and toss until coated in the garlicky butter then set aside.",
-      "S T E P 5 In the same pan over medium-low heat, add whisked eggs and stir continuously until scrambled and fluffy. Season with salt and pepper to taste.",
-      "S T E P 6 Evenly distribute the steak bites, crispy potatoes, and scrambled eggs into 4 servings. Drizzle with the",
-      "spicy sauce and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the steaks into 1-inch cubes then season with salt, black pepper, garlic powder, parsley, and olive oil. Mix thoroughly until evenly coated then set aside.",
+      "Step 2: Cut the potatoes into small cubes and season with salt, black pepper, cumin, paprika, and garlic powder. Add a drizzle of olive oil or use cooking spray. Toss well, then spread them on a lined baking sheet. Oven-bake or air-fry at 200°C (400°F) for 20-22 minutes until golden and crispy.",
+      "Step 3: For the spicy sauce, blend together yogurt, light mayo, chipotle chilli paste, salt, paprika, and garlic powder until smooth and creamy. Transfer to a squeezy bottle for easy storage.",
+      "Step 4: Heat a pan over high heat, melt some butter, and sear the seasoned steak bites for 2-3 minutes per side until golden brown and charred. Lower the heat, add fresh minced garlic and fresh parsley, and toss until coated in the garlicky butter then set aside.",
+      "Step 5: In the same pan over medium-low heat, add whisked eggs and stir continuously until scrambled and fluffy. Season with salt and pepper to taste.",
+      "Step 6: Evenly distribute the steak bites, crispy potatoes, and scrambled eggs into 4 servings. Drizzle with the spicy sauce and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the steak for 15-30mins to allow the seasonings to fully absorb.",
       "Prepare the spicy sauce in batches-it can be stored in the fridge for weeks.",
       "Cook the steak on high heat for 2 minutes per side to develop a flavorful crust.",
@@ -13447,7 +13442,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Gyros Bowls",
     "page": 178,
     "image": "media/recipes/mealprep-chicken-gyros-bowls.jpg",
-    "description": "12g FAT This is truly one of the tastiest meal preps i’ve made! Impeccable flavors and everything is made from scratch!",
+    "description": "This is truly one of the tastiest meal preps i’ve made! Impeccable flavors and everything is made from scratch!",
     "macros": {
       "protein": 50,
       "carbs": 53,
@@ -13474,7 +13469,6 @@ window.COOKBOOK_RECIPES = [
       "400g (14oz) Raw Chicken Breast",
       "400g (14oz) Raw Boneless Skinless Chicken Thighs",
       "20g (1oz) Minced Garlic",
-      "1.5 Serving Gyros Spice Mix",
       "100g (3.5oz) Fat Free Yogurt",
       "Juice of 1 Lemon Juice",
       "1 Tsp Lemon Zest Garlic Naan (Makes 4)",
@@ -13488,13 +13482,13 @@ window.COOKBOOK_RECIPES = [
       "Thinly Sliced Red Onion"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breast cutlets and boneless thighs into halves. Marinate with minced garlic, Gyros spice mix, olive oil, yogurt, lemon juice, and lemon zest. Mix thoroughly until evenly coated.",
-      "S T E P 2 Thread the marinated chicken onto skewers and place on a lined baking tray. Oven-bake or air-fry at 200°C (400°F) for 25 minutes until golden brown and juicy then set aside covered to rest and keep warm.",
-      "S T E P 3 Cut the raw potatoes into fries and season with salt, black pepper, garlic powder, paprika, and a drizzle of olive oil. Toss until well coated, then ovenbake or air-fry at 200°C (400°F) for 20-25 minutes until crispy and golden brown. (If space allows, cook the chicken and fries together to save time)",
-      "S T E P 4 For the tzatziki sauce, mix yogurt, grated cucumber, a pinch of salt, »» » Continue and lemon juice in a bowl. Stir until smooth and creamy, then refrigerate until ready to serve.",
-      "S T E P 5 To prepare the garlic naan, combine flour, yogurt, salt, garlic powder, and baking powder in a bowl. Mix gently until crumbly, then knead into a smooth dough ball.",
-      "S T E P 6 Divide the dough into four equal smaller balls, then roll each one out as thin as possible without tearing. Melt a little butter in a pan over medium-low heat and cook the naan for 2-3 minutes per side until golden and fully cooked through.",
-      "S T E P 7 Roughly chop the cooked chicken into bite-sized cubes. Serve with crispy fries, warm garlic naan, a fresh side salad, and creamy tzatziki sauce. ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breast cutlets and boneless thighs into halves. Marinate with minced garlic, Gyros spice mix, olive oil, yogurt, lemon juice, and lemon zest. Mix thoroughly until evenly coated.",
+      "Step 2: Thread the marinated chicken onto skewers and place on a lined baking tray. Oven-bake or air-fry at 200°C (400°F) for 25 minutes until golden brown and juicy then set aside covered to rest and keep warm.",
+      "Step 3: Cut the raw potatoes into fries and season with salt, black pepper, garlic powder, paprika, and a drizzle of olive oil. Toss until well coated, then ovenbake or air-fry at 200°C (400°F) for 20-25 minutes until crispy and golden brown. (If space allows, cook the chicken and fries together to save time)",
+      "Step 4: For the tzatziki sauce, mix yogurt, grated cucumber, a pinch of salt, and lemon juice in a bowl. Stir until smooth and creamy, then refrigerate until ready to serve.",
+      "Step 5: To prepare the garlic naan, combine flour, yogurt, salt, garlic powder, and baking powder in a bowl. Mix gently until crumbly, then knead into a smooth dough ball.",
+      "Step 6: Divide the dough into four equal smaller balls, then roll each one out as thin as possible without tearing. Melt a little butter in a pan over medium-low heat and cook the naan for 2-3 minutes per side until golden and fully cooked through.",
+      "Step 7: Roughly chop the cooked chicken into bite-sized cubes. Serve with crispy fries, warm garlic naan, a fresh side salad, and creamy tzatziki sauce. ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken overnight for maximum flavor. Prepare the naan dough in advance to save time.",
       "Air-fry the chicken and fries together if space allows for a quicker cook time.",
       "Make the tzatziki sauce ahead of time and store it in the fridge until ready to serve.",
@@ -13525,7 +13519,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Golden Steak Fried Rice",
     "page": 180,
     "image": "media/recipes/mealprep-golden-steak-fried-rice.jpg",
-    "description": "12g FAT Easily one of the best mouthfuls you’ll have, super easy to make for the amount of flavour! EXCLUSIVE MEAL PREP",
+    "description": "Easily one of the best mouthfuls you’ll have, super easy to make for the amount of flavour! EXCLUSIVE MEAL PREP",
     "macros": {
       "protein": 56,
       "carbs": 40,
@@ -13550,13 +13544,13 @@ window.COOKBOOK_RECIPES = [
       "Sriracha Drizzle when serving"
     ],
     "steps": [
-      "S T E P 1 Slice the beef into thin strips and place in a mixing bowl. Marinate with black pepper, light and dark soy sauce, oyster sauce, and baking soda. Mix thoroughly until velvety and well combined then set aside.",
-      "S T E P 2 Separate the egg yolks from the whites. In a large bowl, combine the cooked rice with the yolks, mixing until every grain is coated in a golden yellow hue.",
-      "S T E P 3 Heat a pan over medium-high heat and melt butter. Cook the marinated beef strips for 2-3 minutes per side until a crispy crust forms. Avoid overcrowding the pan to ensure even browning. Once cooked, set the beef aside.",
-      "S T E P 4 In the same pan on medium-low heat, add the »» » Continue white parts of the green onion along with minced garlic. Sauté for 3-4 minutes until fragrant.",
-      "S T E P 5 Push the sautéed onions and garlic to one side of the pan, then add the egg whites. Stir continuously until scrambled, then mix them with the onions.",
-      "S T E P 6 Add the golden-coated rice to the pan, along with extra soy sauce, the green parts of the green onion, a small knob of butter, and the cooked beef. Give everything a thoroug mix until well combined and flavourful.",
-      "S T E P 7 Serve and distribute evenly into 4 portions, add a drizzle of sriracha and your high protein meals are ready to enjoy! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the beef into thin strips and place in a mixing bowl. Marinate with black pepper, light and dark soy sauce, oyster sauce, and baking soda. Mix thoroughly until velvety and well combined then set aside.",
+      "Step 2: Separate the egg yolks from the whites. In a large bowl, combine the cooked rice with the yolks, mixing until every grain is coated in a golden yellow hue.",
+      "Step 3: Heat a pan over medium-high heat and melt butter. Cook the marinated beef strips for 2-3 minutes per side until a crispy crust forms. Avoid overcrowding the pan to ensure even browning. Once cooked, set the beef aside.",
+      "Step 4: In the same pan on medium-low heat, add the white parts of the green onion along with minced garlic. Sauté for 3-4 minutes until fragrant.",
+      "Step 5: Push the sautéed onions and garlic to one side of the pan, then add the egg whites. Stir continuously until scrambled, then mix them with the onions.",
+      "Step 6: Add the golden-coated rice to the pan, along with extra soy sauce, the green parts of the green onion, a small knob of butter, and the cooked beef. Give everything a thoroug mix until well combined and flavourful.",
+      "Step 7: Serve and distribute evenly into 4 portions, add a drizzle of sriracha and your high protein meals are ready to enjoy! IMPORTANT COOKING NOTES",
       "Marinate the beef for at least 30 minutes to enhance flavor and tenderness.",
       "Mix the egg yolks into the cooked rice in a bowl first to ensure every grain is evenly coated before cooking.",
       "Sear the steak strips in butter or olive oil over medium-high heat for 2-3 minutes per side until browned and crispy."
@@ -13606,7 +13600,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Mongolian Beef Noodles",
     "page": 182,
     "image": "media/recipes/mealprep-mongolian-beef-noodles.jpg",
-    "description": "– 700g (25oz) Raw Topside/Top Sirloin Beef, cut into thin strips",
+    "description": "",
     "macros": {
       "protein": 48,
       "carbs": 48,
@@ -13633,12 +13627,12 @@ window.COOKBOOK_RECIPES = [
       "Garnish with Chilli Flakes & Sesame Seeds"
     ],
     "steps": [
-      "S T E P 1 Slice the beef steaks into extra-thin strips. Marinate with light and dark soy sauce, garlic powder, black pepper, baking soda, olive oil, and cornflour. Mix thoroughly until velvety and well coated, then let it marinate for 15 minutes.",
-      "S T E P 2 While the beef marinates, cook the egg noodles according to packet instructions or boil for 4-5 minutes until slightly underdone. Drain and rinse under cold water to stop the cooking process.",
-      "S T E P 3 Heat a pan over medium-high heat and spray with cooking oil. Cook the marinated beef for 2-3 minutes per side until golden brown and crispy, then set aside. Repeat for the remaining beef.",
-      "S T E P 4 In the same pan over medium heat, add chopped garlic, the white part of the green onion, and red onion. Cook for 4-5 minutes until fragrant, then pour in soy sauce, oyster sauce, and water. Bring to a light simmer, then stir in a cornstarch slurry.",
-      "S T E P 5 Let the sauce thicken slightly, then add the cooked beef, the green part of the green onion, and the cooked noodles. Toss everything together until fully combined and coated in the rich sauce.",
-      "S T E P 6 Garnish with chili flakes and sesame seeds, then divide into 4 equal servings. ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the beef steaks into extra-thin strips. Marinate with light and dark soy sauce, garlic powder, black pepper, baking soda, olive oil, and cornflour. Mix thoroughly until velvety and well coated, then let it marinate for 15 minutes.",
+      "Step 2: While the beef marinates, cook the egg noodles according to packet instructions or boil for 4-5 minutes until slightly underdone. Drain and rinse under cold water to stop the cooking process.",
+      "Step 3: Heat a pan over medium-high heat and spray with cooking oil. Cook the marinated beef for 2-3 minutes per side until golden brown and crispy, then set aside. Repeat for the remaining beef.",
+      "Step 4: In the same pan over medium heat, add chopped garlic, the white part of the green onion, and red onion. Cook for 4-5 minutes until fragrant, then pour in soy sauce, oyster sauce, and water. Bring to a light simmer, then stir in a cornstarch slurry.",
+      "Step 5: Let the sauce thicken slightly, then add the cooked beef, the green part of the green onion, and the cooked noodles. Toss everything together until fully combined and coated in the rich sauce.",
+      "Step 6: Garnish with chili flakes and sesame seeds, then divide into 4 equal servings. ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the beef for at least 15 minutes to allow the baking soda to tenderize it properly.",
       "Use cooking spray when searing the beef-cook for 2-3 minutes per side to avoid overcooking.",
       "Let the sauce simmer and bubble before adding the cornflour slurry. Allow it to thicken for 2-3 minutes before returning the beef.",
@@ -13665,7 +13659,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Korean Fried Chicken",
     "page": 184,
     "image": "media/recipes/mealprep-korean-fried-chicken.jpg",
-    "description": "10g FAT This has to be one of the best chicken & rice recipes, so much flavor, the perfect balance of sweet, spicy & savoury!",
+    "description": "This has to be one of the best chicken & rice recipes, so much flavor, the perfect balance of sweet, spicy & savoury!",
     "macros": {
       "protein": 40,
       "carbs": 51,
@@ -13695,11 +13689,11 @@ window.COOKBOOK_RECIPES = [
       "Store the cucumber salad separately and reheat the meal without it-it’s best served cold."
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into bite-sized cubes, then season with garlic powder, black pepper, paprika, salt, and cornflour. Mix until evenly coated then set aside.",
-      "S T E P 2 Cook your rice by bringing a pot of water to a boil and simmering for 8-10 minutes until fully cooked. I use basmati rice, but jasmine rice works too! Once done, set aside.",
-      "S T E P 3 Heat a pan over medium heat, add olive oil, and cook the coated chicken for 4 minutes per side until golden brown with a crispy crust. Set aside and repeat for any remaining chicken.",
-      "S T E P 4 In the same pan on low heat, add soy sauce mixed with water, a drizzle of honey, and gochujang paste. Stir gently until smooth and well combined. Let it simmer for 2-3 minutes until thickened, then return the crispy chicken and mix until fully coated in the spicy glaze.",
-      "S T E P 5 For the cucumber salad, thinly slice cucumber and place in a bowl. Add light & dark soy sauce, rice vinegar, garlic powder, chili flakes, and a generous amount of sesame seeds. Mix well until combined and fragrant. Serve alongside the glazed chicken and hot rice, then ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into bite-sized cubes, then season with garlic powder, black pepper, paprika, salt, and cornflour. Mix until evenly coated then set aside.",
+      "Step 2: Cook your rice by bringing a pot of water to a boil and simmering for 8-10 minutes until fully cooked. I use basmati rice, but jasmine rice works too! Once done, set aside.",
+      "Step 3: Heat a pan over medium heat, add olive oil, and cook the coated chicken for 4 minutes per side until golden brown with a crispy crust. Set aside and repeat for any remaining chicken.",
+      "Step 4: In the same pan on low heat, add soy sauce mixed with water, a drizzle of honey, and gochujang paste. Stir gently until smooth and well combined. Let it simmer for 2-3 minutes until thickened, then return the crispy chicken and mix until fully coated in the spicy glaze.",
+      "Step 5: For the cucumber salad, thinly slice cucumber and place in a bowl. Add light & dark soy sauce, rice vinegar, garlic powder, chili flakes, and a generous amount of sesame seeds. Mix well until combined and fragrant. Serve alongside the glazed chicken and hot rice, then ENJOY! IMPORTANT COOKING NOTES",
       "Ensure the chicken is fully coated in cornflour for extra crispiness, or skip it if unavailable."
     ],
     "tags": [],
@@ -13723,7 +13717,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Biryani",
     "page": 186,
     "image": "media/recipes/mealprep-chicken-biryani.jpg",
-    "description": "– 800g (28oz) Raw Chicken Breast, medium cubed",
+    "description": "",
     "macros": {
       "protein": 47,
       "carbs": 49,
@@ -13754,14 +13748,14 @@ window.COOKBOOK_RECIPES = [
       "125g (1/2 Cup) Saffron Infused Water"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into medium cubes. Marinate with minced garlic and ginger, garam masala, salt, paprika, cumin, turmeric, yogurt, lemon juice, and olive oil. Mix thoroughly then set aside to marinate for 30 minutes or overnight for best flavour.",
-      "S T E P 2 Meanwhile, wash and cook the basmati rice, then thinly slice the red onions and chop up the tomatoes to use for later.",
-      "S T E P 3 Spread the sliced onions on a lined baking tray, spray with a little olive oil, and toss to coat. Ovenbake or air-fry at 190°C (380°F) for 10-12 minutes until golden and crispy. Keep an eye on them to prevent burning.",
-      "S T E P 4 While the onions cook, heat a pan over medium high heat, melt some butter, and cook the marinated chicken cubes for 4 minutes per side until golden brown and charred.",
-      "S T E P 5 Once cooked, lower the heat, then add half of the crispy onions, the chopped tomatoes, freshly chopped coriander, extra salt to taste, and garam masala.",
-      "S T E P 6 Give this a thorough mix until combined, cover, and cook on low heat for 10 minutes until the tomatoes break down into a thick curry sauce. Use a spatula to help mash them. This will smell incredibly fragrant!",
-      "S T E P 7 Once the chicken curry is ready, start layering in the pan: chicken mix, rice, lemon slices, crispy onions, and chopped coriander. Repeat the layers once more and finsih the last layer with saffron infused water.",
-      "S T E P 8 Cover for 5-10 mins on low heat to let the flavours intensify between the layers. Once done, you’re ready to serve and divide evenly into 4 portions and ENJOY!"
+      "Step 1: Slice the chicken breasts into medium cubes. Marinate with minced garlic and ginger, garam masala, salt, paprika, cumin, turmeric, yogurt, lemon juice, and olive oil. Mix thoroughly then set aside to marinate for 30 minutes or overnight for best flavour.",
+      "Step 2: Meanwhile, wash and cook the basmati rice, then thinly slice the red onions and chop up the tomatoes to use for later.",
+      "Step 3: Spread the sliced onions on a lined baking tray, spray with a little olive oil, and toss to coat. Ovenbake or air-fry at 190°C (380°F) for 10-12 minutes until golden and crispy. Keep an eye on them to prevent burning.",
+      "Step 4: While the onions cook, heat a pan over medium high heat, melt some butter, and cook the marinated chicken cubes for 4 minutes per side until golden brown and charred.",
+      "Step 5: Once cooked, lower the heat, then add half of the crispy onions, the chopped tomatoes, freshly chopped coriander, extra salt to taste, and garam masala.",
+      "Step 6: Give this a thorough mix until combined, cover, and cook on low heat for 10 minutes until the tomatoes break down into a thick curry sauce. Use a spatula to help mash them. This will smell incredibly fragrant!",
+      "Step 7: Once the chicken curry is ready, start layering in the pan: chicken mix, rice, lemon slices, crispy onions, and chopped coriander. Repeat the layers once more and finsih the last layer with saffron infused water.",
+      "Step 8: Cover for 5-10 mins on low heat to let the flavours intensify between the layers. Once done, you’re ready to serve and divide evenly into 4 portions and ENJOY!"
     ],
     "tags": [],
     "links": {},
@@ -13780,7 +13774,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Spicy Salmon Ramen Noodles",
     "page": 188,
     "image": "media/recipes/mealprep-creamy-spicy-salmon-ramen-noodles.jpg",
-    "description": "– 800g (28oz) Raw Skinless Salmon Fillets (200g each)",
+    "description": "",
     "macros": {
       "protein": 44,
       "carbs": 40,
@@ -13804,12 +13798,12 @@ window.COOKBOOK_RECIPES = [
       "15g (0.7oz) Dark Soy Sauce"
     ],
     "steps": [
-      "S T E P 1 Slice the skinless salmon into equal fillets/steaks. Season both sides with garlic powder, smoked paprika, salt, and black pepper. Rub the spices in evenly for maximum flavor absorption.",
-      "S T E P 2 Heat a pan over medium heat, add a little olive oil, and cook the seasoned salmon for 4-5 minutes per side until beautifully golden brown and seared. Set aside to rest, keeping it warm.",
-      "S T E P 3 While the salmon cooks, prepare your noodles according to package instructions or boil for 5 minutes until slightly underdone (they’ll finish cooking in the sauce). Drain and rinse under cold water to stop the cooking process, then set aside.",
-      "S T E P 4 In the same pan over medium-low heat, sauté chopped garlic for 2 minutes until fragrant. Add chili garlic paste and light coconut milk, then season with salt, black pepper, and paprika. Simmer for 4-5 minutes until slightly thickened.",
-      "S T E P 5 Add the cooked noodles, chopped green onion, and light & dark soy sauce. Mix gently until combined, then let it simmer for 3-4 minutes to thicken further.",
-      "S T E P 6 Serve and divide the creamy noodles with the juicy seared salmon on top into 4 portions, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the skinless salmon into equal fillets/steaks. Season both sides with garlic powder, smoked paprika, salt, and black pepper. Rub the spices in evenly for maximum flavor absorption.",
+      "Step 2: Heat a pan over medium heat, add a little olive oil, and cook the seasoned salmon for 4-5 minutes per side until beautifully golden brown and seared. Set aside to rest, keeping it warm.",
+      "Step 3: While the salmon cooks, prepare your noodles according to package instructions or boil for 5 minutes until slightly underdone (they’ll finish cooking in the sauce). Drain and rinse under cold water to stop the cooking process, then set aside.",
+      "Step 4: In the same pan over medium-low heat, sauté chopped garlic for 2 minutes until fragrant. Add chili garlic paste and light coconut milk, then season with salt, black pepper, and paprika. Simmer for 4-5 minutes until slightly thickened.",
+      "Step 5: Add the cooked noodles, chopped green onion, and light & dark soy sauce. Mix gently until combined, then let it simmer for 3-4 minutes to thicken further.",
+      "Step 6: Serve and divide the creamy noodles with the juicy seared salmon on top into 4 portions, and ENJOY! IMPORTANT COOKING NOTES",
       "Follow the packet instructions for cooking the noodles (I simmered mine for 5 minutes).",
       "After adding the coconut milk, bring it to a light bubble before adding the noodles. Once added, mix well and let it simmer for a few minutes to thicken the sauce.",
       "Serve the salmon on top and enjoy! For meal prep, store the salmon and noodles separately for easier reheating."
@@ -13875,12 +13869,12 @@ window.COOKBOOK_RECIPES = [
       "2 Tsp Sesame Seeds"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes and season with oregano, garlic powder, onion powder, black pepper, soy sauce, and cornflour. Mix thoroughly until evenly coated.",
-      "S T E P 2 Cut the potatoes into fries, then season with salt, pepper, oregano, paprika, garlic powder, and olive oil. Mix well, then spread on a lined baking tray then oven-bake or air fry for 20-22 minutes at 200°C (400°F) until golden and crispy.",
-      "S T E P 3 For the dynamite sauce, combine mayo, chili garlic sauce, sriracha, sweet chili sauce, and lemon juice in a bowl. Mix until smooth and set aside.",
-      "S T E P 4 Heat a pan over medium-high heat, add a little olive oil, and cook the seasoned chicken for 4 minutes per side until golden and a crispy crust forms then set aside. Repeat for the remaining chicken.",
-      "S T E P 5 Mix in the cooked juicy chicken in the dynamite sauce until fully coated and indulgent.",
-      "S T E P 6 Distribute the crispy fries and saucy dynamite chicken into 4 equal servings, garnish with green onion and sesame seeds, then ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into cubes and season with oregano, garlic powder, onion powder, black pepper, soy sauce, and cornflour. Mix thoroughly until evenly coated.",
+      "Step 2: Cut the potatoes into fries, then season with salt, pepper, oregano, paprika, garlic powder, and olive oil. Mix well, then spread on a lined baking tray then oven-bake or air fry for 20-22 minutes at 200°C (400°F) until golden and crispy.",
+      "Step 3: For the dynamite sauce, combine mayo, chili garlic sauce, sriracha, sweet chili sauce, and lemon juice in a bowl. Mix until smooth and set aside.",
+      "Step 4: Heat a pan over medium-high heat, add a little olive oil, and cook the seasoned chicken for 4 minutes per side until golden and a crispy crust forms then set aside. Repeat for the remaining chicken.",
+      "Step 5: Mix in the cooked juicy chicken in the dynamite sauce until fully coated and indulgent.",
+      "Step 6: Distribute the crispy fries and saucy dynamite chicken into 4 equal servings, garnish with green onion and sesame seeds, then ENJOY! IMPORTANT COOKING NOTES",
       "Ensure the chicken is well coated in cornflour for the crispiest texture.",
       "To reduce calories, skip the cornflour-the chicken will still be flavorful!",
       "If air frying, use cooking spray instead of olive oil and avoid over-seasoning the fries.",
@@ -13907,7 +13901,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Crispy Orange Chicken Noodles",
     "page": 192,
     "image": "media/recipes/mealprep-crispy-orange-chicken-noodles.jpg",
-    "description": "10g FAT One of the most indulgent combos, having both orange chicken and noodles together makes this such a treat! EXCLUSIVE MEAL PREP",
+    "description": "One of the most indulgent combos, having both orange chicken and noodles together makes this such a treat! EXCLUSIVE MEAL PREP",
     "macros": {
       "protein": 47,
       "carbs": 59,
@@ -13937,13 +13931,13 @@ window.COOKBOOK_RECIPES = [
       "Sprinkle Chilli Flakes (omit for less heat)"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into bite-sized cubes. Season with salt, pepper, garlic powder, paprika, and cornflour. Mix thoroughly until well coated, then set aside.",
-      "S T E P 2 Cook the egg noodles according to packet",
-      "S T E P 3 Heat a pan over medium-high heat, add olive oil, and cook the seasoned chicken for 4 minutes per side until golden and a crispy crust forms. Set aside and repeat with any remaining chicken.",
-      "S T E P 4 In the same pan over medium heat, add chopped garlic, ginger, and chili flakes. »» » Continue Cook for 2 minutes until fragrant, then stir in orange juice, soy sauce, honey, and orange zest.",
-      "S T E P 5 Let the sauce bubble and reduce for 5 minutes on medium-low heat. Once it slightly thickens, add a cornstarch slurry (water mixed with cornstarch), stirring until the sauce further thickens.",
-      "S T E P 6 Return the crispy chicken to the pan and coat it well in the sauce. Add the cooked noodles and chopped green onion, then mix everything until well combined and evenly coated.",
-      "S T E P 7 Finally garnish with sesame seeds and chili flakes, divide into 4 portions, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into bite-sized cubes. Season with salt, pepper, garlic powder, paprika, and cornflour. Mix thoroughly until well coated, then set aside.",
+      "Step 2: Cook the egg noodles according to packet",
+      "Step 3: Heat a pan over medium-high heat, add olive oil, and cook the seasoned chicken for 4 minutes per side until golden and a crispy crust forms. Set aside and repeat with any remaining chicken.",
+      "Step 4: In the same pan over medium heat, add chopped garlic, ginger, and chili flakes. Cook for 2 minutes until fragrant, then stir in orange juice, soy sauce, honey, and orange zest.",
+      "Step 5: Let the sauce bubble and reduce for 5 minutes on medium-low heat. Once it slightly thickens, add a cornstarch slurry (water mixed with cornstarch), stirring until the sauce further thickens.",
+      "Step 6: Return the crispy chicken to the pan and coat it well in the sauce. Add the cooked noodles and chopped green onion, then mix everything until well combined and evenly coated.",
+      "Step 7: Finally garnish with sesame seeds and chili flakes, divide into 4 portions, and ENJOY! IMPORTANT COOKING NOTES",
       "Make sure the chicken pieces are evenly coated with corn flour",
       "Cook the noodles in advance, according to packet instructions. I put mine in boiled water for 4-5 mins",
       "Rinse the noodles in cold water after cooked to stop the cooking process",
@@ -13974,7 +13968,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Garlic Cheesy Steak & Potatoes",
     "page": 194,
     "image": "media/recipes/mealprep-creamy-garlic-cheesy-steak-potatoes.jpg",
-    "description": "– 800g (28oz) Raw Topside/ Top Sirloin Beef, cubed",
+    "description": "",
     "macros": {
       "protein": 60,
       "carbs": 43,
@@ -14004,11 +13998,11 @@ window.COOKBOOK_RECIPES = [
       "Garnish Chilli Flakes & Fresh Parsley"
     ],
     "steps": [
-      "S T E P 1 Slice the beef steaks into 1-inch cubes and place them in a mixing bowl. Add minced garlic, salt, black pepper, mixed herbs, smoked paprika, and olive oil. Mix well until evenly coated, then set aside.",
-      "S T E P 2 Slice the potatoes into small cubes, then season with garlic powder, mixed herbs, smoked paprika, and olive oil. Toss to coat, then spread evenly on a lined baking tray. Bake in a preheated oven or air fry at 200°C (400°F) for 20-23 minutes until golden and crispy.",
-      "S T E P 3 While the potatoes cook, heat a pan over mediumhigh heat, melt some butter, and sear the seasoned steak bites for 3 minutes per side until a goldenbrown crust forms. »» » Continue Remove from the pan and set aside. Repeat for the remaining steak bites.",
-      "S T E P 4 In the same pan over medium heat, add chopped onions, mushrooms, and cherry tomatoes. Cook for 5 minutes until softened, then lower the heat and stir in milk, cream cheese, and grated parmesan. Stir continuously for 3-4 minutes until the sauce is smooth, thick, and creamy.",
-      "S T E P 5 Add a squeeze of lemon juice for tanginess, then return the steak bites and crispy potatoes to the pan. Stir everything together until fully incorporated. Sprinkle cheddar cheese and chili flakes, then serve and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the beef steaks into 1-inch cubes and place them in a mixing bowl. Add minced garlic, salt, black pepper, mixed herbs, smoked paprika, and olive oil. Mix well until evenly coated, then set aside.",
+      "Step 2: Slice the potatoes into small cubes, then season with garlic powder, mixed herbs, smoked paprika, and olive oil. Toss to coat, then spread evenly on a lined baking tray. Bake in a preheated oven or air fry at 200°C (400°F) for 20-23 minutes until golden and crispy.",
+      "Step 3: While the potatoes cook, heat a pan over mediumhigh heat, melt some butter, and sear the seasoned steak bites for 3 minutes per side until a goldenbrown crust forms. Remove from the pan and set aside. Repeat for the remaining steak bites.",
+      "Step 4: In the same pan over medium heat, add chopped onions, mushrooms, and cherry tomatoes. Cook for 5 minutes until softened, then lower the heat and stir in milk, cream cheese, and grated parmesan. Stir continuously for 3-4 minutes until the sauce is smooth, thick, and creamy.",
+      "Step 5: Add a squeeze of lemon juice for tanginess, then return the steak bites and crispy potatoes to the pan. Stir everything together until fully incorporated. Sprinkle cheddar cheese and chili flakes, then serve and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the steak bites for at least 30 minutes, or overnight, for deeper flavor.",
       "Sauté the onions, mushrooms, and tomatoes for 5-8 minutes until softened before adding the milk and cream cheese.",
       "Lower the heat when adding milk and cream cheese to prevent the sauce from splitting.",
@@ -14036,7 +14030,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Butter Chicken Shawarma Rice Bowls",
     "page": 196,
     "image": "media/recipes/mealprep-butter-chicken-shawarma-rice-bowls.jpg",
-    "description": "15g FAT This flavour combo is incredible! Shawarma spiced chicken paired with a creamy butter chicken sauce, golden rice and a fresh side salad.",
+    "description": "This flavour combo is incredible! Shawarma spiced chicken paired with a creamy butter chicken sauce, golden rice and a fresh side salad.",
     "macros": {
       "protein": 49,
       "carbs": 46,
@@ -14073,14 +14067,14 @@ window.COOKBOOK_RECIPES = [
       "Juice of 1/4 Lemon"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into thin strips, then marinate with minced garlic, tomato paste, salt, pepper, onion powder, cinnamon, paprika, olive oil, and lemon juice. Mix thoroughly and let it marinate.",
-      "S T E P 2 For the golden rice, bring a pot of water to a boil and add raw basmati rice with salt, turmeric, and paprika. Stir and cook for 8-10 minutes until fully cooked and fluffy.",
-      "S T E P 3 Lay the marinated chicken flat on a lined sheet pan, ensuring an even layer, then oven bake or air fry at 190°C (375°F) for 12-15 minutes until golden brown and slightly charred.",
-      "S T E P 4 While the chicken cooks, heat a pan over medium heat, melt some butter, and sauté sliced onions »» » Continue for 5 minutes until soft. Add fresh tomatoes, cashew nuts, and butter chicken seasoning.",
-      "S T E P 5 Mix well and let it cook for 5-7 minutes on mediumlow heat until the tomatoes break down. Lower the heat and stir in yogurt until fully combined.",
-      "S T E P 6 Allow the mixture to cool, then blend for 3-4 minutes until completely smooth.",
-      "S T E P 7 Reheat the sauce in a pan before serving, or store it in a squeeze bottle for easy use.",
-      "S T E P 8 By now, the chicken shawarma should be done. Prepare the quick side salad, then serve everything evenly with golden rice and a generous drizzle of butter chicken sauce. Enjoy IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into thin strips, then marinate with minced garlic, tomato paste, salt, pepper, onion powder, cinnamon, paprika, olive oil, and lemon juice. Mix thoroughly and let it marinate.",
+      "Step 2: For the golden rice, bring a pot of water to a boil and add raw basmati rice with salt, turmeric, and paprika. Stir and cook for 8-10 minutes until fully cooked and fluffy.",
+      "Step 3: Lay the marinated chicken flat on a lined sheet pan, ensuring an even layer, then oven bake or air fry at 190°C (375°F) for 12-15 minutes until golden brown and slightly charred.",
+      "Step 4: While the chicken cooks, heat a pan over medium heat, melt some butter, and sauté sliced onions for 5 minutes until soft. Add fresh tomatoes, cashew nuts, and butter chicken seasoning.",
+      "Step 5: Mix well and let it cook for 5-7 minutes on mediumlow heat until the tomatoes break down. Lower the heat and stir in yogurt until fully combined.",
+      "Step 6: Allow the mixture to cool, then blend for 3-4 minutes until completely smooth.",
+      "Step 7: Reheat the sauce in a pan before serving, or store it in a squeeze bottle for easy use.",
+      "Step 8: By now, the chicken shawarma should be done. Prepare the quick side salad, then serve everything evenly with golden rice and a generous drizzle of butter chicken sauce. Enjoy IMPORTANT COOKING NOTES",
       "Marinate the chicken overnight for maximum flavor.",
       "Oven bake for 15 minutes at 190°C (375°F) or air fry for 12 minutes at the same temperature.",
       "Cook the golden rice while the chicken is in the oven or air fryer to save time.",
@@ -14109,7 +14103,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Chicken Alfredo",
     "page": 198,
     "image": "media/recipes/mealprep-creamy-chicken-alfredo.jpg",
-    "description": "12g FAT If I had to choose one food to eat forever, it would always be pasta This Chicken Alfredo is incredibly delicious, so creamy and easy to meal prep!",
+    "description": "If I had to choose one food to eat forever, it would always be pasta This Chicken Alfredo is incredibly delicious, so creamy and easy to meal prep!",
     "macros": {
       "protein": 51,
       "carbs": 45,
@@ -14134,12 +14128,12 @@ window.COOKBOOK_RECIPES = [
       "Garnish Fresh Parsley"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into thinner fillets, then season both sides with Italian herbs, smoked paprika, garlic powder, salt, pepper, and olive oil. Rub the seasoning in evenly, then set aside.",
-      "S T E P 2 Cook the pasta. Bring a pot of salted water to a boil, add the spaghetti pasta, and cook for 8 minutes until al dente. Reserve some pasta water, then drain the rest.",
-      "S T E P 3 Prepare the Alfredo sauce by blending milk, cream cheese, parmesan, Italian herbs, salt, pepper, and the reserved pasta water until smooth. Then set aside.",
-      "S T E P 4 Heat a pan over medium heat with a little olive oil. Cook the seasoned chicken for 3-4 minutes per side until golden brown. Keep an eye on the spices to prevent burning. Once done, set aside.",
-      "S T E P 5 In the same pan, sauté chopped garlic and onion over medium heat for 2-3 minutes until fragrant. Lower the heat, then pour in the blended Alfredo sauce. Stir continuously with a whisk until thick and creamy.",
-      "S T E P 6 Add the cooked spaghetti to the sauce, mixing gently until fully coated. Serve with the sliced chicken, garnish with parsley, and drizzle with extra sauce. Enjoy! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into thinner fillets, then season both sides with Italian herbs, smoked paprika, garlic powder, salt, pepper, and olive oil. Rub the seasoning in evenly, then set aside.",
+      "Step 2: Cook the pasta. Bring a pot of salted water to a boil, add the spaghetti pasta, and cook for 8 minutes until al dente. Reserve some pasta water, then drain the rest.",
+      "Step 3: Prepare the Alfredo sauce by blending milk, cream cheese, parmesan, Italian herbs, salt, pepper, and the reserved pasta water until smooth. Then set aside.",
+      "Step 4: Heat a pan over medium heat with a little olive oil. Cook the seasoned chicken for 3-4 minutes per side until golden brown. Keep an eye on the spices to prevent burning. Once done, set aside.",
+      "Step 5: In the same pan, sauté chopped garlic and onion over medium heat for 2-3 minutes until fragrant. Lower the heat, then pour in the blended Alfredo sauce. Stir continuously with a whisk until thick and creamy.",
+      "Step 6: Add the cooked spaghetti to the sauce, mixing gently until fully coated. Serve with the sliced chicken, garnish with parsley, and drizzle with extra sauce. Enjoy! IMPORTANT COOKING NOTES",
       "Ensure both sides of the chicken are evenly coated with seasoning.",
       "Cook the chicken over medium-low heat for 3-4 minutes per side to prevent the seasoning from burning.",
       "When adding the Alfredo sauce, keep the heat on low and stir gently until it thickens, then mix in the cooked pasta."
@@ -14165,7 +14159,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Chow Mein Noodles",
     "page": 200,
     "image": "media/recipes/mealprep-chicken-chow-mein-noodles.jpg",
-    "description": "– 700g (25oz) Raw Chicken Breast, cut into thin strips",
+    "description": "",
     "macros": {
       "protein": 43,
       "carbs": 48,
@@ -14193,11 +14187,11 @@ window.COOKBOOK_RECIPES = [
       "Garnish Sesame Seeds + Chilli Flakes"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into thin strips and place them in a mixing bowl. Marinate with paprika, black pepper, garlic powder, and light & dark soy sauce. Mix thoroughly and let sit for a few minutes to deepen the flavour.",
-      "S T E P 2 Slice the red onion, bell pepper, and green onion. Cook the noodles according to package",
-      "S T E P 3 Heat a pan over medium heat, add cooking spray or olive oil, and cook the marinated chicken for 6-8 »» » Continue minutes until golden brown and slightly charred. Set aside and repeat if needed.",
-      "S T E P 4 In the same pan over medium-high heat, stir-fry the sliced onion, bell pepper, and green onion for 5 minutes till fragrant. Add minced garlic, soy sauce, oyster sauce, rice vinegar, and the cooked noodles. Mix gently but thoroughly until well combined.",
-      "S T E P 5 Finally add the cooked chicken and bean sprouts, mix again, then garnish with sesame seeds and chili flakes. Distribute into 4 servings and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into thin strips and place them in a mixing bowl. Marinate with paprika, black pepper, garlic powder, and light & dark soy sauce. Mix thoroughly and let sit for a few minutes to deepen the flavour.",
+      "Step 2: Slice the red onion, bell pepper, and green onion. Cook the noodles according to package",
+      "Step 3: Heat a pan over medium heat, add cooking spray or olive oil, and cook the marinated chicken for 6-8 minutes until golden brown and slightly charred. Set aside and repeat if needed.",
+      "Step 4: In the same pan over medium-high heat, stir-fry the sliced onion, bell pepper, and green onion for 5 minutes till fragrant. Add minced garlic, soy sauce, oyster sauce, rice vinegar, and the cooked noodles. Mix gently but thoroughly until well combined.",
+      "Step 5: Finally add the cooked chicken and bean sprouts, mix again, then garnish with sesame seeds and chili flakes. Distribute into 4 servings and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken for at least 30 minutes for deeper flavor.",
       "Cook the noodles according to package instructions-I simmered them in boiling water for 4-5 minutes.",
       "Prep all vegetables before cooking the chicken to streamline the process.",
@@ -14232,7 +14226,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chipotle Steak Bowls",
     "page": 202,
     "image": "media/recipes/mealprep-chipotle-steak-bowls.jpg",
-    "description": "12g FAT One of the most popular meals from Chipotle, packed with lots of flavor, perfect for weight loss and so easy to meal prep for the week!",
+    "description": "One of the most popular meals from Chipotle, packed with lots of flavor, perfect for weight loss and so easy to meal prep for the week!",
     "macros": {
       "protein": 54,
       "carbs": 47,
@@ -14267,13 +14261,13 @@ window.COOKBOOK_RECIPES = [
       "Shredded Mozzarella or Cheddar Cheese"
     ],
     "steps": [
-      "S T E P 1 Season both sides of the steaks evenly with garlic powder, parsley, paprika, cumin, salt, pepper, and olive oil. Rub the spices in until evenly coated and the color deepens then set aside.",
-      "S T E P 2 Make the avocado sauce by blending avocado, yogurt, fresh coriander, garlic powder, salt, and black pepper until smooth and creamy. Transfer to a squeezy bottle for easy storage.",
-      "S T E P 3 For the coriander lime rice, bring water to a boil in a pot, add the raw basmati rice, then simmer and cook for 8-10 minutes until fully cooked and fluffy.",
-      "S T E P 4 Once cooked, stir in a generous handful of chopped coriander, fresh lime juice, and salt to taste. Gently mix until well combined and fluffed up, then set aside.",
-      "S T E P 5 Heat a pan over medium heat,  add a little olive oil or butter and cook the marinated steaks for 4 minutes per side, adjusting based on thickness. They should come out seared and golden brown. Let them rest for 4-5 minutes before slicing into juicy cubes.",
-      "S T E P 6 Make the pico salsa by combining chopped tomato, red onion, red and green bell peppers, freshly chopped coriander, salt, pepper, and lime juice. Mix until well incorporated. Store this separately for easier reheating.",
-      "S T E P 7 Make the pico salsa by combining chopped tomato, red onion, red and green bell peppers, freshly chopped coriander, salt, pepper, and lime juice. Mix until well incorporated. Store this separately for easier reheating. IMPORTANT COOKING NOTES",
+      "Step 1: Season both sides of the steaks evenly with garlic powder, parsley, paprika, cumin, salt, pepper, and olive oil. Rub the spices in until evenly coated and the color deepens then set aside.",
+      "Step 2: Make the avocado sauce by blending avocado, yogurt, fresh coriander, garlic powder, salt, and black pepper until smooth and creamy. Transfer to a squeezy bottle for easy storage.",
+      "Step 3: For the coriander lime rice, bring water to a boil in a pot, add the raw basmati rice, then simmer and cook for 8-10 minutes until fully cooked and fluffy.",
+      "Step 4: Once cooked, stir in a generous handful of chopped coriander, fresh lime juice, and salt to taste. Gently mix until well combined and fluffed up, then set aside.",
+      "Step 5: Heat a pan over medium heat, add a little olive oil or butter and cook the marinated steaks for 4 minutes per side, adjusting based on thickness. They should come out seared and golden brown. Let them rest for 4-5 minutes before slicing into juicy cubes.",
+      "Step 6: Make the pico salsa by combining chopped tomato, red onion, red and green bell peppers, freshly chopped coriander, salt, pepper, and lime juice. Mix until well incorporated. Store this separately for easier reheating.",
+      "Step 7: Make the pico salsa by combining chopped tomato, red onion, red and green bell peppers, freshly chopped coriander, salt, pepper, and lime juice. Mix until well incorporated. Store this separately for easier reheating. IMPORTANT COOKING NOTES",
       "Marinate the steak for at least 15-20 minutes-overnight is ideal for maximum flavor.",
       "Cook the steak on medium heat to prevent the spices from burning. For a thick steak, cook for 4 minutes per side, then flip and cook for another 2 minutes per side.",
       "For easy reheating, store the lettuce, salsa, sweetcorn, beans, and avocado sauce separately and add them fresh when ready to eat.",
@@ -14300,7 +14294,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Korean Beef Fried Rice",
     "page": 204,
     "image": "media/recipes/mealprep-korean-beef-fried-rice.jpg",
-    "description": "15g FAT Truly one of the easiest and most delicious meal preps, packed with flavour and so easy to make. The Korean Spicy Sauce is INCREDIBLE!",
+    "description": "Truly one of the easiest and most delicious meal preps, packed with flavour and so easy to make. The Korean Spicy Sauce is INCREDIBLE!",
     "macros": {
       "protein": 51,
       "carbs": 47,
@@ -14327,14 +14321,14 @@ window.COOKBOOK_RECIPES = [
       "2 Tsp Rice Vinegar"
     ],
     "steps": [
-      "S T E P 1 In a mixing bowl, combine light & dark soy sauce, honey, minced garlic and gochujang. Mix until smooth and well combined. You will use this sauce for the both the beef and rice.",
-      "S T E P 2 Heat a pan over medium-high heat, add olive oil, then cook the minced beef for 6 minutes until fully browned with no pink bits remaining. Use a spatula to break up the meat while it cooks.",
-      "S T E P 3 Lower the heat to medium, add half of the prepared Korean sauce along with chopped green onions and sesame seeds. Stir well and cook for another 4-5 minutes until the beef turns golden and crispy then set aside.",
-      "S T E P 4 In the same pan over medium heat, add chopped onions and grated carrots. Cook for 5 minutes until softened, then push them to one side of the pan and add the whisked eggs.",
-      "S T E P 5 Continuously stir the eggs until scrambled, then mix them with the vegetables until well incorporated.",
-      "S T E P 6 Add your leftover cooked rice to the pan along with the remaining Korean sauce and more chopped green onions. Stir thoroughly until every grain of rice is evenly coated.",
-      "S T E P 7 Return the cooked crispy beef to the pan and gently mix until fully incorporated. Garnish with sesame seeds.",
-      "S T E P 8 For the Korean spicy sauce, mix together light mayo, gochujang, garlic powder, and rice vinegar until smooth. Serve the beef fried rice evenly into 4 portions with a drizzle of spicy Korean sauce and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: In a mixing bowl, combine light & dark soy sauce, honey, minced garlic and gochujang. Mix until smooth and well combined. You will use this sauce for the both the beef and rice.",
+      "Step 2: Heat a pan over medium-high heat, add olive oil, then cook the minced beef for 6 minutes until fully browned with no pink bits remaining. Use a spatula to break up the meat while it cooks.",
+      "Step 3: Lower the heat to medium, add half of the prepared Korean sauce along with chopped green onions and sesame seeds. Stir well and cook for another 4-5 minutes until the beef turns golden and crispy then set aside.",
+      "Step 4: In the same pan over medium heat, add chopped onions and grated carrots. Cook for 5 minutes until softened, then push them to one side of the pan and add the whisked eggs.",
+      "Step 5: Continuously stir the eggs until scrambled, then mix them with the vegetables until well incorporated.",
+      "Step 6: Add your leftover cooked rice to the pan along with the remaining Korean sauce and more chopped green onions. Stir thoroughly until every grain of rice is evenly coated.",
+      "Step 7: Return the cooked crispy beef to the pan and gently mix until fully incorporated. Garnish with sesame seeds.",
+      "Step 8: For the Korean spicy sauce, mix together light mayo, gochujang, garlic powder, and rice vinegar until smooth. Serve the beef fried rice evenly into 4 portions with a drizzle of spicy Korean sauce and ENJOY! IMPORTANT COOKING NOTES",
       "Use half of the sauce for the beef and the other half for the fried rice. If needed, add extra soy sauce or mix in a little water to increase volume.",
       "When cooking the beef, let most of the moisture evaporate before adding the sauce. Allow it to cook for a few minutes until golden brown and crispy.",
       "Swap whole eggs for egg whites if preferred. Cook on low heat until scrambled for a softer texture.",
@@ -14389,7 +14383,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey Crispy Chicken Mac n Cheese",
     "page": 206,
     "image": "media/recipes/mealprep-honey-crispy-chicken-mac-n-cheese.jpg",
-    "description": "8g FAT Truly one of the greatest combos, the sweet heat from the crispy chicken goes so well with the flavourful mac n cheese!",
+    "description": "Truly one of the greatest combos, the sweet heat from the crispy chicken goes so well with the flavourful mac n cheese!",
     "macros": {
       "protein": 52,
       "carbs": 63,
@@ -14418,14 +14412,13 @@ window.COOKBOOK_RECIPES = [
       "Store chicken and mac separately for meal prep. Air fry the chicken to make it crispy again when reheating."
     ],
     "steps": [
-      "S T E P 1 Slice the chicken into bite-sized pieces, then season with garlic powder, onion powder, paprika, salt, pepper, hot sauce and whisked eggs. Mix well until evenly coated in the wet batter. Set up the crushed cornflakes coating station.",
-      "S T E P 2 While the chicken marinates, cook the macaroni in boiling water according to packet instructions. Reserve some pasta water before draining, then set aside.",
-      "S T E P 3 Drop and coat each chicken piece in the crushed cornflakes station. Ensure every piece is evenly coated for a crispy finish.",
-      "S T E P 4 Place the coated chicken bites on a lined baking tray or in the air fryer basket. Spray lightly with »» » Continue cooking spray, then oven bake or air fry at 200°C (400°F) for 18-20 minutes, until crispy and golden.",
-      "S T E P 5 In a blender, combine milk, cream cheese, grated cheddar, and the same spices used for the chicken. Blend until smooth and creamy.",
-      "S T E P 6 Pour the blended sauce into a pan over mediumlow heat. Stir for 2-3 minutes until slightly thickened, then add the cooked macaroni along with some reserved pasta water to adjust consistency. Mix well until the pasta is creamy and fully coated. Garnish with parsley.",
-      "S T E P 7 Make the sticky glaze by combining honey, hot sauce and squeeze of lemon juice. Drizzle over the",
-      "crispy chicken bites till well coated. IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken into bite-sized pieces, then season with garlic powder, onion powder, paprika, salt, pepper, hot sauce and whisked eggs. Mix well until evenly coated in the wet batter. Set up the crushed cornflakes coating station.",
+      "Step 2: While the chicken marinates, cook the macaroni in boiling water according to packet instructions. Reserve some pasta water before draining, then set aside.",
+      "Step 3: Drop and coat each chicken piece in the crushed cornflakes station. Ensure every piece is evenly coated for a crispy finish.",
+      "Step 4: Place the coated chicken bites on a lined baking tray or in the air fryer basket. Spray lightly with cooking spray, then oven bake or air fry at 200°C (400°F) for 18-20 minutes, until crispy and golden.",
+      "Step 5: In a blender, combine milk, cream cheese, grated cheddar, and the same spices used for the chicken. Blend until smooth and creamy.",
+      "Step 6: Pour the blended sauce into a pan over mediumlow heat. Stir for 2-3 minutes until slightly thickened, then add the cooked macaroni along with some reserved pasta water to adjust consistency. Mix well until the pasta is creamy and fully coated. Garnish with parsley.",
+      "Step 7: Make the sticky glaze by combining honey, hot sauce and squeeze of lemon juice. Drizzle over the crispy chicken bites till well coated. IMPORTANT COOKING NOTES",
       "Air fry at 200°C for 18 minutes or oven bake at 200°C for 25 minutes until golden and crispy.",
       "Adding egg wash helps the crumbs stick better to the chicken for a crispier coating.",
       "When coating, let excess egg drip off before pressing into the crumbs for an even layer.",
@@ -14468,7 +14461,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Beef Bulgogi Kimchi Fried Rice",
     "page": 208,
     "image": "media/recipes/mealprep-beef-bulgogi-kimchi-fried-rice.jpg",
-    "description": "– 900g (32oz) Raw Topside/Top Sirloin Beef, cut into thin strips",
+    "description": "",
     "macros": {
       "protein": 55,
       "carbs": 42,
@@ -14496,16 +14489,17 @@ window.COOKBOOK_RECIPES = [
       "50g Green Onion, chopped (green part)",
       "30g (1.1oz) Soy Sauce",
       "Garnish Sesame Seeds",
-      "S T E P 2 Heat a pan over medium-high heat, add a small amount of light butter, and sear the marinated beef for 2-3 minutes per side until golden brown and slightly crispy. Do not overcrowd the pan-work in batches to ensure the beef sears properly. Once cooked, set the beef aside.",
-      "S T E P 4 Add your cooked jasmine rice to the pan and stir well, ensuring each grain gets coated in the gochujang mixture. Cook for 2-3 minutes, mixing until the rice turns a vibrant orange color and is heated through.",
-      "S T E P 5 To the rice, add kimchi juice, chopped kimchi, additional green onion (green parts), and a splash of soy sauce. Mix thoroughly till well incorporated, and cook for another 2-3 minutes so the flavors meld.",
-      "S T E P 6 Finally, add the cooked beef back into the pan. Gently mix everything together. Let it heat through for another 1-2 minutes. Garnish with extra sesame seeds, divide into 4 servings, and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the beef for at least 1 hour or overnight for deeper flavor.",
       "Sear on high heat for 2-3 minutes per side to develop a rich, golden crust.",
       "Day-old jasmine rice is best for texture, but freshly cooked works if cooled properly.",
       "Store in bulk in the fridge or freezer-reheat in a pan or microwave for a few minutes when ready to eat."
     ],
-    "steps": [],
+    "steps": [
+      "Heat a pan over medium-high heat, add a small amount of light butter, and sear the marinated beef for 2-3 minutes per side until golden brown and slightly crispy. Do not overcrowd the pan-work in batches to ensure the beef sears properly. Once cooked, set the beef aside.",
+      "Add your cooked jasmine rice to the pan and stir well, ensuring each grain gets coated in the gochujang mixture. Cook for 2-3 minutes, mixing until the rice turns a vibrant orange color and is heated through.",
+      "To the rice, add kimchi juice, chopped kimchi, additional green onion (green parts), and a splash of soy sauce. Mix thoroughly till well incorporated, and cook for another 2-3 minutes so the flavors meld.",
+      "Finally, add the cooked beef back into the pan. Gently mix everything together. Let it heat through for another 1-2 minutes. Garnish with extra sesame seeds, divide into 4 servings, and ENJOY! IMPORTANT COOKING NOTES"
+    ],
     "tags": [],
     "links": {
       "youtube": "https://youtu.be/Vi2vrxuMUe4?si=gc1ZgV9BeXyH3ae_",
@@ -14527,7 +14521,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Garlic Pepper Steak",
     "page": 210,
     "image": "media/recipes/mealprep-creamy-garlic-pepper-steak.jpg",
-    "description": "12g FAT This might just be the best recipe i’ve made this year! The most tender and soft beef, so flavorful and indulgent with an incredible creamy sauce that goes perfectly with seasoned rice",
+    "description": "This might just be the best recipe i’ve made this year! The most tender and soft beef, so flavorful and indulgent with an incredible creamy sauce that goes perfectly with seasoned rice",
     "macros": {
       "protein": 60,
       "carbs": 44,
@@ -14552,12 +14546,12 @@ window.COOKBOOK_RECIPES = [
       "Season with Mixed Herbs, Salt, Chilli Flakes"
     ],
     "steps": [
-      "S T E P 1 Slice your beef steaks into thin strips, then season with salt, black pepper, garlic powder, paprika, chilli flakes, and olive oil. Mix well and marinate for at least 15 minutes (or longer for deeper flavor).",
-      "S T E P 2 Prepare the seasoned rice. In a pot, add water and raw rice, bring to a boil, then lower to a simmer and cook for 8-10 minutes until fully cooked. Once done, season with mixed herbs, salt, and chilli flakes. Stir to combine until fragrant and set aside.",
-      "S T E P 3 Heat a pan over medium-high heat, add light butter, and cook the marinated beef for 5-6 minutes until golden brown and juicy. Avoid overcrowding the pan for best sear.",
-      "S T E P 4 Lower the heat to medium-low, then add milk, cream cheese, grated parmesan, extra salt, black pepper, and garlic powder.",
-      "S T E P 5 Stir everything together until smooth and creamy. Add a large handful of spinach and mix it in. Let it simmer for 5-8 minutes until the sauce thickens and spinach is wilted.",
-      "S T E P 6 Once the sauce is ready, serve with the seasoned rice, distribute evenly into 4 portions, and ENJOY your high-protein meals! IMPORTANT COOKING NOTES",
+      "Step 1: Slice your beef steaks into thin strips, then season with salt, black pepper, garlic powder, paprika, chilli flakes, and olive oil. Mix well and marinate for at least 15 minutes (or longer for deeper flavor).",
+      "Step 2: Prepare the seasoned rice. In a pot, add water and raw rice, bring to a boil, then lower to a simmer and cook for 8-10 minutes until fully cooked. Once done, season with mixed herbs, salt, and chilli flakes. Stir to combine until fragrant and set aside.",
+      "Step 3: Heat a pan over medium-high heat, add light butter, and cook the marinated beef for 5-6 minutes until golden brown and juicy. Avoid overcrowding the pan for best sear.",
+      "Step 4: Lower the heat to medium-low, then add milk, cream cheese, grated parmesan, extra salt, black pepper, and garlic powder.",
+      "Step 5: Stir everything together until smooth and creamy. Add a large handful of spinach and mix it in. Let it simmer for 5-8 minutes until the sauce thickens and spinach is wilted.",
+      "Step 6: Once the sauce is ready, serve with the seasoned rice, distribute evenly into 4 portions, and ENJOY your high-protein meals! IMPORTANT COOKING NOTES",
       "Slice the steaks into thin strips to keep the beef tender during cooking.",
       "Marinate for at least 30 minutes (or longer) for deeper flavor.",
       "Cook on high heat for 5-6 minutes to develop a golden-brown crust for extra flavor."
@@ -14583,7 +14577,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Mexican Style Chicken & Rice",
     "page": 212,
     "image": "media/recipes/mealprep-mexican-style-chicken-rice.jpg",
-    "description": "9g FAT A classic one pan dish that makes eating healthy a joy. No more boring chicken & rice!",
+    "description": "A classic one pan dish that makes eating healthy a joy. No more boring chicken & rice!",
     "macros": {
       "protein": 45,
       "carbs": 47,
@@ -14610,12 +14604,12 @@ window.COOKBOOK_RECIPES = [
       "1 Tbsp Fresh Coriander/Cilantro, chopped"
     ],
     "steps": [
-      "S T E P 1 Slice your chicken breasts into bite-sized cubes. Season generously with oregano, garlic powder, paprika, cumin, chili powder, salt, black pepper, and a squeeze of lime juice. Mix thoroughly until every piece is well coated - if the color doesn’t deepen, add more seasoning.",
-      "S T E P 2 Heat a pan over medium heat and add a drizzle of olive oil or cooking spray. Cook the seasoned chicken for about 7-8 minutes, turning occasionally until golden brown and fully cooked through. Once done, remove from the pan and set aside.",
-      "S T E P 3 In the same pan, add chopped onions and bell peppers. Sauté for 2-3 minutes until slightly soft. Then add black beans (drained and rinsed), uncooked washed rice, and all the extra seasoning for added flavor.",
-      "S T E P 4 Toast the rice with the veggies and beans for 1-2 minutes. Pour in canned chopped tomatoes and water (enough to cover the rice by about 1 inch). Stir well and bring to a gentle boil. Cover with a lid and simmer on low heat for 12-15 minutes until the rice is fully cooked and fluffy. Stir halfway through to ensure even cooking and prevent sticking.",
-      "S T E P 5 Once the rice is cooked, add the cooked chicken back in, along with chopped fresh coriander. Mix everything thoroughly until well combined. Taste and adjust seasoning if needed.",
-      "S T E P 6 Divide evenly into 4 portions, garnish with extra coriander or lime wedges if desired, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice your chicken breasts into bite-sized cubes. Season generously with oregano, garlic powder, paprika, cumin, chili powder, salt, black pepper, and a squeeze of lime juice. Mix thoroughly until every piece is well coated - if the color doesn’t deepen, add more seasoning.",
+      "Step 2: Heat a pan over medium heat and add a drizzle of olive oil or cooking spray. Cook the seasoned chicken for about 7-8 minutes, turning occasionally until golden brown and fully cooked through. Once done, remove from the pan and set aside.",
+      "Step 3: In the same pan, add chopped onions and bell peppers. Sauté for 2-3 minutes until slightly soft. Then add black beans (drained and rinsed), uncooked washed rice, and all the extra seasoning for added flavor.",
+      "Step 4: Toast the rice with the veggies and beans for 1-2 minutes. Pour in canned chopped tomatoes and water (enough to cover the rice by about 1 inch). Stir well and bring to a gentle boil. Cover with a lid and simmer on low heat for 12-15 minutes until the rice is fully cooked and fluffy. Stir halfway through to ensure even cooking and prevent sticking.",
+      "Step 5: Once the rice is cooked, add the cooked chicken back in, along with chopped fresh coriander. Mix everything thoroughly until well combined. Taste and adjust seasoning if needed.",
+      "Step 6: Divide evenly into 4 portions, garnish with extra coriander or lime wedges if desired, and ENJOY! IMPORTANT COOKING NOTES",
       "Toast the uncooked rice with spices for 1-2 minutes to enhance flavor before adding liquids.",
       "After adding water, stir well, cover, and simmer on low heat for 12-15 minutes until fully cooked. Stir halfway through to prevent sticking."
     ],
@@ -14640,7 +14634,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Peri Peri Chicken Mac n Cheese",
     "page": 214,
     "image": "media/recipes/mealprep-peri-peri-chicken-mac-n-cheese.jpg",
-    "description": "13g FAT This might just be the best mac n cheese combo! So indulgent and easy to make - The Peri Peri Chicken is so juicy and flavourful paired with Creamy Peri Peri Spicy Mac n Cheese.",
+    "description": "This might just be the best mac n cheese combo! So indulgent and easy to make - The Peri Peri Chicken is so juicy and flavourful paired with Creamy Peri Peri Spicy Mac n Cheese.",
     "macros": {
       "protein": 57,
       "carbs": 55,
@@ -14669,12 +14663,12 @@ window.COOKBOOK_RECIPES = [
       "Garnish Fresh Parsley, chopped"
     ],
     "steps": [
-      "S T E P 1 Place your chicken breasts and thighs in a large dish, then marinate with minced garlic, oregano, paprika, onion powder, salt, pepper, and Nando’s marinade. Mix well until the color changes and set aside to marinate.",
-      "S T E P 2 While the chicken marinates, bring a pot of water to a boil. Add the raw macaroni pasta and boil for 7-8 minutes until al dente. Reserve some pasta water before draining the rest, then set pasta aside.",
-      "S T E P 3 Heat a pan over medium heat, add a little oil or cooking spray, and cook the marinated chicken for 5 minutes on each side until golden brown and juicy. Repeat in batches if needed.",
-      "S T E P 4 Once all the chicken is cooked, set aside to rest, then chop into cubes just before serving with the mac n cheese.",
-      "S T E P 5 In the same pan on medium heat, add chopped onions and tomato paste. Cook for about 5 minutes until softened. Then lower the heat and add milk, cream cheese, grated cheddar, extra seasonings, peri-peri hot sauce, and the reserved pasta water. Stir thoroughly until everything melts into a smooth, creamy cheese sauce.",
-      "S T E P 6 Once the sauce is thick and creamy, add the cooked macaroni and mix well to coat. Serve evenly with the cubed chicken, and your high-protein meal prep is ready to ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Place your chicken breasts and thighs in a large dish, then marinate with minced garlic, oregano, paprika, onion powder, salt, pepper, and Nando’s marinade. Mix well until the color changes and set aside to marinate.",
+      "Step 2: While the chicken marinates, bring a pot of water to a boil. Add the raw macaroni pasta and boil for 7-8 minutes until al dente. Reserve some pasta water before draining the rest, then set pasta aside.",
+      "Step 3: Heat a pan over medium heat, add a little oil or cooking spray, and cook the marinated chicken for 5 minutes on each side until golden brown and juicy. Repeat in batches if needed.",
+      "Step 4: Once all the chicken is cooked, set aside to rest, then chop into cubes just before serving with the mac n cheese.",
+      "Step 5: In the same pan on medium heat, add chopped onions and tomato paste. Cook for about 5 minutes until softened. Then lower the heat and add milk, cream cheese, grated cheddar, extra seasonings, peri-peri hot sauce, and the reserved pasta water. Stir thoroughly until everything melts into a smooth, creamy cheese sauce.",
+      "Step 6: Once the sauce is thick and creamy, add the cooked macaroni and mix well to coat. Serve evenly with the cubed chicken, and your high-protein meal prep is ready to ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken for at least 30 minutes or overnight for the best flavor.",
       "You can use all chicken breast, all thighs, or a mix - thighs add extra juiciness and flavor.",
       "Trim any excess fat from the chicken thighs before marinating.",
@@ -14706,7 +14700,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Shawarma & Crispy Fries",
     "page": 216,
     "image": "media/recipes/mealprep-chicken-shawarma-crispy-fries.jpg",
-    "description": "13g FAT This is easily one of the BEST meal preps i’ve ever made! The flavour combinations are truly incredible. Shawarma is the most popular fast food dish.",
+    "description": "This is easily one of the BEST meal preps i’ve ever made! The flavour combinations are truly incredible. Shawarma is the most popular fast food dish.",
     "macros": {
       "protein": 50,
       "carbs": 36,
@@ -14736,7 +14730,6 @@ window.COOKBOOK_RECIPES = [
       "Thinly sliced Red Onion",
       "Lemon Juice and Salt",
       "Pickles",
-      "S T E P 5 After resting, thinly slice the stacked chicken to reveal shawarma-style strips. Serve alongside the crispy fries, pickles, slaw, and drizzle generously with garlic sauce. Enjoy! IMPORTANT COOKING NOTES",
       "Marinate the chicken as long as possible - overnight for best flavor.",
       "When layering the chicken, stack tightly to avoid pieces falling to the sides. You can also use a regular baking dish if you don’t have a loaf tin.",
       "Bake the fries for 25 minutes or air fry for 15 minutes at 200°C / 400°F.",
@@ -14744,9 +14737,10 @@ window.COOKBOOK_RECIPES = [
       "Once the chicken is cooked and slightly cooled, slice thinly using a sharp knife and serve."
     ],
     "steps": [
-      "S T E P 1 Start by slicing the chicken breasts into butterflied halves. Place in a bowl and marinate with fresh garlic, smoked paprika, onion powder, cinnamon, cumin, salt, pepper, olive oil, tomato paste, and lemon juice. Mix thoroughly until every piece is well coated, then set aside to marinate.",
-      "S T E P 2 While the chicken is marinating, slice the potatoes into fries and lay them flat on a lined baking tray. Season with salt, pepper, oregano, paprika, and olive oil, then toss to coat evenly. Bake or air fry at 200°C (400°F) for 20-25 minutes until golden and crispy, flipping halfway if needed.",
-      "S T E P 3 Take a loaf tin and layer the marinated chicken slices tightly, stacking them to fill the tin completely. Bake for 25 minutes at 200°C (400°F) until cooked through and juicy with a golden top."
+      "Step 1: Start by slicing the chicken breasts into butterflied halves. Place in a bowl and marinate with fresh garlic, smoked paprika, onion powder, cinnamon, cumin, salt, pepper, olive oil, tomato paste, and lemon juice. Mix thoroughly until every piece is well coated, then set aside to marinate.",
+      "Step 2: While the chicken is marinating, slice the potatoes into fries and lay them flat on a lined baking tray. Season with salt, pepper, oregano, paprika, and olive oil, then toss to coat evenly. Bake or air fry at 200°C (400°F) for 20-25 minutes until golden and crispy, flipping halfway if needed.",
+      "Step 3: Take a loaf tin and layer the marinated chicken slices tightly, stacking them to fill the tin completely. Bake for 25 minutes at 200°C (400°F) until cooked through and juicy with a golden top.",
+      "After resting, thinly slice the stacked chicken to reveal shawarma-style strips. Serve alongside the crispy fries, pickles, slaw, and drizzle generously with garlic sauce. Enjoy! IMPORTANT COOKING NOTES"
     ],
     "tags": [],
     "links": {
@@ -14769,7 +14763,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Crispy Sticky Orange Chicken",
     "page": 218,
     "image": "media/recipes/mealprep-crispy-sticky-orange-chicken.jpg",
-    "description": "10g FAT One of the most popular takeout meals, packed with fresh flavours, indulgent and easy to make!",
+    "description": "One of the most popular takeout meals, packed with fresh flavours, indulgent and easy to make!",
     "macros": {
       "protein": 48,
       "carbs": 56,
@@ -14796,12 +14790,12 @@ window.COOKBOOK_RECIPES = [
       "Garnish Green Onion/Scallion"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into cubes, season with salt, pepper, garlic powder, and cornflour. Mix well until evenly coated - using a ziplock bag makes this easier and mess-free.",
-      "S T E P 2 In a bowl, combine orange juice, soy sauce, honey, and orange zest - set this sauce aside for later.",
-      "S T E P 3 Heat a pan over medium-high heat, add olive oil or butter, and cook the coated chicken for 4-5 minutes on each side until golden brown and crisp. Set aside when cooked.",
-      "S T E P 4 In the same pan on medium heat, add chopped garlic, ginger, and chili flakes. Sauté for 1-2 minutes until fragrant, then pour in the orange sauce. Let it bubble and reduce for 3-4 minutes, then stir in a cornstarch slurry to thicken.",
-      "S T E P 5 Once slighty thickened, return the crispy chicken to the sauce, mixing until well coated and glossy.",
-      "S T E P 6 Meanwhile, cook your rice in a pot of water. Once cooked, serve everything evenly into portions, garnish with orange slices, green onions, and sesame seeds - then ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into cubes, season with salt, pepper, garlic powder, and cornflour. Mix well until evenly coated - using a ziplock bag makes this easier and mess-free.",
+      "Step 2: In a bowl, combine orange juice, soy sauce, honey, and orange zest - set this sauce aside for later.",
+      "Step 3: Heat a pan over medium-high heat, add olive oil or butter, and cook the coated chicken for 4-5 minutes on each side until golden brown and crisp. Set aside when cooked.",
+      "Step 4: In the same pan on medium heat, add chopped garlic, ginger, and chili flakes. Sauté for 1-2 minutes until fragrant, then pour in the orange sauce. Let it bubble and reduce for 3-4 minutes, then stir in a cornstarch slurry to thicken.",
+      "Step 5: Once slighty thickened, return the crispy chicken to the sauce, mixing until well coated and glossy.",
+      "Step 6: Meanwhile, cook your rice in a pot of water. Once cooked, serve everything evenly into portions, garnish with orange slices, green onions, and sesame seeds - then ENJOY! IMPORTANT COOKING NOTES",
       "Make sure each piece of chicken is evenly coated in cornflour for the crispiest result.",
       "You can also oven-bake or air fry the chicken for a lighter, crispy option.",
       "Great for meal prep - store in the fridge for 4-5 days or freeze for longer.",
@@ -14828,7 +14822,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Creamy Steak Fajita Pasta",
     "page": 220,
     "image": "media/recipes/mealprep-creamy-steak-fajita-pasta.jpg",
-    "description": "13g FAT One of the most incredible combos, perfectly cooked steak with a creamy fajita pasta. Indulgent and a perfect way to add steak to your meal preps.",
+    "description": "One of the most incredible combos, perfectly cooked steak with a creamy fajita pasta. Indulgent and a perfect way to add steak to your meal preps.",
     "macros": {
       "protein": 57,
       "carbs": 46,
@@ -14855,13 +14849,13 @@ window.COOKBOOK_RECIPES = [
       "Extra Salt and Seasoning, to taste if needed"
     ],
     "steps": [
-      "S T E P 1 Slice your beef into 1-inch thick steaks, then season both sides generously with garlic powder, chili powder, salt, black pepper, and a drizzle of olive oil. Rub the spices in thoroughly until the steaks are fully coated. Set aside to marinate while you prep the rest.",
-      "S T E P 2 Bring a pot of water to a boil and add penne pasta. Cook for 7-8 minutes until al dente. Before draining, reserve about ½ cup of pasta water to help adjust the sauce later. Drain and set the pasta aside.",
-      "S T E P 3 In a blender cup, add milk, cream cheese, grated parmesan, garlic powder, oregano, salt, chili powder, and some of the reserved pasta water. Blend until smooth and creamy. Set aside-this will be the base of your sauce.",
-      "S T E P 4 Get a large pan on medium-high heat, add a bit of olive oil or butter, then cook the marinated steaks for 3-4 minutes on each side until a nice goldenbrown crust forms. »» » Continue Once cooked, set the steaks aside to rest for 5 minutes-this helps retain the juices when you slice them later.",
-      "S T E P 5 In the same pan on medium heat, add sliced onions and bell peppers. Cook for about 5 minutes until soft and fragrant, scraping up any leftover steak bits for added flavor.",
-      "S T E P 6 Lower the heat slightly to medium-low and pour in the creamy sauce from the blender. Let it simmer for 3-4 minutes, stirring gently, until it starts to thicken. Then add your cooked penne pasta and toss everything together until each piece of pasta is well coated and creamy.",
-      "S T E P 7 Finally, slice the rested steaks into thin strips. Serve the creamy fajita pasta evenly into 4 portions, top each serving with sliced steak, and garnish with fresh parsley. Your high-protein meal is ready to ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice your beef into 1-inch thick steaks, then season both sides generously with garlic powder, chili powder, salt, black pepper, and a drizzle of olive oil. Rub the spices in thoroughly until the steaks are fully coated. Set aside to marinate while you prep the rest.",
+      "Step 2: Bring a pot of water to a boil and add penne pasta. Cook for 7-8 minutes until al dente. Before draining, reserve about ½ cup of pasta water to help adjust the sauce later. Drain and set the pasta aside.",
+      "Step 3: In a blender cup, add milk, cream cheese, grated parmesan, garlic powder, oregano, salt, chili powder, and some of the reserved pasta water. Blend until smooth and creamy. Set aside-this will be the base of your sauce.",
+      "Step 4: Get a large pan on medium-high heat, add a bit of olive oil or butter, then cook the marinated steaks for 3-4 minutes on each side until a nice goldenbrown crust forms. Once cooked, set the steaks aside to rest for 5 minutes-this helps retain the juices when you slice them later.",
+      "Step 5: In the same pan on medium heat, add sliced onions and bell peppers. Cook for about 5 minutes until soft and fragrant, scraping up any leftover steak bits for added flavor.",
+      "Step 6: Lower the heat slightly to medium-low and pour in the creamy sauce from the blender. Let it simmer for 3-4 minutes, stirring gently, until it starts to thicken. Then add your cooked penne pasta and toss everything together until each piece of pasta is well coated and creamy.",
+      "Step 7: Finally, slice the rested steaks into thin strips. Serve the creamy fajita pasta evenly into 4 portions, top each serving with sliced steak, and garnish with fresh parsley. Your high-protein meal is ready to ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the steak as long as possible for better tenderness and flavor. Adjust cooking time based on thickness.",
       "Use any cut of beef, but note it may change the calories.",
       "Rest the steak before slicing to keep it juicy and tender.",
@@ -14888,7 +14882,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Sticky Honey Garlic Chicken",
     "page": 222,
     "image": "media/recipes/mealprep-sticky-honey-garlic-chicken.jpg",
-    "description": "11g FAT This combo is absolutely incredible, flavor packed & So easy So flavorful, indulgent and ready in less than 25 mins! One of my favorite meals, so easy and perfect for meal prep.",
+    "description": "This combo is absolutely incredible, flavor packed & So easy So flavorful, indulgent and ready in less than 25 mins! One of my favorite meals, so easy and perfect for meal prep.",
     "macros": {
       "protein": 44,
       "carbs": 45,
@@ -14915,11 +14909,11 @@ window.COOKBOOK_RECIPES = [
       "Garnish Green Onion & Sesame Seeds"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into bite-sized cubes. Add minced garlic, paprika, black pepper, sriracha, and soy sauce. Mix thoroughly until the chicken is fully coatet and let this marinate for enhanced flavour.",
-      "S T E P 2 Heat a pan on medium heat, add olive oil, and cook the marinated chicken for about 8 minutes, stirring occasionally until golden and cooked through. Lower the heat completely, drizzle in honey, and stir well to glaze the chicken. Once coated, set the chicken aside.",
-      "S T E P 3 In the same pan, add minced garlic and sauté for 1 minute until fragrant. Then add sliced red onion and bell pepper, cooking for 5 minutes until softened.",
-      "S T E P 4 Add cooked rice to the pan, followed by soy sauce, honey, and sesame oil. Stir well until the rice is evenly coated and turns a darker color. Return the chicken to the pan along with chopped green onion, and mix everything together.",
-      "S T E P 5 Garnish with sesame seeds. Distribute into 4 equal portions for meal prep or serve immediately and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into bite-sized cubes. Add minced garlic, paprika, black pepper, sriracha, and soy sauce. Mix thoroughly until the chicken is fully coatet and let this marinate for enhanced flavour.",
+      "Step 2: Heat a pan on medium heat, add olive oil, and cook the marinated chicken for about 8 minutes, stirring occasionally until golden and cooked through. Lower the heat completely, drizzle in honey, and stir well to glaze the chicken. Once coated, set the chicken aside.",
+      "Step 3: In the same pan, add minced garlic and sauté for 1 minute until fragrant. Then add sliced red onion and bell pepper, cooking for 5 minutes until softened.",
+      "Step 4: Add cooked rice to the pan, followed by soy sauce, honey, and sesame oil. Stir well until the rice is evenly coated and turns a darker color. Return the chicken to the pan along with chopped green onion, and mix everything together.",
+      "Step 5: Garnish with sesame seeds. Distribute into 4 equal portions for meal prep or serve immediately and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken for 1-2 hours for deeper flavor.",
       "Turn off the heat before adding honey to the chicken - mix well to coat, then set aside.",
       "Sauté garlic for 1-2 minutes until fragrant before adding onions and bell peppers.",
@@ -14946,7 +14940,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Pad Thai Noodles",
     "page": 224,
     "image": "media/recipes/mealprep-chicken-pad-thai-noodles.jpg",
-    "description": "18g FAT One of the best comfort foods made healthier. Pad Thai is a must try!",
+    "description": "One of the best comfort foods made healthier. Pad Thai is a must try!",
     "macros": {
       "protein": 50,
       "carbs": 47,
@@ -14980,12 +14974,12 @@ window.COOKBOOK_RECIPES = [
       "Squeeze of Lime Juice to finish"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breasts into small cubes and place in a bowl. Add soy sauce, black pepper, garlic, and chili flakes. Mix thoroughly until the chicken is evenly coated - the color should deepen. Set aside to marinate while you prep the rest.",
-      "S T E P 2 In a separate bowl, make the Pad Thai sauce by combining soy sauce, tamarind paste, honey, fish sauce, sriracha, and lime juice. Whisk until fully combined and smooth, then set aside for later.",
-      "S T E P 3 Heat a pan over medium heat and add a drizzle of olive oil. Cook the marinated chicken for 3-4 minutes on each side until golden brown and cooked through. Once done, remove and set aside.",
-      "S T E P 4 In the same pan, add a little more oil if needed. »» » Continue Add freshly chopped garlic, onion, and the white part of green onion. Sauté for 2-3 minutes until soft and fragrant. Push the veg to one side of the pan, crack in 3 eggs, and scramble them, stirring constantly until cooked.",
-      "S T E P 5 Once the eggs are scrambled, mix them into the cooked vegetables. Push everything to one side of the pan and add your cooked rice noodles along with the sauce you made earlier. Toss everything together until the noodles are fully coated in sauce and take on a deep golden color.",
-      "S T E P 6 Add the cooked chicken back to the pan along with green onion and bean sprouts. Give everything a final mix until well combined and heated through. Garnish with crushed peanuts, extra chili flakes, and a squeeze of lime juice, then serve and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breasts into small cubes and place in a bowl. Add soy sauce, black pepper, garlic, and chili flakes. Mix thoroughly until the chicken is evenly coated - the color should deepen. Set aside to marinate while you prep the rest.",
+      "Step 2: In a separate bowl, make the Pad Thai sauce by combining soy sauce, tamarind paste, honey, fish sauce, sriracha, and lime juice. Whisk until fully combined and smooth, then set aside for later.",
+      "Step 3: Heat a pan over medium heat and add a drizzle of olive oil. Cook the marinated chicken for 3-4 minutes on each side until golden brown and cooked through. Once done, remove and set aside.",
+      "Step 4: In the same pan, add a little more oil if needed. Add freshly chopped garlic, onion, and the white part of green onion. Sauté for 2-3 minutes until soft and fragrant. Push the veg to one side of the pan, crack in 3 eggs, and scramble them, stirring constantly until cooked.",
+      "Step 5: Once the eggs are scrambled, mix them into the cooked vegetables. Push everything to one side of the pan and add your cooked rice noodles along with the sauce you made earlier. Toss everything together until the noodles are fully coated in sauce and take on a deep golden color.",
+      "Step 6: Add the cooked chicken back to the pan along with green onion and bean sprouts. Give everything a final mix until well combined and heated through. Garnish with crushed peanuts, extra chili flakes, and a squeeze of lime juice, then serve and ENJOY! IMPORTANT COOKING NOTES",
       "Make sure the Pad Thai sauce is slightly thick - adjust with more tamarind paste if needed. Avoid adding it too watery, as it should coat the noodles well.",
       "Add garnishes (peanuts, chili flakes, lime) right before serving to keep them fresh and crunchy.",
       "Distribute into 4 equal portions for meal prep. To reheat, simply microwave or warm in a pan over low heat for a few minutes."
@@ -15039,7 +15033,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Cheesy Garlic Steak & Sweet Potato Bites",
     "page": 226,
     "image": "media/recipes/mealprep-cheesy-garlic-steak-sweet-potato-bites.jpg",
-    "description": "18g FAT This combo is absolutely incredible, flavor packed & So easy to make! Juicy steak bites paired with perfectly seasoned cheesy sweet potatoes.",
+    "description": "This combo is absolutely incredible, flavor packed & So easy to make! Juicy steak bites paired with perfectly seasoned cheesy sweet potatoes.",
     "macros": {
       "protein": 51,
       "carbs": 34,
@@ -15064,12 +15058,12 @@ window.COOKBOOK_RECIPES = [
       "Garnish Fresh Parsley & Chilli Flakes"
     ],
     "steps": [
-      "S T E P 1 Start by slicing your steaks into bite-sized cubes. Place in a mixing bowl, add minced garlic, salt, black pepper, parsley, and olive oil. Mix thoroughly until every piece is well coated, then set aside to marinate while you prep the potatoes.",
-      "S T E P 2 Slice your sweet potatoes into small, even cubes for faster and even cooking. Add to a bowl, season with salt, pepper, paprika, parsley, minced garlic, and a drizzle of olive oil (optional for extra crispiness). Toss until all pieces are well coated.",
-      "S T E P 3 Lay the seasoned sweet potatoes out evenly on a lined sheet pan without overcrowding. Bake or air fry at 200°C (400°F) for 17-19 minutes, shaking halfway through, until golden and crispy.",
-      "S T E P 4 While the potatoes cook, heat a pan over mediumhigh heat, add light butter, and cook the steak bites for 2-3 minutes per side until a deep goldenbrown crust forms. Avoid overcrowding to ensure a good sear - cook in batches if needed.",
-      "S T E P 5 Once all steak bites are done, lower the heat, add a handful of fresh parsley, and stir well to coat in the butter and herbs.",
-      "S T E P 6 Add the crispy sweet potatoes to the steak, toss everything together gently, then sprinkle grated cheddar over the top. Cover the pan with a lid for 1-2 minutes to melt the cheese. Finally, distribute evenly into 4 portions and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Start by slicing your steaks into bite-sized cubes. Place in a mixing bowl, add minced garlic, salt, black pepper, parsley, and olive oil. Mix thoroughly until every piece is well coated, then set aside to marinate while you prep the potatoes.",
+      "Step 2: Slice your sweet potatoes into small, even cubes for faster and even cooking. Add to a bowl, season with salt, pepper, paprika, parsley, minced garlic, and a drizzle of olive oil (optional for extra crispiness). Toss until all pieces are well coated.",
+      "Step 3: Lay the seasoned sweet potatoes out evenly on a lined sheet pan without overcrowding. Bake or air fry at 200°C (400°F) for 17-19 minutes, shaking halfway through, until golden and crispy.",
+      "Step 4: While the potatoes cook, heat a pan over mediumhigh heat, add light butter, and cook the steak bites for 2-3 minutes per side until a deep goldenbrown crust forms. Avoid overcrowding to ensure a good sear - cook in batches if needed.",
+      "Step 5: Once all steak bites are done, lower the heat, add a handful of fresh parsley, and stir well to coat in the butter and herbs.",
+      "Step 6: Add the crispy sweet potatoes to the steak, toss everything together gently, then sprinkle grated cheddar over the top. Cover the pan with a lid for 1-2 minutes to melt the cheese. Finally, distribute evenly into 4 portions and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the steak bites for at least 30 minutes to allow the flavors to absorb fully.",
       "Quick tip: Add 1 tsp baking soda to the steak when marinating to help tenderize it.",
       "Ensure the sweet potatoes are evenly and well-seasoned for maximum flavor.",
@@ -15096,7 +15090,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Teriyaki Fried Rice",
     "page": 228,
     "image": "media/recipes/mealprep-chicken-teriyaki-fried-rice.jpg",
-    "description": "16g FAT One of the easiest and tastiest meal preps, incredibly flavourful chicken paired with fragrant and crunchy fried rice.",
+    "description": "One of the easiest and tastiest meal preps, incredibly flavourful chicken paired with fragrant and crunchy fried rice.",
     "macros": {
       "protein": 49,
       "carbs": 45,
@@ -15131,12 +15125,12 @@ window.COOKBOOK_RECIPES = [
       "Garnish Green Onion & Sesame Seeds"
     ],
     "steps": [
-      "S T E P 1 Slice the chicken breast into bite-sized cubes, then add soy sauce, all-purpose seasoning, and olive oil. Mix thoroughly until well coated and set aside to marinate.",
-      "S T E P 2 In a separate bowl, make the teriyaki sauce by combining soy sauce, honey, minced garlic, cornflour (or cornstarch), and water. Mix until smooth and set aside for later.",
-      "S T E P 3 Heat a pan over medium-high heat, add cooking spray or a little olive oil, add the beaten eggs then scramble for 2-3 minutes until fluffy. Remove from the pan and set aside.",
-      "S T E P 4 In the same pan on medium high heat, cook the »» » Continue marinated chicken for about 7-8 minutes until golden brown. lower the heat then pour in the teriyaki sauce, mix and let it bubble and thicken for 2-3 minutes until all pieces are well coated, then set the chicken aside.",
-      "S T E P 5 Using the same pan, add a bit more oil if needed, then sauté chopped onions, ginger, carrots, peas, and bean sprouts for 5-8 minutes until soft and fragrant. Add cooked white rice, soy sauce, and oyster sauce. Stir well to combine.",
-      "S T E P 6 Add the teriyaki chicken, scrambled eggs, and green onions to the fried rice mixture. Mix everything thoroughly until well combined. Garnish with sesame seeds and distriute into 4 even portions and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the chicken breast into bite-sized cubes, then add soy sauce, all-purpose seasoning, and olive oil. Mix thoroughly until well coated and set aside to marinate.",
+      "Step 2: In a separate bowl, make the teriyaki sauce by combining soy sauce, honey, minced garlic, cornflour (or cornstarch), and water. Mix until smooth and set aside for later.",
+      "Step 3: Heat a pan over medium-high heat, add cooking spray or a little olive oil, add the beaten eggs then scramble for 2-3 minutes until fluffy. Remove from the pan and set aside.",
+      "Step 4: In the same pan on medium high heat, cook the marinated chicken for about 7-8 minutes until golden brown. lower the heat then pour in the teriyaki sauce, mix and let it bubble and thicken for 2-3 minutes until all pieces are well coated, then set the chicken aside.",
+      "Step 5: Using the same pan, add a bit more oil if needed, then sauté chopped onions, ginger, carrots, peas, and bean sprouts for 5-8 minutes until soft and fragrant. Add cooked white rice, soy sauce, and oyster sauce. Stir well to combine.",
+      "Step 6: Add the teriyaki chicken, scrambled eggs, and green onions to the fried rice mixture. Mix everything thoroughly until well combined. Garnish with sesame seeds and distriute into 4 even portions and ENJOY! IMPORTANT COOKING NOTES",
       "Marinate the chicken for at least 30 minutes (or longer) for deeper flavor.",
       "Scramble the eggs on medium high heat, stirring constantly for 3-4 minutes until fluffy - don’t overcook.",
       "Cook the chicken on high heat, stirring frequently to develop a golden brown color. Once browned, add the sauce on medium heat, let it thicken, then remove from heat with all the sauce.",
@@ -15191,7 +15185,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Cheesy Beef Loaded Fries",
     "page": 230,
     "image": "media/recipes/mealprep-cheesy-beef-loaded-fries.jpg",
-    "description": "– 100g (3.5oz) White Onion, chopped »» » Continue",
+    "description": "",
     "macros": {
       "protein": 54,
       "carbs": 35,
@@ -15228,12 +15222,12 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Cumin"
     ],
     "steps": [
-      "S T E P 1 Slice the potatoes into fries, then season with salt, oregano, garlic powder, onion powder, smoked paprika, cumin, and olive oil. Toss until evenly coated, then oven bake or air fry for about 20 minutes at 200°C (400°F) until golden and crispy then set aside.",
-      "S T E P 2 For the garlic sauce, combine yoghurt, mayo, salt, garlic powder, onion powder, and squeeze of lime juice in a bowl. Mix until smooth and creamy, then set aside.",
-      "S T E P 3 Heat a pan over medium-high heat, add light butter and chopped onions. Sauté for about 8 minutes until soft and caramelised, then remove and set aside.",
-      "S T E P 4 In the same pan, cook the minced beef on mediumhigh heat for 6 minutes until browned. Add 1 serving taco spice mix and the caramelised onions. Cook for another 4-5 minutes until well combined and the beef deepens in color.",
-      "S T E P 5 Lower the heat, sprinkle over cheddar cheese, and cover the pan for a minute or two until the cheese melts.",
-      "S T E P 6 Divide the crispy fries into portions, top with the cheesy taco beef, freshly chopped red onion, jalapenos, tomatoes, fresh corinader then drizzle generously with garlic sauce and sriracha, and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice the potatoes into fries, then season with salt, oregano, garlic powder, onion powder, smoked paprika, cumin, and olive oil. Toss until evenly coated, then oven bake or air fry for about 20 minutes at 200°C (400°F) until golden and crispy then set aside.",
+      "Step 2: For the garlic sauce, combine yoghurt, mayo, salt, garlic powder, onion powder, and squeeze of lime juice in a bowl. Mix until smooth and creamy, then set aside.",
+      "Step 3: Heat a pan over medium-high heat, add light butter and chopped onions. Sauté for about 8 minutes until soft and caramelised, then remove and set aside.",
+      "Step 4: In the same pan, cook the minced beef on mediumhigh heat for 6 minutes until browned. Add 1 serving taco spice mix and the caramelised onions. Cook for another 4-5 minutes until well combined and the beef deepens in color.",
+      "Step 5: Lower the heat, sprinkle over cheddar cheese, and cover the pan for a minute or two until the cheese melts.",
+      "Step 6: Divide the crispy fries into portions, top with the cheesy taco beef, freshly chopped red onion, jalapenos, tomatoes, fresh corinader then drizzle generously with garlic sauce and sriracha, and ENJOY! IMPORTANT COOKING NOTES",
       "Mix fries thoroughly to ensure they’re fully coated, then oven bake or air fry at 200°C for 17-20 minutes until crispy.",
       "Sauté the onions on medium heat until soft and caramelised-this adds a rich flavour to the beef.",
       "Cook the beef on high heat until browned, then add seasoning and continue cooking for 4-5 minutes until golden and seared.",
@@ -15260,7 +15254,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Cheesy BBQ Chicken & Crispy Potatoes",
     "page": 232,
     "image": "media/recipes/mealprep-cheesy-bbq-chicken-crispy-potatoes.jpg",
-    "description": "– 100g (3.5oz) Reduced Sugar BBQ Sauce Crispy Potatoes",
+    "description": "",
     "macros": {
       "calories": 484,
       "protein": 47,
@@ -15288,13 +15282,13 @@ window.COOKBOOK_RECIPES = [
       "60g (2.1oz) Shredded Mozzarella"
     ],
     "steps": [
-      "S T E P 1 Start by slicing your chicken breasts into bitesized cubes. Season with salt, oregano, chili flakes, onion powder, paprika, and olive oil. Mix thoroughly until well coated, then set aside to marinate.",
-      "S T E P 2 Chop your potatoes into small cubes. Season with salt, garlic powder, paprika, oregano, and olive oil. Toss until every piece is evenly coated.",
-      "S T E P 3 Spread the seasoned potatoes out on a lined sheet pan in a single layer. Oven bake at 200°C (400°F) for 20 minutes or air fry for 18 minutes until golden and crispy.",
-      "S T E P 4 Heat a pan over medium heat, melt a bit of butter, then cook the marinated chicken »» » Continue for 6-8 minutes until golden brown and cooked through.",
-      "S T E P 5 Once the chicken is cooked, lower the heat, then stir in extra butter, minced garlic, chopped parsley, and drizzle of BBQ sauce. Using a spatula, mix until the chicken is well coated and glazed.",
-      "S T E P 6 Add the crispy potatoes to the pan and mix with the chicken till well incorporated. Sprinkle over shredded mozzarella, cover with a lid on low heat, and let it melt for 2-3 minutes.",
-      "S T E P 7 Once the cheese is melted and gooey, drizzle with extra BBQ sauce, divide into four equal portions, and your high protein meal prep is ready to ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Start by slicing your chicken breasts into bitesized cubes. Season with salt, oregano, chili flakes, onion powder, paprika, and olive oil. Mix thoroughly until well coated, then set aside to marinate.",
+      "Step 2: Chop your potatoes into small cubes. Season with salt, garlic powder, paprika, oregano, and olive oil. Toss until every piece is evenly coated.",
+      "Step 3: Spread the seasoned potatoes out on a lined sheet pan in a single layer. Oven bake at 200°C (400°F) for 20 minutes or air fry for 18 minutes until golden and crispy.",
+      "Step 4: Heat a pan over medium heat, melt a bit of butter, then cook the marinated chicken for 6-8 minutes until golden brown and cooked through.",
+      "Step 5: Once the chicken is cooked, lower the heat, then stir in extra butter, minced garlic, chopped parsley, and drizzle of BBQ sauce. Using a spatula, mix until the chicken is well coated and glazed.",
+      "Step 6: Add the crispy potatoes to the pan and mix with the chicken till well incorporated. Sprinkle over shredded mozzarella, cover with a lid on low heat, and let it melt for 2-3 minutes.",
+      "Step 7: Once the cheese is melted and gooey, drizzle with extra BBQ sauce, divide into four equal portions, and your high protein meal prep is ready to ENJOY! IMPORTANT COOKING NOTES",
       "Cook the chicken over medium heat to avoid drying it out, then reduce to low heat before adding the garlic, parsley, and BBQ sauce.",
       "Stir everything together until the chicken is well coated and glazed-this creates a rich, smoky flavour.",
       "Add the cheese while the pan is on low heat, then cover to let it melt. You can add a splash of water to help it steam and melt faster.",
@@ -15321,7 +15315,7 @@ window.COOKBOOK_RECIPES = [
     "title": "One-Pan Tomato Chicken",
     "page": 234,
     "image": "media/recipes/mealprep-one-pan-tomato-chicken.jpg",
-    "description": "10g FAT This is one of the easiest and tastiest recipes, packed with so much flavour for how quick and easy it is to make!",
+    "description": "This is one of the easiest and tastiest recipes, packed with so much flavour for how quick and easy it is to make!",
     "macros": {
       "protein": 40,
       "carbs": 44,
@@ -15343,11 +15337,11 @@ window.COOKBOOK_RECIPES = [
       "200g (7oz) Uncooked Basmati Rice/540g Cooked Rice (140g per serving)"
     ],
     "steps": [
-      "S T E P 1 Slice your chicken breasts into thinner halves. Season both sides with garlic powder, parsley, paprika, dried basil, salt, pepper, and olive oil. Rub the seasoning in until evenly coated.",
-      "S T E P 2 Heat a pan over medium heat, then cook the seasoned chicken for 4-5 minutes on the first side until golden and slightly charred. Flip and cook the other side for 2-3 minutes.",
-      "S T E P 3 Pour in canned chopped tomatoes around the »» » Continue chicken along with thinly sliced red onion. Sprinkle in a bit more seasoning for extra flavour.",
-      "S T E P 4 Gently mix the onions and tomatoes together, spreading evenly around the chicken. Cover with a lid and simmer on low heat for 10 minutes, stirring halfway to blend the flavours.",
-      "S T E P 5 Meanwhile, boil your rice in a pot of water until cooked. Once done, serve alongside the saucy chicken. Garnish with fresh parsley and ENJOY! IMPORTANT COOKING NOTES",
+      "Step 1: Slice your chicken breasts into thinner halves. Season both sides with garlic powder, parsley, paprika, dried basil, salt, pepper, and olive oil. Rub the seasoning in until evenly coated.",
+      "Step 2: Heat a pan over medium heat, then cook the seasoned chicken for 4-5 minutes on the first side until golden and slightly charred. Flip and cook the other side for 2-3 minutes.",
+      "Step 3: Pour in canned chopped tomatoes around the chicken along with thinly sliced red onion. Sprinkle in a bit more seasoning for extra flavour.",
+      "Step 4: Gently mix the onions and tomatoes together, spreading evenly around the chicken. Cover with a lid and simmer on low heat for 10 minutes, stirring halfway to blend the flavours.",
+      "Step 5: Meanwhile, boil your rice in a pot of water until cooked. Once done, serve alongside the saucy chicken. Garnish with fresh parsley and ENJOY! IMPORTANT COOKING NOTES",
       "Cook the chicken on medium heat until golden, then flip before adding the canned tomatoes.",
       "If needed, layer any remaining chicken pieces on top before covering the pan.",
       "Simmer for 10 minutes on low heat, stirring occasionally to let the flavours develop."
@@ -15370,15 +15364,17 @@ window.COOKBOOK_RECIPES = [
     "id": "mealprep-the-ultimatemeal-prep-advantage",
     "bookId": "mealprep",
     "section": "More Recipes",
-    "title": "The UltimateMeal Prep Advantage",
+    "title": "The Ultimate Meal Prep Advantage",
     "page": 239,
     "image": "media/recipes/mealprep-the-ultimatemeal-prep-advantage.jpg",
-    "description": " Rice or flavoured rice bowls  Wraps, burritos, sandwiches  Pasta dishes  Potatoes in any form  Fresh salads or slaws  Any of my low calorie sauces  Roasted or air fried vegetables This approach gives you endless variety while dramatically reducing daily cooking time. On busy days, all you need to do is reheat your chicken or beef, assemble your sides, and your meal is ready in minutes - fast, convenient, and consistently delicious.",
+    "description": "Cookbook intro page (not a cookable recipe). Content could not be restored from available structured data.",
     "macros": {},
     "ingredients": [
-      "without ever dealing with bland, dry chicken again."
+      "(No ingredients — this entry is an introduction page from The Meal Prep Cookbook.)"
     ],
-    "steps": [],
+    "steps": [
+      "This page is editorial/intro content rather than a recipe method. No steps are available in the extracted source data."
+    ],
     "tags": [],
     "links": {},
     "isVegetarian": false,
@@ -15396,7 +15392,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Korean BBQ Chicken",
     "page": 242,
     "image": "media/recipes/mealprep-korean-bbq-chicken.jpg",
-    "description": "13g FAT Sweet, smoky and slightly spicy chicken with a rich umami glaze. Perfect with rice, crunchy slaw, and a drizzle of creamy gochujang sauce for a balanced, flavour-packed bowl.",
+    "description": "Sweet, smoky and slightly spicy chicken with a rich umami glaze. Perfect with rice, crunchy slaw, and a drizzle of creamy gochujang sauce for a balanced, flavour-packed bowl.",
     "macros": {
       "protein": 39,
       "carbs": 9,
@@ -15417,16 +15413,13 @@ window.COOKBOOK_RECIPES = [
       "25g Honey (1oz)"
     ],
     "steps": [
-      "S T E P 1 : M A R I N AT E T H E C H I C K E N Trim any excess fat from your boneless chicken thighs, then place them in a large mixing bowl. Add black pepper, garlic paste, ginger paste, gochujang, sriracha, sesame seeds, and light soy sauce. Mix thoroughly until the chicken is fully coated and the colour deepens. Set aside to marinate for at least 1 hour, or overnight for more intense flavour. You can also freeze the raw marinated chicken and defrost it whenever you need a quick protein base for the week.",
-      "S T E P 2 : C O O K T H E C H I C K E N When ready to cook, spread the marinated chicken thighs evenly in a single layer on a lined sheet pan (baking paper/parchment paper). Oven bake or air fry at 200°C / 400°F for 16-18 minutes, until the chicken is cooked through, juicy, and has a light golden char on the edges.",
-      "S T E P 3 : R E S T T H E C H I C K E N ( K E E P W H O L E F O R S TO R AG E ) Let the chicken thighs rest for 3-4 minutes, then leave them whole for storage. Keeping the thighs intact helps retain their natural juices and prevents them from drying out over the week. Make sure to pack all the resting juices from the sheet pan together with the chicken when storing. These juices are essential for extra flavour and help keep the chicken moist during storage and reheating, ensuring nothing gets wasted.",
-      "S T E P 4 : S TO R E F O R T H E W E E K Allow the chicken to cool completely, then store the whole pieces in airtight glass containers and refrigerate for the week. Slice or cube the chicken only when serving to maintain maximum tenderness and juiciness. ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN This Korean BBQ chicken is very versatile and works extremely well in a variety of",
-      "meal prep combinations, for example:",
-      "Korean rice bowls with cucumber slaw, pickled carrots and spring onions",
+      "Step 1 : M A R I N AT E T H E C H I C K E N Trim any excess fat from your boneless chicken thighs, then place them in a large mixing bowl. Add black pepper, garlic paste, ginger paste, gochujang, sriracha, sesame seeds, and light soy sauce. Mix thoroughly until the chicken is fully coated and the colour deepens. Set aside to marinate for at least 1 hour, or overnight for more intense flavour. You can also freeze the raw marinated chicken and defrost it whenever you need a quick protein base for the week.",
+      "Step 2 : C O O K T H E C H I C K E N When ready to cook, spread the marinated chicken thighs evenly in a single layer on a lined sheet pan (baking paper/parchment paper). Oven bake or air fry at 200°C / 400°F for 16-18 minutes, until the chicken is cooked through, juicy, and has a light golden char on the edges.",
+      "Step 3 : R E S T T H E C H I C K E N ( K E E P W H O L E F O R S TO R AG E ) Let the chicken thighs rest for 3-4 minutes, then leave them whole for storage. Keeping the thighs intact helps retain their natural juices and prevents them from drying out over the week. Make sure to pack all the resting juices from the sheet pan together with the chicken when storing. These juices are essential for extra flavour and help keep the chicken moist during storage and reheating, ensuring nothing gets wasted.",
+      "Step 4 : S TO R E F O R T H E W E E K Allow the chicken to cool completely, then store the whole pieces in airtight glass containers and refrigerate for the week. Slice or cube the chicken only when serving to maintain maximum tenderness and juiciness. ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN This Korean BBQ chicken is very versatile and works extremely well in a variety of meal prep combinations, for example: Korean rice bowls with cucumber slaw, pickled carrots and spring onions",
       "Tortilla wraps or korean inspired tacos with shredded lettuce and slaw",
       "Lettuce wraps with rice and a spoon of gochujang sauce SAUCE PAIRING SUGGESTIONS",
-      "This chicken also pairs well with:",
-      "Gochujang spicy sauce (included in the recipe)",
+      "This chicken also pairs well with: Gochujang spicy sauce (included in the recipe)",
       "Sesame soy drizzle",
       "Kimchi or pickled vegetables for contrast"
     ],
@@ -15447,7 +15440,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Bang Bang Chicken",
     "page": 244,
     "image": "media/recipes/mealprep-bang-bang-chicken.jpg",
-    "description": "14 g FAT Crispy, juicy chicken coated in a creamy, sweet-spicy bang bang sauce. Pairs perfectly with rice, fresh herbs, and crunchy vegetables for a satisfying contrast of textures.",
+    "description": "Crispy, juicy chicken coated in a creamy, sweet-spicy bang bang sauce. Pairs perfectly with rice, fresh herbs, and crunchy vegetables for a satisfying contrast of textures.",
     "macros": {
       "protein": 38,
       "carbs": 5,
@@ -15467,21 +15460,18 @@ window.COOKBOOK_RECIPES = [
       "90g (3.1oz) Fat Free Yogurt",
       "60g (2.1oz / 4 Tbsp) Reduced Sugar Sweet Chilli Sauce",
       "60g (2.1oz / 4 Tbsp) Sriracha",
-      "30g (1oz / 2 Tbsp) Rice Vinegar",
-      "1.5 Tbsp Fresh Parsley, chopped"
+      "30g (1oz / 2 Tbsp) Rice Vinegar"
     ],
     "steps": [
-      "S T E P 1 Slice the boneless, skinless chicken thighs into bite-sized cubes. Place them in a large bowl and season with salt, black pepper, garlic powder, onion powder, smoked paprika, ginger powder, and olive oil. Mix thoroughly until the chicken is evenly coated and the colour deepens. Set aside to marinate.",
-      "S T E P 2 To make the bang bang sauce, combine light mayo, yogurt, sweet chilli sauce, sriracha, rice vinegar, and freshly chopped parsley in a bowl. Mix until smooth. Separate a small amount of this sauce into another bowl - this will be used to baste the chicken during cooking.",
-      "S T E P 3 Spread the marinated chicken cubes in a single layer on a lined sheet pan. Use a brush to lightly coat each piece with the reserved bang bang sauce. Bake or air fry at 200°C / 400°F for 22-25 minutes until golden and slightly crispy. Once cooked, while the chicken is still hot, brush over a final layer of bang bang sauce to create a glossy, flavour-packed glaze.",
-      "S T E P 4 Allow the chicken to cool slightly, then store the chicken whole as cubes in airtight containers, making sure to include any tray juices for extra flavour and moisture. Keep a portion of the bang bang sauce stored separately in a small bottle or airtight container in the fridge. This is ideal for adding extra sauce when serving or when reheating the chicken throughout the week for maximum flavour and moisture retention, ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Bang Bang Chicken works extremely well in simple, easy meal prep combinations, for example:",
-      "With jasmine or coconut rice and cucumber",
+      "Step 1: Slice the boneless, skinless chicken thighs into bite-sized cubes. Place them in a large bowl and season with salt, black pepper, garlic powder, onion powder, smoked paprika, ginger powder, and olive oil. Mix thoroughly until the chicken is evenly coated and the colour deepens. Set aside to marinate.",
+      "Step 2: To make the bang bang sauce, combine light mayo, yogurt, sweet chilli sauce, sriracha, rice vinegar, and freshly chopped parsley in a bowl. Mix until smooth. Separate a small amount of this sauce into another bowl - this will be used to baste the chicken during cooking.",
+      "Step 3: Spread the marinated chicken cubes in a single layer on a lined sheet pan. Use a brush to lightly coat each piece with the reserved bang bang sauce. Bake or air fry at 200°C / 400°F for 22-25 minutes until golden and slightly crispy. Once cooked, while the chicken is still hot, brush over a final layer of bang bang sauce to create a glossy, flavour-packed glaze.",
+      "Step 4: Allow the chicken to cool slightly, then store the chicken whole as cubes in airtight containers, making sure to include any tray juices for extra flavour and moisture. Keep a portion of the bang bang sauce stored separately in a small bottle or airtight container in the fridge. This is ideal for adding extra sauce when serving or when reheating the chicken throughout the week for maximum flavour and moisture retention, ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "This Bang Bang Chicken works extremely well in simple, easy meal prep combinations, for example: With jasmine or coconut rice and cucumber",
       "With crispy roasted potatoes and a side salad",
       "In a tortilla wrap with lettuce and sweetcorn",
       "Mango or pineapple salsa for sweetness and freshness SAUCE PAIRING SUGGESTIONS",
-      "This chicken also pairs well with:",
-      "Extra bang bang sauce when serving",
+      "This chicken also pairs well with: Extra bang bang sauce when serving",
       "Chilli-lime mayo",
       "Yogurt and lemon mixed together"
     ],
@@ -15502,7 +15492,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Garlic Herb Cajun Chicken",
     "page": 246,
     "image": "media/recipes/mealprep-garlic-herb-cajun-chicken.jpg",
-    "description": "11 g FAT Bold, herby chicken with a subtle Cajun kick and a golden, flavourful crust. Works beautifully with roasted potatoes, rice, or creamy sides to complement the spices.",
+    "description": "Bold, herby chicken with a subtle Cajun kick and a golden, flavourful crust. Works beautifully with roasted potatoes, rice, or creamy sides to complement the spices.",
     "macros": {
       "protein": 37,
       "carbs": 0,
@@ -15519,15 +15509,13 @@ window.COOKBOOK_RECIPES = [
       "6 Tsp Olive Oil (30ml)"
     ],
     "steps": [
-      "S T E P 1 Get your boneless, skinless chicken thighs and place them in a large bowl. Season with salt, Italian herbs, chilli flakes, parsley, garlic powder, onion powder and paprika, then drizzle over the olive oil. Mix thoroughly until the chicken is well coated and fully combined.",
-      "S T E P 2 Place all the chicken thighs flat and evenly spread on a lined sheet pan. Oven bake or air fry at 200°C / 400°F for 22-25 minutes. The chicken should come out golden and charred on the edges.",
-      "S T E P 3 Once cooked, let the chicken rest for 4-5 minutes. For best meal prep results, store the chicken whole to help retain juices and prevent drying out over the week. Make sure to include any tray juices when storing for extra flavour and moisture. Slice into cubes only when serving, or leave whole depending on preference. Store in large airtight glass containers and enjoy a delicious protein source ready for the week, ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Garlic Herb Cajun Chicken works extremely well in simple, flavourful combinations, for example:",
-      "With cajun butter rice and sweetcorn",
+      "Step 1: Get your boneless, skinless chicken thighs and place them in a large bowl. Season with salt, Italian herbs, chilli flakes, parsley, garlic powder, onion powder and paprika, then drizzle over the olive oil. Mix thoroughly until the chicken is well coated and fully combined.",
+      "Step 2: Place all the chicken thighs flat and evenly spread on a lined sheet pan. Oven bake or air fry at 200°C / 400°F for 22-25 minutes. The chicken should come out golden and charred on the edges.",
+      "Step 3: Once cooked, let the chicken rest for 4-5 minutes. For best meal prep results, store the chicken whole to help retain juices and prevent drying out over the week. Make sure to include any tray juices when storing for extra flavour and moisture. Slice into cubes only when serving, or leave whole depending on preference. Store in large airtight glass containers and enjoy a delicious protein source ready for the week, ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "This Garlic Herb Cajun Chicken works extremely well in simple, flavourful combinations, for example: With cajun butter rice and sweetcorn",
       "With crispy roasted potatoes and a simple coleslaw",
       "In a warm tortilla wrap with lettuce and pickles SAUCE PAIRING SUGGESTIONS",
-      "This chicken also pairs well with:",
-      "Lemon garlic yogurt dip",
+      "This chicken also pairs well with: Lemon garlic yogurt dip",
       "Spicy mayo (light mayo mixed with a little hot sauce)",
       "Honey mustard yogurt sauce"
     ],
@@ -15548,7 +15536,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Tandoori Chicken",
     "page": 248,
     "image": "media/recipes/mealprep-tandoori-chicken.jpg",
-    "description": "12 g FAT Deeply spiced, smoky and tangy chicken with classic tandoori flavours. Perfect with rice, flatbreads, and cooling yogurt-based sauces for balance.",
+    "description": "Deeply spiced, smoky and tangy chicken with classic tandoori flavours. Perfect with rice, flatbreads, and cooling yogurt-based sauces for balance.",
     "macros": {
       "protein": 38,
       "carbs": 1,
@@ -15566,15 +15554,13 @@ window.COOKBOOK_RECIPES = [
       "Juice of 1 Lemon"
     ],
     "steps": [
-      "S T E P 1 Trim any excess fat from the boneless chicken thighs, then place them in a large mixing bowl. Season with tandoori masala, black pepper, smoked paprika, garlic powder, cumin, and coriander powder, then add olive oil, yogurt, and a squeeze of lemon juice. Mix well until fully combined and the colour deepens. Set aside to marinate - the longer it rests, the more intense the flavour will be.",
-      "S T E P 2 Line a sheet pan with parchment paper. Spread the marinated chicken thighs in a single layer »» » Continue and sprinkle a little extra tandoori seasoning on top. Oven bake or air fry at 200°C / 400°F for 20-25 minutes, until cooked through, golden and crispy on the edges. Once the chicken is cooked, set it aside to rest.",
-      "S T E P 3 For best meal prep results, keep the chicken whole when storing to retain juiciness. Make sure to include any resting juices from the sheet pan with the chicken for extra flavour and moisture. Slice into cubes only when serving for maximum tenderness. ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Tandoori Chicken works extremely well in simple, flavourful combinations, for example:",
-      "With lemon herb rice",
+      "Step 1: Trim any excess fat from the boneless chicken thighs, then place them in a large mixing bowl. Season with tandoori masala, black pepper, smoked paprika, garlic powder, cumin, and coriander powder, then add olive oil, yogurt, and a squeeze of lemon juice. Mix well until fully combined and the colour deepens. Set aside to marinate - the longer it rests, the more intense the flavour will be.",
+      "Step 2: Line a sheet pan with parchment paper. Spread the marinated chicken thighs in a single layer and sprinkle a little extra tandoori seasoning on top. Oven bake or air fry at 200°C / 400°F for 20-25 minutes, until cooked through, golden and crispy on the edges. Once the chicken is cooked, set it aside to rest.",
+      "Step 3: For best meal prep results, keep the chicken whole when storing to retain juiciness. Make sure to include any resting juices from the sheet pan with the chicken for extra flavour and moisture. Slice into cubes only when serving for maximum tenderness. ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "This Tandoori Chicken works extremely well in simple, flavourful combinations, for example: With lemon herb rice",
       "With roasted potatoes or air fried chips/fries and a simple creamy coleslaw or salad",
       "In a warm wrap with lettuce and onions SAUCE PAIRING SUGGESTIONS",
-      "This chicken also pairs well with:",
-      "Mint yogurt sauce",
+      "This chicken also pairs well with: Mint yogurt sauce",
       "Garlic yogurt sauce",
       "Mango chutney for sweetness"
     ],
@@ -15595,7 +15581,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey Chipotle Chicken",
     "page": 250,
     "image": "media/recipes/mealprep-honey-chipotle-chicken.jpg",
-    "description": "11g FAT Sweet, smoky and slightly spicy with a rich chipotle glaze and caramelised edges. Pairs well with rice, roasted potatoes, or fresh salsas for a balanced meal. EXCLUSIVE MEAL PREP",
+    "description": "Sweet, smoky and slightly spicy with a rich chipotle glaze and caramelised edges. Pairs well with rice, roasted potatoes, or fresh salsas for a balanced meal. EXCLUSIVE MEAL PREP",
     "macros": {
       "protein": 37,
       "carbs": 13,
@@ -15621,16 +15607,14 @@ window.COOKBOOK_RECIPES = [
       "Squeeze of Lime Juice"
     ],
     "steps": [
-      "S T E P 1 Place the boneless, skinless chicken thighs in a bowl and season with salt, oregano, garlic powder, smoked paprika, cumin, chipotle paste, honey, and fresh lime juice. Mix thoroughly until the chicken is fully coated and deeply coloured, then set aside to marinate.",
-      "S T E P 2 Lay the marinated chicken thighs evenly on a lined sheet pan, then scatter pineapple chunks around the chicken. This allows the pineapple to caramelise and soften while releasing extra sweetness and moisture that enhances the flavour of the chicken. Oven bake or air fry at 200°C / 400°F for 20-23 minutes, or until golden, juicy, and slightly charred at the edges, with the pineapple lightly caramelised.",
-      "S T E P 3 While the chicken rests, make the pineapple chipotle sauce. In a blender cup add yogurt, mayo, chipotle paste, pineapple chunks, salt, garlic powder, onion powder, and lime juice. Blend for 30-60 seconds until completely smooth and creamy.",
-      "S T E P 4 Bottle up the sauce for the week (great for wraps and bowls). For meal prep, keep the chicken whole when storing to retain juiciness, and include any tray juices for extra flavour and moisture. Allow the chicken to cool completely, then store the whole thighs in airtight containers. Slice into bite-sized cubes only when serving for maximum flavour and moisture retention and add the pineapple chipotle sauce as needed throughout the week. ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Honey Chipotle Chicken works extremely well in simple, flavourful combinations, for example:",
-      "With coconut lime rice and pineapple salsa",
+      "Step 1: Place the boneless, skinless chicken thighs in a bowl and season with salt, oregano, garlic powder, smoked paprika, cumin, chipotle paste, honey, and fresh lime juice. Mix thoroughly until the chicken is fully coated and deeply coloured, then set aside to marinate.",
+      "Step 2: Lay the marinated chicken thighs evenly on a lined sheet pan, then scatter pineapple chunks around the chicken. This allows the pineapple to caramelise and soften while releasing extra sweetness and moisture that enhances the flavour of the chicken. Oven bake or air fry at 200°C / 400°F for 20-23 minutes, or until golden, juicy, and slightly charred at the edges, with the pineapple lightly caramelised.",
+      "Step 3: While the chicken rests, make the pineapple chipotle sauce. In a blender cup add yogurt, mayo, chipotle paste, pineapple chunks, salt, garlic powder, onion powder, and lime juice. Blend for 30-60 seconds until completely smooth and creamy.",
+      "Step 4: Bottle up the sauce for the week (great for wraps and bowls). For meal prep, keep the chicken whole when storing to retain juiciness, and include any tray juices for extra flavour and moisture. Allow the chicken to cool completely, then store the whole thighs in airtight containers. Slice into bite-sized cubes only when serving for maximum flavour and moisture retention and add the pineapple chipotle sauce as needed throughout the week. ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "This Honey Chipotle Chicken works extremely well in simple, flavourful combinations, for example: With coconut lime rice and pineapple salsa",
       "With crispy roasted potatoes and corn salad",
       "In a tortilla wrap with crunchy slaw and pickles SAUCE PAIRING SUGGESTIONS",
-      "This chicken also pairs well with:",
-      "Pineapple chipotle sauce (included in this recipe)",
+      "This chicken also pairs well with: Pineapple chipotle sauce (included in this recipe)",
       "Lime yogurt sauce"
     ],
     "tags": [],
@@ -15650,7 +15634,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chicken Shawarma",
     "page": 252,
     "image": "media/recipes/mealprep-chicken-shawarma.jpg",
-    "description": "15g FAT Warm, aromatic spices with juicy, tender chicken and bold Middle Eastern flavours. Perfect with rice, wraps, fresh salads, and creamy garlic sauces. EXCLUSIVE MEAL PREP",
+    "description": "Warm, aromatic spices with juicy, tender chicken and bold Middle Eastern flavours. Perfect with rice, wraps, fresh salads, and creamy garlic sauces. EXCLUSIVE MEAL PREP",
     "macros": {
       "protein": 38,
       "carbs": 5,
@@ -15677,15 +15661,13 @@ window.COOKBOOK_RECIPES = [
       "40g (1.4oz) Pickle Juice, add to desired consistency"
     ],
     "steps": [
-      "S T E P 1 Place the boneless, skinless chicken thighs into a large mixing bowl. Add minced garlic, shawarma spices (paprika, onion powder, cumin, cinnamon, sumac, salt, pepper), tomato paste, olive oil, and a squeeze of fresh lemon juice. Mix thoroughly until the chicken is evenly coated and vibrant in colour. Set aside to marinate for at least 30 minutes longer develops deeper flavour.",
-      "S T E P 2 For the Garlic White Sauce, combine yogurt, light mayo, honey, salt, black pepper, garlic powder, »» » Continue and pickle juice. Mix until smooth and creamy, then bottle and store in the fridge. It will keep well for multiple meals throughout the week.",
-      "S T E P 3 Spread the marinated chicken thighs evenly on a lined sheet pan. Bake or air fry at 200°C / 400°F for 20-23 minutes, until golden, slightly charred, and juicy. Once cooked, let the chicken rest for 5 minutes. For meal prep, keep the chicken whole when storing and slice into cubes only when serving. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Chicken Shawarma works extremely well in simple, Middle Eastern-inspired combinations, for example:",
-      "With turmeric or lemon rice and fresh cucumber",
+      "Step 1: Place the boneless, skinless chicken thighs into a large mixing bowl. Add minced garlic, shawarma spices (paprika, onion powder, cumin, cinnamon, sumac, salt, pepper), tomato paste, olive oil, and a squeeze of fresh lemon juice. Mix thoroughly until the chicken is evenly coated and vibrant in colour. Set aside to marinate for at least 30 minutes longer develops deeper flavour.",
+      "Step 2: For the Garlic White Sauce, combine yogurt, light mayo, honey, salt, black pepper, garlic powder, and pickle juice. Mix until smooth and creamy, then bottle and store in the fridge. It will keep well for multiple meals throughout the week.",
+      "Step 3: Spread the marinated chicken thighs evenly on a lined sheet pan. Bake or air fry at 200°C / 400°F for 20-23 minutes, until golden, slightly charred, and juicy. Once cooked, let the chicken rest for 5 minutes. For meal prep, keep the chicken whole when storing and slice into cubes only when serving. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "This Chicken Shawarma works extremely well in simple, Middle Eastern-inspired combinations, for example: With turmeric or lemon rice and fresh cucumber",
       "In a warm wrap with pickles and shredded lettuce",
       "In a shawarma salad bowl with cabbage, parsley, and a light yogurt dressing SAUCE PAIRING SUGGESTIONS",
-      "This chicken also pairs well with:",
-      "Garlic White Sauce (included in this recipe)",
+      "This chicken also pairs well with: Garlic White Sauce (included in this recipe)",
       "Lemon garlic yogurt sauce",
       "Tahini yogurt drizzle (tahini, yogurt, lemon)"
     ],
@@ -15706,7 +15688,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Orange Chicken",
     "page": 254,
     "image": "media/recipes/mealprep-orange-chicken.jpg",
-    "description": "8 g FAT Sticky, sweet and citrusy with a hint of heat and deep caramelisation. Pairs perfectly with rice and fresh vegetables for a vibrant, balanced dish.",
+    "description": "Sticky, sweet and citrusy with a hint of heat and deep caramelisation. Pairs perfectly with rice and fresh vegetables for a vibrant, balanced dish.",
     "macros": {
       "protein": 37,
       "carbs": 10,
@@ -15724,15 +15706,13 @@ window.COOKBOOK_RECIPES = [
       "37g (1.3oz) Dark Soy Sauce"
     ],
     "steps": [
-      "S T E P 1 Slice the boneless, skinless chicken thighs into bite-size cubes and place them in a mixing bowl. Add black pepper, minced garlic, ginger paste, red pepper flakes, honey, sriracha, freshly squeezed orange juice, orange zest, and dark soy sauce. Mix thoroughly until the chicken is fully coated and vibrant in colour. Set aside to marinate for at least 30 minutes (or overnight for deeper flavour).",
-      "S T E P 2 Line a baking tray with baking paper, then spread »» » Continue the marinated chicken evenly in a single layer. Oven bake or air fry at 200°C / 400°F for 19-22 minutes, until golden brown and slightly charred on the edges. Let it rest for a few minutes, making sure to keep all the flavourful juices.",
-      "S T E P 3 For meal prep, store the chicken as whole cubes and include all the tray juices to keep it juicy throughout the week. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Orange Chicken works extremely well in simple, Asian-inspired combinations, for example:",
-      "With egg fried rice",
+      "Step 1: Slice the boneless, skinless chicken thighs into bite-size cubes and place them in a mixing bowl. Add black pepper, minced garlic, ginger paste, red pepper flakes, honey, sriracha, freshly squeezed orange juice, orange zest, and dark soy sauce. Mix thoroughly until the chicken is fully coated and vibrant in colour. Set aside to marinate for at least 30 minutes (or overnight for deeper flavour).",
+      "Step 2: Line a baking tray with baking paper, then spread the marinated chicken evenly in a single layer. Oven bake or air fry at 200°C / 400°F for 19-22 minutes, until golden brown and slightly charred on the edges. Let it rest for a few minutes, making sure to keep all the flavourful juices.",
+      "Step 3: For meal prep, store the chicken as whole cubes and include all the tray juices to keep it juicy throughout the week. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "This Orange Chicken works extremely well in simple, Asian-inspired combinations, for example: With egg fried rice",
       "With jasmine rice and steamed broccoli",
       "In a rice bowl with carrot and cucumber slaw SAUCE PAIRING SUGGESTIONS",
-      "This chicken also pairs well with:",
-      "Orange garlic drizzle (orange juice, garlic, honey, soy, reduced slightly)",
+      "This chicken also pairs well with: Orange garlic drizzle (orange juice, garlic, honey, soy, reduced slightly)",
       "Chilli yogurt sauce (yogurt, chilli, lime)",
       "Coconut aminos and lime dipping sauce"
     ],
@@ -15753,7 +15733,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Orange Pepper Chicken",
     "page": 256,
     "image": "media/recipes/mealprep-orange-pepper-chicken.jpg",
-    "description": "8 g FAT Zesty, lightly sweet and peppery with a bright citrus finish. Works great with rice, crisp veggies, or light slaws for freshness and crunch.",
+    "description": "Zesty, lightly sweet and peppery with a bright citrus finish. Works great with rice, crisp veggies, or light slaws for freshness and crunch.",
     "macros": {
       "protein": 37,
       "carbs": 9,
@@ -15769,15 +15749,13 @@ window.COOKBOOK_RECIPES = [
       "45g (1.6oz) Light Soy Sauce"
     ],
     "steps": [
-      "S T E P 1 Trim any excess fat from the boneless chicken thighs, then place them in a large mixing bowl. Add salt, black pepper, garlic powder, honey, sriracha, fresh orange juice, orange zest, and light soy sauce. Mix thoroughly until fully combined and the colour deepens. Set aside to marinate for at least 30 minutes.",
-      "S T E P 2 Line a sheet pan with parchment paper. Spread the marinated chicken evenly in a single layer. Sprinkle a little extra garlic powder and black pepper, then. »» » Continue add a touch more orange juice and zest over the top to help create a sticky, caramelised glaze as it cooks Air fry or oven bake at 200°C / 400°F for 25-27 minutes, until golden brown, sizzling, and slightly charred.",
-      "S T E P 3 Once cooked, allow the chicken to rest for a few minutes, then keep the thighs whole for storage. Pour in all the sheet-pan juices for added moisture and flavour. Slice into juicy cubes only when serving for maximum tenderness. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Orange Pepper Chicken works extremely well in simple, flavourful combinations, for example:",
-      "With garlic herb rice (meal prep separately)",
+      "Step 1: Trim any excess fat from the boneless chicken thighs, then place them in a large mixing bowl. Add salt, black pepper, garlic powder, honey, sriracha, fresh orange juice, orange zest, and light soy sauce. Mix thoroughly until fully combined and the colour deepens. Set aside to marinate for at least 30 minutes.",
+      "Step 2: Line a sheet pan with parchment paper. Spread the marinated chicken evenly in a single layer. Sprinkle a little extra garlic powder and black pepper, then. add a touch more orange juice and zest over the top to help create a sticky, caramelised glaze as it cooks Air fry or oven bake at 200°C / 400°F for 25-27 minutes, until golden brown, sizzling, and slightly charred.",
+      "Step 3: Once cooked, allow the chicken to rest for a few minutes, then keep the thighs whole for storage. Pour in all the sheet-pan juices for added moisture and flavour. Slice into juicy cubes only when serving for maximum tenderness. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "This Orange Pepper Chicken works extremely well in simple, flavourful combinations, for example: With garlic herb rice (meal prep separately)",
       "In a warm wrap with lettuce and pickles",
       "In a rice bowl with crunchy cabbage slaw SAUCE PAIRING SUGGESTIONS",
-      "This chicken also pairs well with:",
-      "Orange pepper drizzle (orange juice, garlic, soy, honey reduced lightly)",
+      "This chicken also pairs well with: Orange pepper drizzle (orange juice, garlic, soy, honey reduced lightly)",
       "Chilli yogurt sauce (yogurt, chilli, lime)",
       "Coconut aminos and lime dipping sauce"
     ],
@@ -15798,7 +15776,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chipotle Ground Beef",
     "page": 258,
     "image": "media/recipes/mealprep-chipotle-ground-beef.jpg",
-    "description": "14g FAT Smoky, rich and slightly spicy beef with a deep chipotle flavour. Perfect for bowls, wraps, or tacos with fresh toppings and creamy sauces.",
+    "description": "Smoky, rich and slightly spicy beef with a deep chipotle flavour. Perfect for bowls, wraps, or tacos with fresh toppings and creamy sauces.",
     "macros": {
       "protein": 38,
       "carbs": 5,
@@ -15825,16 +15803,14 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Paprika"
     ],
     "steps": [
-      "S T E P 1 Prepare the creamy chipotle sauce. In a blender, combine Greek yogurt, light mayo, chipotle paste, honey, lime juice, salt, garlic powder, and paprika. Blend until completely smooth, then bottle and refrigerate. This sauce keeps well for the entire week.",
-      "S T E P 2 Heat a pan over high heat, melt the reduced fat butter, then add the ground beef. Cook for 6-8 minutes, breaking it apart, until browned and fully cooked.",
-      "S T E P 3 Reduce the heat to medium. Add salt, garlic powder, onion powder, parsley, paprika, cumin, and chipotle paste. Mix thoroughly so the spices coat the beef evenly. If the mixture seems dry, add a small splash of water. Finish with a drizzle of honey and cook until the beef becomes juicy, flavourful, and lightly caramelised. Remove from heat. For meal prep, allow the beef to cool, then store it as is (do not press, pack, or shred). BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Chipotle Ground Beef works extremely well in simple, Mexican-inspired combinations, for example:",
-      "With mexican rice or cilantro lime rice",
+      "Step 1: Prepare the creamy chipotle sauce. In a blender, combine Greek yogurt, light mayo, chipotle paste, honey, lime juice, salt, garlic powder, and paprika. Blend until completely smooth, then bottle and refrigerate. This sauce keeps well for the entire week.",
+      "Step 2: Heat a pan over high heat, melt the reduced fat butter, then add the ground beef. Cook for 6-8 minutes, breaking it apart, until browned and fully cooked.",
+      "Step 3: Reduce the heat to medium. Add salt, garlic powder, onion powder, parsley, paprika, cumin, and chipotle paste. Mix thoroughly so the spices coat the beef evenly. If the mixture seems dry, add a small splash of water. Finish with a drizzle of honey and cook until the beef becomes juicy, flavourful, and lightly caramelised. Remove from heat. For meal prep, allow the beef to cool, then store it as is (do not press, pack, or shred). BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "This Chipotle Ground Beef works extremely well in simple, Mexican-inspired combinations, for example: With mexican rice or cilantro lime rice",
       "In a warm tortilla wrap with lettuce and pickled onions",
       "In a taco bowl with corn, black beans, and shredded lettuce",
       "Over roasted potatoes with fresh salsa SAUCE PAIRING SUGGESTIONS",
-      "This beef also pairs well with:",
-      "Creamy chipotle sauce (included in this recipe)",
+      "This beef also pairs well with: Creamy chipotle sauce (included in this recipe)",
       "Lime yogurt drizzle (yogurt, lime, garlic, salt)",
       "Salsa verde or simple blended green sauce"
     ],
@@ -15855,7 +15831,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Taco Ground Beef",
     "page": 260,
     "image": "media/recipes/mealprep-taco-ground-beef.jpg",
-    "description": "19g FAT Classic, bold taco seasoned beef with warm spices and savoury depth. Ideal for tacos, bowls, or loaded wraps with fresh salsa and creamy sauces.",
+    "description": "Classic, bold taco seasoned beef with warm spices and savoury depth. Ideal for tacos, bowls, or loaded wraps with fresh salsa and creamy sauces.",
     "macros": {
       "protein": 44,
       "carbs": 4,
@@ -15891,16 +15867,14 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Garlic Powder"
     ],
     "steps": [
-      "S T E P 1 : M A K E T H E TAC O S P I C E M I X Combine salt, black pepper, onion powder, garlic powder, cumin, paprika, chilli powder, and oregano. Double the amounts to create 2 servings for the beef.",
-      "S T E P 2 : M A K E T H E C H I P OT L E S P I CY S AU C E Blend the yogurt, mayo, chipotle paste, buffalo hot sauce, honey, salt, paprika, and garlic powder until smooth and creamy. Bottle and refrigerate for up to one week.",
-      "S T E P 3 : C O O K T H E TAC O B E E F Heat a pan over medium-high heat and melt the butter. Add the ground beef and cook for 8-10 minutes, breaking it apart until fully browned. Stir in the tomato paste and 2 servings of taco spice mix, then cook for another 3-4 minutes until juicy, seasoned, and lightly caramelised.",
-      "S T E P 4 : F I N I S H & S TO R E Top the cooked beef with shredded mozzarella. Store the beef in glass containers and cool completely before refrigerating. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "Perfect Mexican-inspired pairings, simple and flavourful:",
-      "With mexican rice or lime-cilantro rice",
+      "Step 1 : M A K E T H E TAC O S P I C E M I X Combine salt, black pepper, onion powder, garlic powder, cumin, paprika, chilli powder, and oregano. Double the amounts to create 2 servings for the beef.",
+      "Step 2 : M A K E T H E C H I P OT L E S P I CY S AU C E Blend the yogurt, mayo, chipotle paste, buffalo hot sauce, honey, salt, paprika, and garlic powder until smooth and creamy. Bottle and refrigerate for up to one week.",
+      "Step 3 : C O O K T H E TAC O B E E F Heat a pan over medium-high heat and melt the butter. Add the ground beef and cook for 8-10 minutes, breaking it apart until fully browned. Stir in the tomato paste and 2 servings of taco spice mix, then cook for another 3-4 minutes until juicy, seasoned, and lightly caramelised.",
+      "Step 4 : F I N I S H & S TO R E Top the cooked beef with shredded mozzarella. Store the beef in glass containers and cool completely before refrigerating. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "Perfect Mexican-inspired pairings, simple and flavourful: With mexican rice or lime-cilantro rice",
       "In a tortilla wrap with lettuce and pico de gallo",
       "In a taco salad bowl with tomatoes, corn, and black beans SAUCE PAIRING SUGGESTIONS",
-      "This taco beef also pairs well with:",
-      "Chipotle spicy sauce (included in this recipe)",
+      "This taco beef also pairs well with: Chipotle spicy sauce (included in this recipe)",
       "Lime yogurt sauce (yogurt, lime, salt, garlic)",
       "Honey lime drizzle (honey, lime juice, chilli flakes)"
     ],
@@ -15921,7 +15895,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Chilli Lime Chicken",
     "page": 262,
     "image": "media/recipes/mealprep-chilli-lime-chicken.jpg",
-    "description": "10g FAT Fresh, zesty and slightly spicy with a vibrant citrus kick. Pairs perfectly with rice, salads, or light sauces for a refreshing, flavourful meal. EXCLUSIVE MEAL PREP",
+    "description": "Fresh, zesty and slightly spicy with a vibrant citrus kick. Pairs perfectly with rice, salads, or light sauces for a refreshing, flavourful meal. EXCLUSIVE MEAL PREP",
     "macros": {
       "protein": 38,
       "carbs": 8,
@@ -15946,15 +15920,13 @@ window.COOKBOOK_RECIPES = [
     ],
     "steps": [
       "STEP 1: PREP & MARINATE THE CHICKEN Trim excess fat from the chicken thighs and place them in a large mixing bowl. Add salt, black pepper, minced garlic, chilli flakes, smoked paprika, honey, lime zest, lime juice, and light soy sauce. Mix thoroughly with your hands until the chicken is fully coated and the colour deepens. Set aside to marinate for at least 30 minutes (longer gives deeper flavour).",
-      "S T E P 2 : M A K E T H E A H I V E R D E S AU C E In a blender, combine Greek yogurt, light mayo, honey, deseeded green chilli, fresh coriander, salt, and pepper. Blend until completely smooth, then bottle and refrigerate for the week.",
-      "S T E P 3 : C O O K T H E C H I C K E N Spread the marinated chicken thighs evenly on a lined sheet pan, ensuring they sit in a single layer for even browning. Oven bake or air fry at 200°C / 400°F for 20-22 minutes, until juicy with lightly charred edges.",
-      "S T E P 4 : R E S T & S TO R E T H E C H I C K E N Let the chicken rest for 5 minutes to retain its juices. For meal prep, store the chicken whole in airtight glass containers and include all resting juices for maximum flavour and moisture. Slice into cubes only when serving. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Chilli Lime Chicken works extremely well in simple, Mexican-inspired combinations, for example:",
-      "With cilantro lime rice and fresh pico de gallo",
+      "Step 2 : M A K E T H E A H I V E R D E S AU C E In a blender, combine Greek yogurt, light mayo, honey, deseeded green chilli, fresh coriander, salt, and pepper. Blend until completely smooth, then bottle and refrigerate for the week.",
+      "Step 3 : C O O K T H E C H I C K E N Spread the marinated chicken thighs evenly on a lined sheet pan, ensuring they sit in a single layer for even browning. Oven bake or air fry at 200°C / 400°F for 20-22 minutes, until juicy with lightly charred edges.",
+      "Step 4 : R E S T & S TO R E T H E C H I C K E N Let the chicken rest for 5 minutes to retain its juices. For meal prep, store the chicken whole in airtight glass containers and include all resting juices for maximum flavour and moisture. Slice into cubes only when serving. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "This Chilli Lime Chicken works extremely well in simple, Mexican-inspired combinations, for example: With cilantro lime rice and fresh pico de gallo",
       "With crispy air fried seasoned potatoes",
       "In a mexican-style salad bowl with black beans, corn, and cucumber SAUCE PAIRING SUGGESTIONS",
-      "This chicken also pairs well with:",
-      "Ahi verde creamy sauce (included in this recipe)",
+      "This chicken also pairs well with: Ahi verde creamy sauce (included in this recipe)",
       "Chipotle yogurt sauce (yogurt, chipotle, lime)",
       "Lime-garlic crema (yogurt, garlic, lime juice)"
     ],
@@ -15975,7 +15947,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Honey Chilli Crisp Chicken",
     "page": 264,
     "image": "media/recipes/mealprep-honey-chilli-crisp-chicken.jpg",
-    "description": "14 g FAT Sweet, spicy and packed with crispy chilli oil flavour and crunch. Perfect with rice and fresh toppings to balance richness and heat.",
+    "description": "Sweet, spicy and packed with crispy chilli oil flavour and crunch. Perfect with rice and fresh toppings to balance richness and heat.",
     "macros": {
       "protein": 37,
       "carbs": 5,
@@ -15991,14 +15963,12 @@ window.COOKBOOK_RECIPES = [
     ],
     "steps": [
       "STEP 1: PREP & MARINATE THE CHICKEN Trim any excess fat from the boneless chicken thighs, then place them in a mixing bowl. Add salt, black pepper, garlic powder, paprika, chilli crisp (mostly the crisp, minimal oil), and honey. Mix thoroughly with your hands until the chicken is evenly coated and the colour deepens. Set aside to marinate for at least 30 minutes.",
-      "S T E P 2 : C O O K T H E C H I C K E N Spread the marinated chicken thighs evenly on a lined sheet pan. Oven bake or air fry at 190°C / 385°F for 16-18 minutes, until golden brown, juicy, and lightly charred on the edges.",
-      "S T E P 3 : R E S T & S TO R E T H E C H I C K E N ( K E E P T H I G H S W H O L E ) Once the chicken is cooked, allow it to rest for 5 minutes. For meal prep purposes, keep the chicken whole to retain maximum juiciness throughout the week. Pour all the tray juices over the thighs - this adds flavour, prevents drying, and enhances the honey chilli glaze as it cools. Slice into cubes only when serving to maintain the best texture and moisture. Enjoy your flavour packed, high protein chicken for the week! BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Honey Chilli Crisp Chicken works extremely well with fresh, bright Asian-inspired sides, for example:",
-      "With coconut rice and a pineapple, avocado, cucumber salsa",
+      "Step 2 : C O O K T H E C H I C K E N Spread the marinated chicken thighs evenly on a lined sheet pan. Oven bake or air fry at 190°C / 385°F for 16-18 minutes, until golden brown, juicy, and lightly charred on the edges.",
+      "Step 3 : R E S T & S TO R E T H E C H I C K E N ( K E E P T H I G H S W H O L E ) Once the chicken is cooked, allow it to rest for 5 minutes. For meal prep purposes, keep the chicken whole to retain maximum juiciness throughout the week. Pour all the tray juices over the thighs - this adds flavour, prevents drying, and enhances the honey chilli glaze as it cools. Slice into cubes only when serving to maintain the best texture and moisture. Enjoy your flavour packed, high protein chicken for the week! BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "This Honey Chilli Crisp Chicken works extremely well with fresh, bright Asian-inspired sides, for example: With coconut rice and a pineapple, avocado, cucumber salsa",
       "With jasmine rice and quick pickled cucumbers",
       "In a warm wrap with shredded cabbage and lime SAUCE PAIRING SUGGESTIONS",
-      "Sauces designed to match the flavour and suitable for meal prep:",
-      "Honey chilli yogurt drizzle (yogurt, lime, honey, pinch of chilli flakes)",
+      "Sauces designed to match the flavour and suitable for meal prep: Honey chilli yogurt drizzle (yogurt, lime, honey, pinch of chilli flakes)",
       "Chilli-lime mayo (olive-oil-based mayo, lime juice, garlic)",
       "Cilantro yogurt sauce (yogurt, coriander, lime, garlic, pinch of salt)"
     ],
@@ -16019,7 +15989,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Korean Ground Beef",
     "page": 266,
     "image": "media/recipes/mealprep-korean-ground-beef.jpg",
-    "description": "10 g FAT Sweet, savoury and umami-rich with a glossy Korean style glaze. Works perfectly with rice, vegetables, and a drizzle of spicy creamy sauce.",
+    "description": "Sweet, savoury and umami-rich with a glossy Korean style glaze. Works perfectly with rice, vegetables, and a drizzle of spicy creamy sauce.",
     "macros": {
       "protein": 36,
       "carbs": 17,
@@ -16040,15 +16010,13 @@ window.COOKBOOK_RECIPES = [
       "30g (1.1oz) Rice Vinegar"
     ],
     "steps": [
-      "S T E P 1 : M A K E T H E KO R E A N M A R I N A D E In a mixing bowl, combine light soy sauce, dark soy sauce, honey, minced garlic, and gochujang. Mix until smooth and fully combined. This marinade will be used for both the beef and optional rice.",
-      "S T E P 2 : C O O K T H E B E E F Heat a pan over medium-high heat. Add a small amount of olive oil if needed, then cook the 1000g minced beef for about 6-8 minutes, breaking it apart with a spatula until fully browned with no pink remaining.",
-      "S T E P 3 : A D D T H E M A R I N A D E & S TO R E Lower the heat to medium, then add half of the prepared Korean sauce, the chopped green onions, and sesame seeds. Stir well and cook for 4-5 minutes until the beef becomes glossy, golden, and slightly caramelised. Once done, remove from heat and transfer the cooked beef into airtight glass containers, spreading it evenly so it cools quickly before storing for meal prep. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "Perfect for simple, Korean-inspired meal prep bowls. Great options include:",
-      "With steamed jasmine rice and cucumbers",
+      "Step 1 : M A K E T H E KO R E A N M A R I N A D E In a mixing bowl, combine light soy sauce, dark soy sauce, honey, minced garlic, and gochujang. Mix until smooth and fully combined. This marinade will be used for both the beef and optional rice.",
+      "Step 2 : C O O K T H E B E E F Heat a pan over medium-high heat. Add a small amount of olive oil if needed, then cook the 1000g minced beef for about 6-8 minutes, breaking it apart with a spatula until fully browned with no pink remaining.",
+      "Step 3 : A D D T H E M A R I N A D E & S TO R E Lower the heat to medium, then add half of the prepared Korean sauce, the chopped green onions, and sesame seeds. Stir well and cook for 4-5 minutes until the beef becomes glossy, golden, and slightly caramelised. Once done, remove from heat and transfer the cooked beef into airtight glass containers, spreading it evenly so it cools quickly before storing for meal prep. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "Perfect for simple, Korean-inspired meal prep bowls. Great options include: With steamed jasmine rice and cucumbers",
       "With kimchi and stir-fried veggies",
       "In lettuce cups with rice and sliced green onion SAUCE PAIRING SUGGESTIONS",
-      "This Korean beef goes well with:",
-      "Spicy korean sauce (included in this recipe)",
+      "This Korean beef goes well with: Spicy korean sauce (included in this recipe)",
       "Gochujang yogurt drizzle (yogurt, gochujang, lime)",
       "Honey-soy garlic sauce (honey, soy, garlic)"
     ],
@@ -16069,7 +16037,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Garlic Herb Chicken",
     "page": 268,
     "image": "media/recipes/mealprep-garlic-herb-chicken.jpg",
-    "description": "14 g FAT Simple, clean and flavourful with a rich garlic and herb profile. A versatile option that pairs well with almost anything from rice to potatoes and salads.",
+    "description": "Simple, clean and flavourful with a rich garlic and herb profile. A versatile option that pairs well with almost anything from rice to potatoes and salads.",
     "macros": {
       "protein": 37,
       "carbs": 2,
@@ -16087,14 +16055,12 @@ window.COOKBOOK_RECIPES = [
       "40g (1.4oz) Reduced Fat Butter (for cooking)"
     ],
     "steps": [
-      "S T E P 1 : M A R I N AT E T H E C H I C K E N Place the chicken thighs in a large mixing bowl. Add garlic paste, salt, black pepper, mixed herbs, parsley, paprika, chilli flakes, and olive oil. Mix thoroughly until every piece is coated and the colour deepens. Set aside to marinate.",
-      "S T E P 2 : C O O K U N T I L G O L D E N Heat a pan over medium heat and melt the butter. Add the chicken thighs in a single layer and cook for 5-6 minutes per side until a deep golden crust forms »» » Continue and the chicken is cooked through. Remove and set aside to rest, then repeat with the remaining chicken.",
-      "S T E P 3 : M E A L P R E P S TO R AG E Keep the chicken whole for storing (this prevents moisture loss). Let it rest fully, then transfer the thighs to airtight glass containers along with the buttery pan juices for flavour. Slice into cubes only when serving to keep each portion juicy and tender. ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN This Garlic Herb Chicken works extremely well with rich, creamy, fragrant sides that",
-      "complement its herb-forward flavour. For example:",
-      "Creamy mashed potatoes (with garlic, butter, and a splash of warm milk)",
+      "Step 1 : M A R I N AT E T H E C H I C K E N Place the chicken thighs in a large mixing bowl. Add garlic paste, salt, black pepper, mixed herbs, parsley, paprika, chilli flakes, and olive oil. Mix thoroughly until every piece is coated and the colour deepens. Set aside to marinate.",
+      "Step 2 : C O O K U N T I L G O L D E N Heat a pan over medium heat and melt the butter. Add the chicken thighs in a single layer and cook for 5-6 minutes per side until a deep golden crust forms and the chicken is cooked through. Remove and set aside to rest, then repeat with the remaining chicken.",
+      "Step 3 : M E A L P R E P S TO R AG E Keep the chicken whole for storing (this prevents moisture loss). Let it rest fully, then transfer the thighs to airtight glass containers along with the buttery pan juices for flavour. Slice into cubes only when serving to keep each portion juicy and tender. ENJOY! BEST WAYS TO SERVE AND PAIR THIS PROTEIN This Garlic Herb Chicken works extremely well with rich, creamy, fragrant sides that",
+      "complement its herb-forward flavour. For example: Creamy mashed potatoes (with garlic, butter, and a splash of warm milk)",
       "Parmesan butter rice (fragrant, golden, and ultra comforting) SAUCE PAIRING SUGGESTIONS",
-      "This chicken also pairs well with:",
-      "Creamy garlic mushroom sauce",
+      "This chicken also pairs well with: Creamy garlic mushroom sauce",
       "Lemon herb yogurt sauce",
       "Parmesan cream sauce (lightened with milk or broth)"
     ],
@@ -16115,7 +16081,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Teriyaki Ground Beef",
     "page": 270,
     "image": "media/recipes/mealprep-teriyaki-ground-beef.jpg",
-    "description": "17g FAT Sweet, savoury and slightly sticky with classic teriyaki flavour. Perfect for rice bowls with fresh vegetables and a creamy sauce drizzle.",
+    "description": "Sweet, savoury and slightly sticky with classic teriyaki flavour. Perfect for rice bowls with fresh vegetables and a creamy sauce drizzle.",
     "macros": {
       "protein": 41,
       "carbs": 13,
@@ -16139,14 +16105,12 @@ window.COOKBOOK_RECIPES = [
     ],
     "steps": [
       "STEP 1: MAKE THE TERIYAKI SAUCE BASE In a bowl, mix together light soy sauce, dark soy sauce, honey/maple syrup, rice vinegar, and minced garlic. This will be used to flavour the beef once browned.",
-      "S T E P 2 : B R OW N T H E B E E F Heat a pan over medium-high heat and melt the light butter. Add the ground beef and cook for 6-8 minutes, breaking it apart with a spatula until fully »» » Continue browned with no pink remaining.",
-      "S T E P 3 : A D D T H E F L AVO U R Lower the heat to medium. Add all of the prepared teriyaki sauce, plus green onions and sesame seeds. Stir well and cook for another 4-5 minutes until the beef becomes golden, juicy, and slightly sticky. Transfer to airtight glass containers and allow to cool before storing. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Garlic Teriyaki Beef pairs perfectly with simple, high-protein, low-calorie options, for example:",
-      "Teriyaki egg fried rice made",
+      "Step 2 : B R OW N T H E B E E F Heat a pan over medium-high heat and melt the light butter. Add the ground beef and cook for 6-8 minutes, breaking it apart with a spatula until fully browned with no pink remaining.",
+      "Step 3 : A D D T H E F L AVO U R Lower the heat to medium. Add all of the prepared teriyaki sauce, plus green onions and sesame seeds. Stir well and cook for another 4-5 minutes until the beef becomes golden, juicy, and slightly sticky. Transfer to airtight glass containers and allow to cool before storing. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
+      "This Garlic Teriyaki Beef pairs perfectly with simple, high-protein, low-calorie options, for example: Teriyaki egg fried rice made",
       "Sticky jasmine rice + cucumber slaw",
       "Lettuce wraps with cucumber and green onion SAUCE PAIRING SUGGESTIONS",
-      "This beef also works well with:",
-      "Low-cal yum yum sauce (included in the recipe)",
+      "This beef also works well with: Low-cal yum yum sauce (included in the recipe)",
       "Soy-garlic yogurt sauce (yogurt, garlic, soy, lime)",
       "Chilli lime yogurt drizzle (yogurt, sriracha, lime juice)"
     ],
@@ -16167,7 +16131,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Nacho Ground Beef",
     "page": 272,
     "image": "media/recipes/mealprep-nacho-ground-beef.jpg",
-    "description": "17g FAT Bold, cheesy and loaded with Tex-Mex flavour. Perfect for loaded bowls with chips, fresh salsa, and creamy nacho cheese sauce.",
+    "description": "Bold, cheesy and loaded with Tex-Mex flavour. Perfect for loaded bowls with chips, fresh salsa, and creamy nacho cheese sauce.",
     "macros": {
       "protein": 41,
       "carbs": 13,
@@ -16194,15 +16158,13 @@ window.COOKBOOK_RECIPES = [
       "60g (2.1oz) Jalapeño Juice (Optional)"
     ],
     "steps": [
-      "S T E P 1 : C O O K T H E B E E F Heat a large pan over medium high heat, add the butter, then cook the ground beef for 5-7 minutes, breaking it apart with a spatula until fully browned with no pink remaining.",
-      "S T E P 2 : A D D S E A S O N I N G S Once browned, stir in the taco spice mix, tomato paste, chopped jalapeños, and jalapeño juice. Cook for 2 more minutes until the flavours intensify and »» » Continue the beef turns juicy and fragrant. Set aside.",
+      "Step 1 : C O O K T H E B E E F Heat a large pan over medium high heat, add the butter, then cook the ground beef for 5-7 minutes, breaking it apart with a spatula until fully browned with no pink remaining.",
+      "Step 2 : A D D S E A S O N I N G S Once browned, stir in the taco spice mix, tomato paste, chopped jalapeños, and jalapeño juice. Cook for 2 more minutes until the flavours intensify and the beef turns juicy and fragrant. Set aside.",
       "STEP 3: MAKE THE NACHO CHEESE SAUCE Using the same pan on low heat, add the evaporated milk, American cheese slices, cheddar, and a splash of jalapeño juice (optional). Stir continuously until the cheese melts and the sauce becomes silky and smooth. Transfer to a container and refrigerate for later use. BEST WAYS TO SERVE AND PAIR THIS PROTEIN",
-      "This Nacho Ground Beef works extremely well in bold, Tex-Mex inspired combinations, for example:",
-      "With mexican rice or tomato lime rice",
+      "This Nacho Ground Beef works extremely well in bold, Tex-Mex inspired combinations, for example: With mexican rice or tomato lime rice",
       "In a warm tortilla wrap with lettuce, jalapeños, and pico de gallo",
       "In a loaded salad bowl with black beans, corn, salsa, and crisp lettuce SAUCE PAIRING SUGGESTIONS",
-      "This beef also pairs well with:",
-      "Nacho cheese sauce (included in this recipe)",
+      "This beef also pairs well with: Nacho cheese sauce (included in this recipe)",
       "Chipotle yogurt sauce (yogurt, chipotle, lime)",
       "Salsa verde or tomatillo dressing"
     ],
@@ -16223,7 +16185,7 @@ window.COOKBOOK_RECIPES = [
     "title": "Beef Shawarma",
     "page": 274,
     "image": "media/recipes/mealprep-beef-shawarma.jpg",
-    "description": "23 g FAT Deep, aromatic spices with tender, juicy beef and rich Middle Eastern flavour. Pairs perfectly with rice, wraps, fresh salads, and tangy sauces.",
+    "description": "Deep, aromatic spices with tender, juicy beef and rich Middle Eastern flavour. Pairs perfectly with rice, wraps, fresh salads, and tangy sauces.",
     "macros": {
       "protein": 37,
       "carbs": 4,
@@ -16240,19 +16202,17 @@ window.COOKBOOK_RECIPES = [
       "1 Tsp Cumin",
       "1 Tsp Ginger Powder You will use 3.5 servings for 1000g beef. Beef Shawarma Marinade",
       "1400g (49oz / 3.1lbs) Lean Sirloin Beef, thinly sliced",
-      "3.5 servings Shawarma Spice Mix",
       "6 Tsp (30ml) Olive Oil",
       "Juice of 1.5 Lemon",
       "45g (1.6oz) Reduced Fat Butter (for cooking) Onion Mix",
       "350g (12.3oz) Red Onion, thinly sliced",
-      "3.5 Tbsp Fresh Parsley, chopped",
       "2 Tbsp Sumac",
       "Juice of 1.5 Lemons"
     ],
     "steps": [
-      "S T E P 1 : M A R I N AT E T H E B E E F Thinly slice the sirloin beef into extra thin strips. Place in a large mixing bowl and add 2.5 servings of shawarma spice mix, olive oil, and lemon juice. Mix thoroughly until fully coated and set aside to marinate.",
-      "S T E P 2 : P R E PA R E T H E O N I O N M I X In a separate bowl, combine the thinly sliced red onion, chopped parsley, sumac, and lemon juice. Mix well and set aside. This will be used as a fresh topping.",
-      "STEP 3: COOK THE BEEF Heat a pan on high heat and melt some of the butter. Sear the marinated beef for 1-2 minutes to get a quick char. Reduce heat to medium, add the remaining butter and parsley, and sauté for another 1-2 minutes until evenly coated and golden brown. Remove the beef from the pan and set aside. Repeat until all beef is cooked."
+      "Step 1 : M A R I N AT E T H E B E E F Thinly slice the sirloin beef into extra thin strips. Place in a large mixing bowl and add 2.5 servings of shawarma spice mix, olive oil, and lemon juice. Mix thoroughly until fully coated and set aside to marinate.",
+      "Step 2 : P R E PA R E T H E O N I O N M I X In a separate bowl, combine the thinly sliced red onion, chopped parsley, sumac, and lemon juice. Mix well and set aside. This will be used as a fresh topping.",
+      "5 Tbsp Fresh Parsley, chopped"
     ],
     "tags": [],
     "links": {},
@@ -16264,4 +16224,4 @@ window.COOKBOOK_RECIPES = [
       }
     ]
   }
-]
+];
