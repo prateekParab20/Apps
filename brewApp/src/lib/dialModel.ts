@@ -1,13 +1,21 @@
 /**
  * Brewsense dial model — local, open heuristic (no cloud AI).
  * Learns from your star ratings + taste tags to tweak Meraki recipes.
+ * When a bag is selected, bean dials (roast / process / decaf) seed the base.
  */
 import type {
+  CatalogCoffee,
   MerakiRecipe,
+  PersonalBean,
   PreInfusionBar,
   RecipeRating,
   TasteTag,
 } from "./types";
+import {
+  adaptRecipeForBean,
+  beanDialHints,
+  suggestRecipe,
+} from "./recipeEngine";
 
 function clamp(n: number, min: number, max: number) {
   return Math.min(max, Math.max(min, n));
@@ -199,14 +207,17 @@ export function applyDialModel(
 }
 
 /**
- * Build a "Suggested for you" recipe for a drink: start from your best-rated
- * style (or the classic starter), blend toward winning snapshots, then apply
- * aggressive dial corrections from taste tags.
+ * Build a "Suggested for you" recipe for a drink:
+ * 1) bag dial (roast / process / acidity / decaf) when a coffee is selected
+ * 2) best-rated starter style + winning snapshots
+ * 3) aggressive taste-tag corrections
  */
 export function buildSuggestedRecipe(
   drink: MerakiRecipe["drink"],
   starters: MerakiRecipe[],
   ratings: RecipeRating[],
+  coffee: CatalogCoffee | null = null,
+  personal: PersonalBean | null = null,
 ): MerakiRecipe {
   const forDrink = starters.filter((s) => s.drink === drink);
   const classic =
@@ -232,19 +243,56 @@ export function buildSuggestedRecipe(
     .filter((r) => r.stars >= 4)
     .sort((a, b) => b.stars - a.stars || b.createdAt.localeCompare(a.createdAt))[0];
 
-  let base: MerakiRecipe = { ...best };
+  const hasBag = !!(coffee || personal);
+  // Seed from specialty dial when a bag is locked; else from rated starter style.
+  let base: MerakiRecipe = hasBag
+    ? suggestRecipe(drink, coffee, personal)
+    : { ...best };
+
+  if (hasBag && best) {
+    // Keep milk / cup style from the preferred starter while bean owns extraction.
+    base = adaptRecipeForBean(
+      {
+        ...best,
+        roastLevel: base.roastLevel,
+        doseGrams: base.doseGrams,
+        grindSize: base.grindSize,
+        yieldGrams: base.yieldGrams,
+        brewTempC: base.brewTempC,
+        ratio: base.ratio,
+        targetTimeSecMin: base.targetTimeSecMin,
+        targetTimeSecMax: base.targetTimeSecMax,
+        preInfusion: base.preInfusion,
+        preInfusionBar: base.preInfusionBar,
+        preInfusionSec: base.preInfusionSec,
+        groupHeadTempC: base.groupHeadTempC,
+      },
+      coffee,
+      personal,
+    );
+  }
+
   if (winner?.snapshot) {
     const snap = winner.snapshot;
+    // Ratings nudge grind/temp/yield but don't erase bag roast dials.
+    const bagWeight = hasBag ? 0.65 : 0.5;
+    const rateWeight = 1 - bagWeight;
     base = {
       ...base,
-      doseGrams: snap.doseGrams,
-      grindSize: Math.round((best.grindSize + snap.grindSize) / 2),
-      yieldGrams: round1((best.yieldGrams + snap.yieldGrams) / 2),
-      brewTempC: Math.round((best.brewTempC + snap.brewTempC) / 2),
-      preInfusion: snap.preInfusion,
-      preInfusionBar: snap.preInfusionBar,
+      doseGrams: hasBag ? base.doseGrams : snap.doseGrams,
+      grindSize: Math.round(
+        base.grindSize * bagWeight + snap.grindSize * rateWeight,
+      ),
+      yieldGrams: round1(
+        base.yieldGrams * bagWeight + snap.yieldGrams * rateWeight,
+      ),
+      brewTempC: Math.round(
+        base.brewTempC * bagWeight + snap.brewTempC * rateWeight,
+      ),
+      preInfusion: hasBag ? base.preInfusion : snap.preInfusion,
+      preInfusionBar: hasBag ? base.preInfusionBar : snap.preInfusionBar,
       preInfusionSec: Math.round(
-        (best.preInfusionSec + snap.preInfusionSec) / 2,
+        base.preInfusionSec * bagWeight + snap.preInfusionSec * rateWeight,
       ),
     };
     base.ratio = round1(base.yieldGrams / Math.max(base.doseGrams, 0.1));
@@ -253,17 +301,31 @@ export function buildSuggestedRecipe(
   const pool = relevantRatings(ratings, { ...base, drink });
   const advice = applyDialModel(base, pool, "aggressive");
   const learned = drinkRatings.length > 0;
+  const hints = beanDialHints(coffee, personal);
+  const beanName =
+    personal?.name ||
+    (coffee ? `${coffee.name} · ${coffee.country}` : null);
+
+  const notes = [
+    ...(hints.length ? hints.slice(0, 2) : []),
+    learned
+      ? advice.rationale[0] ??
+        `Tuned from ${drinkRatings.length} of your ${drink} ratings`
+      : hasBag
+        ? "Bag dial first — rate shots to personalize further"
+        : "Rate a few shots — this slot will evolve from your taste tags",
+  ].join(" · ");
 
   return {
     ...advice.recipe,
     id: `suggested-${drink}`,
     starterId: `suggested-${drink}`,
     drink,
-    beanLabel: "Suggested for you",
-    tastingNotes: learned
-      ? advice.rationale[0] ??
-        `Tuned from ${drinkRatings.length} of your ${drink} ratings`
-      : "Rate a few shots — this slot will evolve from your taste tags",
+    beanLabel: beanName
+      ? `Suggested · ${beanName}`
+      : "Suggested for you",
+    roastLevel: advice.recipe.roastLevel,
+    tastingNotes: notes,
     avgRating: averageStars(ratings, `suggested-${drink}`).avg,
     ratingCount: averageStars(ratings, `suggested-${drink}`).count,
   };

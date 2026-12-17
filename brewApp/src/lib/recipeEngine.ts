@@ -15,7 +15,7 @@ function round1(n: number) {
   return Math.round(n * 10) / 10;
 }
 
-function inferRoastFromScores(
+export function inferRoastFromScores(
   coffee: CatalogCoffee | null,
   personal: PersonalBean | null,
 ): "light" | "medium" | "medium-dark" | "dark" {
@@ -109,6 +109,19 @@ export function suggestRecipe(
     preInfusionSec = clamp(preInfusionSec + 2, 5, 15);
   }
 
+  const decaf =
+    personal?.caffeine === "decaf" ||
+    coffee?.caffeine === "decaf" ||
+    /decaf/i.test(process) ||
+    /decaf/i.test(personal?.name || coffee?.name || "");
+  if (decaf) {
+    // Decaf often extracts unevenly / tastes muted — soft longer PI + slight heat.
+    brewTempC = clamp(brewTempC + 1, 90, 96);
+    preInfusion = true;
+    preInfusionSec = clamp(preInfusionSec + 2, 5, 15);
+    grindSize = clamp(grindSize - 1, 10, 16);
+  }
+
   const yieldGrams = round1(doseGrams * ratio);
   ratio = round1(yieldGrams / doseGrams);
 
@@ -199,4 +212,113 @@ export function formatRatio(ratio: number) {
 export function formatPreInfusion(r: MerakiRecipe): string {
   if (!r.preInfusion) return "Off";
   return `${r.preInfusionBar} bar · ${r.preInfusionSec}s`;
+}
+
+/**
+ * Bean → extraction heuristics (specialty espresso practice):
+ * - Light roast: denser / less soluble → finer, hotter, longer ratio & PI, longer shot
+ * - Dark roast: more soluble → coarser, cooler, shorter ratio/time; PI often off
+ * - Natural/honey: more fines / fruit → longer gentler PI
+ * - High acidity cup scores → hotter + finer + 4 bar PI
+ * - Decaf: often muted / uneven → slightly hotter, longer soft PI
+ * - Blend (multi-origin label): keep closer to classic 1:2; SO light pushes long ratio
+ */
+export function beanDialHints(
+  coffee: CatalogCoffee | null,
+  personal: PersonalBean | null,
+): string[] {
+  if (!coffee && !personal) return [];
+  const roast = inferRoastFromScores(coffee, personal);
+  const process = personal?.process || coffee?.process || "";
+  const natural = isNatural(process);
+  const decaf =
+    personal?.caffeine === "decaf" ||
+    coffee?.caffeine === "decaf" ||
+    /decaf/i.test(process) ||
+    /decaf/i.test(personal?.name || coffee?.name || "");
+  const hints: string[] = [];
+  if (roast === "light") {
+    hints.push("Light roast → finer, hotter, longer yield & pre-infusion");
+  } else if (roast === "dark") {
+    hints.push("Dark roast → coarser, cooler, shorter shot; PI often off");
+  } else if (roast === "medium-dark") {
+    hints.push("Medium-dark → classic dial with a touch cooler");
+  }
+  if (natural) hints.push("Natural/honey process → longer soft pre-infusion");
+  if (decaf) hints.push("Decaf → slightly hotter + longer gentle PI");
+  if ((coffee?.acidity ?? 0) >= 8.4) {
+    hints.push("High acidity cup → hotter, finer, 4 bar PI");
+  }
+  return hints;
+}
+
+/** Overlay bag-driven dial offsets onto a starter / style template. */
+export function adaptRecipeForBean(
+  recipe: MerakiRecipe,
+  coffee: CatalogCoffee | null,
+  personal: PersonalBean | null,
+): MerakiRecipe {
+  if (!coffee && !personal) return recipe;
+
+  const bean = suggestRecipe(recipe.drink, coffee, personal);
+  // Keep style name from the starter; take extraction from bean dial + style blend.
+  const grindSize = Math.round((recipe.grindSize + bean.grindSize) / 2);
+  const brewTempC = Math.round((recipe.brewTempC + bean.brewTempC) / 2);
+  const yieldGrams = round1((recipe.yieldGrams + bean.yieldGrams) / 2);
+  const doseGrams = bean.doseGrams || recipe.doseGrams;
+  const preInfusion = bean.preInfusion || recipe.preInfusion;
+  const preInfusionBar =
+    bean.preInfusionBar === 4 || recipe.preInfusionBar === 4 ? 4 : 3;
+  const preInfusionSec = clamp(
+    Math.round((recipe.preInfusionSec + bean.preInfusionSec) / 2),
+    5,
+    15,
+  );
+  const targetTimeSecMin = Math.round(
+    (recipe.targetTimeSecMin + bean.targetTimeSecMin) / 2,
+  );
+  const targetTimeSecMax = Math.round(
+    (recipe.targetTimeSecMax + bean.targetTimeSecMax) / 2,
+  );
+
+  return {
+    ...recipe,
+    ...((recipe.drink === "latte" ||
+      recipe.drink === "cappuccino" ||
+      recipe.drink === "flat_white") && {
+      milkTempC: bean.milkTempC ?? recipe.milkTempC,
+      steamLevel: bean.steamLevel ?? recipe.steamLevel,
+      milkGrams: recipe.milkGrams ?? bean.milkGrams,
+    }),
+    ...(recipe.drink === "americano" && {
+      hotWaterGrams: recipe.hotWaterGrams ?? bean.hotWaterGrams,
+    }),
+    roastLevel: bean.roastLevel,
+    doseGrams,
+    grindSize,
+    yieldGrams,
+    brewTempC,
+    ratio: round1(yieldGrams / Math.max(doseGrams, 0.1)),
+    targetTimeSecMin,
+    targetTimeSecMax,
+    preInfusion,
+    preInfusionBar: preInfusionBar as PreInfusionBar,
+    preInfusionSec,
+    groupHeadTempC: bean.groupHeadTempC,
+  };
+}
+
+/** Prefer starters whose roast band matches the bag. */
+export function roastAffinity(
+  starterRoast: string,
+  bagRoast: string,
+): number {
+  if (starterRoast === bagRoast) return 3;
+  const order = ["light", "medium", "medium-dark", "dark"];
+  const a = order.indexOf(starterRoast);
+  const b = order.indexOf(bagRoast);
+  if (a < 0 || b < 0) return 1;
+  const d = Math.abs(a - b);
+  if (d === 1) return 2;
+  return 0;
 }

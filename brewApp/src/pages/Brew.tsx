@@ -125,7 +125,7 @@ export function Brew() {
     ? `${activePersonal.roaster || "Your bag"}${activePersonal.caffeine === "decaf" ? " · Decaf" : ""} · ${activePersonal.roastLevel}`
     : activeCoffee
       ? `${activeCoffee.brand ? `${activeCoffee.brand} · ` : ""}${activeCoffee.country}${activeCoffee.caffeine === "decaf" ? " · Decaf" : ""}`
-      : "Optional: lock a bag in Beans — recipes work either way";
+      : "Lock a bag in Beans — Suggested dials roast, process & brew time";
 
   const drinkRecipes = useMemo(
     () => starterCards.filter((r) => r.drink === activeDrink),
@@ -204,7 +204,7 @@ export function Brew() {
         <p className="eyebrow">Ready recipes</p>
         <h1 className="brand brew-brand">Brewsense</h1>
         <p className="lede brew-lede">
-          Dialed Meraki shots — try one, rate it, let Suggested learn.
+          Dialed for your bag’s roast & process — try one, rate, Suggested learns.
         </p>
       </header>
 
@@ -327,6 +327,9 @@ export function Brew() {
           <h2 className="section-title">More options</h2>
           <p className="muted brew-note">
             Suggested for you
+            {activePersonal || activeCoffee
+              ? " · bag roast & process"
+              : ""}
             {ratings.length > 0 ? ` · ${ratings.length} ratings` : ""}.
           </p>
           <div className="recipe-list stagger">
