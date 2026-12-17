@@ -4,8 +4,8 @@
   "description": "Open-source Meraki espresso recipes and MIFARE CoffeeSense tag helper",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#f6f1e8",
-  "theme_color": "#f6f1e8",
+  "background_color": "#faf6f1",
+  "theme_color": "#faf6f1",
   "icons": [
     {
       "src": "icon.svg",

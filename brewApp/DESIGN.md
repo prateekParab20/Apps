@@ -1,50 +1,40 @@
 # Brewsense design system
 
-Direction from the user’s Tiff reference plus [ui-design](https://github.com/topics/ui-design) templates:
-[ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) Soft UI Evolution,
-[transitions.dev](https://github.com/Jakubantalik/transitions.dev) motion patterns,
-[anti-slop](https://github.com/miqdadbadjuber/anti-slop) (no purple glow / generic AI chrome).
+Soft UI Evolution ([ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)) +
+[transitions.dev](https://github.com/Jakubantalik/transitions.dev) motion, with a **coffee** palette
+(milk paper, espresso, honey) — not forest wellness green.
 
 ## Style
 
-**Soft UI Evolution** — soft shadows, subtle depth, calming, organic radii. Wellness energy, espresso product.
+Soft shadows, subtle depth, organic radii. Espresso product energy.
 
 ## Color
 
 | Role | Light | Dark |
 |------|-------|------|
-| Background | `#f6f1e8` cream paper | `#143028` deep forest |
-| Elevated | `#fffcf7` | `#1c3d32` |
-| Ink | `#1a2e24` | `#f4efe6` |
-| Accent (CTA / active) | `#1f4d3a` forest | `#e8915a` soft sun |
-| Warm highlight | `#e8915a` | `#f0b07a` |
+| Background | `#faf6f1` milk paper | `#1a120e` espresso |
+| Elevated | `#fffdfb` | `#261a14` |
+| Ink | `#2a1810` | `#f6efe7` |
+| Accent (CTA / active) | `#5c3a28` espresso | `#d4a05a` honey |
+| Warm highlight | `#c9853a` honey | `#e0b46a` |
+| Focus panel | `#3f261a` | `#2e1c14` |
 
-Avoid: neon, purple→indigo gradients, flat pure black.
+Avoid: forest green, neon, purple→indigo gradients, flat pure black.
 
 ## Type
 
-- Display: **Fraunces** (editorial serif — brand + section titles)
+- Display: **Fraunces**
 - UI: **DM Sans**
-- Brand name is the hero signal on Brew; drink chips stay secondary
+- Brand name is the hero signal on Brew
 
 ## Motion
 
 - Ease: `cubic-bezier(0.22, 1, 0.36, 1)`
-- Card hover: 1px lift + shadow deepen (card-resize family)
-- Page / panel: short `riseIn` (opacity + 8px Y)
+- Card hover lift + staggered recipe reveal
 - Respect `prefers-reduced-motion`
 
 ## Components
 
-- Chips: pill, soft shadow; active = solid accent fill
-- Recipe cards: large radius (~18px), soft inset highlight
-- Primary CTA: solid accent, no gradient chrome
-- Theme toggle: Light / Dark / Auto (persisted)
-
-## Checklist
-
-- [x] Light + dark modes
-- [x] Contrast-minded ink on paper / cream on forest
-- [x] Focus-visible rings
-- [x] Reduced motion
-- [x] SVG nav icons (no emoji icons)
+- Chips: pill; active = solid accent
+- Focus panel: espresso brown with cream chips
+- Theme toggle: Light / Dark / Auto

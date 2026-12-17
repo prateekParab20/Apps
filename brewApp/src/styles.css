@@ -1,26 +1,28 @@
 :root,
 html.light {
-  /* Tiff-inspired: cream paper + forest green + soft sun */
+  /* Soft UI — milk paper + espresso + honey (coffee, not forest) */
   color-scheme: light;
-  --bg: #f6f1e8;
-  --bg-elevated: #fffcf7;
-  --bg-soft: #ebe3d4;
-  --ink: #1a2e24;
-  --ink-muted: #5c6b62;
-  --accent: #1f4d3a;
-  --accent-soft: rgba(31, 77, 58, 0.12);
-  --accent-deep: #16382b;
-  --warm: #e8915a;
-  --warm-soft: rgba(232, 145, 90, 0.18);
-  --line: rgba(26, 46, 36, 0.1);
+  --bg: #faf6f1;
+  --bg-elevated: #fffdfb;
+  --bg-soft: #f0e6da;
+  --ink: #2a1810;
+  --ink-muted: #7a5c4a;
+  --accent: #5c3a28;
+  --accent-soft: rgba(92, 58, 40, 0.12);
+  --accent-deep: #3f261a;
+  --warm: #c9853a;
+  --warm-soft: rgba(201, 133, 58, 0.18);
+  --line: rgba(42, 24, 16, 0.1);
   --danger: #c24b3f;
-  --ok: #2f8f6a;
-  --shadow: 0 14px 32px rgba(26, 46, 36, 0.08);
+  --ok: #4f8a62;
+  --shadow: 0 14px 32px rgba(42, 24, 16, 0.08);
   --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.7) inset,
-    0 10px 24px rgba(26, 46, 36, 0.06);
-  --glow-a: rgba(232, 145, 90, 0.22);
-  --glow-b: rgba(31, 77, 58, 0.1);
-  --nav-bg: rgba(255, 252, 247, 0.88);
+    0 10px 24px rgba(42, 24, 16, 0.06);
+  --glow-a: rgba(201, 133, 58, 0.22);
+  --glow-b: rgba(92, 58, 40, 0.1);
+  --nav-bg: rgba(255, 253, 251, 0.9);
+  --panel: #3f261a;
+  --panel-ink: #f6efe7;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --display: "Fraunces", Georgia, serif;
   --body: "DM Sans", system-ui, sans-serif;
@@ -33,51 +35,56 @@ html.light {
 
 html.dark {
   color-scheme: dark;
-  --bg: #143028;
-  --bg-elevated: #1c3d32;
-  --bg-soft: #24483b;
-  --ink: #f4efe6;
-  --ink-muted: #a8b5ad;
-  --accent: #e8915a;
-  --accent-soft: rgba(232, 145, 90, 0.18);
-  --accent-deep: #d4783f;
-  --warm: #f0b07a;
-  --warm-soft: rgba(240, 176, 122, 0.16);
-  --line: rgba(244, 239, 230, 0.12);
+  --bg: #1a120e;
+  --bg-elevated: #261a14;
+  --bg-soft: #322118;
+  --ink: #f6efe7;
+  --ink-muted: #b5a090;
+  --accent: #d4a05a;
+  --accent-soft: rgba(212, 160, 90, 0.18);
+  --accent-deep: #c08a3e;
+  --warm: #e0b46a;
+  --warm-soft: rgba(224, 180, 106, 0.16);
+  --line: rgba(246, 239, 231, 0.12);
   --danger: #ff7a6e;
-  --ok: #6dcca0;
-  --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --ok: #6db38a;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
   --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 12px 28px rgba(0, 0, 0, 0.28);
-  --glow-a: rgba(232, 145, 90, 0.16);
-  --glow-b: rgba(109, 204, 160, 0.08);
-  --nav-bg: rgba(20, 48, 40, 0.9);
+    0 12px 28px rgba(0, 0, 0, 0.3);
+  --glow-a: rgba(212, 160, 90, 0.16);
+  --glow-b: rgba(92, 58, 40, 0.25);
+  --nav-bg: rgba(26, 18, 14, 0.92);
+  --panel: #2e1c14;
+  --panel-ink: #f6efe7;
 }
 
 @media (prefers-color-scheme: dark) {
   html:not(.light):not(.dark) {
     color-scheme: dark;
-    --bg: #143028;
-    --bg-elevated: #1c3d32;
-    --bg-soft: #24483b;
-    --ink: #f4efe6;
-    --ink-muted: #a8b5ad;
-    --accent: #e8915a;
-    --accent-soft: rgba(232, 145, 90, 0.18);
-    --accent-deep: #d4783f;
-    --warm: #f0b07a;
-    --warm-soft: rgba(240, 176, 122, 0.16);
-    --line: rgba(244, 239, 230, 0.12);
+    --bg: #1a120e;
+    --bg-elevated: #261a14;
+    --bg-soft: #322118;
+    --ink: #f6efe7;
+    --ink-muted: #b5a090;
+    --accent: #d4a05a;
+    --accent-soft: rgba(212, 160, 90, 0.18);
+    --accent-deep: #c08a3e;
+    --warm: #e0b46a;
+    --warm-soft: rgba(224, 180, 106, 0.16);
+    --line: rgba(246, 239, 231, 0.12);
     --danger: #ff7a6e;
-    --ok: #6dcca0;
-    --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    --ok: #6db38a;
+    --shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
     --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
-      0 12px 28px rgba(0, 0, 0, 0.28);
-    --glow-a: rgba(232, 145, 90, 0.16);
-    --glow-b: rgba(109, 204, 160, 0.08);
-    --nav-bg: rgba(20, 48, 40, 0.9);
+      0 12px 28px rgba(0, 0, 0, 0.3);
+    --glow-a: rgba(212, 160, 90, 0.16);
+    --glow-b: rgba(92, 58, 40, 0.25);
+    --nav-bg: rgba(26, 18, 14, 0.92);
+    --panel: #2e1c14;
+    --panel-ink: #f6efe7;
   }
 }
+
 
 * {
   box-sizing: border-box;
@@ -172,7 +179,7 @@ a {
 }
 
 html.dark .theme-toggle button.on {
-  color: #143028;
+  color: #1a120e;
 }
 
 .main {
@@ -231,8 +238,8 @@ html.dark .theme-toggle button.on {
   margin: 8px 0 22px;
   padding: 18px 16px 16px;
   border-radius: var(--radius);
-  background: #1f4d3a;
-  color: #f4efe6;
+  background: var(--panel);
+  color: var(--panel-ink);
   box-shadow: var(--shadow);
   position: relative;
   overflow: hidden;
@@ -245,12 +252,12 @@ html.dark .theme-toggle button.on {
   top: -40%;
   width: 70%;
   height: 140%;
-  background: radial-gradient(circle, rgba(232, 145, 90, 0.22), transparent 60%);
+  background: radial-gradient(circle, var(--warm-soft), transparent 60%);
   pointer-events: none;
 }
 
 html.dark .focus-panel {
-  background: linear-gradient(160deg, #24483b 0%, #1a3329 100%);
+  background: linear-gradient(160deg, #3a2418 0%, #2a1810 100%);
   border: 1px solid color-mix(in srgb, var(--warm) 35%, var(--line));
 }
 
@@ -261,7 +268,7 @@ html.dark .focus-panel {
   font-size: 1.35rem;
   font-weight: 600;
   margin: 0 0 6px;
-  color: #fffcf7;
+  color: var(--panel-ink);
 }
 
 .focus-lede {
@@ -269,7 +276,7 @@ html.dark .focus-panel {
   z-index: 1;
   margin: 0 0 14px;
   font-size: 0.9rem;
-  color: rgba(244, 239, 230, 0.78);
+  color: color-mix(in srgb, var(--panel-ink) 78%, transparent);
 }
 
 .focus-panel .drink-row {
@@ -279,21 +286,21 @@ html.dark .focus-panel {
 }
 
 .focus-panel .drink-chip {
-  background: rgba(255, 252, 247, 0.1);
-  border-color: rgba(244, 239, 230, 0.18);
-  color: rgba(244, 239, 230, 0.88);
+  background: color-mix(in srgb, var(--panel-ink) 12%, transparent);
+  border-color: color-mix(in srgb, var(--panel-ink) 20%, transparent);
+  color: color-mix(in srgb, var(--panel-ink) 90%, transparent);
   box-shadow: none;
 }
 
 .focus-panel .drink-chip.active {
-  background: #fffcf7;
-  color: #1f4d3a;
+  background: #fffdfb;
+  color: #3f261a;
   border-color: transparent;
   box-shadow: var(--shadow-soft);
 }
 
 html.dark .focus-panel .drink-chip.active {
-  color: #143028;
+  color: #1a120e;
 }
 
 .brew-section {
@@ -386,7 +393,7 @@ html.dark .focus-panel .drink-chip.active {
 }
 
 html.dark .drink-chip.active {
-  color: #143028;
+  color: #1a120e;
 }
 
 .cta {
@@ -404,7 +411,7 @@ html.dark .drink-chip.active {
 }
 
 html.dark .cta {
-  color: #143028;
+  color: #1a120e;
 }
 
 .cta:hover {
@@ -425,7 +432,7 @@ html.dark .cta {
 html.dark .cta.secondary {
   background: var(--accent);
   border-color: transparent;
-  color: #143028;
+  color: #1a120e;
   font-weight: 650;
 }
 
@@ -1087,7 +1094,7 @@ html.dark .cta.secondary {
 }
 
 html.dark .ro-badge {
-  color: #143028;
+  color: #1a120e;
 }
 
 .ro-top {
