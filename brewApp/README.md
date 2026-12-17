@@ -39,13 +39,13 @@ npm run preview
 
 ### Deploy
 
-- **Vercel (same pattern as StrongLean):** from `brewApp/`, link a Vercel project with
-  root directory `brewApp`, framework Vite, output `dist`. Production alias e.g.
-  `meraki-brewsense.vercel.app` (`brewsense.vercel.app` may already be taken).
+- **Production (Vercel):** https://meraki-brewsense.vercel.app  
+  (also https://meraki-brewsense-shadow-monarch7.vercel.app)  
+  Project: `shadow-monarch7/meraki-brewsense`, root directory `brewApp`, Vite → `dist`.
   ```bash
-  cd brewApp && npx vercel --prod
+  cd brewApp && vercel deploy --prod --scope shadow-monarch7
   ```
-  Anonymous temp: `npx vercel deploy --temporary` then claim the URL to keep it.
+  Git pushes to `main` on `prateekParab20/Apps` also build this project (root `brewApp`).
 - **GitHub Pages:** `npm run build:pages`, commit `dist/`, merge to `main`.  
   Live at `https://prateekparab20.github.io/Apps/brewApp/dist/`
 
