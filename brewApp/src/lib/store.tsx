@@ -1,0 +1,494 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import * as db from "./db";
+import {
+  applyDialModel,
+  averageStars,
+  buildSuggestedRecipe,
+  relevantRatings,
+} from "./dialModel";
+import type { CaffeineFilter } from "./offSearch";
+import { suggestRecipe } from "./recipeEngine";
+import { STARTER_RECIPES } from "./starters";
+import type {
+  CatalogCoffee,
+  DrinkKind,
+  MerakiRecipe,
+  PersonalBean,
+  RecipeRating,
+  RoastLevel,
+  TabId,
+  TasteTag,
+} from "./types";
+
+const ALL_DRINKS: DrinkKind[] = [
+  "espresso",
+  "latte",
+  "cappuccino",
+  "flat_white",
+  "americano",
+];
+
+const PREF_ACTIVE_BAG = "activePersonalId";
+
+interface Store {
+  tab: TabId;
+  setTab: (t: TabId) => void;
+  coffees: CatalogCoffee[];
+  specialty: CatalogCoffee[];
+  catalogReady: boolean;
+  beans: PersonalBean[];
+  recipes: MerakiRecipe[];
+  ratings: RecipeRating[];
+  refreshLibrary: () => Promise<void>;
+  activeCatalogId: string | null;
+  activePersonalId: string | null;
+  setActiveCatalog: (id: string | null) => void;
+  setActivePersonal: (id: string | null) => void;
+  selectBagFromCatalog: (coffee: CatalogCoffee) => Promise<PersonalBean>;
+  activeCoffee: CatalogCoffee | null;
+  activePersonal: PersonalBean | null;
+  activeDrink: DrinkKind;
+  setActiveDrink: (d: DrinkKind) => void;
+  draft: MerakiRecipe;
+  setDraft: (r: MerakiRecipe) => void;
+  regenerateDraft: () => void;
+  applyStarter: (recipe: MerakiRecipe) => void;
+  tweakWithModel: () => void;
+  dialRationale: string[];
+  rateDraft: (stars: number, tags: TasteTag[], note?: string) => Promise<void>;
+  starterCards: MerakiRecipe[];
+  saveDialIn: () => Promise<void>;
+  demoOpen: boolean;
+  setDemoOpen: (v: boolean) => void;
+  tagRecipe: MerakiRecipe | null;
+  openTagWriter: (recipe?: MerakiRecipe) => void;
+  beanQuery: string;
+  setBeanQuery: (q: string) => void;
+  caffeineFilter: CaffeineFilter;
+  setCaffeineFilter: (f: CaffeineFilter) => void;
+  filteredCoffees: CatalogCoffee[];
+  filteredSpecialty: CatalogCoffee[];
+  selectedBeanId: string | null;
+  setSelectedBeanId: (id: string | null) => void;
+  addBagFromQuery: (name?: string) => Promise<PersonalBean>;
+}
+
+const Ctx = createContext<Store | null>(null);
+
+function roastFromCoffee(coffee: CatalogCoffee): RoastLevel {
+  if (coffee.roastHint) return coffee.roastHint;
+  if (coffee.caffeine === "decaf" || /decaf/i.test(coffee.process)) {
+    return "medium";
+  }
+  const acidity = coffee.acidity ?? 7.5;
+  const body = coffee.body ?? 7.5;
+  if (acidity >= 8.3 && body <= 8.0) return "light";
+  if (body >= 8.3 && acidity <= 7.8) return "dark";
+  if (body >= 8.0) return "medium-dark";
+  return "medium";
+}
+
+function specialtyMatches(c: CatalogCoffee, q: string): boolean {
+  if (!q) return true;
+  const hay = [
+    c.name,
+    c.brand,
+    c.country,
+    c.region,
+    c.process,
+    ...(c.aliases ?? []),
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+  return tokens.every((t) => hay.includes(t));
+}
+
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [tab, setTab] = useState<TabId>("brew");
+  const [coffees, setCoffees] = useState<CatalogCoffee[]>([]);
+  const [specialty, setSpecialty] = useState<CatalogCoffee[]>([]);
+  const [catalogReady, setCatalogReady] = useState(false);
+  const [beans, setBeans] = useState<PersonalBean[]>([]);
+  const [recipes, setRecipes] = useState<MerakiRecipe[]>([]);
+  const [ratings, setRatings] = useState<RecipeRating[]>([]);
+  const [activeCatalogId, setActiveCatalogId] = useState<string | null>(null);
+  const [activePersonalId, setActivePersonalId] = useState<string | null>(null);
+  const [activeDrink, setActiveDrink] = useState<DrinkKind>("espresso");
+  const [draft, setDraft] = useState<MerakiRecipe>(() =>
+    suggestRecipe("espresso", null, null),
+  );
+  const [dialRationale, setDialRationale] = useState<string[]>([]);
+  const [demoOpen, setDemoOpen] = useState(false);
+  const [tagRecipe, setTagRecipe] = useState<MerakiRecipe | null>(null);
+  const [beanQuery, setBeanQuery] = useState("");
+  const [caffeineFilter, setCaffeineFilter] =
+    useState<CaffeineFilter>("all");
+  const [selectedBeanId, setSelectedBeanId] = useState<string | null>(null);
+  const [lockAutoSuggest, setLockAutoSuggest] = useState(false);
+  const ratingsRef = useRef(ratings);
+  ratingsRef.current = ratings;
+
+  const refreshLibrary = useCallback(async () => {
+    const [b, r, ratingsList] = await Promise.all([
+      db.listBeans(),
+      db.listRecipes(),
+      db.listRatings(),
+    ]);
+    setBeans(b);
+    setRecipes(r);
+    setRatings(ratingsList);
+  }, []);
+
+  useEffect(() => {
+    void (async () => {
+      await refreshLibrary();
+      const saved = await db.getPref(PREF_ACTIVE_BAG);
+      if (saved) setActivePersonalId(saved);
+    })();
+  }, [refreshLibrary]);
+
+  useEffect(() => {
+    const base = import.meta.env.BASE_URL;
+    void Promise.all([
+      fetch(`${base}data/coffees.json`)
+        .then((r) => r.json())
+        .catch(() => [] as CatalogCoffee[]),
+      fetch(`${base}data/specialty.json`)
+        .then((r) => r.json())
+        .catch(() => [] as CatalogCoffee[]),
+    ]).then(([cqi, spec]) => {
+      setCoffees(cqi as CatalogCoffee[]);
+      setSpecialty(spec as CatalogCoffee[]);
+      setCatalogReady(true);
+    });
+  }, []);
+
+  const persistActiveBag = useCallback(async (id: string | null) => {
+    if (id) await db.setPref(PREF_ACTIVE_BAG, id);
+    else await db.setPref(PREF_ACTIVE_BAG, "");
+  }, []);
+
+  const activeCoffee =
+    coffees.find((c) => c.id === activeCatalogId) ?? null;
+  const activePersonal =
+    beans.find((b) => b.id === activePersonalId) ?? null;
+
+  const regenerateDraft = useCallback(() => {
+    setLockAutoSuggest(false);
+    const base = suggestRecipe(
+      activeDrink,
+      activePersonal ? null : activeCoffee,
+      activePersonal,
+    );
+    const advice = applyDialModel(
+      base,
+      relevantRatings(ratingsRef.current, base),
+    );
+    setDraft(advice.recipe);
+    const bagName =
+      activePersonal?.name || activeCoffee?.name || null;
+    setDialRationale(
+      bagName
+        ? [`Dialed for your bag: ${bagName}.`, ...advice.rationale]
+        : [
+            "No bag selected yet — pick one in Beans to lock recipes.",
+            ...advice.rationale,
+          ],
+    );
+  }, [activeDrink, activeCoffee, activePersonal]);
+
+  useEffect(() => {
+    if (lockAutoSuggest) return;
+    regenerateDraft();
+  }, [regenerateDraft, lockAutoSuggest]);
+
+  const selectBagFromCatalog = useCallback(
+    async (coffee: CatalogCoffee) => {
+      const now = new Date().toISOString();
+      const existing = beans.find(
+        (b) =>
+          b.matchedCatalogId === coffee.id ||
+          (coffee.barcode && b.barcode === coffee.barcode),
+      );
+      const bean: PersonalBean = existing
+        ? {
+            ...existing,
+            name: coffee.name,
+            roaster: coffee.brand || existing.roaster,
+            origin: coffee.country || existing.origin,
+            process: coffee.process || existing.process,
+            caffeine: coffee.caffeine ?? existing.caffeine,
+            barcode: coffee.barcode ?? existing.barcode,
+            matchedCatalogId: coffee.id,
+            updatedAt: now,
+          }
+        : {
+            id: `bag-${Date.now()}`,
+            name: coffee.name,
+            roaster: coffee.brand || coffee.region || "",
+            origin: coffee.country || "",
+            process: coffee.process || "",
+            roastLevel: roastFromCoffee(coffee),
+            tastingNotes: [coffee.brand, coffee.country, coffee.process]
+              .filter(Boolean)
+              .join(" · "),
+            openedAt: now.slice(0, 10),
+            barcode: coffee.barcode,
+            matchedCatalogId: coffee.id,
+            caffeine: coffee.caffeine ?? "unknown",
+            createdAt: now,
+            updatedAt: now,
+          };
+      await db.saveBean(bean);
+      await refreshLibrary();
+      setLockAutoSuggest(false);
+      setActivePersonalId(bean.id);
+      setActiveCatalogId(null);
+      await persistActiveBag(bean.id);
+      return bean;
+    },
+    [beans, persistActiveBag, refreshLibrary],
+  );
+
+  const applyStarter = useCallback(
+    (recipe: MerakiRecipe) => {
+      setLockAutoSuggest(true);
+      setActiveDrink(recipe.drink);
+      const starterId = recipe.starterId ?? recipe.id;
+      const isSuggested = starterId.startsWith("suggested-");
+      // Keep the recipe's dialed style name/notes; bag only influences roast + rationale.
+      const onBag: MerakiRecipe = {
+        ...recipe,
+        starterId,
+        roastLevel:
+          activePersonal?.roastLevel ||
+          recipe.roastLevel,
+      };
+      // Suggested cards are already aggressively dialed — don't soften them again.
+      const advice = isSuggested
+        ? {
+            recipe: onBag,
+            rationale: [
+              recipe.tastingNotes ||
+                "Evolves from your ratings for this drink.",
+            ],
+          }
+        : applyDialModel(onBag, relevantRatings(ratings, onBag));
+      setDraft({
+        ...advice.recipe,
+        id: `draft-${Date.now()}`,
+        starterId,
+        beanLabel: recipe.beanLabel,
+        tastingNotes: recipe.tastingNotes,
+      });
+      setDialRationale([
+        activePersonal || activeCoffee
+          ? `“${recipe.beanLabel}” on ${
+              activePersonal?.name || activeCoffee?.name
+            } — brew it, then rate.`
+          : `“${recipe.beanLabel}” ready — brew it, then rate.`,
+        ...advice.rationale,
+      ]);
+    },
+    [ratings, activePersonal, activeCoffee],
+  );
+
+  const tweakWithModel = useCallback(() => {
+    const advice = applyDialModel(draft, relevantRatings(ratings, draft));
+    setDraft(advice.recipe);
+    setDialRationale(advice.rationale);
+  }, [draft, ratings]);
+
+  const rateDraft = useCallback(
+    async (stars: number, tags: TasteTag[], note = "") => {
+      const rating: RecipeRating = {
+        id: `rating-${Date.now()}`,
+        recipeId: draft.starterId ?? draft.id,
+        starterId: draft.starterId,
+        stars,
+        tags,
+        note,
+        drink: draft.drink,
+        roastLevel: draft.roastLevel,
+        snapshot: {
+          doseGrams: draft.doseGrams,
+          grindSize: draft.grindSize,
+          yieldGrams: draft.yieldGrams,
+          brewTempC: draft.brewTempC,
+          preInfusion: draft.preInfusion,
+          preInfusionBar: draft.preInfusionBar,
+          preInfusionSec: draft.preInfusionSec,
+        },
+        createdAt: new Date().toISOString(),
+      };
+      await db.saveRating(rating);
+      await refreshLibrary();
+      const nextRatings = [rating, ...ratings];
+      const advice = applyDialModel(
+        draft,
+        relevantRatings(nextRatings, draft),
+      );
+      setDraft(advice.recipe);
+      setDialRationale([`Saved ${stars}★ rating.`, ...advice.rationale]);
+    },
+    [draft, ratings, refreshLibrary],
+  );
+
+  const saveDialIn = useCallback(async () => {
+    const saved = {
+      ...draft,
+      id: `saved-${Date.now()}`,
+      savedAt: new Date().toISOString(),
+    };
+    await db.saveRecipe(saved);
+    await refreshLibrary();
+  }, [draft, refreshLibrary]);
+
+  const openTagWriter = useCallback(
+    (recipe?: MerakiRecipe) => {
+      setTagRecipe(recipe ?? draft);
+      setTab("tag");
+    },
+    [draft],
+  );
+
+  const filteredCoffees = useMemo(() => {
+    const q = beanQuery.trim().toLowerCase();
+    if (!q) return coffees.slice(0, 80);
+    return coffees
+      .filter(
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          c.country.toLowerCase().includes(q) ||
+          c.region.toLowerCase().includes(q) ||
+          c.process.toLowerCase().includes(q) ||
+          c.variety.toLowerCase().includes(q) ||
+          (c.brand?.toLowerCase().includes(q) ?? false),
+      )
+      .slice(0, 100);
+  }, [beanQuery, coffees]);
+
+  const filteredSpecialty = useMemo(() => {
+    const q = beanQuery.trim().toLowerCase();
+    const rows = specialty.filter((c) => specialtyMatches(c, q));
+    if (!q) return rows.slice(0, 40);
+    return rows.slice(0, 60);
+  }, [beanQuery, specialty]);
+
+  const addBagFromQuery = useCallback(
+    async (name?: string) => {
+      const label = (name ?? beanQuery).trim() || "My coffee";
+      const now = new Date().toISOString();
+      const bean: PersonalBean = {
+        id: `bag-${Date.now()}`,
+        name: label,
+        roaster: "",
+        origin: "",
+        process: "",
+        roastLevel: "medium",
+        tastingNotes: "",
+        openedAt: now.slice(0, 10),
+        caffeine: "unknown",
+        createdAt: now,
+        updatedAt: now,
+      };
+      await db.saveBean(bean);
+      await refreshLibrary();
+      setLockAutoSuggest(false);
+      setActivePersonalId(bean.id);
+      setActiveCatalogId(null);
+      await persistActiveBag(bean.id);
+      return bean;
+    },
+    [beanQuery, persistActiveBag, refreshLibrary],
+  );
+
+  const starterCards = useMemo(() => {
+    const staticCards = STARTER_RECIPES.map((s) => {
+      const { avg, count } = averageStars(ratings, s.starterId ?? s.id);
+      return { ...s, avgRating: avg, ratingCount: count };
+    });
+    // One evolving "Suggested for you" per drink, rebuilt from ratings.
+    const suggested = ALL_DRINKS.map((d) =>
+      buildSuggestedRecipe(d, STARTER_RECIPES, ratings),
+    );
+    return [...suggested, ...staticCards];
+  }, [ratings]);
+
+  const value: Store = {
+    tab,
+    setTab,
+    coffees,
+    specialty,
+    catalogReady,
+    beans,
+    recipes,
+    ratings,
+    refreshLibrary,
+    activeCatalogId,
+    activePersonalId,
+    setActiveCatalog: (id) => {
+      setLockAutoSuggest(false);
+      setActiveCatalogId(id);
+      if (id) {
+        setActivePersonalId(null);
+        void persistActiveBag(null);
+      }
+    },
+    setActivePersonal: (id) => {
+      setLockAutoSuggest(false);
+      setActivePersonalId(id);
+      if (id) setActiveCatalogId(null);
+      void persistActiveBag(id);
+    },
+    selectBagFromCatalog,
+    activeCoffee,
+    activePersonal,
+    activeDrink,
+    setActiveDrink: (d) => {
+      // Don't unlock auto-suggest — Brew applies a ready recipe for the drink.
+      setActiveDrink(d);
+    },
+    draft,
+    setDraft,
+    regenerateDraft,
+    applyStarter,
+    tweakWithModel,
+    dialRationale,
+    rateDraft,
+    starterCards,
+    saveDialIn,
+    demoOpen,
+    setDemoOpen,
+    tagRecipe,
+    openTagWriter,
+    beanQuery,
+    setBeanQuery,
+    caffeineFilter,
+    setCaffeineFilter,
+    filteredCoffees,
+    filteredSpecialty,
+    selectedBeanId,
+    setSelectedBeanId,
+    addBagFromQuery,
+  };
+
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
+export function useStore() {
+  const ctx = useContext(Ctx);
+  if (!ctx) throw new Error("useStore outside provider");
+  return ctx;
+}

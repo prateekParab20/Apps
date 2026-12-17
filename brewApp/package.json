@@ -1,0 +1,32 @@
+{
+  "name": "brewsense",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "build:pages": "BREW_BASE=/Apps/brewApp/dist/ tsc -b && BREW_BASE=/Apps/brewApp/dist/ vite build",
+    "build:data": "node scripts/build-coffee-data.mjs",
+    "build:specialty": "node scripts/build-specialty-ccc.mjs",
+    "lint": "oxlint",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
+  },
+  "dependencies": {
+    "@zxing/browser": "^0.2.1",
+    "idb": "^8.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tesseract.js": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "oxlint": "^1.97.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.3"
+  }
+}
