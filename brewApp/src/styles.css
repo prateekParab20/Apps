@@ -203,6 +203,123 @@ html.dark .theme-toggle button.on {
   }
 }
 
+:focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 3px;
+}
+
+.brew-hero {
+  margin-top: 4px;
+  margin-bottom: 18px;
+}
+
+.brew-brand {
+  font-size: clamp(2rem, 8vw, 2.45rem);
+  color: var(--ink);
+}
+
+.bag-card {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 16px;
+}
+
+.focus-panel {
+  margin: 8px 0 22px;
+  padding: 18px 16px 16px;
+  border-radius: var(--radius);
+  background: #1f4d3a;
+  color: #f4efe6;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.focus-panel::after {
+  content: "";
+  position: absolute;
+  right: -20%;
+  top: -40%;
+  width: 70%;
+  height: 140%;
+  background: radial-gradient(circle, rgba(232, 145, 90, 0.22), transparent 60%);
+  pointer-events: none;
+}
+
+html.dark .focus-panel {
+  background: #0f241c;
+  border: 1px solid var(--line);
+}
+
+.focus-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: #fffcf7;
+}
+
+.focus-lede {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: rgba(244, 239, 230, 0.78);
+}
+
+.focus-panel .drink-row {
+  position: relative;
+  z-index: 1;
+  margin-top: 0;
+}
+
+.focus-panel .drink-chip {
+  background: rgba(255, 252, 247, 0.1);
+  border-color: rgba(244, 239, 230, 0.18);
+  color: rgba(244, 239, 230, 0.88);
+  box-shadow: none;
+}
+
+.focus-panel .drink-chip.active {
+  background: #fffcf7;
+  color: #1f4d3a;
+  border-color: transparent;
+  box-shadow: var(--shadow-soft);
+}
+
+html.dark .focus-panel .drink-chip.active {
+  color: #143028;
+}
+
+.brew-section {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.brew-section .section-title {
+  margin-top: 8px;
+}
+
+.stagger > * {
+  animation: riseIn 0.5s var(--ease) both;
+}
+
+.stagger > *:nth-child(1) { animation-delay: 0.02s; }
+.stagger > *:nth-child(2) { animation-delay: 0.06s; }
+.stagger > *:nth-child(3) { animation-delay: 0.1s; }
+.stagger > *:nth-child(4) { animation-delay: 0.14s; }
+.stagger > *:nth-child(5) { animation-delay: 0.18s; }
+.stagger > *:nth-child(6) { animation-delay: 0.22s; }
+.stagger > *:nth-child(7) { animation-delay: 0.26s; }
+.stagger > *:nth-child(8) { animation-delay: 0.3s; }
+
+
+
 .brand {
   font-family: var(--display);
   font-weight: 600;
@@ -531,6 +648,12 @@ html.dark .cta.secondary {
   text-transform: uppercase;
   color: var(--ink-muted);
   padding: 6px 2px;
+  border-radius: 10px;
+}
+
+.nav button:hover {
+  color: var(--ink);
+  background: var(--accent-soft);
 }
 
 .nav button.active {

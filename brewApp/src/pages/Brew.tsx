@@ -200,42 +200,56 @@ export function Brew() {
 
   return (
     <div className="brew-compact">
-      <p className="eyebrow">Brewsense</p>
-      <div className="bag-head">
+      <header className="brew-hero">
+        <p className="eyebrow">Ready recipes</p>
+        <h1 className="brand brew-brand">Brewsense</h1>
+        <p className="lede brew-lede">
+          Dialed Meraki shots — try one, rate it, let Suggested learn.
+        </p>
+      </header>
+
+      <div className="bag-head bag-card">
         <div>
-          <h1 className="brand brew-title">{hero}</h1>
-          <p className="lede brew-lede">{sub}</p>
+          <div className="eyebrow">Bag</div>
+          <div className="li-title">{hero}</div>
+          <p className="li-meta">{sub}</p>
         </div>
         <button
           type="button"
           className="cta secondary bag-change"
           onClick={() => setTab("beans")}
         >
-          {hasBag ? "Change" : "Bag"}
+          {hasBag ? "Change" : "Pick"}
         </button>
       </div>
 
-      <div className="drink-row brew-drinks">
-        {DRINKS.map((d) => (
-          <button
-            key={d}
-            type="button"
-            className={`drink-chip${activeDrink === d ? " active" : ""}`}
-            onClick={() => pickDrink(d)}
-          >
-            {DRINK_LABELS[d]}
-          </button>
-        ))}
-      </div>
+      <section className="focus-panel" aria-label="Drink">
+        <h2 className="focus-title">Focus on the cup</h2>
+        <p className="focus-lede">
+          Pick a drink — settings are already dialed.
+        </p>
+        <div className="drink-row brew-drinks">
+          {DRINKS.map((d) => (
+            <button
+              key={d}
+              type="button"
+              className={`drink-chip${activeDrink === d ? " active" : ""}`}
+              onClick={() => pickDrink(d)}
+            >
+              {DRINK_LABELS[d]}
+            </button>
+          ))}
+        </div>
+      </section>
 
       {suggested && (
-        <>
+        <section className="brew-section">
+          <h2 className="section-title">Suggested for you</h2>
           <p className="muted brew-note">
-            Suggested for you — evolves from your ratings (stronger corrections
-            from taste tags).
-            {ratings.length > 0 ? ` ${ratings.length} ratings so far.` : ""}
+            Evolves from your ratings
+            {ratings.length > 0 ? ` · ${ratings.length} so far` : ""}.
           </p>
-          <div className="recipe-list">
+          <div className="recipe-list stagger">
             <RecipeCard
               r={suggested}
               active={draft.starterId === suggested.starterId}
@@ -245,27 +259,28 @@ export function Brew() {
               }}
             />
           </div>
-        </>
+        </section>
       )}
 
-      <p className="muted brew-note">
-        More ready {DRINK_LABELS[activeDrink]} recipes — already dialed. Tap,
-        brew, rate.
-      </p>
-
-      <div className="recipe-list">
-        {readyList.map((r) => (
-          <RecipeCard
-            key={r.id}
-            r={r}
-            active={draft.starterId === r.starterId}
-            onPick={() => {
-              applyStarter(r);
-              setShowRate(false);
-            }}
-          />
-        ))}
-      </div>
+      <section className="brew-section">
+        <h2 className="section-title">
+          Ready {DRINK_LABELS[activeDrink]}
+        </h2>
+        <p className="muted brew-note">Tap, brew, rate.</p>
+        <div className="recipe-list stagger">
+          {readyList.map((r) => (
+            <RecipeCard
+              key={r.id}
+              r={r}
+              active={draft.starterId === r.starterId}
+              onPick={() => {
+                applyStarter(r);
+                setShowRate(false);
+              }}
+            />
+          ))}
+        </div>
+      </section>
 
       {draft.starterId && (
         <div className="selected-recipe">
