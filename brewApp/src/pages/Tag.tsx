@@ -62,27 +62,35 @@ export function Tag() {
 
       <ol className="steps">
         <li>
-          Get blank <strong>MIFARE Classic 1K</strong> tags (not NTAG215) and an
-          Android phone with NFC.
+          <span>
+            Get blank <strong>MIFARE Classic 1K</strong> tags (not NTAG215) and an
+            Android phone with NFC.
+          </span>
         </li>
         <li>
-          Install open-source{" "}
-          <a
-            href="https://github.com/ikarus23/MifareClassicTool"
-            target="_blank"
-            rel="noreferrer"
-          >
-            MIFARE Classic Tool
-          </a>
-          .
+          <span>
+            Install open-source{" "}
+            <a
+              href="https://github.com/ikarus23/MifareClassicTool"
+              target="_blank"
+              rel="noreferrer"
+            >
+              MIFARE Classic Tool
+            </a>
+            .
+          </span>
         </li>
         <li>
-          Download the .mct dump below → MCT → Write Tag → Write Dump →{" "}
-          <strong>uncheck Sector 0</strong> → hold phone on the blank tag.
+          <span>
+            Download the .mct dump below → MCT → Write Tag → Write Dump →{" "}
+            <strong>uncheck Sector 0</strong> → hold phone on the blank tag.
+          </span>
         </li>
         <li>
-          Tap the written tag on Meraki’s CoffeeSense pad, then start grind/brew
-          on the machine.
+          <span>
+            Tap the written tag on Meraki’s CoffeeSense pad, then start grind/brew
+            on the machine.
+          </span>
         </li>
       </ol>
 

@@ -138,7 +138,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           c.variety.toLowerCase().includes(q),
       )
       .slice(0, 100);
-  }, [beanQuery]);
+  }, [beanQuery, coffees]);
 
   const value: Store = {
     tab,

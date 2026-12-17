@@ -516,17 +516,17 @@ a {
 
 .steps li {
   counter-increment: step;
-  display: grid;
-  grid-template-columns: 28px 1fr;
+  display: flex;
   gap: 10px;
-  align-items: start;
+  align-items: flex-start;
   color: var(--ink-muted);
   font-size: 0.92rem;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .steps li::before {
   content: counter(step);
+  flex: 0 0 28px;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -537,6 +537,11 @@ a {
   color: var(--accent);
   font-size: 0.8rem;
   font-weight: 600;
+}
+
+.steps li > span {
+  flex: 1;
+  min-width: 0;
 }
 
 .viewfinder {
