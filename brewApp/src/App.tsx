@@ -1,5 +1,7 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Nav } from "./components/Nav";
+import { ThemeToggle } from "./components/ThemeToggle";
+import { applyTheme, readThemeMode } from "./lib/theme";
 import { StoreProvider, useStore } from "./lib/store";
 import { Beans } from "./pages/Beans";
 import { Brew } from "./pages/Brew";
@@ -15,6 +17,9 @@ function Screens() {
   const { tab } = useStore();
   return (
     <>
+      <header className="shell-top">
+        <ThemeToggle />
+      </header>
       <main className="main">
         {tab === "brew" && <Brew />}
         {tab === "beans" && <Beans />}
@@ -33,6 +38,10 @@ function Screens() {
 }
 
 export default function App() {
+  useEffect(() => {
+    applyTheme(readThemeMode());
+  }, []);
+
   return (
     <StoreProvider>
       <div className="app-shell">
