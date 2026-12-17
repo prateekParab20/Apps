@@ -16,13 +16,24 @@ window.CookbookRender = (() => {
       .replace(/"/g, "&quot;");
   }
 
-  function macrosLine(m) {
-    if (!m || m.calories == null) return "";
-    const parts = [`${m.calories} cal`];
+  function macrosLine(m, servingSize) {
+    if (!m) return "";
+    const parts = [];
+    if (m.calories != null) parts.push(`${m.calories} cal`);
     if (m.protein != null) parts.push(`${m.protein}g P`);
     if (m.carbs != null) parts.push(`${m.carbs}g C`);
     if (m.fat != null) parts.push(`${m.fat}g F`);
-    return parts.join(" · ");
+    if (!parts.length) return "";
+    const macros = parts.join(" · ");
+    return servingSize ? `${macros} · ${servingSize}` : macros;
+  }
+
+  function cardServingSize(servingSize) {
+    if (!servingSize) return "";
+    // Keep browse cards compact; full text lives on the detail view.
+    if (servingSize.length <= 42) return servingSize;
+    const short = servingSize.split(";")[0].trim();
+    return short.length <= 42 ? short : `${short.slice(0, 39)}…`;
   }
 
   function socialLinks(links) {
@@ -78,7 +89,7 @@ window.CookbookRender = (() => {
             ${dietBadge}
           </div>
           <h3>${esc(r.title)}</h3>
-          <div class="macros">${esc(macrosLine(r.macros))}</div>
+          <div class="macros">${esc(macrosLine(r.macros, cardServingSize(r.servingSize)))}</div>
         </div>
       </article>`;
       })
@@ -128,6 +139,9 @@ window.CookbookRender = (() => {
       m.carbs != null ? ["Carbs", `${m.carbs}g`] : null,
       m.fat != null ? ["Fat", `${m.fat}g`] : null,
     ].filter(Boolean);
+    const servingNote = recipe.servingSize
+      ? `<p class="serving-size">Per serving: ${esc(recipe.servingSize)}</p>`
+      : "";
 
     const hasSubs = !!(recipe.substitutions && recipe.substitutions.length);
     const rawIngredients = useSubs && hasSubs
@@ -205,8 +219,8 @@ window.CookbookRender = (() => {
                     ([lbl, val]) => `
                 <div class="macro-pill"><div class="val">${esc(val)}</div><div class="lbl">${esc(lbl)}</div></div>`
                   )
-                  .join("")}</div>`
-              : ""
+                  .join("")}</div>${servingNote}`
+              : servingNote
           }
 
           ${

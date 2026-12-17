@@ -57,7 +57,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 wrap (≈150g (5.3oz) raw chicken)"
   },
   {
     "id": "jalal-honey-bbq-chicken-mac-cheese",
@@ -167,7 +168,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈175g (6.2oz) raw chicken, ≈56.2g (2oz) dry penne)"
   },
   {
     "id": "jalal-chicken-fajita-rice",
@@ -317,7 +319,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "aquafaba"
       }
-    ]
+    ],
+    "servingSize": "1 burger (1 of 4 burgers)"
   },
   {
     "id": "jalal-chicken-chow-mein-noodles",
@@ -382,7 +385,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Medium Egg Noodles",
         "to": "egg-free medium noodles or rice noodles"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈175g (6.2oz) chicken)"
   },
   {
     "id": "jalal-high-protein-creamy-chicken",
@@ -439,7 +443,8 @@ window.COOKBOOK_RECIPES = [
         "from": "chicken breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "140g (5oz) cooked white rice per serving"
   },
   {
     "id": "jalal-crispy-sticky-orange-chicken",
@@ -498,7 +503,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "120g (4.2oz) Cooked White Rice per serving"
   },
   {
     "id": "jalal-high-protein-alfredo-pasta",
@@ -604,7 +610,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 3 equal portions (≈166.7g (5.9oz) chicken, ≈56.7g (2oz) dry macaroni)"
   },
   {
     "id": "jalal-crispy-orange-chicken-sandwich",
@@ -711,7 +718,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 sandwich (≈175g (6.2oz) chicken)"
   },
   {
     "id": "jalal-honey-garlic-chicken-noodles",
@@ -774,7 +782,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Medium Egg Noodles",
         "to": "egg-free medium noodles or rice noodles"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "jalal-butter-chicken-pasta-meal-prep",
@@ -831,7 +840,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈150g (5.3oz) chicken, ≈50g (1.8oz) dry penne)"
   },
   {
     "id": "jalal-halal-cart-chicken-rice",
@@ -894,7 +904,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈175g (6.2oz) raw chicken, ≈51.8g (1.8oz) dry basmati rice)"
   },
   {
     "id": "jalal-burrito-bowl-meal-prep",
@@ -955,7 +966,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈150g (5.3oz) raw chicken); 140g (5oz) cooked rice per serving"
   },
   {
     "id": "jalal-high-protein-cheesy-chicken-tacos",
@@ -1007,7 +1019,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 taco (≈60g / 2.1oz chicken)"
   },
   {
     "id": "jalal-chicken-wraps",
@@ -1065,7 +1078,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 wrap (≈200g (7.1oz) chicken)"
   },
   {
     "id": "jalal-lemon-pepper-chicken-wraps",
@@ -1118,7 +1132,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 wrap (≈180g (6.3oz) chicken)"
   },
   {
     "id": "jalal-crispy-chicken-wraps",
@@ -1200,7 +1215,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 wrap"
   },
   {
     "id": "jalal-lemon-garlic-kebabs",
@@ -1259,7 +1275,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈52g (1.8oz) dry basmati rice)"
   },
   {
     "id": "jalal-peri-peri-chicken-spicy-rice",
@@ -1374,7 +1391,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈150g (5.3oz) raw chicken, ≈110g (3.9oz) cooked penne); 110g (3.9oz) cooked pasta per serving"
   },
   {
     "id": "jalal-honey-lemon-chicken-meal-prep",
@@ -1428,7 +1446,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈175g (6.2oz) raw chicken)"
   },
   {
     "id": "jalal-fried-rice-burritos",
@@ -1514,7 +1533,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 burrito (≈300g (10.6oz) raw chicken)"
   },
   {
     "id": "jalal-peri-peri-burgers",
@@ -1572,7 +1592,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 burger (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "jalal-cheesy-chicken-pizza-dilla",
@@ -1615,7 +1636,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 pizza-dilla (≈120g (4.2oz) cooked chicken)"
   },
   {
     "id": "jalal-sweet-n-sour-chicken-fried-rice",
@@ -1707,7 +1729,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈150g (5.3oz) chicken); 110g (3.8oz) cooked rice per serving"
   },
   {
     "id": "jalal-high-protein-mac-cheese-burritos",
@@ -1761,7 +1784,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 burrito"
   },
   {
     "id": "jalal-mango-habanero-chicken",
@@ -1820,7 +1844,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "120g (4.2oz) Cooked Basmati Rice per serving"
   },
   {
     "id": "jalal-creamy-butter-chicken-garlic-naan",
@@ -2007,7 +2032,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 burger"
   },
   {
     "id": "jalal-buffalo-chicken-mac-cheese",
@@ -2063,7 +2089,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 2 equal portions (≈55g (1.9oz) dry macaroni)"
   },
   {
     "id": "jalal-honey-garlic-chicken",
@@ -2335,7 +2362,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 2 equal portions (≈65g (2.3oz) dry pasta)"
   },
   {
     "id": "jalal-kfc-zinger-rice-box",
@@ -2414,7 +2442,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "flax egg or Just Egg"
       }
-    ]
+    ],
+    "servingSize": "1 of 2 equal portions (≈60g (2.1oz) dry basmati rice)"
   },
   {
     "id": "jalal-creamy-tuscan-chicken-pasta",
@@ -2795,7 +2824,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 quesadilla (≈80g (2.8oz) cooked chicken)"
   },
   {
     "id": "jalal-low-calorie-chicken-biryani",
@@ -2910,7 +2940,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "140g (5oz) Cooked Rice per serving"
   },
   {
     "id": "jalal-sweet-and-sour-chicken",
@@ -2965,7 +2996,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "140g (5oz) Cooked Rice per serving"
   },
   {
     "id": "jalal-bbq-chicken-tenders",
@@ -3236,7 +3268,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 2 equal portions (≈150g (5.3oz) chicken); 120g (4.2oz) Cooked rice per serving"
   },
   {
     "id": "jalal-low-calorie-burrito-bowl",
@@ -3304,7 +3337,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "140g (5oz) Cooked Mexican Rice per serving"
   },
   {
     "id": "jalal-high-protein-shawarma",
@@ -3576,7 +3610,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "120g Cooked Basmati Rice per serving"
   },
   {
     "id": "jalal-healthy-pad-thai-62",
@@ -3726,7 +3761,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Fish",
         "to": "marinated tofu steaks"
       }
-    ]
+    ],
+    "servingSize": "140g (5oz) Cooked Jasmine Rice per serving"
   },
   {
     "id": "jalal-honey-sriracha-crispy-tenders",
@@ -3901,7 +3937,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "120-140g (5oz) Cooked Rice per serving"
   },
   {
     "id": "jalal-chicken-kebabs-with-yellow-rice",
@@ -4023,7 +4060,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 burrito (≈280g (9.9oz) raw chicken)"
   },
   {
     "id": "jalal-one-pot-chicken-parm",
@@ -4071,7 +4109,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "140g (5oz) cooked rice per serving"
   },
   {
     "id": "jalal-juicy-chicken-burger",
@@ -4124,7 +4163,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 burger (≈140g (4.9oz) raw chicken)"
   },
   {
     "id": "jalal-loaded-nachos",
@@ -4514,7 +4554,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Minced Beef",
         "to": "lentils or plant-based mince"
       }
-    ]
+    ],
+    "servingSize": "1 taco"
   },
   {
     "id": "jalal-in-n-out-double-double-cheeseburgers",
@@ -4563,7 +4604,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Ground Beef",
         "to": "lentils or plant-based mince"
       }
-    ]
+    ],
+    "servingSize": "1 burger"
   },
   {
     "id": "jalal-chinese-beef-stir-fry",
@@ -4614,7 +4656,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "240g (8.4oz) Cooked White Rice per serving"
   },
   {
     "id": "jalal-high-protein-creamy-beef-pasta",
@@ -4940,7 +4983,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "120-140g (5oz) Cooked Jasmine Rice per serving"
   },
   {
     "id": "jalal-steak-stir-fry",
@@ -5031,7 +5075,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Ground Beef",
         "to": "lentils or plant-based mince"
       }
-    ]
+    ],
+    "servingSize": "1 burger (≈200g (7.1oz) beef)"
   },
   {
     "id": "jalal-high-protein-kebab",
@@ -5229,7 +5274,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈175g (6.2oz) raw fish)"
   },
   {
     "id": "jalal-low-calorie-shrimp-tacos",
@@ -5289,7 +5335,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Shrimp",
         "to": "king oyster mushrooms"
       }
-    ]
+    ],
+    "servingSize": "1 taco"
   },
   {
     "id": "jalal-salmon-power-bowl",
@@ -5348,7 +5395,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Salmon",
         "to": "marinated tofu steaks"
       }
-    ]
+    ],
+    "servingSize": "100g (3.5oz) Cooked Jasmine Rice per serving"
   },
   {
     "id": "jalal-honey-garlic-shrimp-stir-fry",
@@ -5556,7 +5604,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Salmon",
         "to": "marinated tofu steaks"
       }
-    ]
+    ],
+    "servingSize": "250g (8.8oz) portion per serving"
   },
   {
     "id": "jalal-tuna-stir-fry",
@@ -5962,7 +6011,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 wrap"
   },
   {
     "id": "jalal-crispy-potatoes-scrambled-eggs",
@@ -6162,7 +6212,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 sandwich"
   },
   {
     "id": "jalal-breakfast-wrap",
@@ -6230,7 +6281,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 wrap"
   },
   {
     "id": "jalal-breakfast-pizza",
@@ -6349,7 +6401,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Eggs",
         "to": "flax eggs or commercial egg replacer"
       }
-    ]
+    ],
+    "servingSize": "1 taco"
   },
   {
     "id": "jalal-blt-sandwich",
@@ -6429,7 +6482,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 sandwich"
   },
   {
     "id": "jalal-cream-stuffed-french-toast",
@@ -6656,7 +6710,8 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://www.youtube.com/shorts/-I2XXhgANcc"
     },
     "isVegetarian": true,
-    "substitutions": []
+    "substitutions": [],
+    "servingSize": "1 of 4 equal portions"
   },
   {
     "id": "jalal-fluffy-thick-pancakes",
@@ -6790,7 +6845,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 quesadilla"
   },
   {
     "id": "jalal-loaded-omelette-low-carb",
@@ -7446,7 +7502,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 wrap"
   },
   {
     "id": "jalal-loaded-sandwich",
@@ -7515,7 +7572,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 sandwich"
   },
   {
     "id": "jalal-sweet-potato-pancakes",
@@ -7740,7 +7798,8 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/6954796294191811846?is_from_webapp=1&sender_device=pc&web_id=7600119109939004951"
     },
     "isVegetarian": true,
-    "substitutions": []
+    "substitutions": [],
+    "servingSize": "1 glass (full blended batch)"
   },
   {
     "id": "jalal-grenadine-summer-refresher",
@@ -7803,7 +7862,8 @@ window.COOKBOOK_RECIPES = [
       "youtube": "https://www.youtube.com/shorts/v8luWElM5dI"
     },
     "isVegetarian": true,
-    "substitutions": []
+    "substitutions": [],
+    "servingSize": "1 glass (full blended batch)"
   },
   {
     "id": "jalal-soft-fudgy-choc-cookies",
@@ -7841,7 +7901,8 @@ window.COOKBOOK_RECIPES = [
       "tiktok": "https://www.tiktok.com/@jalalsamfit/video/7013441022051060998"
     },
     "isVegetarian": true,
-    "substitutions": []
+    "substitutions": [],
+    "servingSize": "1 piece (recipe makes 6)"
   },
   {
     "id": "jalal-protein-ice-cream",
@@ -7931,7 +7992,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Eggs",
         "to": "flax eggs or commercial egg replacer"
       }
-    ]
+    ],
+    "servingSize": "1 piece (recipe makes 12)"
   },
   {
     "id": "jalal-protein-rice-krispies-bars",
@@ -8059,7 +8121,8 @@ window.COOKBOOK_RECIPES = [
     "tags": [],
     "links": {},
     "isVegetarian": true,
-    "substitutions": []
+    "substitutions": [],
+    "servingSize": "1 glass (full blended batch)"
   },
   {
     "id": "jalal-fudgy-brownie-bowl",
@@ -8153,7 +8216,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Eggs",
         "to": "flax eggs or commercial egg replacer"
       }
-    ]
+    ],
+    "servingSize": "1 piece (recipe makes 8)"
   },
   {
     "id": "jalal-rice-pancakes",
@@ -8277,7 +8341,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw chicken, ≈55g (1.9oz) dry macaroni)"
   },
   {
     "id": "mealprep-crispy-salt-n-pepper-chicken-chips",
@@ -8335,7 +8400,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈175g (6.2oz) raw chicken)"
   },
   {
     "id": "mealprep-creamy-chipotle-steak-potatoes",
@@ -8536,7 +8602,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 taco"
   },
   {
     "id": "mealprep-grilled-chicken-alfredo-pasta",
@@ -8597,7 +8664,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "mealprep-garlic-butter-steak-bites-cajun-mac-n-cheese",
@@ -8899,7 +8967,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw beef, ≈60g (2.1oz) dry macaroni)"
   },
   {
     "id": "mealprep-creamy-honey-garlic-steak-noodles",
@@ -8971,7 +9040,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Medium Egg Noodles",
         "to": "egg-free medium noodles or rice noodles"
       }
-    ]
+    ],
+    "servingSize": "1 of 1 equal portions (≈1000g (35.3oz) raw beef)"
   },
   {
     "id": "mealprep-creamy-garlic-cheesy-chicken-potatoes",
@@ -9029,7 +9099,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "mealprep-creamy-cajun-chicken-rice",
@@ -9301,7 +9372,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "mealprep-garlic-alfredo-steak-mashed-potatoes",
@@ -9363,7 +9435,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw beef)"
   },
   {
     "id": "mealprep-chicken-shawarma-rice-bowls",
@@ -9431,7 +9504,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw chicken, ≈50g (1.8oz) dry basmati rice)"
   },
   {
     "id": "mealprep-chicken-fajita-mac-n-cheese",
@@ -9498,7 +9572,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw chicken, ≈55g (1.9oz) dry macaroni)"
   },
   {
     "id": "mealprep-orange-chicken-rice-bowls",
@@ -9557,7 +9632,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "mealprep-creamy-cajun-steak-parmesan-potatoes",
@@ -9625,7 +9701,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw beef)"
   },
   {
     "id": "mealprep-caramelized-onion-creamy-chicken",
@@ -9690,7 +9767,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw chicken, ≈120g (4.2oz) cooked basmati rice)"
   },
   {
     "id": "mealprep-sweet-sour-chicken-fried-rice",
@@ -9781,7 +9859,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw chicken, ≈120g (4.2oz) cooked basmati rice)"
   },
   {
     "id": "mealprep-chipotle-beef-potato-bowls",
@@ -9914,7 +9993,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) chicken, ≈50g (1.8oz) dry basmati rice)"
   },
   {
     "id": "mealprep-honey-butter-chicken-alfredo-pasta",
@@ -9973,7 +10053,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "mealprep-philly-cheesesteak-rice-bowls",
@@ -10031,7 +10112,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw beef, ≈52g (1.8oz) dry basmati rice)"
   },
   {
     "id": "mealprep-crispy-nashville-hot-chicken-mac-n-cheese",
@@ -10086,7 +10168,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) chicken, ≈54g (1.9oz) dry macaroni)"
   },
   {
     "id": "mealprep-cajun-honey-butter-chicken-creamy-potatoes",
@@ -10206,7 +10289,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw chicken, ≈38g (1.3oz) dry basmati rice)"
   },
   {
     "id": "mealprep-chilli-lime-chicken-potato-bowls",
@@ -10277,7 +10361,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "mealprep-creamy-garlic-butter-steak-bites",
@@ -10328,7 +10413,8 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/DMQcSGsqP73/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
     },
     "isVegetarian": false,
-    "substitutions": []
+    "substitutions": [],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw beef, ≈48g (1.7oz) dry basmati rice)"
   },
   {
     "id": "mealprep-korean-bbq-chicken-mac-n-cheese",
@@ -10393,7 +10479,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "mealprep-korean-bbq-beef-bowls",
@@ -10457,7 +10544,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Ground Beef",
         "to": "lentils or plant-based mince"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw beef)"
   },
   {
     "id": "mealprep-honey-chilli-crisp-chicken-bowl",
@@ -10583,7 +10671,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Ground Beef",
         "to": "lentils or plant-based mince"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw beef, ≈52g (1.8oz) dry pasta)"
   },
   {
     "id": "mealprep-bang-bang-chicken-rice-bowls",
@@ -10641,7 +10730,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "mealprep-orange-pepper-chicken-rice-bowls",
@@ -10763,7 +10853,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 5 equal portions (≈220g (7.8oz) chicken)"
   },
   {
     "id": "mealprep-middle-eastern-honey-garlic-chicken-bowls",
@@ -11078,7 +11169,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈187.5g (6.6oz) raw chicken, ≈60g (2.1oz) dry macaroni)"
   },
   {
     "id": "mealprep-chicken-shawarma-loaded-fries",
@@ -11257,7 +11349,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "135g Cooked Rice per serving"
   },
   {
     "id": "mealprep-creamy-tuscan-chicken",
@@ -11313,7 +11406,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "140g Cooked Rice per serving"
   },
   {
     "id": "mealprep-korean-beef-rice-bowls",
@@ -11375,7 +11469,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "140g Cooked Rice per serving"
   },
   {
     "id": "mealprep-creamy-butter-chicken-pasta",
@@ -11438,7 +11533,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 1 equal portions (≈800g (28.2oz) raw chicken, ≈270g (9.5oz) dry penne)"
   },
   {
     "id": "mealprep-crispy-potatoes-creamy-eggs",
@@ -11914,7 +12010,8 @@ window.COOKBOOK_RECIPES = [
       "instagram": "https://www.instagram.com/reel/DBZWLNdoDy-/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="
     },
     "isVegetarian": false,
-    "substitutions": []
+    "substitutions": [],
+    "servingSize": "1 of 1 equal portions (≈800g (28.2oz) raw beef)"
   },
   {
     "id": "mealprep-honey-bbq-chicken-mac-cheese",
@@ -11968,7 +12065,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈175g (6.2oz) raw chicken, ≈56.2g (2oz) dry macaroni)"
   },
   {
     "id": "mealprep-garlic-parm-chicken-creamy-mashed-potatoes",
@@ -12224,7 +12322,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "mealprep-nacho-cheese-beef-loaded-fries",
@@ -12610,7 +12709,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈225g (7.9oz) raw beef)"
   },
   {
     "id": "mealprep-butter-chicken-loaded-fries",
@@ -12675,7 +12775,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 1 equal portions (≈800g (28.2oz) raw chicken)"
   },
   {
     "id": "mealprep-beef-shawarma-mac-n-cheese",
@@ -12740,7 +12841,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) beef, ≈140g (4.9oz) cooked macaroni)"
   },
   {
     "id": "mealprep-peri-peri-chicken-spicy-rice",
@@ -13094,7 +13196,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw prawns)"
   },
   {
     "id": "mealprep-roasted-creamy-garlic-chicken-broccoli",
@@ -13340,7 +13443,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Minced Beef",
         "to": "lentils or plant-based mince"
       }
-    ]
+    ],
+    "servingSize": "1 burger"
   },
   {
     "id": "mealprep-buttery-garlic-steak-eggs",
@@ -13433,7 +13537,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) beef)"
   },
   {
     "id": "mealprep-chicken-gyros-bowls",
@@ -13510,7 +13615,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Thighs",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈100g (3.5oz) raw chicken)"
   },
   {
     "id": "mealprep-golden-steak-fried-rice",
@@ -13591,7 +13697,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw beef)"
   },
   {
     "id": "mealprep-mongolian-beef-noodles",
@@ -13650,7 +13757,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈175g (6.2oz) raw beef)"
   },
   {
     "id": "mealprep-korean-fried-chicken",
@@ -13708,7 +13816,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "140g cooked rice per serving"
   },
   {
     "id": "mealprep-chicken-biryani",
@@ -13765,7 +13874,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw chicken, ≈140g (4.9oz) cooked basmati rice)"
   },
   {
     "id": "mealprep-creamy-spicy-salmon-ramen-noodles",
@@ -13828,7 +13938,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Medium Egg Noodles",
         "to": "egg-free medium noodles or rice noodles"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw fish)"
   },
   {
     "id": "mealprep-dynamite-chicken-loaded-fries",
@@ -13892,7 +14003,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "mealprep-crispy-orange-chicken-noodles",
@@ -13959,7 +14071,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Medium Egg Noodles",
         "to": "egg-free medium noodles or rice noodles"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw chicken)"
   },
   {
     "id": "mealprep-creamy-garlic-cheesy-steak-potatoes",
@@ -14217,7 +14330,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Medium Egg Noodles",
         "to": "egg-free medium noodles or rice noodles"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈175g (6.2oz) raw chicken)"
   },
   {
     "id": "mealprep-chipotle-steak-bowls",
@@ -14374,7 +14488,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw beef)"
   },
   {
     "id": "mealprep-honey-crispy-chicken-mac-n-cheese",
@@ -14512,7 +14627,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈225g (7.9oz) raw beef, ≈52.5g (1.9oz) dry jasmine rice)"
   },
   {
     "id": "mealprep-creamy-garlic-pepper-steak",
@@ -14568,7 +14684,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw beef); 135g cooked rice per serving"
   },
   {
     "id": "mealprep-mexican-style-chicken-rice",
@@ -14625,7 +14742,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw chicken, ≈52.5g (1.9oz) dry basmati rice)"
   },
   {
     "id": "mealprep-peri-peri-chicken-mac-n-cheese",
@@ -14873,7 +14991,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈175g (6.2oz) raw beef, ≈135g (4.8oz) cooked penne)"
   },
   {
     "id": "mealprep-sticky-honey-garlic-chicken",
@@ -14931,7 +15050,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions"
   },
   {
     "id": "mealprep-chicken-pad-thai-noodles",
@@ -15024,7 +15144,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Egg",
         "to": "tofu scramble + kala namak"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw chicken, ≈37.5g (1.3oz) dry rice)"
   },
   {
     "id": "mealprep-cheesy-garlic-steak-sweet-potato-bites",
@@ -15081,7 +15202,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 of 4 equal portions (≈200g (7.1oz) raw beef)"
   },
   {
     "id": "mealprep-chicken-teriyaki-fried-rice",
@@ -15245,7 +15367,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Minced Beef",
         "to": "lentils or plant-based mince"
       }
-    ]
+    ],
+    "servingSize": "1 of 1 equal portions (≈800g (28.2oz) raw beef)"
   },
   {
     "id": "mealprep-cheesy-bbq-chicken-crispy-potatoes",
@@ -15358,7 +15481,8 @@ window.COOKBOOK_RECIPES = [
         "from": "Chicken Breast",
         "to": "extra-firm tofu or paneer"
       }
-    ]
+    ],
+    "servingSize": "140g cooked rice per serving"
   },
   {
     "id": "mealprep-the-ultimatemeal-prep-advantage",
@@ -15886,7 +16010,8 @@ window.COOKBOOK_RECIPES = [
         "from": "beef",
         "to": "thick-cut mushrooms or seitan"
       }
-    ]
+    ],
+    "servingSize": "1 taco"
   },
   {
     "id": "mealprep-chilli-lime-chicken",
