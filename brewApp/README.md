@@ -34,6 +34,12 @@ npm run build
 npm run preview
 ```
 
+### Deploy
+
+- **Vercel:** `npx vercel` from `brewApp/` (see `vercel.json`). Anonymous temp deploys work; claim to keep.
+- **GitHub Pages (like Cookbook):** `npm run build:pages`, commit `dist/`, merge to `main`.  
+  Live at `https://prateekparab20.github.io/Apps/brewApp/dist/`
+
 ## License
 
 MIT — see `LICENSE`, `NOTICE`, and `ATTRIBUTION.md`.
