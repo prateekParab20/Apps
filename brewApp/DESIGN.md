@@ -4,6 +4,9 @@ Soft UI Evolution ([ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-
 [transitions.dev](https://github.com/Jakubantalik/transitions.dev) motion, with a **coffee** palette
 (milk paper, espresso, honey) — not forest wellness green.
 
+Screen references: **not Mobbin**. Prefer OSS — [Monet.Design](https://github.com/monet-design/monet-registry),
+[Sqrap](https://github.com/jaequery/sqrap), [Screen Commons](https://github.com/lmdevv/screen-commons).
+
 ## Style
 
 Soft shadows, subtle depth, organic radii. Espresso product energy.
