@@ -5,7 +5,7 @@ import {
   formatRatio,
 } from "../lib/recipeEngine";
 import { useStore } from "../lib/store";
-import type { DrinkKind, TasteTag } from "../lib/types";
+import type { DrinkKind, MerakiRecipe, TasteTag } from "../lib/types";
 
 const DRINKS: DrinkKind[] = [
   "espresso",
@@ -24,6 +24,10 @@ const TASTE_TAGS: { id: TasteTag; label: string }[] = [
   { id: "sweet", label: "Sweet" },
   { id: "muted", label: "Muted" },
 ];
+
+function isSuggested(r: MerakiRecipe) {
+  return (r.starterId ?? r.id).startsWith("suggested-");
+}
 
 function Stars({
   value,
@@ -46,6 +50,50 @@ function Stars({
         </button>
       ))}
     </div>
+  );
+}
+
+function RecipeCard({
+  r,
+  active,
+  onPick,
+}: {
+  r: MerakiRecipe;
+  active: boolean;
+  onPick: () => void;
+}) {
+  const suggested = isSuggested(r);
+  return (
+    <button
+      type="button"
+      className={`recipe-option${active ? " active" : ""}${suggested ? " suggested" : ""}`}
+      onClick={onPick}
+    >
+      <div className="ro-top">
+        <div className="rc-title">
+          {suggested && <span className="ro-badge">For you</span>}
+          {r.beanLabel}
+        </div>
+        <div className="rc-rating">
+          {r.ratingCount ? `${r.avgRating?.toFixed(1)}★` : suggested ? "Learn" : "Try"}
+        </div>
+      </div>
+      <div className="rc-meta">{r.tastingNotes}</div>
+      <div className="ro-stats">
+        <span>
+          {r.doseGrams}→{r.yieldGrams}g
+        </span>
+        <span>{r.brewTempC}°C</span>
+        <span>
+          {r.targetTimeSecMin}–{r.targetTimeSecMax}s
+        </span>
+        <span>PI {formatPreInfusion(r)}</span>
+        {(r.drink === "latte" ||
+          r.drink === "cappuccino" ||
+          r.drink === "flat_white") && <span>milk {r.milkGrams}g</span>}
+        {r.drink === "americano" && <span>+{r.hotWaterGrams}g H₂O</span>}
+      </div>
+    </button>
   );
 }
 
@@ -83,15 +131,30 @@ export function Brew() {
     () => starterCards.filter((r) => r.drink === activeDrink),
     [starterCards, activeDrink],
   );
+  const suggested = useMemo(
+    () => drinkRecipes.find(isSuggested) ?? null,
+    [drinkRecipes],
+  );
+  const readyList = useMemo(
+    () => drinkRecipes.filter((r) => !isSuggested(r)),
+    [drinkRecipes],
+  );
 
-  // When drink changes, load the first ready recipe for that drink.
+  // Prefer Suggested for you when entering a drink.
   useEffect(() => {
-    const first = drinkRecipes[0];
+    const first = suggested ?? readyList[0];
     if (!first) return;
     if (draft.drink === activeDrink && draft.starterId) return;
     applyStarter(first);
     setShowRate(false);
-  }, [activeDrink, drinkRecipes, applyStarter, draft.drink, draft.starterId]);
+  }, [
+    activeDrink,
+    suggested,
+    readyList,
+    applyStarter,
+    draft.drink,
+    draft.starterId,
+  ]);
 
   useEffect(() => {
     if (!showRate) return;
@@ -103,7 +166,9 @@ export function Brew() {
 
   function pickDrink(d: DrinkKind) {
     setActiveDrink(d);
-    const first = starterCards.find((r) => r.drink === d);
+    const first =
+      starterCards.find((r) => r.drink === d && isSuggested(r)) ??
+      starterCards.find((r) => r.drink === d);
     if (first) applyStarter(first);
     setShowRate(false);
   }
@@ -163,54 +228,43 @@ export function Brew() {
         ))}
       </div>
 
+      {suggested && (
+        <>
+          <p className="muted brew-note">
+            Suggested for you — evolves from your ratings (stronger corrections
+            from taste tags).
+            {ratings.length > 0 ? ` ${ratings.length} ratings so far.` : ""}
+          </p>
+          <div className="recipe-list">
+            <RecipeCard
+              r={suggested}
+              active={draft.starterId === suggested.starterId}
+              onPick={() => {
+                applyStarter(suggested);
+                setShowRate(false);
+              }}
+            />
+          </div>
+        </>
+      )}
+
       <p className="muted brew-note">
-        Ready recipes for {DRINK_LABELS[activeDrink]} — already dialed. Tap one,
-        brew it, then rate.
+        More ready {DRINK_LABELS[activeDrink]} recipes — already dialed. Tap,
+        brew, rate.
       </p>
 
       <div className="recipe-list">
-        {drinkRecipes.map((r) => {
-          const active = draft.starterId === r.starterId;
-          return (
-            <button
-              key={r.id}
-              type="button"
-              className={`recipe-option${active ? " active" : ""}`}
-              onClick={() => {
-                applyStarter(r);
-                setShowRate(false);
-              }}
-            >
-              <div className="ro-top">
-                <div className="rc-title">{r.beanLabel}</div>
-                <div className="rc-rating">
-                  {r.ratingCount
-                    ? `${r.avgRating?.toFixed(1)}★`
-                    : "Try"}
-                </div>
-              </div>
-              <div className="rc-meta">{r.tastingNotes}</div>
-              <div className="ro-stats">
-                <span>
-                  {r.doseGrams}→{r.yieldGrams}g
-                </span>
-                <span>{r.brewTempC}°C</span>
-                <span>
-                  {r.targetTimeSecMin}–{r.targetTimeSecMax}s
-                </span>
-                <span>PI {formatPreInfusion(r)}</span>
-                {(r.drink === "latte" ||
-                  r.drink === "cappuccino" ||
-                  r.drink === "flat_white") && (
-                  <span>milk {r.milkGrams}g</span>
-                )}
-                {r.drink === "americano" && (
-                  <span>+{r.hotWaterGrams}g H₂O</span>
-                )}
-              </div>
-            </button>
-          );
-        })}
+        {readyList.map((r) => (
+          <RecipeCard
+            key={r.id}
+            r={r}
+            active={draft.starterId === r.starterId}
+            onPick={() => {
+              applyStarter(r);
+              setShowRate(false);
+            }}
+          />
+        ))}
       </div>
 
       {draft.starterId && (
@@ -248,10 +302,8 @@ export function Brew() {
             How was it?
           </h2>
           <p className="muted brew-note">
-            Ratings train the local dial model for your next suggestion.
-            {ratings.length > 0
-              ? ` ${ratings.length} stored.`
-              : ""}
+            Ratings reshape Suggested for you and nudge the other recipes.
+            {ratings.length > 0 ? ` ${ratings.length} stored.` : ""}
           </p>
           <Stars value={rateStars} onChange={setRateStars} />
           <div className="tag-row">

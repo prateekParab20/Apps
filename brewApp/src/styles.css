@@ -783,6 +783,25 @@ a {
   background: var(--accent-soft);
 }
 
+.recipe-option.suggested {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--bg-elevated));
+}
+
+.ro-badge {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--bg);
+  vertical-align: middle;
+}
+
 .ro-top {
   display: flex;
   align-items: baseline;

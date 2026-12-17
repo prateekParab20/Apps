@@ -12,6 +12,7 @@ import * as db from "./db";
 import {
   applyDialModel,
   averageStars,
+  buildSuggestedRecipe,
   relevantRatings,
 } from "./dialModel";
 import type { CaffeineFilter } from "./offSearch";
@@ -27,6 +28,14 @@ import type {
   TabId,
   TasteTag,
 } from "./types";
+
+const ALL_DRINKS: DrinkKind[] = [
+  "espresso",
+  "latte",
+  "cappuccino",
+  "flat_white",
+  "americano",
+];
 
 const PREF_ACTIVE_BAG = "activePersonalId";
 
@@ -256,22 +265,30 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     (recipe: MerakiRecipe) => {
       setLockAutoSuggest(true);
       setActiveDrink(recipe.drink);
+      const starterId = recipe.starterId ?? recipe.id;
+      const isSuggested = starterId.startsWith("suggested-");
       // Keep the recipe's dialed style name/notes; bag only influences roast + rationale.
       const onBag: MerakiRecipe = {
         ...recipe,
-        starterId: recipe.starterId ?? recipe.id,
+        starterId,
         roastLevel:
           activePersonal?.roastLevel ||
           recipe.roastLevel,
       };
-      const advice = applyDialModel(
-        onBag,
-        relevantRatings(ratings, onBag),
-      );
+      // Suggested cards are already aggressively dialed — don't soften them again.
+      const advice = isSuggested
+        ? {
+            recipe: onBag,
+            rationale: [
+              recipe.tastingNotes ||
+                "Evolves from your ratings for this drink.",
+            ],
+          }
+        : applyDialModel(onBag, relevantRatings(ratings, onBag));
       setDraft({
         ...advice.recipe,
         id: `draft-${Date.now()}`,
-        starterId: recipe.starterId ?? recipe.id,
+        starterId,
         beanLabel: recipe.beanLabel,
         tastingNotes: recipe.tastingNotes,
       });
@@ -398,10 +415,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const starterCards = useMemo(() => {
-    return STARTER_RECIPES.map((s) => {
+    const staticCards = STARTER_RECIPES.map((s) => {
       const { avg, count } = averageStars(ratings, s.starterId ?? s.id);
       return { ...s, avgRating: avg, ratingCount: count };
     });
+    // One evolving "Suggested for you" per drink, rebuilt from ratings.
+    const suggested = ALL_DRINKS.map((d) =>
+      buildSuggestedRecipe(d, STARTER_RECIPES, ratings),
+    );
+    return [...suggested, ...staticCards];
   }, [ratings]);
 
   const value: Store = {
