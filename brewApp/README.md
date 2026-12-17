@@ -39,8 +39,14 @@ npm run preview
 
 ### Deploy
 
-- **Vercel:** `npx vercel` from `brewApp/` (see `vercel.json`). Anonymous temp deploys work; claim to keep.
-- **GitHub Pages (like Cookbook):** `npm run build:pages`, commit `dist/`, merge to `main`.  
+- **Vercel (same pattern as StrongLean):** from `brewApp/`, link a Vercel project with
+  root directory `brewApp`, framework Vite, output `dist`. Production alias e.g.
+  `meraki-brewsense.vercel.app` (`brewsense.vercel.app` may already be taken).
+  ```bash
+  cd brewApp && npx vercel --prod
+  ```
+  Anonymous temp: `npx vercel deploy --temporary` then claim the URL to keep it.
+- **GitHub Pages:** `npm run build:pages`, commit `dist/`, merge to `main`.  
   Live at `https://prateekparab20.github.io/Apps/brewApp/dist/`
 
 ## License
