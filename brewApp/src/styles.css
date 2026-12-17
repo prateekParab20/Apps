@@ -1118,13 +1118,19 @@ html.dark .ro-badge {
 }
 
 .selected-recipe {
-  margin-top: 16px;
+  margin: 14px 0 20px;
   padding: 16px;
   border-radius: var(--radius);
   border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
   background: color-mix(in srgb, var(--accent-soft) 70%, var(--bg-elevated));
   box-shadow: var(--shadow-soft);
   animation: riseIn 0.4s var(--ease) both;
+}
+
+.selected-recipe .rate-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
 .recipe-card {
