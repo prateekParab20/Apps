@@ -34,6 +34,7 @@ interface Store {
   tab: TabId;
   setTab: (t: TabId) => void;
   coffees: CatalogCoffee[];
+  specialty: CatalogCoffee[];
   catalogReady: boolean;
   beans: PersonalBean[];
   recipes: MerakiRecipe[];
@@ -66,13 +67,16 @@ interface Store {
   caffeineFilter: CaffeineFilter;
   setCaffeineFilter: (f: CaffeineFilter) => void;
   filteredCoffees: CatalogCoffee[];
+  filteredSpecialty: CatalogCoffee[];
   selectedBeanId: string | null;
   setSelectedBeanId: (id: string | null) => void;
+  addBagFromQuery: (name?: string) => Promise<PersonalBean>;
 }
 
 const Ctx = createContext<Store | null>(null);
 
 function roastFromCoffee(coffee: CatalogCoffee): RoastLevel {
+  if (coffee.roastHint) return coffee.roastHint;
   if (coffee.caffeine === "decaf" || /decaf/i.test(coffee.process)) {
     return "medium";
   }
@@ -84,9 +88,27 @@ function roastFromCoffee(coffee: CatalogCoffee): RoastLevel {
   return "medium";
 }
 
+function specialtyMatches(c: CatalogCoffee, q: string): boolean {
+  if (!q) return true;
+  const hay = [
+    c.name,
+    c.brand,
+    c.country,
+    c.region,
+    c.process,
+    ...(c.aliases ?? []),
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+  const tokens = q.toLowerCase().split(/\s+/).filter(Boolean);
+  return tokens.every((t) => hay.includes(t));
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [tab, setTab] = useState<TabId>("brew");
   const [coffees, setCoffees] = useState<CatalogCoffee[]>([]);
+  const [specialty, setSpecialty] = useState<CatalogCoffee[]>([]);
   const [catalogReady, setCatalogReady] = useState(false);
   const [beans, setBeans] = useState<PersonalBean[]>([]);
   const [recipes, setRecipes] = useState<MerakiRecipe[]>([]);
@@ -128,13 +150,19 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [refreshLibrary]);
 
   useEffect(() => {
-    void fetch(`${import.meta.env.BASE_URL}data/coffees.json`)
-      .then((r) => r.json())
-      .then((data: CatalogCoffee[]) => {
-        setCoffees(data);
-        setCatalogReady(true);
-      })
-      .catch(() => setCatalogReady(true));
+    const base = import.meta.env.BASE_URL;
+    void Promise.all([
+      fetch(`${base}data/coffees.json`)
+        .then((r) => r.json())
+        .catch(() => [] as CatalogCoffee[]),
+      fetch(`${base}data/specialty.json`)
+        .then((r) => r.json())
+        .catch(() => [] as CatalogCoffee[]),
+    ]).then(([cqi, spec]) => {
+      setCoffees(cqi as CatalogCoffee[]);
+      setSpecialty(spec as CatalogCoffee[]);
+      setCatalogReady(true);
+    });
   }, []);
 
   const persistActiveBag = useCallback(async (id: string | null) => {
@@ -335,6 +363,41 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       .slice(0, 100);
   }, [beanQuery, coffees]);
 
+  const filteredSpecialty = useMemo(() => {
+    const q = beanQuery.trim().toLowerCase();
+    const rows = specialty.filter((c) => specialtyMatches(c, q));
+    if (!q) return rows.slice(0, 40);
+    return rows.slice(0, 60);
+  }, [beanQuery, specialty]);
+
+  const addBagFromQuery = useCallback(
+    async (name?: string) => {
+      const label = (name ?? beanQuery).trim() || "My coffee";
+      const now = new Date().toISOString();
+      const bean: PersonalBean = {
+        id: `bag-${Date.now()}`,
+        name: label,
+        roaster: "",
+        origin: "",
+        process: "",
+        roastLevel: "medium",
+        tastingNotes: "",
+        openedAt: now.slice(0, 10),
+        caffeine: "unknown",
+        createdAt: now,
+        updatedAt: now,
+      };
+      await db.saveBean(bean);
+      await refreshLibrary();
+      setLockAutoSuggest(false);
+      setActivePersonalId(bean.id);
+      setActiveCatalogId(null);
+      await persistActiveBag(bean.id);
+      return bean;
+    },
+    [beanQuery, persistActiveBag, refreshLibrary],
+  );
+
   const starterCards = useMemo(() => {
     return STARTER_RECIPES.map((s) => {
       const { avg, count } = averageStars(ratings, s.starterId ?? s.id);
@@ -346,6 +409,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     tab,
     setTab,
     coffees,
+    specialty,
     catalogReady,
     beans,
     recipes,
@@ -393,8 +457,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     caffeineFilter,
     setCaffeineFilter,
     filteredCoffees,
+    filteredSpecialty,
     selectedBeanId,
     setSelectedBeanId,
+    addBagFromQuery,
   };
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;

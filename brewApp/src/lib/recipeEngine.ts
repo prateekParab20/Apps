@@ -21,6 +21,7 @@ function inferRoastFromScores(
 ): "light" | "medium" | "medium-dark" | "dark" {
   if (personal) return personal.roastLevel;
   if (!coffee) return "medium";
+  if (coffee.roastHint) return coffee.roastHint;
   if (coffee.caffeine === "decaf" || /decaf/i.test(coffee.process)) {
     return "medium";
   }

@@ -9,6 +9,7 @@
     "build": "tsc -b && vite build",
     "build:pages": "BREW_BASE=/Apps/brewApp/dist/ tsc -b && BREW_BASE=/Apps/brewApp/dist/ vite build",
     "build:data": "node scripts/build-coffee-data.mjs",
+    "build:specialty": "node scripts/build-specialty-ccc.mjs",
     "lint": "oxlint",
     "preview": "vite preview --host 127.0.0.1 --port 4173"
   },

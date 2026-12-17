@@ -14,9 +14,9 @@ export type CaffeineKind = "caf" | "decaf" | "unknown";
 
 export interface CatalogCoffee {
   id: string;
-  source: "cqi" | "off" | "personal";
+  source: "cqi" | "off" | "specialty" | "personal";
   name: string;
-  /** Retail brand when from Open Food Facts */
+  /** Retail / roaster brand */
   brand?: string;
   country: string;
   region: string;
@@ -34,6 +34,10 @@ export interface CatalogCoffee {
   totalCupPoints: number;
   caffeine?: CaffeineKind;
   barcode?: string;
+  /** When known from specialty catalog */
+  roastHint?: RoastLevel;
+  aliases?: string[];
+  url?: string;
 }
 
 export interface PersonalBean {

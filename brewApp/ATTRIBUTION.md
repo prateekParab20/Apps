@@ -3,6 +3,13 @@
 Brewsense itself is **MIT** open source. Coffee search uses only open data /
 open-source services — no proprietary coffee APIs or paid SERP scrapers.
 
+## Specialty roaster catalog
+
+`public/data/specialty.json` is a curated open list of specialty bags (starting
+with Counter Culture Coffee year-round coffees such as **Forty-Six**), built
+from publicly listed product titles/tags on the roaster’s storefront. Brewsense
+is not affiliated with Counter Culture Coffee.
+
 ## Open Food Facts (retail caf / decaf search)
 
 Live bag search calls the public [Open Food Facts](https://world.openfoodfacts.org/)
