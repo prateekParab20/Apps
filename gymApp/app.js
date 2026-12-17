@@ -1525,7 +1525,9 @@
 
   function exerciseVisual(ex, size) {
     if (!Media || !ex) return '';
-    return Media.visualHTML(ex.id, { name: ex.name, muscles: ex.muscles, size: size || 'md' });
+    /* Name-only swaps keep the old id; hidePhoto / mediaId keep the demo from sticking to the previous move. */
+    const visualId = ex.hidePhoto ? null : (ex.mediaId != null ? ex.mediaId : ex.id);
+    return Media.visualHTML(visualId, { name: ex.name, muscles: ex.muscles, size: size || 'md' });
   }
 
   function isRecord(ex, set) {
@@ -2023,6 +2025,13 @@
         '<div class="section-head"><h2>Est. 1RM</h2></div>' + trendSVG(series.map(function (point) { return point.est1rm; }))
       : '<p class="footnote tight">Log this exercise twice and a chart of volume and estimated 1RM shows up here.</p>';
     const alts = (ex.alternatives || []).map(function (name) {
+      const match = state.session ? L.resolveExerciseByName(Lib.all, name) : null;
+      if (match && !sameId(match.id, ex.id) &&
+          !(state.sessionExercises || []).some(function (item) { return sameId(item.id, match.id); })) {
+        return '<button class="log-row lib-row" data-action="do-swap" data-id="' + esc(match.id) + '">' +
+          exerciseVisual(match, 'sm') +
+          '<span class="choice-copy"><strong>' + esc(name) + '</strong><small>Alternative · ' + esc(match.name) + '</small></span></button>';
+      }
       return '<button class="log-row" data-action="swap-name" data-name="' + esc(name) + '"><span class="choice-copy"><strong>' + esc(name) + '</strong><small>Alternative</small></span></button>';
     }).join('');
     return '<h1 style="font-size:28px">' + esc(ex.name) + '</h1>' +
@@ -2052,6 +2061,13 @@
       const alts = (current && current.alternatives) || [];
       if (alts.length && !q) {
         html += '<div class="section-label">Suggested</div><div class="group">' + alts.map(function (name) {
+          const match = L.resolveExerciseByName(Lib.all, name);
+          if (match && current && !sameId(match.id, current.id) &&
+              !state.sessionExercises.some(function (item) { return sameId(item.id, match.id); })) {
+            return '<button class="log-row lib-row" data-action="do-swap" data-id="' + esc(match.id) + '">' +
+              exerciseVisual(match, 'sm') +
+              '<span class="choice-copy"><strong>' + esc(name) + '</strong><small>' + esc(match.name) + '</small></span></button>';
+          }
           return '<button class="log-row" data-action="swap-name" data-name="' + esc(name) + '"><span class="choice-copy"><strong>' + esc(name) + '</strong></span></button>';
         }).join('') + '</div>';
       }
@@ -2385,9 +2401,18 @@
   }
 
   function swapToName(name) {
-    const known = Lib.library.find(function (ex) { return ex.name.toLowerCase() === name.toLowerCase(); });
-    if (known) {
+    const known = L.resolveExerciseByName(Lib.all, name) ||
+      Lib.library.find(function (ex) { return ex.name.toLowerCase() === name.toLowerCase(); });
+    if (known && !sameId(known.id, state.sheet && (state.sheet.swapId != null ? state.sheet.swapId : state.sheet.id))) {
+      if (state.sessionExercises.some(function (item) { return sameId(item.id, known.id); })) {
+        toast('That exercise is already in this workout.');
+        return;
+      }
       swapTo(known);
+      return;
+    }
+    if (known && sameId(known.id, state.sheet && (state.sheet.swapId != null ? state.sheet.swapId : state.sheet.id))) {
+      closeSheet();
       return;
     }
     const sourceId = state.sheet && (state.sheet.swapId != null ? state.sheet.swapId : state.sheet.id);
@@ -2397,13 +2422,16 @@
     const previous = ex.name;
     const slot = state.sessionExercises.findIndex(function (item) { return sameId(item.id, ex.id); });
     ex.name = name;
+    /* Drop the previous demo photo so the card does not keep showing the old movement. */
+    ex.hidePhoto = true;
+    delete ex.mediaId;
     if (state.rest && state.rest.name === previous) state.rest.name = name;
     ex.description = 'Replacement for ' + previous + '. Keep the same sets and rest.';
     const log = findLog(ex.id);
     stampSets(log, ex.id);
     if (log) log.name = name;
     if (!state.session.overrides) state.session.overrides = {};
-    state.session.overrides[ex.id] = { name: name, description: ex.description, cue: ex.cue };
+    state.session.overrides[ex.id] = { name: name, description: ex.description, cue: ex.cue, hidePhoto: true };
     const reopen = state.sheet && state.sheet.type === 'log' && state.sheet.slot === slot;
     const setIndex = reopen ? state.sheet.index : null;
     state.sheet = null;

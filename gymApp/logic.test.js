@@ -105,6 +105,39 @@ test('custom routines resolve their own exercises, not the push day', function (
   assert.deepEqual(resolved.map(function (ex) { return ex.id; }), [700, 701]);
 });
 
+test('resolveExerciseByName maps swap labels onto library demos', function () {
+  const library = [
+    { id: 705, name: 'Push-Up' },
+    { id: 704, name: 'Pec Deck / Machine Fly' },
+    { id: 729, name: 'Reverse Pec Deck' },
+    { id: 737, name: 'Barbell Bicep Curl' },
+    { id: 301, name: 'Smith Machine Bench Press' },
+    { id: 866, name: 'Strict Pull-Up' },
+    { id: 797, name: 'Commando Pull-Up' },
+    { id: 757, name: 'Romanian Deadlift (Barbell)' }
+  ];
+  assert.equal(L.resolveExerciseByName(library, 'Push-Ups').id, 705);
+  assert.equal(L.resolveExerciseByName(library, 'Barbell Curl').id, 737);
+  assert.equal(L.resolveExerciseByName(library, 'Pec Deck').id, 704);
+  assert.equal(L.resolveExerciseByName(library, 'Smith Bench').id, 301);
+  assert.equal(L.resolveExerciseByName(library, 'RDL').id, 757);
+  assert.equal(L.resolveExerciseByName(library, 'Pull-Up').id, 866);
+  assert.equal(L.resolveExerciseByName(library, 'Totally Made Up Move'), null);
+});
+
+test('session overrides can hide a stale demo photo after a name-only swap', function () {
+  const withHide = L.resolveSessionExercises({
+    dayType: 'push',
+    programs: { push: { exercises: [{ id: 101, name: 'Bench' }] } },
+    templates: [],
+    workout: {
+      overrides: { 101: { name: 'Machine press', hidePhoto: true } }
+    }
+  });
+  assert.equal(withHide[0].name, 'Machine press');
+  assert.equal(withHide[0].hidePhoto, true);
+});
+
 test('saved session exercises and extras survive a resume', function () {
   const resolved = L.resolveSessionExercises({
     dayType: 'push',

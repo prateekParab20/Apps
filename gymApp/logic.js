@@ -691,14 +691,126 @@
       base = base.map(function (ex) {
         const override = workout.overrides[ex.id];
         if (!override) return ex;
-        return Object.assign({}, ex, {
+        const next = Object.assign({}, ex, {
           name: override.name || ex.name,
           description: override.description || ex.description,
           cue: override.cue || ex.cue
         });
+        if (override.hidePhoto) next.hidePhoto = true;
+        if (Object.prototype.hasOwnProperty.call(override, 'mediaId')) next.mediaId = override.mediaId;
+        return next;
       });
     }
     return base;
+  }
+
+  /* Optional words that often appear in library titles but not in short swap labels. */
+  const NAME_FILLERS = {
+    bicep: true, biceps: true, tricep: true, triceps: true, seated: true, standing: true,
+    lying: true, single: true, arm: true, arms: true, the: true, a: true, an: true, or: true,
+    and: true, with: true, using: true, machine: true, resistance: true, band: true
+  };
+
+  /* Leading modifiers that mean a different movement when the query did not ask for them. */
+  const NAME_MODIFIERS = {
+    reverse: true, incline: true, decline: true, assisted: true, wide: true, close: true,
+    grip: true, archer: true, pseudo: true, elevated: true, plyo: true, diamond: true,
+    pike: true, commando: true, strict: true, hanging: true, knee: true, single: true,
+    one: true, tow: true, toe: true, deficit: true, sumo: true, pause: true
+  };
+
+  const NAME_ALIASES = {
+    'rdl': 'romanian deadlift barbell',
+    'db rdl': 'romanian deadlift db',
+    'barbell curl': 'barbell bicep curl',
+    'cable curl': 'cable bicep curl',
+    'dumbbell curl': 'dumbbell bicep curl',
+    'smith bench': 'smith machine bench press',
+    'pec deck': 'pec deck machine fly',
+    'dumbbell fly': 'cable chest fly',
+    'cable fly': 'cable chest fly',
+    'cable woodchop': 'pallof press',
+    'machine chest press': 'smith machine bench press',
+    'machine press': 'smith machine bench press',
+    'overhead extension': 'overhead tricep extension',
+    'cable pushdown': 'tricep pushdown',
+    'chair dip': 'bench dip',
+    'chest supported row': 'seated cable row',
+    'band pull apart': 'face pulls',
+    'incline push up': 'countertop push up'
+  };
+
+  function normalizeExerciseName(value) {
+    let s = String(value || '').toLowerCase();
+    s = s.replace(/&/g, ' and ');
+    s = s.replace(/[^a-z0-9]+/g, ' ');
+    s = s.replace(/\bups\b/g, 'up');
+    s = s.replace(/\bpresses\b/g, 'press');
+    s = s.replace(/\braises\b/g, 'raise');
+    s = s.replace(/\brows\b/g, 'row');
+    s = s.replace(/\b(flies|flyes)\b/g, 'fly');
+    s = s.replace(/\bpulldowns\b/g, 'pulldown');
+    s = s.replace(/\bdb\b/g, 'dumbbell');
+    s = s.replace(/\bbb\b/g, 'barbell');
+    s = s.replace(/\s+/g, ' ').trim();
+    if (NAME_ALIASES[s]) s = NAME_ALIASES[s];
+    return s;
+  }
+
+  function exerciseNameTokens(value) {
+    return normalizeExerciseName(value).split(' ').filter(Boolean);
+  }
+
+  /* Map a free-text swap label onto the closest library exercise for id/photo updates. */
+  function resolveExerciseByName(list, name) {
+    const query = String(name || '').trim();
+    if (!query || !list || !list.length) return null;
+    const qNorm = normalizeExerciseName(query);
+    if (!qNorm) return null;
+
+    let exact = null;
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
+      if (!item || item.name == null) continue;
+      if (String(item.name).toLowerCase() === query.toLowerCase()) return item;
+      if (!exact && normalizeExerciseName(item.name) === qNorm) exact = item;
+    }
+    if (exact) return exact;
+
+    const qTokens = qNorm.split(' ').filter(Boolean);
+    const qCore = qTokens.filter(function (tok) { return !NAME_FILLERS[tok]; });
+    if (!qCore.length) return null;
+
+    let best = null;
+    let bestScore = -1;
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
+      if (!item || item.name == null) continue;
+      const cNorm = normalizeExerciseName(item.name);
+      const cTokens = cNorm.split(' ').filter(Boolean);
+      if (!cTokens.length) continue;
+
+      let missing = 0;
+      for (let t = 0; t < qCore.length; t++) {
+        if (cTokens.indexOf(qCore[t]) === -1) missing++;
+      }
+      if (missing > 0) continue;
+
+      const cCore = cTokens.filter(function (tok) { return !NAME_FILLERS[tok]; });
+      let extraMods = 0;
+      for (let t = 0; t < cCore.length; t++) {
+        const tok = cCore[t];
+        if (qCore.indexOf(tok) === -1 && NAME_MODIFIERS[tok]) extraMods++;
+      }
+      const extra = Math.max(0, cCore.length - qCore.length);
+      /* Prefer tight matches: all query tokens present, few extras, no surprise modifiers. */
+      const score = 200 - missing * 80 - extraMods * 35 - extra * 8 - Math.abs(cNorm.length - qNorm.length);
+      if (score > bestScore) {
+        bestScore = score;
+        best = item;
+      }
+    }
+    return bestScore >= 120 ? best : null;
   }
 
   function chartGeometry(values, width, height, pad) {
@@ -1877,6 +1989,8 @@
     exerciseSummaries: exerciseSummaries,
     recentVolume: recentVolume,
     resolveSessionExercises: resolveSessionExercises,
+    normalizeExerciseName: normalizeExerciseName,
+    resolveExerciseByName: resolveExerciseByName,
     chartGeometry: chartGeometry,
     parseBackup: parseBackup,
     buildBackup: buildBackup,
