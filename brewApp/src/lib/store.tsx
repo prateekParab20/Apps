@@ -256,32 +256,31 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     (recipe: MerakiRecipe) => {
       setLockAutoSuggest(true);
       setActiveDrink(recipe.drink);
-      // Style template only — keep the selected bag's identity.
+      // Keep the recipe's dialed style name/notes; bag only influences roast + rationale.
       const onBag: MerakiRecipe = {
         ...recipe,
-        beanLabel:
-          activePersonal?.name ||
-          activeCoffee?.name ||
-          recipe.beanLabel,
+        starterId: recipe.starterId ?? recipe.id,
         roastLevel:
           activePersonal?.roastLevel ||
           recipe.roastLevel,
-        tastingNotes:
-          activePersonal?.tastingNotes ||
-          activeCoffee?.process ||
-          recipe.tastingNotes,
       };
       const advice = applyDialModel(
         onBag,
         relevantRatings(ratings, onBag),
       );
-      setDraft({ ...advice.recipe, id: `draft-${Date.now()}` });
+      setDraft({
+        ...advice.recipe,
+        id: `draft-${Date.now()}`,
+        starterId: recipe.starterId ?? recipe.id,
+        beanLabel: recipe.beanLabel,
+        tastingNotes: recipe.tastingNotes,
+      });
       setDialRationale([
         activePersonal || activeCoffee
-          ? `Applied “${recipe.beanLabel}” style to ${
+          ? `“${recipe.beanLabel}” on ${
               activePersonal?.name || activeCoffee?.name
-            }.`
-          : `Loaded “${recipe.beanLabel}” — select a bag in Beans to lock it.`,
+            } — brew it, then rate.`
+          : `“${recipe.beanLabel}” ready — brew it, then rate.`,
         ...advice.rationale,
       ]);
     },
@@ -436,7 +435,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     activePersonal,
     activeDrink,
     setActiveDrink: (d) => {
-      setLockAutoSuggest(false);
+      // Don't unlock auto-suggest — Brew applies a ready recipe for the drink.
       setActiveDrink(d);
     },
     draft,

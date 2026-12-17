@@ -763,6 +763,54 @@ a {
   display: none;
 }
 
+.recipe-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.recipe-option {
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-elevated);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.recipe-option.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.ro-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.ro-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.ro-stats span {
+  padding: 2px 0;
+}
+
+.selected-recipe {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+
 .recipe-card {
   flex: 0 0 148px;
   scroll-snap-align: start;
