@@ -99,11 +99,22 @@ export async function searchOpenFoodFacts(
     tag_0: "coffees",
   });
 
-  const res = await fetch(
-    `https://world.openfoodfacts.org/cgi/search.pl?${params}`,
-    { signal, headers: { Accept: "application/json" } },
-  );
-  if (!res.ok) throw new Error(`Open Food Facts ${res.status}`);
+  let res: Response | null = null;
+  let lastStatus = 0;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+    res = await fetch(
+      `https://world.openfoodfacts.org/cgi/search.pl?${params}`,
+      { signal, headers: { Accept: "application/json" } },
+    );
+    lastStatus = res.status;
+    if (res.ok) break;
+    if (res.status !== 503 && res.status !== 429) break;
+    await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+  }
+  if (!res || !res.ok) {
+    throw new Error(`Open Food Facts ${lastStatus || "error"}`);
+  }
   const data = (await res.json()) as { products?: OffProduct[] };
   const mapped = (data.products ?? [])
     .map(offToCatalog)
