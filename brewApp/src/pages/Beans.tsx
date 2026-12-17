@@ -201,8 +201,16 @@ export function Beans() {
         Beans
       </h1>
       <p className="lede">
-        Search retail bags online (Open Food Facts — caf &amp; decaf) or the
-        CQI specialty catalog. Pick a bag to lock recipes to it.
+        Search retail bags via{" "}
+        <a
+          href="https://world.openfoodfacts.org/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Open Food Facts
+        </a>{" "}
+        (open-source / ODbL open data — caf &amp; decaf) or the CQI specialty
+        catalog. Pick a bag to lock recipes to it.
       </p>
 
       {activeLabel && (
@@ -300,7 +308,7 @@ export function Beans() {
               </div>
             </div>
             <div className="li-score" style={{ fontSize: "0.75rem" }}>
-              OFF
+              ODbL
             </div>
           </button>
         ))}

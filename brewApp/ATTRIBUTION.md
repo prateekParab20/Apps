@@ -1,13 +1,28 @@
 # Attribution
 
+Brewsense itself is **MIT** open source. Coffee search uses only open data /
+open-source services — no proprietary coffee APIs or paid SERP scrapers.
+
+## Open Food Facts (retail caf / decaf search)
+
+Live bag search calls the public [Open Food Facts](https://world.openfoodfacts.org/)
+API:
+
+- Project & server software: open source ([GitHub](https://github.com/openfoodfacts/openfoodfacts-server))
+- Product database: **Open Database License (ODbL)**
+- Free, no API key; contributors retain rights under ODbL share-alike
+
+Contains: “Data from Open Food Facts — https://openfoodfacts.org — ODbL”
+
 ## Coffee Quality Institute review data
 
-Catalog beans are derived from:
+Specialty catalog beans are derived from:
 
 - [jldbc/coffee-quality-database](https://github.com/jldbc/coffee-quality-database)
 - Original source: Coffee Quality Institute review pages (scraped January 2018)
 
-Trimmed fields are vendored in `src/data/coffees.json` via `scripts/build-coffee-data.mjs`.
+Trimmed fields are vendored in `public/data/coffees.json` via
+`scripts/build-coffee-data.mjs`.
 
 ## Libraries
 
