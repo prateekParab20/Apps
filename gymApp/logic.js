@@ -693,9 +693,18 @@
         if (!override) return ex;
         const next = Object.assign({}, ex, {
           name: override.name || ex.name,
-          description: override.description || ex.description,
-          cue: override.cue || ex.cue
+          description: Object.prototype.hasOwnProperty.call(override, 'description')
+            ? override.description
+            : ex.description,
+          cue: Object.prototype.hasOwnProperty.call(override, 'cue') ? override.cue : ex.cue
         });
+        if (Object.prototype.hasOwnProperty.call(override, 'muscles')) {
+          next.muscles = Array.isArray(override.muscles) ? override.muscles.slice() : [];
+        }
+        if (Object.prototype.hasOwnProperty.call(override, 'category')) next.category = override.category;
+        if (Object.prototype.hasOwnProperty.call(override, 'alternatives')) {
+          next.alternatives = Array.isArray(override.alternatives) ? override.alternatives.slice() : [];
+        }
         if (override.hidePhoto) next.hidePhoto = true;
         if (Object.prototype.hasOwnProperty.call(override, 'mediaId')) next.mediaId = override.mediaId;
         return next;

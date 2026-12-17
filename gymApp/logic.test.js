@@ -138,6 +138,45 @@ test('session overrides can hide a stale demo photo after a name-only swap', fun
   assert.equal(withHide[0].hidePhoto, true);
 });
 
+test('name-only swap overrides clear old cue muscles and category', function () {
+  const resolved = L.resolveSessionExercises({
+    dayType: 'push',
+    programs: {
+      push: {
+        exercises: [{
+          id: 101,
+          name: 'Bench',
+          muscles: ['Chest'],
+          cue: 'Brace hard',
+          category: 'Push',
+          alternatives: ['Push-Ups'],
+          description: 'Press'
+        }]
+      }
+    },
+    templates: [],
+    workout: {
+      overrides: {
+        101: {
+          name: 'Mystery Move',
+          description: 'Replacement for Bench.',
+          cue: '',
+          muscles: [],
+          category: '',
+          alternatives: [],
+          hidePhoto: true
+        }
+      }
+    }
+  });
+  assert.equal(resolved[0].name, 'Mystery Move');
+  assert.equal(resolved[0].cue, '');
+  assert.deepEqual(resolved[0].muscles, []);
+  assert.equal(resolved[0].category, '');
+  assert.deepEqual(resolved[0].alternatives, []);
+  assert.equal(resolved[0].hidePhoto, true);
+});
+
 test('saved session exercises and extras survive a resume', function () {
   const resolved = L.resolveSessionExercises({
     dayType: 'push',

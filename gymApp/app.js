@@ -1513,7 +1513,7 @@
       '<button type="button" class="ex-head" data-action="toggle-ex" data-id="' + esc(ex.id) + '" data-index="' + index + '" aria-expanded="' + (open ? 'true' : 'false') + '" aria-label="' + (open ? 'Collapse' : 'Expand') + ' ' + esc(ex.name) + '"><span class="set-num' + (complete ? ' done' : '') + (phase === 'warmup' && !complete ? ' warm' : '') + '">' + badge + '</span><span class="choice-copy"><strong class="clip">' + esc(ex.name) + '</strong>' + lastLine + '</span><span class="chevron' + (open ? ' open' : '') + '" aria-hidden="true"></span></button>' +
       '</div>' +
       (open ? '<div class="ex-body">' + exerciseVisual(ex, 'md') +
-        '<div class="ex-tools"><button data-action="open-howto" data-id="' + esc(ex.id) + '" data-slot="' + index + '">How to</button><button data-action="open-swap" data-id="' + esc(ex.id) + '" data-slot="' + index + '">Swap</button><button data-action="open-video" data-id="' + esc(ex.id) + '">Video</button></div>' +
+        '<div class="ex-tools"><button data-action="open-howto" data-id="' + esc(ex.id) + '" data-slot="' + index + '">How to</button><button data-action="open-swap" data-id="' + esc(ex.id) + '" data-slot="' + index + '">Swap</button><button data-action="open-video" data-id="' + esc(ex.id) + '" data-name="' + esc(ex.name) + '">Video</button></div>' +
         rows.join('') +
         '<div class="ex-tools" style="margin-top:8px"><button data-action="add-set" data-id="' + esc(ex.id) + '">Add a set</button>' +
         (total > 1 ? '<button data-action="remove-set" data-id="' + esc(ex.id) + '">Remove set</button>' : '') +
@@ -2367,6 +2367,29 @@
     });
   }
 
+  /* Keep rest "next" cues pointing at a live exercise after a swap changes ids/names. */
+  function refreshRestAfterSwap(oldId, nextEx) {
+    if (!state.rest || !nextEx) return;
+    if (state.rest.next && sameId(state.rest.next.id, oldId)) {
+      const setMatch = String(state.rest.next.label || '').match(/·\s*Set\s+(\d+)/i);
+      state.rest.next = {
+        id: nextEx.id,
+        label: nextEx.name + (setMatch ? ' · Set ' + setMatch[1] : '')
+      };
+    } else if (state.rest.next) {
+      const live = sessionExercise(state.rest.next.id);
+      if (!live) state.rest.next = upcomingCue(nextEx.id);
+      else {
+        const setMatch = String(state.rest.next.label || '').match(/·\s*Set\s+(\d+)/i);
+        state.rest.next = {
+          id: live.id,
+          label: live.name + (setMatch ? ' · Set ' + setMatch[1] : '')
+        };
+      }
+    }
+    renderRest(false);
+  }
+
   function swapTo(ex) {
     const oldId = state.sheet && (state.sheet.swapId != null ? state.sheet.swapId : state.sheet.id);
     if (oldId == null) return;
@@ -2380,30 +2403,44 @@
     }
     const index = state.sessionExercises.findIndex(function (item) { return sameId(item.id, oldId); });
     if (index < 0) return;
-    const previousName = state.sessionExercises[index].name;
+    const previous = state.sessionExercises[index];
+    const previousName = previous.name;
     const log = findLog(oldId);
     stampSets(log, oldId);
-    state.sessionExercises[index] = L.clone(ex);
-    if (state.rest && state.rest.name === previousName) state.rest.name = ex.name;
+    const next = L.clone(ex);
+    /* Keep warm-up vs main placement and any per-slot set count the user already chose. */
+    next.phase = previous.phase === 'warmup' ? 'warmup' : 'main';
+    delete next.hidePhoto;
+    delete next.mediaId;
+    state.sessionExercises[index] = next;
+    if (state.rest && state.rest.name === previousName) state.rest.name = next.name;
     if (log) {
-      log.id = ex.id;
-      log.name = ex.name;
+      log.id = next.id;
+      log.name = next.name;
+      log.phase = next.phase;
+      log.muscles = next.muscles || [];
     }
-    if (sameId(state.openId, oldId)) state.openId = ex.id;
+    if (sameId(state.openId, oldId)) {
+      state.openId = next.id;
+      state.scrollToId = next.id;
+    }
+    if (sameId(state.scrollToId, oldId)) state.scrollToId = next.id;
     if (state.session.overrides) delete state.session.overrides[oldId];
+    refreshRestAfterSwap(oldId, next);
     const reopen = state.sheet && state.sheet.type === 'log' && state.sheet.slot === index;
     const setIndex = reopen ? state.sheet.index : null;
     state.sheet = null;
     saveActive();
     render({ keepScroll: true });
-    if (reopen) openLog(ex.id, setIndex, index);
-    toast('Swapped to ' + ex.name);
+    if (reopen) openLog(next.id, setIndex, index);
+    toast('Swapped to ' + next.name);
   }
 
   function swapToName(name) {
+    const sourceId = state.sheet && (state.sheet.swapId != null ? state.sheet.swapId : state.sheet.id);
     const known = L.resolveExerciseByName(Lib.all, name) ||
       Lib.library.find(function (ex) { return ex.name.toLowerCase() === name.toLowerCase(); });
-    if (known && !sameId(known.id, state.sheet && (state.sheet.swapId != null ? state.sheet.swapId : state.sheet.id))) {
+    if (known && sourceId != null && !sameId(known.id, sourceId)) {
       if (state.sessionExercises.some(function (item) { return sameId(item.id, known.id); })) {
         toast('That exercise is already in this workout.');
         return;
@@ -2411,27 +2448,40 @@
       swapTo(known);
       return;
     }
-    if (known && sameId(known.id, state.sheet && (state.sheet.swapId != null ? state.sheet.swapId : state.sheet.id))) {
+    if (known && sourceId != null && sameId(known.id, sourceId)) {
       closeSheet();
       return;
     }
-    const sourceId = state.sheet && (state.sheet.swapId != null ? state.sheet.swapId : state.sheet.id);
     if (sourceId == null) return;
     const ex = sessionExercise(sourceId);
     if (!ex) return;
     const previous = ex.name;
     const slot = state.sessionExercises.findIndex(function (item) { return sameId(item.id, ex.id); });
     ex.name = name;
-    /* Drop the previous demo photo so the card does not keep showing the old movement. */
+    /* Drop previous demo + coaching copy so How to / Video / muscles do not describe the old move. */
     ex.hidePhoto = true;
     delete ex.mediaId;
+    ex.muscles = [];
+    ex.cue = '';
+    ex.category = '';
+    ex.alternatives = [];
     if (state.rest && state.rest.name === previous) state.rest.name = name;
     ex.description = 'Replacement for ' + previous + '. Keep the same sets and rest.';
     const log = findLog(ex.id);
     stampSets(log, ex.id);
-    if (log) log.name = name;
+    if (log) {
+      log.name = name;
+      log.muscles = [];
+    }
     if (!state.session.overrides) state.session.overrides = {};
-    state.session.overrides[ex.id] = { name: name, description: ex.description, cue: ex.cue, hidePhoto: true };
+    state.session.overrides[ex.id] = {
+      name: name,
+      description: ex.description,
+      cue: '',
+      muscles: [],
+      hidePhoto: true
+    };
+    refreshRestAfterSwap(ex.id, ex);
     const reopen = state.sheet && state.sheet.type === 'log' && state.sheet.slot === slot;
     const setIndex = reopen ? state.sheet.index : null;
     state.sheet = null;
@@ -3327,7 +3377,21 @@
         if (state.session.extraExercises) {
           state.session.extraExercises = state.session.extraExercises.filter(function (ex) { return !sameId(ex.id, id); });
         }
-        state.openId = state.sessionExercises[0] ? state.sessionExercises[0].id : null;
+        if (state.session.overrides) delete state.session.overrides[id];
+        if (state.rest && state.rest.next && sameId(state.rest.next.id, id)) {
+          state.rest.next = upcomingCue(state.openId);
+          renderRest(false);
+        }
+        if (sameId(state.openId, id) || !sessionExercise(state.openId)) {
+          const fallback = state.sessionExercises.find(inSessionPhase) || state.sessionExercises[0];
+          state.openId = fallback ? fallback.id : null;
+          state.scrollToId = state.openId;
+        }
+        if (sameId(state.scrollToId, id)) state.scrollToId = state.openId;
+        if (!hasWarmupExercises() && state.sessionPhase === 'warmup') {
+          state.sessionPhase = 'main';
+          if (state.session) state.session.sessionPhase = 'main';
+        }
         saveActive();
         render({ keepScroll: true });
       };
