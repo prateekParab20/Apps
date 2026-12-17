@@ -26,6 +26,7 @@
       --gym-gradient: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%);
       --plant-gradient: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
       --food-gradient: linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
+      --brew-gradient: linear-gradient(135deg, #c4784a 0%, #8b5a3c 100%);
     }
     
     * { 
@@ -200,6 +201,7 @@
     .card.gym .feature-list li i { color: #fb923c; }
     .card.plant .feature-list li i { color: #34d399; }
     .card.food .feature-list li i { color: #c084fc; }
+    .card.brew .feature-list li i { color: #c4784a; }
     
     .card-footer {
       display: flex;
@@ -227,6 +229,7 @@
     .card.gym .card-link { color: #fda4af; }
     .card.plant .card-link { color: #6ee7b7; }
     .card.food .card-link { color: #d8b4fe; }
+    .card.brew .card-link { color: #e8a87c; }
     
     footer {
       text-align: center;
@@ -293,6 +296,7 @@
     body.light-mode .card.gym .card-link { color: #e11d48; }
     body.light-mode .card.plant .card-link { color: #059669; }
     body.light-mode .card.food .card-link { color: #9333ea; }
+    body.light-mode .card.brew .card-link { color: #9a5b32; }
     
 </style>
 </head>
@@ -375,6 +379,25 @@
             <li><i class="fa-solid fa-check"></i> Simple, fast daily macro logging</li>
             <li><i class="fa-solid fa-check"></i> Caloric goal progress indicators</li>
             <li><i class="fa-solid fa-check"></i> Works seamlessly offline</li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <div class="card-link">Launch App <i class="fa-solid fa-arrow-right"></i></div>
+        </div>
+      </a>
+
+      <!-- Brewsense -->
+      <a href="brewApp/" class="card brew">
+        <div class="icon-wrapper" style="background: var(--brew-gradient);">
+          <i class="fa-solid fa-mug-hot"></i>
+        </div>
+        <div class="card-title">Brewsense</div>
+        <div class="card-desc">
+          Open-source Meraki espresso companion — coffee DB, full dial-ins, bag scan, and MIFARE CoffeeSense tag writer.
+          <ul class="feature-list" style="list-style-type: none;">
+            <li><i class="fa-solid fa-check"></i> CQI bean catalog + personal library</li>
+            <li><i class="fa-solid fa-check"></i> Dose, grind, brew size, temp, milk & more</li>
+            <li><i class="fa-solid fa-check"></i> Android MIFARE Classic tag export + Demo send</li>
           </ul>
         </div>
         <div class="card-footer">

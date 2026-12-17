@@ -1,0 +1,16 @@
+Brewsense
+Copyright (c) 2026 Brewsense contributors
+
+This project is an unofficial, open-source companion for Meraki espresso
+machine owners. It is not affiliated with, endorsed by, or supported by Meraki
+or Merakitech.
+
+CoffeeSense™ and Meraki® are trademarks of their respective owners.
+
+MIFARE Classic tag writing for Meraki CoffeeSense is a community workflow.
+Generated .mct dumps from Brewsense are provided AS IS for Android write
+practice and field handoff. Meraki may change tag formats with firmware
+updates. Writing NFC data can affect tags or machine behavior; use at your
+own risk.
+
+See ATTRIBUTION.md for third-party data and library licenses.

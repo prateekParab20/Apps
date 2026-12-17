@@ -1,0 +1,31 @@
+# Attribution
+
+## Coffee Quality Institute review data
+
+Catalog beans are derived from:
+
+- [jldbc/coffee-quality-database](https://github.com/jldbc/coffee-quality-database)
+- Original source: Coffee Quality Institute review pages (scraped January 2018)
+
+Trimmed fields are vendored in `src/data/coffees.json` via `scripts/build-coffee-data.mjs`.
+
+## Libraries
+
+| Package | License | Use |
+| --- | --- | --- |
+| React / Vite | MIT | App shell |
+| idb | ISC | IndexedDB wrapper |
+| tesseract.js | Apache-2.0 | Bag label OCR |
+| @zxing/browser | Apache-2.0 / MIT | Barcode scanning |
+
+## External tools (not bundled)
+
+| Tool | License | Use |
+| --- | --- | --- |
+| [MIFARE Classic Tool](https://github.com/ikarus23/MifareClassicTool) | GPLv3 | Write dumps to physical tags on Android |
+
+## Community Meraki resources
+
+CoffeeSense field conventions reference owner documentation such as
+[Rotary Pumpers Meraki recipes](https://rotarypumpers.com/pages/meraki-recipes/)
+(unofficial community project).

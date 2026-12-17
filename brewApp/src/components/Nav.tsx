@@ -1,0 +1,76 @@
+import type { ReactNode } from "react";
+import { useStore } from "../lib/store";
+import type { TabId } from "../lib/types";
+
+const ITEMS: { id: TabId; label: string; icon: ReactNode }[] = [
+  {
+    id: "brew",
+    label: "Brew",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M4 10h12v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-7Z" />
+        <path d="M16 12h2.5a2.5 2.5 0 0 1 0 5H16" />
+        <path d="M8 4c0 2 1.5 3 1.5 5M12 4c0 2 1.5 3 1.5 5" />
+      </svg>
+    ),
+  },
+  {
+    id: "beans",
+    label: "Beans",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <ellipse cx="12" cy="12" rx="7" ry="9" />
+        <path d="M12 3c2 3 2 15 0 18" />
+      </svg>
+    ),
+  },
+  {
+    id: "library",
+    label: "Library",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M5 4h10a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2Z" />
+        <path d="M19 6h1a1 1 0 0 1 1 1v13" />
+      </svg>
+    ),
+  },
+  {
+    id: "scan",
+    label: "Scan",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3" />
+        <path d="M7 12h10" />
+      </svg>
+    ),
+  },
+  {
+    id: "tag",
+    label: "Tag",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="5" y="6" width="14" height="12" rx="2" />
+        <circle cx="12" cy="12" r="2.5" />
+      </svg>
+    ),
+  },
+];
+
+export function Nav() {
+  const { tab, setTab } = useStore();
+  return (
+    <nav className="nav" aria-label="Primary">
+      {ITEMS.map((item) => (
+        <button
+          key={item.id}
+          type="button"
+          className={tab === item.id ? "active" : undefined}
+          onClick={() => setTab(item.id)}
+        >
+          {item.icon}
+          {item.label}
+        </button>
+      ))}
+    </nav>
+  );
+}

@@ -1,0 +1,39 @@
+# Brewsense
+
+Open-source Meraki espresso companion: CQI coffee DB, recipe dial-ins, bag scan,
+and a **separate** Android MIFARE Classic tag-writer flow for CoffeeSense.
+
+**Unofficial — not affiliated with Meraki.**
+
+## Features
+
+- Browse ~1,300 CQI arabica reviews and select a coffee
+- Suggest full Meraki dial-ins: dose, grind, brew temp, brew size/yield, ratio,
+  shot time, pre-infusion, milk/steam, americano hot water
+- Personal library (IndexedDB) + camera OCR / barcode scan to add bags
+- **Demo send** preview (labeled Demo — no radio write)
+- **Write Tag** tab: export `.mct` / JSON / profile card + Android MCT steps
+
+## NFC reality
+
+Meraki’s CoffeeSense pad **reads** MIFARE Classic 1K tags. Stock Android cannot
+emulate Classic as a bag. Brewsense exports a dump; you write it with
+[MIFARE Classic Tool](https://github.com/ikarus23/MifareClassicTool), then tap
+the **tag** on the machine.
+
+## Develop
+
+```bash
+npm install
+node scripts/build-coffee-data.mjs /path/to/arabica_data_cleaned.csv  # optional refresh
+npm run dev
+```
+
+```bash
+npm run build
+npm run preview
+```
+
+## License
+
+MIT — see `LICENSE`, `NOTICE`, and `ATTRIBUTION.md`.
