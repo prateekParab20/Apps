@@ -9,7 +9,9 @@ and a **separate** Android MIFARE Classic tag-writer flow for CoffeeSense.
 
 - Browse ~1,300 CQI arabica reviews and select a coffee
 - Suggest full Meraki dial-ins: dose, grind, brew temp, brew size/yield, ratio,
-  shot time, pre-infusion, milk/steam, americano hot water
+  shot time, pre-infusion (3/4 bar, 5–15 s), milk/steam, americano hot water
+- Ready recipe cards on Brew — tap to load, rate after the shot
+- Local dial model (`brewsense-dial-v1`) tweaks grind/temp/PI from your ratings
 - Personal library (IndexedDB) + camera OCR / barcode scan to add bags
 - **Demo send** preview (labeled Demo — no radio write)
 - **Write Tag** tab: export `.mct` / JSON / profile card + Android MCT steps

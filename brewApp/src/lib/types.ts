@@ -7,6 +7,8 @@ export type DrinkKind =
 
 export type SteamLevel = "mild" | "medium" | "strong";
 export type GrindMode = "auto" | "manual";
+export type PreInfusionBar = 3 | 4;
+export type RoastLevel = "light" | "medium" | "medium-dark" | "dark";
 
 export interface CatalogCoffee {
   id: string;
@@ -34,7 +36,7 @@ export interface PersonalBean {
   roaster: string;
   origin: string;
   process: string;
-  roastLevel: "light" | "medium" | "medium-dark" | "dark";
+  roastLevel: RoastLevel;
   tastingNotes: string;
   openedAt: string;
   barcode?: string;
@@ -63,7 +65,12 @@ export interface MerakiRecipe {
   ratio: number;
   targetTimeSecMin: number;
   targetTimeSecMax: number;
+  /** Pre-infusion on/off (Meraki Settings) */
   preInfusion: boolean;
+  /** Meraki selectable pre-infusion pressure */
+  preInfusionBar: PreInfusionBar;
+  /** Meraki pre-infusion duration 5–15 s */
+  preInfusionSec: number;
   groupHeadTempC: number;
   milkTempC?: number;
   steamLevel?: SteamLevel;
@@ -74,14 +81,41 @@ export interface MerakiRecipe {
   brewMode: GrindMode;
   steamMode?: GrindMode;
   savedAt?: string;
+  /** Starter pack id when from curated library */
+  starterId?: string;
+  /** Average user rating 1–5 when shown in lists */
+  avgRating?: number;
+  ratingCount?: number;
+}
+
+export type TasteTag =
+  | "balanced"
+  | "sour"
+  | "bitter"
+  | "weak"
+  | "harsh"
+  | "sweet"
+  | "muted";
+
+export interface RecipeRating {
+  id: string;
+  recipeId: string;
+  starterId?: string;
+  stars: number;
+  tags: TasteTag[];
+  note: string;
+  drink: DrinkKind;
+  roastLevel: string;
+  snapshot: {
+    doseGrams: number;
+    grindSize: number;
+    yieldGrams: number;
+    brewTempC: number;
+    preInfusion: boolean;
+    preInfusionBar: PreInfusionBar;
+    preInfusionSec: number;
+  };
+  createdAt: string;
 }
 
 export type TabId = "brew" | "beans" | "library" | "scan" | "tag";
-
-export interface AppState {
-  activeCatalogId: string | null;
-  activePersonalId: string | null;
-  activeDrink: DrinkKind;
-  draftRecipe: MerakiRecipe | null;
-  tagRecipeId: string | null;
-}

@@ -45,6 +45,8 @@ export function toOpenRecipeJson(recipe: MerakiRecipe): string {
         targetTimeSecMin: recipe.targetTimeSecMin,
         targetTimeSecMax: recipe.targetTimeSecMax,
         preInfusion: recipe.preInfusion,
+        preInfusionBar: recipe.preInfusionBar,
+        preInfusionSec: recipe.preInfusionSec,
         groupHeadTempC: recipe.groupHeadTempC,
         milkTempC: recipe.milkTempC ?? null,
         steamLevel: recipe.steamLevel ?? null,
@@ -81,6 +83,8 @@ export function toProfileCard(recipe: MerakiRecipe): string {
     `RATIO=1:${recipe.ratio.toFixed(1)}`,
     `TIME_S=${recipe.targetTimeSecMin}-${recipe.targetTimeSecMax}`,
     `PREINFUSION=${recipe.preInfusion ? 1 : 0}`,
+    `PREINFUSION_BAR=${recipe.preInfusionBar}`,
+    `PREINFUSION_SEC=${recipe.preInfusionSec}`,
     `GROUP_HEAD_C=${recipe.groupHeadTempC}`,
   ];
   if (recipe.milkTempC != null) {

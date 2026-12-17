@@ -5,7 +5,7 @@ import {
   toOpenRecipeJson,
   toProfileCard,
 } from "../lib/coffeesense/exportTag";
-import { DRINK_LABELS, formatRatio } from "../lib/recipeEngine";
+import { DRINK_LABELS, formatPreInfusion, formatRatio } from "../lib/recipeEngine";
 import { useStore } from "../lib/store";
 
 export function Tag() {
@@ -161,7 +161,7 @@ export function Tag() {
           )}
           <div className="row">
             <span>Pre-infusion</span>
-            <strong>{recipe.preInfusion ? "On" : "Off"}</strong>
+            <strong>{formatPreInfusion(recipe)}</strong>
           </div>
         </div>
         <p className="muted" style={{ marginTop: 12 }}>

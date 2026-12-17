@@ -3,6 +3,7 @@ import type {
   DrinkKind,
   MerakiRecipe,
   PersonalBean,
+  PreInfusionBar,
   SteamLevel,
 } from "./types";
 
@@ -50,6 +51,8 @@ export function suggestRecipe(
   let targetTimeSecMin = 25;
   let targetTimeSecMax = 32;
   let preInfusion = true;
+  let preInfusionBar: PreInfusionBar = 3;
+  let preInfusionSec = 5;
   let groupHeadTempC = 93;
 
   if (roast === "light") {
@@ -59,6 +62,8 @@ export function suggestRecipe(
     targetTimeSecMin = 27;
     targetTimeSecMax = 34;
     preInfusion = true;
+    preInfusionBar = 4;
+    preInfusionSec = 10;
     groupHeadTempC = 94;
   } else if (roast === "dark") {
     grindSize = 14;
@@ -67,6 +72,8 @@ export function suggestRecipe(
     targetTimeSecMin = 23;
     targetTimeSecMax = 28;
     preInfusion = false;
+    preInfusionBar = 3;
+    preInfusionSec = 5;
     groupHeadTempC = 91;
   } else if (roast === "medium-dark") {
     grindSize = 13;
@@ -74,19 +81,28 @@ export function suggestRecipe(
     ratio = 2.0;
     targetTimeSecMin = 24;
     targetTimeSecMax = 30;
-    preInfusion = false;
+    preInfusion = true;
+    preInfusionBar = 3;
+    preInfusionSec = 5;
     groupHeadTempC = 92;
   } else {
     grindSize = 13;
     brewTempC = 92;
     ratio = 2.0;
+    preInfusionSec = 5;
   }
 
-  // High acidity → slightly finer + hotter + longer
   if (acidity >= 8.4) {
     grindSize = clamp(grindSize - 1, 10, 16);
     brewTempC = clamp(brewTempC + 1, 90, 96);
     ratio = round1(ratio + 0.1);
+    preInfusion = true;
+    preInfusionBar = 4;
+    preInfusionSec = clamp(preInfusionSec + 2, 5, 15);
+  }
+
+  if (natural && roast !== "dark") {
+    preInfusionSec = clamp(preInfusionSec + 2, 5, 15);
   }
 
   const yieldGrams = round1(doseGrams * ratio);
@@ -98,12 +114,7 @@ export function suggestRecipe(
   const tastingNotes =
     personal?.tastingNotes ||
     (coffee
-      ? [
-          coffee.country,
-          coffee.region,
-          coffee.process,
-          coffee.variety,
-        ]
+      ? [coffee.country, coffee.region, coffee.process, coffee.variety]
           .filter(Boolean)
           .join(" · ")
       : "Chocolate, caramel, toasted nuts");
@@ -122,6 +133,8 @@ export function suggestRecipe(
     targetTimeSecMin,
     targetTimeSecMax,
     preInfusion,
+    preInfusionBar,
+    preInfusionSec,
     groupHeadTempC,
     grindMode: "auto",
     brewMode: "auto",
@@ -150,8 +163,6 @@ export function suggestRecipe(
   if (drink === "flat_white") {
     return {
       ...base,
-      doseGrams: 18,
-      yieldGrams: round1(18 * ratio),
       milkTempC: 55,
       steamLevel: "mild" as SteamLevel,
       milkGrams: 120,
@@ -179,4 +190,9 @@ export const DRINK_LABELS: Record<DrinkKind, string> = {
 
 export function formatRatio(ratio: number) {
   return `1:${ratio.toFixed(1)}`;
+}
+
+export function formatPreInfusion(r: MerakiRecipe): string {
+  if (!r.preInfusion) return "Off";
+  return `${r.preInfusionBar} bar · ${r.preInfusionSec}s`;
 }

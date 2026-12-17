@@ -1,5 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
-import type { MerakiRecipe, PersonalBean } from "./types";
+import type { MerakiRecipe, PersonalBean, RecipeRating } from "./types";
 
 interface BrewsenseDB extends DBSchema {
   beans: {
@@ -12,6 +12,11 @@ interface BrewsenseDB extends DBSchema {
     value: MerakiRecipe;
     indexes: { "by-saved": string };
   };
+  ratings: {
+    key: string;
+    value: RecipeRating;
+    indexes: { "by-created": string; "by-recipe": string };
+  };
   prefs: {
     key: string;
     value: { key: string; value: string };
@@ -21,13 +26,20 @@ interface BrewsenseDB extends DBSchema {
 let dbPromise: Promise<IDBPDatabase<BrewsenseDB>> | null = null;
 
 function getDb() {
-  dbPromise ??= openDB<BrewsenseDB>("brewsense-v1", 1, {
-    upgrade(db) {
-      const beans = db.createObjectStore("beans", { keyPath: "id" });
-      beans.createIndex("by-updated", "updatedAt");
-      const recipes = db.createObjectStore("recipes", { keyPath: "id" });
-      recipes.createIndex("by-saved", "savedAt");
-      db.createObjectStore("prefs", { keyPath: "key" });
+  dbPromise ??= openDB<BrewsenseDB>("brewsense-v1", 2, {
+    upgrade(db, oldVersion) {
+      if (oldVersion < 1) {
+        const beans = db.createObjectStore("beans", { keyPath: "id" });
+        beans.createIndex("by-updated", "updatedAt");
+        const recipes = db.createObjectStore("recipes", { keyPath: "id" });
+        recipes.createIndex("by-saved", "savedAt");
+        db.createObjectStore("prefs", { keyPath: "key" });
+      }
+      if (oldVersion < 2 && !db.objectStoreNames.contains("ratings")) {
+        const ratings = db.createObjectStore("ratings", { keyPath: "id" });
+        ratings.createIndex("by-created", "createdAt");
+        ratings.createIndex("by-recipe", "recipeId");
+      }
     },
   });
   return dbPromise;
@@ -68,6 +80,17 @@ export async function saveRecipe(recipe: MerakiRecipe): Promise<void> {
   });
 }
 
+export async function listRatings(): Promise<RecipeRating[]> {
+  const db = await getDb();
+  const all = await db.getAllFromIndex("ratings", "by-created");
+  return all.reverse();
+}
+
+export async function saveRating(rating: RecipeRating): Promise<void> {
+  const db = await getDb();
+  await db.put("ratings", rating);
+}
+
 export async function getPref(key: string): Promise<string | null> {
   const db = await getDb();
   const row = await db.get("prefs", key);
@@ -80,9 +103,19 @@ export async function setPref(key: string, value: string): Promise<void> {
 }
 
 export async function exportBackup(): Promise<string> {
-  const [beans, recipes] = await Promise.all([listBeans(), listRecipes()]);
+  const [beans, recipes, ratings] = await Promise.all([
+    listBeans(),
+    listRecipes(),
+    listRatings(),
+  ]);
   return JSON.stringify(
-    { version: 1, exportedAt: new Date().toISOString(), beans, recipes },
+    {
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      beans,
+      recipes,
+      ratings,
+    },
     null,
     2,
   );
@@ -92,11 +125,19 @@ export async function importBackup(json: string): Promise<void> {
   const data = JSON.parse(json) as {
     beans?: PersonalBean[];
     recipes?: MerakiRecipe[];
+    ratings?: RecipeRating[];
   };
   const db = await getDb();
-  const tx = db.transaction(["beans", "recipes"], "readwrite");
+  const stores: Array<"beans" | "recipes" | "ratings"> = [
+    "beans",
+    "recipes",
+    "ratings",
+  ];
+  const tx = db.transaction(stores, "readwrite");
   for (const bean of data.beans ?? []) await tx.objectStore("beans").put(bean);
   for (const recipe of data.recipes ?? [])
     await tx.objectStore("recipes").put(recipe);
+  for (const rating of data.ratings ?? [])
+    await tx.objectStore("ratings").put(rating);
   await tx.done;
 }

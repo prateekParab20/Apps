@@ -1,5 +1,9 @@
 import { useEffect, useState } from "react";
-import { DRINK_LABELS, formatRatio } from "../lib/recipeEngine";
+import {
+  DRINK_LABELS,
+  formatPreInfusion,
+  formatRatio,
+} from "../lib/recipeEngine";
 import { useStore } from "../lib/store";
 
 export function DemoSend() {
@@ -44,7 +48,7 @@ export function DemoSend() {
               <p className="li-meta">
                 {DRINK_LABELS[draft.drink]} · {draft.doseGrams}g →{" "}
                 {draft.yieldGrams}g · {draft.brewTempC}°C · grind {draft.grindSize}{" "}
-                · {formatRatio(draft.ratio)}
+                · {formatRatio(draft.ratio)} · PI {formatPreInfusion(draft)}
               </p>
             </>
           )}
