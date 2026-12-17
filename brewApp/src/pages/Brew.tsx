@@ -76,7 +76,6 @@ export function Brew() {
     draft,
     setDraft,
     saveDialIn,
-    setTab,
     starterCards,
     applyStarter,
     dialRationale,
@@ -377,13 +376,6 @@ export function Brew() {
           <div className="btn-row brew-actions">
             <button type="button" className="cta" onClick={() => void onSave()}>
               {saved ? "Saved" : "Save dial-in"}
-            </button>
-            <button
-              type="button"
-              className="cta ghost"
-              onClick={() => setTab("tag")}
-            >
-              NFC / Write tag →
             </button>
           </div>
         </div>
