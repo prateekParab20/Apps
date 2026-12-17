@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   DRINK_LABELS,
   formatPreInfusion,
@@ -69,6 +69,7 @@ export function Brew() {
   const [rateNote, setRateNote] = useState("");
   const [rateSaved, setRateSaved] = useState(false);
   const [showRate, setShowRate] = useState(false);
+  const ratePanelRef = useRef<HTMLDivElement>(null);
 
   const hasBag = Boolean(activePersonal || activeCoffee);
   const hero = activePersonal?.name || activeCoffee?.name || "Pick a bag";
@@ -91,6 +92,14 @@ export function Brew() {
     applyStarter(first);
     setShowRate(false);
   }, [activeDrink, drinkRecipes, applyStarter, draft.drink, draft.starterId]);
+
+  useEffect(() => {
+    if (!showRate) return;
+    ratePanelRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+    });
+  }, [showRate]);
 
   function pickDrink(d: DrinkKind) {
     setActiveDrink(d);
@@ -234,7 +243,7 @@ export function Brew() {
       )}
 
       {showRate && (
-        <div className="rate-panel section">
+        <div className="rate-panel section" ref={ratePanelRef}>
           <h2 className="section-title" style={{ marginTop: 0 }}>
             How was it?
           </h2>
