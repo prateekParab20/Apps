@@ -7,8 +7,8 @@ and a **separate** Android MIFARE Classic tag-writer flow for CoffeeSense.
 
 ## Features
 
-- Search retail bags via **Open Food Facts** (open-source / ODbL open data —
-  caf + decaf) plus ~1,300 CQI specialty coffees; lock recipes to the active bag
+- Search **specialty roasters** (Counter Culture Forty-Six & more), **Open Food
+  Facts** (ODbL caf/decaf), and ~1,300 CQI coffees; lock recipes to the active bag
 - Suggest full Meraki dial-ins: dose, grind, brew temp, brew size/yield, ratio,
   shot time, pre-infusion (3/4 bar, 5–15 s), milk/steam, americano hot water
 - Style templates on Brew — applied to your selected bag; rate after the shot
