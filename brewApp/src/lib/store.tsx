@@ -14,6 +14,7 @@ import {
   averageStars,
   relevantRatings,
 } from "./dialModel";
+import type { CaffeineFilter } from "./offSearch";
 import { suggestRecipe } from "./recipeEngine";
 import { STARTER_RECIPES } from "./starters";
 import type {
@@ -22,9 +23,12 @@ import type {
   MerakiRecipe,
   PersonalBean,
   RecipeRating,
+  RoastLevel,
   TabId,
   TasteTag,
 } from "./types";
+
+const PREF_ACTIVE_BAG = "activePersonalId";
 
 interface Store {
   tab: TabId;
@@ -39,6 +43,7 @@ interface Store {
   activePersonalId: string | null;
   setActiveCatalog: (id: string | null) => void;
   setActivePersonal: (id: string | null) => void;
+  selectBagFromCatalog: (coffee: CatalogCoffee) => Promise<PersonalBean>;
   activeCoffee: CatalogCoffee | null;
   activePersonal: PersonalBean | null;
   activeDrink: DrinkKind;
@@ -58,12 +63,26 @@ interface Store {
   openTagWriter: (recipe?: MerakiRecipe) => void;
   beanQuery: string;
   setBeanQuery: (q: string) => void;
+  caffeineFilter: CaffeineFilter;
+  setCaffeineFilter: (f: CaffeineFilter) => void;
   filteredCoffees: CatalogCoffee[];
   selectedBeanId: string | null;
   setSelectedBeanId: (id: string | null) => void;
 }
 
 const Ctx = createContext<Store | null>(null);
+
+function roastFromCoffee(coffee: CatalogCoffee): RoastLevel {
+  if (coffee.caffeine === "decaf" || /decaf/i.test(coffee.process)) {
+    return "medium";
+  }
+  const acidity = coffee.acidity ?? 7.5;
+  const body = coffee.body ?? 7.5;
+  if (acidity >= 8.3 && body <= 8.0) return "light";
+  if (body >= 8.3 && acidity <= 7.8) return "dark";
+  if (body >= 8.0) return "medium-dark";
+  return "medium";
+}
 
 export function StoreProvider({ children }: { children: ReactNode }) {
   const [tab, setTab] = useState<TabId>("brew");
@@ -82,6 +101,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [demoOpen, setDemoOpen] = useState(false);
   const [tagRecipe, setTagRecipe] = useState<MerakiRecipe | null>(null);
   const [beanQuery, setBeanQuery] = useState("");
+  const [caffeineFilter, setCaffeineFilter] =
+    useState<CaffeineFilter>("all");
   const [selectedBeanId, setSelectedBeanId] = useState<string | null>(null);
   const [lockAutoSuggest, setLockAutoSuggest] = useState(false);
   const ratingsRef = useRef(ratings);
@@ -99,7 +120,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    void refreshLibrary();
+    void (async () => {
+      await refreshLibrary();
+      const saved = await db.getPref(PREF_ACTIVE_BAG);
+      if (saved) setActivePersonalId(saved);
+    })();
   }, [refreshLibrary]);
 
   useEffect(() => {
@@ -107,10 +132,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       .then((r) => r.json())
       .then((data: CatalogCoffee[]) => {
         setCoffees(data);
-        setActiveCatalogId((id) => id ?? data[0]?.id ?? null);
         setCatalogReady(true);
       })
       .catch(() => setCatalogReady(true));
+  }, []);
+
+  const persistActiveBag = useCallback(async (id: string | null) => {
+    if (id) await db.setPref(PREF_ACTIVE_BAG, id);
+    else await db.setPref(PREF_ACTIVE_BAG, "");
   }, []);
 
   const activeCoffee =
@@ -130,7 +159,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       relevantRatings(ratingsRef.current, base),
     );
     setDraft(advice.recipe);
-    setDialRationale(advice.rationale);
+    const bagName =
+      activePersonal?.name || activeCoffee?.name || null;
+    setDialRationale(
+      bagName
+        ? [`Dialed for your bag: ${bagName}.`, ...advice.rationale]
+        : [
+            "No bag selected yet — pick one in Beans to lock recipes.",
+            ...advice.rationale,
+          ],
+    );
   }, [activeDrink, activeCoffee, activePersonal]);
 
   useEffect(() => {
@@ -138,18 +176,88 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     regenerateDraft();
   }, [regenerateDraft, lockAutoSuggest]);
 
+  const selectBagFromCatalog = useCallback(
+    async (coffee: CatalogCoffee) => {
+      const now = new Date().toISOString();
+      const existing = beans.find(
+        (b) =>
+          b.matchedCatalogId === coffee.id ||
+          (coffee.barcode && b.barcode === coffee.barcode),
+      );
+      const bean: PersonalBean = existing
+        ? {
+            ...existing,
+            name: coffee.name,
+            roaster: coffee.brand || existing.roaster,
+            origin: coffee.country || existing.origin,
+            process: coffee.process || existing.process,
+            caffeine: coffee.caffeine ?? existing.caffeine,
+            barcode: coffee.barcode ?? existing.barcode,
+            matchedCatalogId: coffee.id,
+            updatedAt: now,
+          }
+        : {
+            id: `bag-${Date.now()}`,
+            name: coffee.name,
+            roaster: coffee.brand || coffee.region || "",
+            origin: coffee.country || "",
+            process: coffee.process || "",
+            roastLevel: roastFromCoffee(coffee),
+            tastingNotes: [coffee.brand, coffee.country, coffee.process]
+              .filter(Boolean)
+              .join(" · "),
+            openedAt: now.slice(0, 10),
+            barcode: coffee.barcode,
+            matchedCatalogId: coffee.id,
+            caffeine: coffee.caffeine ?? "unknown",
+            createdAt: now,
+            updatedAt: now,
+          };
+      await db.saveBean(bean);
+      await refreshLibrary();
+      setLockAutoSuggest(false);
+      setActivePersonalId(bean.id);
+      setActiveCatalogId(null);
+      await persistActiveBag(bean.id);
+      return bean;
+    },
+    [beans, persistActiveBag, refreshLibrary],
+  );
+
   const applyStarter = useCallback(
     (recipe: MerakiRecipe) => {
       setLockAutoSuggest(true);
       setActiveDrink(recipe.drink);
-      const advice = applyDialModel(recipe, relevantRatings(ratings, recipe));
+      // Style template only — keep the selected bag's identity.
+      const onBag: MerakiRecipe = {
+        ...recipe,
+        beanLabel:
+          activePersonal?.name ||
+          activeCoffee?.name ||
+          recipe.beanLabel,
+        roastLevel:
+          activePersonal?.roastLevel ||
+          recipe.roastLevel,
+        tastingNotes:
+          activePersonal?.tastingNotes ||
+          activeCoffee?.process ||
+          recipe.tastingNotes,
+      };
+      const advice = applyDialModel(
+        onBag,
+        relevantRatings(ratings, onBag),
+      );
       setDraft({ ...advice.recipe, id: `draft-${Date.now()}` });
       setDialRationale([
-        `Loaded “${recipe.beanLabel}”.`,
+        activePersonal || activeCoffee
+          ? `Applied “${recipe.beanLabel}” style to ${
+              activePersonal?.name || activeCoffee?.name
+            }.`
+          : `Loaded “${recipe.beanLabel}” — select a bag in Beans to lock it.`,
         ...advice.rationale,
       ]);
     },
-    [ratings],
+    [ratings, activePersonal, activeCoffee],
   );
 
   const tweakWithModel = useCallback(() => {
@@ -188,10 +296,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         relevantRatings(nextRatings, draft),
       );
       setDraft(advice.recipe);
-      setDialRationale([
-        `Saved ${stars}★ rating.`,
-        ...advice.rationale,
-      ]);
+      setDialRationale([`Saved ${stars}★ rating.`, ...advice.rationale]);
     },
     [draft, ratings, refreshLibrary],
   );
@@ -224,7 +329,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           c.country.toLowerCase().includes(q) ||
           c.region.toLowerCase().includes(q) ||
           c.process.toLowerCase().includes(q) ||
-          c.variety.toLowerCase().includes(q),
+          c.variety.toLowerCase().includes(q) ||
+          (c.brand?.toLowerCase().includes(q) ?? false),
       )
       .slice(0, 100);
   }, [beanQuery, coffees]);
@@ -250,13 +356,18 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setActiveCatalog: (id) => {
       setLockAutoSuggest(false);
       setActiveCatalogId(id);
-      if (id) setActivePersonalId(null);
+      if (id) {
+        setActivePersonalId(null);
+        void persistActiveBag(null);
+      }
     },
     setActivePersonal: (id) => {
       setLockAutoSuggest(false);
       setActivePersonalId(id);
       if (id) setActiveCatalogId(null);
+      void persistActiveBag(id);
     },
+    selectBagFromCatalog,
     activeCoffee,
     activePersonal,
     activeDrink,
@@ -279,6 +390,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     openTagWriter,
     beanQuery,
     setBeanQuery,
+    caffeineFilter,
+    setCaffeineFilter,
     filteredCoffees,
     selectedBeanId,
     setSelectedBeanId,

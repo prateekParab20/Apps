@@ -626,6 +626,39 @@ a {
   text-align: center;
 }
 
+.bag-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bag-change {
+  width: auto;
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  margin-top: 4px;
+}
+
+.active-bag {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.section-title {
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 560;
+  margin: 22px 0 8px;
+}
+
+.filter-seg {
+  margin-top: 12px;
+}
+
 .brew-compact .brew-title {
   font-size: 1.45rem;
 }

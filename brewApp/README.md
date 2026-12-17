@@ -7,10 +7,11 @@ and a **separate** Android MIFARE Classic tag-writer flow for CoffeeSense.
 
 ## Features
 
-- Browse ~1,300 CQI arabica reviews and select a coffee
+- Search retail bags online via **Open Food Facts** (caf + decaf) plus ~1,300 CQI
+  specialty coffees; lock recipes to the active bag (Change anytime)
 - Suggest full Meraki dial-ins: dose, grind, brew temp, brew size/yield, ratio,
   shot time, pre-infusion (3/4 bar, 5–15 s), milk/steam, americano hot water
-- Ready recipe cards on Brew — tap to load, rate after the shot
+- Style templates on Brew — applied to your selected bag; rate after the shot
 - Local dial model (`brewsense-dial-v1`) tweaks grind/temp/PI from your ratings
 - Personal library (IndexedDB) + camera OCR / barcode scan to add bags
 - **Demo send** preview (labeled Demo — no radio write)

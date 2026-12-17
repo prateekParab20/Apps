@@ -21,6 +21,9 @@ function inferRoastFromScores(
 ): "light" | "medium" | "medium-dark" | "dark" {
   if (personal) return personal.roastLevel;
   if (!coffee) return "medium";
+  if (coffee.caffeine === "decaf" || /decaf/i.test(coffee.process)) {
+    return "medium";
+  }
   const acidity = coffee.acidity ?? 7.5;
   const body = coffee.body ?? 7.5;
   if (acidity >= 8.3 && body <= 8.0) return "light";

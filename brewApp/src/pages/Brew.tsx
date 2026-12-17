@@ -82,6 +82,7 @@ export function Brew() {
     rateDraft,
     tweakWithModel,
     ratings,
+    setTab,
   } = useStore();
 
   const [panel, setPanel] = useState<BrewPanel>("dial");
@@ -91,12 +92,13 @@ export function Brew() {
   const [rateSaved, setRateSaved] = useState(false);
   const [saved, setSaved] = useState(false);
 
-  const hero = activePersonal?.name || activeCoffee?.name || "Brewsense";
+  const hasBag = Boolean(activePersonal || activeCoffee);
+  const hero = activePersonal?.name || activeCoffee?.name || "Pick a bag";
   const sub = activePersonal
-    ? `${activePersonal.roaster || "Your library"} · ${activePersonal.roastLevel}`
+    ? `${activePersonal.roaster || "Your bag"}${activePersonal.caffeine === "decaf" ? " · Decaf" : ""} · ${activePersonal.roastLevel}`
     : activeCoffee
-      ? `${activeCoffee.country}${activeCoffee.region ? ` · ${activeCoffee.region}` : ""}`
-      : "Tap a ready recipe or dial in";
+      ? `${activeCoffee.brand ? `${activeCoffee.brand} · ` : ""}${activeCoffee.country}${activeCoffee.caffeine === "decaf" ? " · Decaf" : ""}`
+      : "Beans → search caf/decaf → Use as my bag. Recipes stay on that bag.";
 
   const milkDrink =
     draft.drink === "latte" ||
@@ -128,9 +130,23 @@ export function Brew() {
   return (
     <div className="brew-compact">
       <p className="eyebrow">Brewsense</p>
-      <h1 className="brand brew-title">{hero}</h1>
-      <p className="lede brew-lede">{sub}</p>
+      <div className="bag-head">
+        <div>
+          <h1 className="brand brew-title">{hero}</h1>
+          <p className="lede brew-lede">{sub}</p>
+        </div>
+        <button
+          type="button"
+          className="cta secondary bag-change"
+          onClick={() => setTab("beans")}
+        >
+          {hasBag ? "Change" : "Select"}
+        </button>
+      </div>
 
+      <p className="muted brew-note" style={{ marginTop: 12 }}>
+        Style templates — applied to your selected bag
+      </p>
       <div className="recipe-rail">
         {starterCards.map((r) => (
           <button
@@ -150,7 +166,7 @@ export function Brew() {
             <div className="rc-rating">
               {r.ratingCount
                 ? `${r.avgRating?.toFixed(1)}★`
-                : "New"}
+                : "Style"}
             </div>
           </button>
         ))}

@@ -10,10 +10,14 @@ export type GrindMode = "auto" | "manual";
 export type PreInfusionBar = 3 | 4;
 export type RoastLevel = "light" | "medium" | "medium-dark" | "dark";
 
+export type CaffeineKind = "caf" | "decaf" | "unknown";
+
 export interface CatalogCoffee {
   id: string;
-  source: "cqi" | "personal";
+  source: "cqi" | "off" | "personal";
   name: string;
+  /** Retail brand when from Open Food Facts */
+  brand?: string;
   country: string;
   region: string;
   variety: string;
@@ -28,6 +32,8 @@ export interface CatalogCoffee {
   balance: number | null;
   sweetness: number | null;
   totalCupPoints: number;
+  caffeine?: CaffeineKind;
+  barcode?: string;
 }
 
 export interface PersonalBean {
@@ -42,6 +48,9 @@ export interface PersonalBean {
   barcode?: string;
   photoDataUrl?: string;
   matchedCatalogId?: string;
+  caffeine?: CaffeineKind;
+  /** Keep suggesting against this bag until user changes it */
+  activeBag?: boolean;
   createdAt: string;
   updatedAt: string;
 }
