@@ -49,6 +49,7 @@
   }
 
   function photoUrl(id) {
+    if (id == null || id === '') return null;
     const path = PHOTOS[String(id)];
     if (!path) return null;
     if (/^https?:\/\//i.test(path)) return path;

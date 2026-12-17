@@ -666,13 +666,43 @@
       .map(function (w) { return { date: w.date, volume: w.totalVolume || volumeOf(w) }; });
   }
 
+  function applyExerciseOverride(ex, override) {
+    if (!ex || !override) return ex;
+    const next = Object.assign({}, ex, {
+      name: override.name || ex.name,
+      description: Object.prototype.hasOwnProperty.call(override, 'description')
+        ? override.description
+        : ex.description,
+      cue: Object.prototype.hasOwnProperty.call(override, 'cue') ? override.cue : ex.cue
+    });
+    if (Object.prototype.hasOwnProperty.call(override, 'muscles')) {
+      next.muscles = Array.isArray(override.muscles) ? override.muscles.slice() : [];
+    }
+    if (Object.prototype.hasOwnProperty.call(override, 'category')) next.category = override.category;
+    if (Object.prototype.hasOwnProperty.call(override, 'alternatives')) {
+      next.alternatives = Array.isArray(override.alternatives) ? override.alternatives.slice() : [];
+    }
+    if (override.hidePhoto) next.hidePhoto = true;
+    if (Object.prototype.hasOwnProperty.call(override, 'mediaId')) next.mediaId = override.mediaId;
+    return next;
+  }
+
+  function applyExerciseOverrides(list, overrides) {
+    if (!overrides || !list || !list.length) return list || [];
+    return list.map(function (ex) {
+      if (!ex) return ex;
+      const override = overrides[ex.id] || overrides[String(ex.id)];
+      return override ? applyExerciseOverride(ex, override) : ex;
+    });
+  }
+
   function resolveSessionExercises(options) {
     const dayType = options.dayType;
     const workout = options.workout || {};
     const programs = options.programs || {};
     const templates = options.templates || [];
     if (Array.isArray(options.sessionExercises) && options.sessionExercises.length) {
-      return options.sessionExercises.map(clone);
+      return applyExerciseOverrides(options.sessionExercises.map(clone), workout.overrides);
     }
     let base = [];
     if (programs[dayType] && programs[dayType].exercises) {
@@ -687,18 +717,120 @@
       base.push(clone(ex));
       seen.add(ex.id);
     });
-    if (workout.overrides) {
-      base = base.map(function (ex) {
-        const override = workout.overrides[ex.id];
-        if (!override) return ex;
-        return Object.assign({}, ex, {
-          name: override.name || ex.name,
-          description: override.description || ex.description,
-          cue: override.cue || ex.cue
-        });
-      });
+    return applyExerciseOverrides(base, workout.overrides);
+  }
+
+  /* Optional words that often appear in library titles but not in short swap labels. */
+  const NAME_FILLERS = {
+    bicep: true, biceps: true, tricep: true, triceps: true, seated: true, standing: true,
+    lying: true, single: true, arm: true, arms: true, the: true, a: true, an: true, or: true,
+    and: true, with: true, using: true, machine: true, resistance: true, band: true
+  };
+
+  /* Leading modifiers that mean a different movement when the query did not ask for them. */
+  const NAME_MODIFIERS = {
+    reverse: true, incline: true, decline: true, assisted: true, wide: true, close: true,
+    grip: true, archer: true, pseudo: true, elevated: true, plyo: true, diamond: true,
+    pike: true, commando: true, strict: true, hanging: true, knee: true, single: true,
+    one: true, tow: true, toe: true, deficit: true, sumo: true, pause: true
+  };
+
+  /* Only safe renames — never map a label onto a clearly different movement. */
+  const NAME_ALIASES = {
+    'rdl': 'romanian deadlift barbell',
+    'db rdl': 'romanian deadlift db',
+    'dumbbell rdl': 'romanian deadlift db',
+    'barbell curl': 'barbell bicep curl',
+    'cable curl': 'cable bicep curl',
+    'dumbbell curl': 'dumbbell bicep curl',
+    'smith bench': 'smith machine bench press',
+    'pec deck': 'pec deck machine fly',
+    'cable fly': 'cable chest fly',
+    'overhead extension': 'overhead tricep extension',
+    'cable pushdown': 'tricep pushdown',
+    'chair dip': 'bench dip',
+    'band pull apart': 'face pulls'
+  };
+
+  function normalizeExerciseName(value) {
+    let s = String(value || '').toLowerCase();
+    s = s.replace(/&/g, ' and ');
+    s = s.replace(/[^a-z0-9]+/g, ' ');
+    s = s.replace(/\bups\b/g, 'up');
+    s = s.replace(/\bpresses\b/g, 'press');
+    s = s.replace(/\braises\b/g, 'raise');
+    s = s.replace(/\brows\b/g, 'row');
+    s = s.replace(/\b(flies|flyes)\b/g, 'fly');
+    s = s.replace(/\bpulldowns\b/g, 'pulldown');
+    s = s.replace(/\s+/g, ' ').trim();
+    if (NAME_ALIASES[s]) return NAME_ALIASES[s];
+    const expanded = s
+      .replace(/\bdb\b/g, 'dumbbell')
+      .replace(/\bbb\b/g, 'barbell')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (NAME_ALIASES[expanded]) return NAME_ALIASES[expanded];
+    return expanded;
+  }
+
+  function exerciseNameTokens(value) {
+    return normalizeExerciseName(value).split(' ').filter(Boolean);
+  }
+
+  /* Map a free-text swap label onto a library exercise.
+   * Default is strict (exact / normalized / alias only) so Suggested swaps never jump to a different movement.
+   * Pass { fuzzy: true } only for soft UI suggestions that can tolerate near-matches. */
+  function resolveExerciseByName(list, name, options) {
+    const query = String(name || '').trim();
+    if (!query || !list || !list.length) return null;
+    const allowFuzzy = !!(options && options.fuzzy);
+    const qNorm = normalizeExerciseName(query);
+    if (!qNorm) return null;
+
+    let exact = null;
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
+      if (!item || item.name == null) continue;
+      if (String(item.name).toLowerCase() === query.toLowerCase()) return item;
+      if (!exact && normalizeExerciseName(item.name) === qNorm) exact = item;
     }
-    return base;
+    if (exact) return exact;
+    if (!allowFuzzy) return null;
+
+    const qTokens = qNorm.split(' ').filter(Boolean);
+    const qCore = qTokens.filter(function (tok) { return !NAME_FILLERS[tok]; });
+    if (!qCore.length) return null;
+
+    let best = null;
+    let bestScore = -1;
+    for (let i = 0; i < list.length; i++) {
+      const item = list[i];
+      if (!item || item.name == null) continue;
+      const cNorm = normalizeExerciseName(item.name);
+      const cTokens = cNorm.split(' ').filter(Boolean);
+      if (!cTokens.length) continue;
+
+      let missing = 0;
+      for (let t = 0; t < qCore.length; t++) {
+        if (cTokens.indexOf(qCore[t]) === -1) missing++;
+      }
+      if (missing > 0) continue;
+
+      const cCore = cTokens.filter(function (tok) { return !NAME_FILLERS[tok]; });
+      let extraMods = 0;
+      for (let t = 0; t < cCore.length; t++) {
+        const tok = cCore[t];
+        if (qCore.indexOf(tok) === -1 && NAME_MODIFIERS[tok]) extraMods++;
+      }
+      const extra = Math.max(0, cCore.length - qCore.length);
+      /* Prefer tight matches: all query tokens present, few extras, no surprise modifiers. */
+      const score = 200 - missing * 80 - extraMods * 35 - extra * 8 - Math.abs(cNorm.length - qNorm.length);
+      if (score > bestScore) {
+        bestScore = score;
+        best = item;
+      }
+    }
+    return bestScore >= 160 ? best : null;
   }
 
   function chartGeometry(values, width, height, pad) {
@@ -1877,6 +2009,10 @@
     exerciseSummaries: exerciseSummaries,
     recentVolume: recentVolume,
     resolveSessionExercises: resolveSessionExercises,
+    applyExerciseOverride: applyExerciseOverride,
+    applyExerciseOverrides: applyExerciseOverrides,
+    normalizeExerciseName: normalizeExerciseName,
+    resolveExerciseByName: resolveExerciseByName,
     chartGeometry: chartGeometry,
     parseBackup: parseBackup,
     buildBackup: buildBackup,
