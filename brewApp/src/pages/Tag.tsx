@@ -9,18 +9,19 @@ import { DRINK_LABELS, formatPreInfusion, formatRatio } from "../lib/recipeEngin
 import { useStore } from "../lib/store";
 
 export function Tag() {
-  const { draft, tagRecipe, recipes, openTagWriter } = useStore();
+  const { draft, tagRecipe, recipes, openTagWriter, setDemoOpen } = useStore();
   const recipe = tagRecipe ?? draft;
 
   return (
     <div>
-      <p className="eyebrow">Hardware</p>
+      <p className="eyebrow">NFC</p>
       <h1 className="brand" style={{ fontSize: "1.55rem" }}>
         Write MIFARE tag
       </h1>
       <p className="lede">
-        Separate from Demo send — your Android NFC writes a blank MIFARE Classic
-        1K tag; Meraki reads that tag on the CoffeeSense pad.
+        Android NFC writes a blank MIFARE Classic 1K tag; Meraki reads that tag
+        on the CoffeeSense pad. Demo send is a preview only — real write is
+        below.
       </p>
 
       <div className="section">
@@ -95,6 +96,13 @@ export function Tag() {
       </ol>
 
       <div className="btn-row" style={{ marginTop: 20 }}>
+        <button
+          type="button"
+          className="cta secondary"
+          onClick={() => setDemoOpen(true)}
+        >
+          Send to Meraki · Demo
+        </button>
         <button
           type="button"
           className="cta"

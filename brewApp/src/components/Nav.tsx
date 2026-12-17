@@ -46,11 +46,11 @@ const ITEMS: { id: TabId; label: string; icon: ReactNode }[] = [
   },
   {
     id: "tag",
-    label: "Tag",
+    label: "NFC",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <rect x="5" y="6" width="14" height="12" rx="2" />
-        <circle cx="12" cy="12" r="2.5" />
+        <path d="M6 8c4 0 6 4 6 8M10 6c5 0 8 5 8 10M14 4c6 0 10 6 10 12" />
+        <circle cx="5" cy="18" r="1.5" fill="currentColor" stroke="none" />
       </svg>
     ),
   },

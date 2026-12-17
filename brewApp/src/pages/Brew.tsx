@@ -65,6 +65,8 @@ function Stars({
   );
 }
 
+type BrewPanel = "dial" | "rate";
+
 export function Brew() {
   const {
     activeCoffee,
@@ -74,8 +76,7 @@ export function Brew() {
     draft,
     setDraft,
     saveDialIn,
-    setDemoOpen,
-    openTagWriter,
+    setTab,
     starterCards,
     applyStarter,
     dialRationale,
@@ -84,17 +85,24 @@ export function Brew() {
     ratings,
   } = useStore();
 
+  const [panel, setPanel] = useState<BrewPanel>("dial");
   const [rateStars, setRateStars] = useState(0);
   const [rateTags, setRateTags] = useState<TasteTag[]>([]);
   const [rateNote, setRateNote] = useState("");
   const [rateSaved, setRateSaved] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   const hero = activePersonal?.name || activeCoffee?.name || "Brewsense";
   const sub = activePersonal
     ? `${activePersonal.roaster || "Your library"} · ${activePersonal.roastLevel}`
     : activeCoffee
       ? `${activeCoffee.country}${activeCoffee.region ? ` · ${activeCoffee.region}` : ""}`
-      : "Pick a ready recipe below or dial in from a bean";
+      : "Tap a ready recipe or dial in";
+
+  const milkDrink =
+    draft.drink === "latte" ||
+    draft.drink === "cappuccino" ||
+    draft.drink === "flat_white";
 
   function toggleTag(tag: TasteTag) {
     setRateTags((prev) =>
@@ -112,201 +120,213 @@ export function Brew() {
     window.setTimeout(() => setRateSaved(false), 2000);
   }
 
+  async function onSave() {
+    await saveDialIn();
+    setSaved(true);
+    window.setTimeout(() => setSaved(false), 1600);
+  }
+
   return (
-    <div>
+    <div className="brew-compact">
       <p className="eyebrow">Brewsense</p>
-      <h1 className="brand">{hero}</h1>
-      <p className="lede">{sub}</p>
+      <h1 className="brand brew-title">{hero}</h1>
+      <p className="lede brew-lede">{sub}</p>
 
-      <div className="section" style={{ marginTop: 22 }}>
-        <h2>Ready recipes</h2>
-        <p className="muted" style={{ marginTop: -6, marginBottom: 10 }}>
-          Tap one to load it — rate after you brew so the dial model can tweak
-          the next suggestion.
-        </p>
-        <div className="recipe-rail">
-          {starterCards.map((r) => (
-            <button
-              key={r.id}
-              type="button"
-              className={`recipe-card${draft.starterId === r.starterId ? " active" : ""}`}
-              onClick={() => applyStarter(r)}
-            >
-              <div className="rc-title">{r.beanLabel}</div>
-              <div className="rc-meta">
-                {DRINK_LABELS[r.drink]} · {r.doseGrams}g → {r.yieldGrams}g ·{" "}
-                {r.brewTempC}°C
-              </div>
-              <div className="rc-meta">
-                PI {formatPreInfusion(r)} · grind {r.grindSize}
-              </div>
-              <div className="rc-rating">
-                {r.ratingCount
-                  ? `${r.avgRating?.toFixed(1)}★ · ${r.ratingCount}`
-                  : "Not rated yet"}
-              </div>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="drink-row">
-        {DRINKS.map((d) => (
+      <div className="recipe-rail">
+        {starterCards.map((r) => (
           <button
-            key={d}
+            key={r.id}
             type="button"
-            className={`drink-chip${activeDrink === d ? " active" : ""}`}
-            onClick={() => setActiveDrink(d)}
+            className={`recipe-card${draft.starterId === r.starterId ? " active" : ""}`}
+            onClick={() => {
+              applyStarter(r);
+              setPanel("dial");
+            }}
           >
-            {DRINK_LABELS[d]}
+            <div className="rc-title">{r.beanLabel}</div>
+            <div className="rc-meta">
+              {DRINK_LABELS[r.drink]} · {r.doseGrams}→{r.yieldGrams}g · PI{" "}
+              {formatPreInfusion(r)}
+            </div>
+            <div className="rc-rating">
+              {r.ratingCount
+                ? `${r.avgRating?.toFixed(1)}★`
+                : "New"}
+            </div>
           </button>
         ))}
       </div>
 
-      <div className="instrument">
-        <div className="dial">
-          <label>Dose</label>
-          <div>
-            <input
-              type="number"
-              step={0.1}
-              value={draft.doseGrams}
-              onChange={(e) =>
-                setDraft(updateNum(draft, "doseGrams", Number(e.target.value)))
-              }
-            />
-            <span className="unit">g</span>
-          </div>
-        </div>
-        <div className="dial">
-          <label>Grind</label>
-          <input
-            type="number"
-            step={1}
-            min={8}
-            max={20}
-            value={draft.grindSize}
-            onChange={(e) =>
-              setDraft(updateNum(draft, "grindSize", Number(e.target.value)))
-            }
-          />
-        </div>
-        <div className="dial">
-          <label>Brew temp</label>
-          <div>
-            <input
-              type="number"
-              step={1}
-              min={88}
-              max={96}
-              value={draft.brewTempC}
-              onChange={(e) =>
-                setDraft(updateNum(draft, "brewTempC", Number(e.target.value)))
-              }
-            />
-            <span className="unit">°C</span>
-          </div>
-        </div>
-        <div className="dial">
-          <label>Brew size</label>
-          <div>
-            <input
-              type="number"
-              step={0.1}
-              value={draft.yieldGrams}
-              onChange={(e) =>
-                setDraft(updateNum(draft, "yieldGrams", Number(e.target.value)))
-              }
-            />
-            <span className="unit">g</span>
-          </div>
-        </div>
-        <div className="dial">
-          <label>Ratio</label>
-          <div className="value">{formatRatio(draft.ratio)}</div>
-        </div>
-        <div className="dial">
-          <label>Shot time</label>
-          <div className="value" style={{ fontSize: "1.05rem" }}>
-            {draft.targetTimeSecMin}–{draft.targetTimeSecMax}
-            <span className="unit">s</span>
-          </div>
-        </div>
+      <div className="panel-tabs" role="tablist" aria-label="Brew panels">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={panel === "dial"}
+          className={panel === "dial" ? "on" : undefined}
+          onClick={() => setPanel("dial")}
+        >
+          Dial-in
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={panel === "rate"}
+          className={panel === "rate" ? "on" : undefined}
+          onClick={() => setPanel("rate")}
+        >
+          Rate
+        </button>
       </div>
 
-      <div className="section">
-        <h2>Pre-infusion</h2>
-        <p className="muted" style={{ marginTop: -6 }}>
-          Meraki: 3 or 4 bar, duration 5–15 seconds (or off).
-        </p>
-        <div className="advanced" style={{ marginTop: 10 }}>
-          <div className="row">
-            <span>Enabled</span>
-            <button
-              type="button"
-              className={`toggle${draft.preInfusion ? " on" : ""}`}
-              aria-pressed={draft.preInfusion}
-              onClick={() =>
-                setDraft({ ...draft, preInfusion: !draft.preInfusion })
-              }
-            />
+      {panel === "dial" ? (
+        <div role="tabpanel">
+          <div className="drink-row brew-drinks">
+            {DRINKS.map((d) => (
+              <button
+                key={d}
+                type="button"
+                className={`drink-chip${activeDrink === d ? " active" : ""}`}
+                onClick={() => setActiveDrink(d)}
+              >
+                {DRINK_LABELS[d]}
+              </button>
+            ))}
           </div>
-          <div className="row">
-            <span>Pressure</span>
-            <div className="seg">
-              {([3, 4] as PreInfusionBar[]).map((bar) => (
-                <button
-                  key={bar}
-                  type="button"
-                  className={
-                    draft.preInfusionBar === bar && draft.preInfusion
-                      ? "seg-btn on"
-                      : "seg-btn"
-                  }
-                  disabled={!draft.preInfusion}
-                  onClick={() => setDraft({ ...draft, preInfusionBar: bar })}
-                >
-                  {bar} bar
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="row" style={{ flexWrap: "wrap" }}>
-            <span>Duration</span>
-            <div className="pi-duration">
-              <input
-                type="range"
-                min={5}
-                max={15}
-                step={1}
-                disabled={!draft.preInfusion}
-                value={draft.preInfusionSec}
-                onChange={(e) =>
-                  setDraft({
-                    ...draft,
-                    preInfusionSec: Number(e.target.value),
-                  })
-                }
-              />
-              <strong>{draft.preInfusionSec}s</strong>
-            </div>
-          </div>
-          <div className="row">
-            <span>Group head</span>
-            <strong>{draft.groupHeadTempC}°C</strong>
-          </div>
-        </div>
-      </div>
 
-      {(draft.drink === "latte" ||
-        draft.drink === "cappuccino" ||
-        draft.drink === "flat_white") && (
-        <div className="section">
-          <h2>Milk & steam</h2>
           <div className="instrument">
             <div className="dial">
-              <label>Milk temp</label>
+              <label>Dose</label>
               <div>
+                <input
+                  type="number"
+                  step={0.1}
+                  value={draft.doseGrams}
+                  onChange={(e) =>
+                    setDraft(
+                      updateNum(draft, "doseGrams", Number(e.target.value)),
+                    )
+                  }
+                />
+                <span className="unit">g</span>
+              </div>
+            </div>
+            <div className="dial">
+              <label>Grind</label>
+              <input
+                type="number"
+                step={1}
+                min={8}
+                max={20}
+                value={draft.grindSize}
+                onChange={(e) =>
+                  setDraft(updateNum(draft, "grindSize", Number(e.target.value)))
+                }
+              />
+            </div>
+            <div className="dial">
+              <label>Temp</label>
+              <div>
+                <input
+                  type="number"
+                  step={1}
+                  min={88}
+                  max={96}
+                  value={draft.brewTempC}
+                  onChange={(e) =>
+                    setDraft(
+                      updateNum(draft, "brewTempC", Number(e.target.value)),
+                    )
+                  }
+                />
+                <span className="unit">°C</span>
+              </div>
+            </div>
+            <div className="dial">
+              <label>Yield</label>
+              <div>
+                <input
+                  type="number"
+                  step={0.1}
+                  value={draft.yieldGrams}
+                  onChange={(e) =>
+                    setDraft(
+                      updateNum(draft, "yieldGrams", Number(e.target.value)),
+                    )
+                  }
+                />
+                <span className="unit">g</span>
+              </div>
+            </div>
+            <div className="dial">
+              <label>Ratio</label>
+              <div className="value">{formatRatio(draft.ratio)}</div>
+            </div>
+            <div className="dial">
+              <label>Time</label>
+              <div className="value" style={{ fontSize: "1.05rem" }}>
+                {draft.targetTimeSecMin}–{draft.targetTimeSecMax}
+                <span className="unit">s</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="pi-strip">
+            <div className="pi-strip-head">
+              <span>Pre-infusion</span>
+              <button
+                type="button"
+                className={`toggle${draft.preInfusion ? " on" : ""}`}
+                aria-pressed={draft.preInfusion}
+                aria-label="Pre-infusion enabled"
+                onClick={() =>
+                  setDraft({ ...draft, preInfusion: !draft.preInfusion })
+                }
+              />
+            </div>
+            <div className="pi-strip-controls">
+              <div className="seg">
+                {([3, 4] as PreInfusionBar[]).map((bar) => (
+                  <button
+                    key={bar}
+                    type="button"
+                    className={
+                      draft.preInfusionBar === bar && draft.preInfusion
+                        ? "seg-btn on"
+                        : "seg-btn"
+                    }
+                    disabled={!draft.preInfusion}
+                    onClick={() =>
+                      setDraft({ ...draft, preInfusionBar: bar })
+                    }
+                  >
+                    {bar} bar
+                  </button>
+                ))}
+              </div>
+              <div className="pi-duration">
+                <input
+                  type="range"
+                  min={5}
+                  max={15}
+                  step={1}
+                  disabled={!draft.preInfusion}
+                  value={draft.preInfusionSec}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      preInfusionSec: Number(e.target.value),
+                    })
+                  }
+                />
+                <strong>{draft.preInfusion ? `${draft.preInfusionSec}s` : "Off"}</strong>
+              </div>
+            </div>
+          </div>
+
+          {milkDrink && (
+            <div className="instrument milk-row">
+              <div className="dial">
+                <label>Milk °C</label>
                 <input
                   type="number"
                   value={draft.milkTempC ?? 58}
@@ -314,28 +334,25 @@ export function Brew() {
                     setDraft({ ...draft, milkTempC: Number(e.target.value) })
                   }
                 />
-                <span className="unit">°C</span>
               </div>
-            </div>
-            <div className="dial">
-              <label>Steam</label>
-              <select
-                value={draft.steamLevel ?? "medium"}
-                onChange={(e) =>
-                  setDraft({
-                    ...draft,
-                    steamLevel: e.target.value as MerakiRecipe["steamLevel"],
-                  })
-                }
-              >
-                <option value="mild">Mild</option>
-                <option value="medium">Medium</option>
-                <option value="strong">Strong</option>
-              </select>
-            </div>
-            <div className="dial">
-              <label>Milk</label>
-              <div>
+              <div className="dial">
+                <label>Steam</label>
+                <select
+                  value={draft.steamLevel ?? "medium"}
+                  onChange={(e) =>
+                    setDraft({
+                      ...draft,
+                      steamLevel: e.target.value as MerakiRecipe["steamLevel"],
+                    })
+                  }
+                >
+                  <option value="mild">Mild</option>
+                  <option value="medium">Med</option>
+                  <option value="strong">Strong</option>
+                </select>
+              </div>
+              <div className="dial">
+                <label>Milk g</label>
                 <input
                   type="number"
                   value={draft.milkGrams ?? 150}
@@ -343,104 +360,87 @@ export function Brew() {
                     setDraft({ ...draft, milkGrams: Number(e.target.value) })
                   }
                 />
-                <span className="unit">g</span>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          )}
 
-      {draft.drink === "americano" && (
-        <div className="section">
-          <h2>Hot water</h2>
-          <div className="row">
-            <span>After espresso</span>
-            <strong>{draft.hotWaterGrams ?? 120} g</strong>
-          </div>
-        </div>
-      )}
+          {draft.drink === "americano" && (
+            <p className="muted brew-note">
+              Hot water after espresso: {draft.hotWaterGrams ?? 120} g
+            </p>
+          )}
 
-      {dialRationale.length > 0 && (
-        <div className="warn">
-          <strong>Dial model</strong>
-          <ul className="rationale">
-            {dialRationale.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-          <p className="muted" style={{ marginTop: 8, marginBottom: 0 }}>
-            Local open heuristic (brewsense-dial-v1) — learns from your ratings,
-            no cloud AI required. {ratings.length} rating
-            {ratings.length === 1 ? "" : "s"} stored.
-          </p>
-        </div>
-      )}
+          {dialRationale.length > 0 && (
+            <p className="dial-hint">{dialRationale[0]}</p>
+          )}
 
-      <div className="section">
-        <h2>Rate this brew</h2>
-        <Stars value={rateStars} onChange={setRateStars} />
-        <div className="tag-row">
-          {TASTE_TAGS.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
-              onClick={() => toggleTag(t.id)}
-            >
-              {t.label}
+          <div className="btn-row brew-actions">
+            <button type="button" className="cta" onClick={() => void onSave()}>
+              {saved ? "Saved" : "Save dial-in"}
             </button>
-          ))}
+            <button
+              type="button"
+              className="cta ghost"
+              onClick={() => setTab("tag")}
+            >
+              NFC / Write tag →
+            </button>
+          </div>
         </div>
-        <input
-          className="search"
-          style={{ marginTop: 10 }}
-          placeholder="Optional note"
-          value={rateNote}
-          onChange={(e) => setRateNote(e.target.value)}
-        />
-        <div className="btn-row" style={{ marginTop: 10 }}>
-          <button
-            type="button"
-            className="cta"
-            disabled={rateStars < 1}
-            onClick={() => void submitRating()}
-          >
-            {rateSaved ? "Saved — dial updated" : "Save rating & tweak"}
-          </button>
-          <button
-            type="button"
-            className="cta secondary"
-            onClick={() => tweakWithModel()}
-          >
-            Re-run dial model
-          </button>
+      ) : (
+        <div role="tabpanel" className="rate-panel">
+          <p className="muted brew-note">
+            Rate after the shot — the local dial model tweaks the next brew.
+            {ratings.length > 0
+              ? ` ${ratings.length} rating${ratings.length === 1 ? "" : "s"} stored.`
+              : ""}
+          </p>
+          <Stars value={rateStars} onChange={setRateStars} />
+          <div className="tag-row">
+            {TASTE_TAGS.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
+                onClick={() => toggleTag(t.id)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <input
+            className="search"
+            style={{ marginTop: 10 }}
+            placeholder="Optional note"
+            value={rateNote}
+            onChange={(e) => setRateNote(e.target.value)}
+          />
+          {dialRationale.length > 0 && (
+            <ul className="rationale">
+              {dialRationale.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          )}
+          <div className="btn-row brew-actions">
+            <button
+              type="button"
+              className="cta"
+              disabled={rateStars < 1}
+              onClick={() => void submitRating()}
+            >
+              {rateSaved ? "Saved — dial updated" : "Save rating & tweak"}
+            </button>
+            <button
+              type="button"
+              className="cta secondary"
+              onClick={() => tweakWithModel()}
+            >
+              Re-run dial model
+            </button>
+          </div>
         </div>
-      </div>
-
-      <p className="muted" style={{ marginTop: 16 }}>
-        Grind is a lever recommendation — align the white indicator with the
-        CoffeeSense star. Main brew pressure is fixed (~9.5 bar).
-      </p>
-
-      <div className="btn-row">
-        <button type="button" className="cta" onClick={() => setDemoOpen(true)}>
-          Send to Meraki · Demo
-        </button>
-        <button
-          type="button"
-          className="cta secondary"
-          onClick={() => openTagWriter(draft)}
-        >
-          Write to MIFARE tag →
-        </button>
-        <button
-          type="button"
-          className="cta ghost"
-          onClick={() => void saveDialIn()}
-        >
-          Save dial-in
-        </button>
-      </div>
+      )}
     </div>
   );
 }
