@@ -114,15 +114,37 @@ test('resolveExerciseByName maps swap labels onto library demos', function () {
     { id: 301, name: 'Smith Machine Bench Press' },
     { id: 866, name: 'Strict Pull-Up' },
     { id: 797, name: 'Commando Pull-Up' },
-    { id: 757, name: 'Romanian Deadlift (Barbell)' }
+    { id: 757, name: 'Romanian Deadlift (Barbell)' },
+    { id: 777, name: 'Ab Wheel Rollout' }
   ];
   assert.equal(L.resolveExerciseByName(library, 'Push-Ups').id, 705);
   assert.equal(L.resolveExerciseByName(library, 'Barbell Curl').id, 737);
   assert.equal(L.resolveExerciseByName(library, 'Pec Deck').id, 704);
   assert.equal(L.resolveExerciseByName(library, 'Smith Bench').id, 301);
   assert.equal(L.resolveExerciseByName(library, 'RDL').id, 757);
-  assert.equal(L.resolveExerciseByName(library, 'Pull-Up').id, 866);
+  /* Strict mode refuses fuzzy jumps onto a different movement. */
+  assert.equal(L.resolveExerciseByName(library, 'Pull-Up'), null);
+  assert.equal(L.resolveExerciseByName(library, 'Machine Chest Press'), null);
+  assert.equal(L.resolveExerciseByName(library, 'Ab Wheel', { fuzzy: true }).id, 777);
   assert.equal(L.resolveExerciseByName(library, 'Totally Made Up Move'), null);
+});
+
+test('saved sessionExercises still receive workout overrides on resume', function () {
+  const resolved = L.resolveSessionExercises({
+    dayType: 'push',
+    programs: { push: { exercises: [{ id: 101, name: 'Bench', muscles: ['Chest'], cue: 'Old' }] } },
+    templates: [],
+    sessionExercises: [{ id: 101, name: 'Bench', muscles: ['Chest'], cue: 'Old' }],
+    workout: {
+      overrides: {
+        101: { name: 'Machine press', cue: '', muscles: [], hidePhoto: true, description: 'Replacement' }
+      }
+    }
+  });
+  assert.equal(resolved[0].name, 'Machine press');
+  assert.equal(resolved[0].hidePhoto, true);
+  assert.equal(resolved[0].cue, '');
+  assert.deepEqual(resolved[0].muscles, []);
 });
 
 test('session overrides can hide a stale demo photo after a name-only swap', function () {

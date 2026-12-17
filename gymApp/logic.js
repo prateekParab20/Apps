@@ -666,13 +666,43 @@
       .map(function (w) { return { date: w.date, volume: w.totalVolume || volumeOf(w) }; });
   }
 
+  function applyExerciseOverride(ex, override) {
+    if (!ex || !override) return ex;
+    const next = Object.assign({}, ex, {
+      name: override.name || ex.name,
+      description: Object.prototype.hasOwnProperty.call(override, 'description')
+        ? override.description
+        : ex.description,
+      cue: Object.prototype.hasOwnProperty.call(override, 'cue') ? override.cue : ex.cue
+    });
+    if (Object.prototype.hasOwnProperty.call(override, 'muscles')) {
+      next.muscles = Array.isArray(override.muscles) ? override.muscles.slice() : [];
+    }
+    if (Object.prototype.hasOwnProperty.call(override, 'category')) next.category = override.category;
+    if (Object.prototype.hasOwnProperty.call(override, 'alternatives')) {
+      next.alternatives = Array.isArray(override.alternatives) ? override.alternatives.slice() : [];
+    }
+    if (override.hidePhoto) next.hidePhoto = true;
+    if (Object.prototype.hasOwnProperty.call(override, 'mediaId')) next.mediaId = override.mediaId;
+    return next;
+  }
+
+  function applyExerciseOverrides(list, overrides) {
+    if (!overrides || !list || !list.length) return list || [];
+    return list.map(function (ex) {
+      if (!ex) return ex;
+      const override = overrides[ex.id] || overrides[String(ex.id)];
+      return override ? applyExerciseOverride(ex, override) : ex;
+    });
+  }
+
   function resolveSessionExercises(options) {
     const dayType = options.dayType;
     const workout = options.workout || {};
     const programs = options.programs || {};
     const templates = options.templates || [];
     if (Array.isArray(options.sessionExercises) && options.sessionExercises.length) {
-      return options.sessionExercises.map(clone);
+      return applyExerciseOverrides(options.sessionExercises.map(clone), workout.overrides);
     }
     let base = [];
     if (programs[dayType] && programs[dayType].exercises) {
@@ -687,30 +717,7 @@
       base.push(clone(ex));
       seen.add(ex.id);
     });
-    if (workout.overrides) {
-      base = base.map(function (ex) {
-        const override = workout.overrides[ex.id];
-        if (!override) return ex;
-        const next = Object.assign({}, ex, {
-          name: override.name || ex.name,
-          description: Object.prototype.hasOwnProperty.call(override, 'description')
-            ? override.description
-            : ex.description,
-          cue: Object.prototype.hasOwnProperty.call(override, 'cue') ? override.cue : ex.cue
-        });
-        if (Object.prototype.hasOwnProperty.call(override, 'muscles')) {
-          next.muscles = Array.isArray(override.muscles) ? override.muscles.slice() : [];
-        }
-        if (Object.prototype.hasOwnProperty.call(override, 'category')) next.category = override.category;
-        if (Object.prototype.hasOwnProperty.call(override, 'alternatives')) {
-          next.alternatives = Array.isArray(override.alternatives) ? override.alternatives.slice() : [];
-        }
-        if (override.hidePhoto) next.hidePhoto = true;
-        if (Object.prototype.hasOwnProperty.call(override, 'mediaId')) next.mediaId = override.mediaId;
-        return next;
-      });
-    }
-    return base;
+    return applyExerciseOverrides(base, workout.overrides);
   }
 
   /* Optional words that often appear in library titles but not in short swap labels. */
@@ -728,25 +735,21 @@
     one: true, tow: true, toe: true, deficit: true, sumo: true, pause: true
   };
 
+  /* Only safe renames — never map a label onto a clearly different movement. */
   const NAME_ALIASES = {
     'rdl': 'romanian deadlift barbell',
     'db rdl': 'romanian deadlift db',
+    'dumbbell rdl': 'romanian deadlift db',
     'barbell curl': 'barbell bicep curl',
     'cable curl': 'cable bicep curl',
     'dumbbell curl': 'dumbbell bicep curl',
     'smith bench': 'smith machine bench press',
     'pec deck': 'pec deck machine fly',
-    'dumbbell fly': 'cable chest fly',
     'cable fly': 'cable chest fly',
-    'cable woodchop': 'pallof press',
-    'machine chest press': 'smith machine bench press',
-    'machine press': 'smith machine bench press',
     'overhead extension': 'overhead tricep extension',
     'cable pushdown': 'tricep pushdown',
     'chair dip': 'bench dip',
-    'chest supported row': 'seated cable row',
-    'band pull apart': 'face pulls',
-    'incline push up': 'countertop push up'
+    'band pull apart': 'face pulls'
   };
 
   function normalizeExerciseName(value) {
@@ -759,21 +762,28 @@
     s = s.replace(/\brows\b/g, 'row');
     s = s.replace(/\b(flies|flyes)\b/g, 'fly');
     s = s.replace(/\bpulldowns\b/g, 'pulldown');
-    s = s.replace(/\bdb\b/g, 'dumbbell');
-    s = s.replace(/\bbb\b/g, 'barbell');
     s = s.replace(/\s+/g, ' ').trim();
-    if (NAME_ALIASES[s]) s = NAME_ALIASES[s];
-    return s;
+    if (NAME_ALIASES[s]) return NAME_ALIASES[s];
+    const expanded = s
+      .replace(/\bdb\b/g, 'dumbbell')
+      .replace(/\bbb\b/g, 'barbell')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (NAME_ALIASES[expanded]) return NAME_ALIASES[expanded];
+    return expanded;
   }
 
   function exerciseNameTokens(value) {
     return normalizeExerciseName(value).split(' ').filter(Boolean);
   }
 
-  /* Map a free-text swap label onto the closest library exercise for id/photo updates. */
-  function resolveExerciseByName(list, name) {
+  /* Map a free-text swap label onto a library exercise.
+   * Default is strict (exact / normalized / alias only) so Suggested swaps never jump to a different movement.
+   * Pass { fuzzy: true } only for soft UI suggestions that can tolerate near-matches. */
+  function resolveExerciseByName(list, name, options) {
     const query = String(name || '').trim();
     if (!query || !list || !list.length) return null;
+    const allowFuzzy = !!(options && options.fuzzy);
     const qNorm = normalizeExerciseName(query);
     if (!qNorm) return null;
 
@@ -785,6 +795,7 @@
       if (!exact && normalizeExerciseName(item.name) === qNorm) exact = item;
     }
     if (exact) return exact;
+    if (!allowFuzzy) return null;
 
     const qTokens = qNorm.split(' ').filter(Boolean);
     const qCore = qTokens.filter(function (tok) { return !NAME_FILLERS[tok]; });
@@ -819,7 +830,7 @@
         best = item;
       }
     }
-    return bestScore >= 120 ? best : null;
+    return bestScore >= 160 ? best : null;
   }
 
   function chartGeometry(values, width, height, pad) {
@@ -1998,6 +2009,8 @@
     exerciseSummaries: exerciseSummaries,
     recentVolume: recentVolume,
     resolveSessionExercises: resolveSessionExercises,
+    applyExerciseOverride: applyExerciseOverride,
+    applyExerciseOverrides: applyExerciseOverrides,
     normalizeExerciseName: normalizeExerciseName,
     resolveExerciseByName: resolveExerciseByName,
     chartGeometry: chartGeometry,

@@ -519,25 +519,31 @@
         sessionExercises: saved.sessionExercises
       });
       if (!state.sessionExercises.length) {
+        const overrides = state.session && state.session.overrides;
         state.sessionExercises = (state.session.exercises || []).map(function (log) {
           const known = Lib.byId[log.id];
+          let copy;
           if (known) {
-            const copy = L.clone(known);
+            copy = L.clone(known);
             copy.phase = log.phase || 'main';
-            return copy;
+            if (log.name) copy.name = log.name;
+            if (log.muscles) copy.muscles = log.muscles;
+          } else {
+            copy = {
+              id: log.id,
+              name: log.name || 'Exercise',
+              muscles: log.muscles || [],
+              sets: log.customSets || 3,
+              reps: '8-12',
+              rest: 90,
+              description: '',
+              cue: '',
+              alternatives: [],
+              phase: log.phase || 'main'
+            };
           }
-          return {
-            id: log.id,
-            name: log.name || 'Exercise',
-            muscles: [],
-            sets: log.customSets || 3,
-            reps: '8-12',
-            rest: 90,
-            description: '',
-            cue: '',
-            alternatives: [],
-            phase: log.phase || 'main'
-          };
+          const override = overrides && (overrides[log.id] || overrides[String(log.id)]);
+          return override ? L.applyExerciseOverride(copy, override) : copy;
         });
       } else {
         const phaseById = {};
@@ -2420,6 +2426,11 @@
       log.phase = next.phase;
       log.muscles = next.muscles || [];
     }
+    if (state.session.extraExercises && state.session.extraExercises.length) {
+      const extraIndex = state.session.extraExercises.findIndex(function (item) { return sameId(item.id, oldId); });
+      if (extraIndex >= 0) state.session.extraExercises[extraIndex] = L.clone(next);
+    }
+    if (state.pulseSet && sameId(state.pulseSet.id, oldId)) state.pulseSet.id = next.id;
     if (sameId(state.openId, oldId)) {
       state.openId = next.id;
       state.scrollToId = next.id;
