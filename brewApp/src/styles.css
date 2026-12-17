@@ -250,8 +250,8 @@ html.dark .theme-toggle button.on {
 }
 
 html.dark .focus-panel {
-  background: #0f241c;
-  border: 1px solid var(--line);
+  background: linear-gradient(160deg, #24483b 0%, #1a3329 100%);
+  border: 1px solid color-mix(in srgb, var(--warm) 35%, var(--line));
 }
 
 .focus-title {
@@ -423,8 +423,10 @@ html.dark .cta {
 }
 
 html.dark .cta.secondary {
-  background: var(--bg-soft);
-  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  background: var(--accent);
+  border-color: transparent;
+  color: #143028;
+  font-weight: 650;
 }
 
 .cta.ghost {
