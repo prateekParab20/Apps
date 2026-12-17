@@ -532,6 +532,14 @@ html, body {
   margin-top: 2px;
 }
 
+.serving-size {
+  margin: -8px 0 18px;
+  max-width: 520px;
+  color: var(--ink-faint);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
 .swap-bar {
   margin-bottom: var(--space-2);
   padding: 14px 16px;
