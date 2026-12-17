@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import { InstallPwa } from "./components/InstallPwa";
 import { Nav } from "./components/Nav";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { applyTheme, readThemeMode } from "./lib/theme";
@@ -20,6 +21,7 @@ function Screens() {
       <header className="shell-top">
         <ThemeToggle />
       </header>
+      <InstallPwa />
       <main className="main">
         {tab === "brew" && <Brew />}
         {tab === "beans" && <Beans />}

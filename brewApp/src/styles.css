@@ -153,6 +153,47 @@ a {
   padding: 10px 16px 0;
 }
 
+.pwa-banner {
+  margin: 8px 16px 0;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-soft);
+}
+
+.pwa-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pwa-banner-copy strong {
+  font-size: 0.92rem;
+}
+
+.pwa-banner-copy .muted {
+  font-size: 0.78rem;
+}
+
+.pwa-banner-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pwa-banner-actions .cta {
+  padding: 8px 14px;
+  font-size: 0.8rem;
+}
+
 .theme-toggle {
   display: inline-flex;
   gap: 2px;
