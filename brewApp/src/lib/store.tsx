@@ -16,7 +16,13 @@ import {
   relevantRatings,
 } from "./dialModel";
 import type { CaffeineFilter } from "./offSearch";
-import { suggestRecipe } from "./recipeEngine";
+import {
+  adaptRecipeForBean,
+  beanDialHints,
+  inferRoastFromScores,
+  roastAffinity,
+  suggestRecipe,
+} from "./recipeEngine";
 import { STARTER_RECIPES } from "./starters";
 import type {
   CatalogCoffee,
@@ -267,24 +273,26 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       setActiveDrink(recipe.drink);
       const starterId = recipe.starterId ?? recipe.id;
       const isSuggested = starterId.startsWith("suggested-");
-      // Keep the recipe's dialed style name/notes; bag only influences roast + rationale.
-      const onBag: MerakiRecipe = {
-        ...recipe,
-        starterId,
-        roastLevel:
-          activePersonal?.roastLevel ||
-          recipe.roastLevel,
-      };
-      // Suggested cards are already aggressively dialed — don't soften them again.
+      const coffee = activePersonal ? null : activeCoffee;
+      // Suggested cards already include bag dials; style starters get adapted now.
+      const onBag: MerakiRecipe = isSuggested
+        ? { ...recipe, starterId }
+        : {
+            ...adaptRecipeForBean(recipe, coffee, activePersonal),
+            starterId,
+            beanLabel: recipe.beanLabel,
+            tastingNotes: recipe.tastingNotes,
+          };
       const advice = isSuggested
         ? {
             recipe: onBag,
             rationale: [
               recipe.tastingNotes ||
-                "Evolves from your ratings for this drink.",
+                "Dialed from your bag + ratings for this drink.",
             ],
           }
         : applyDialModel(onBag, relevantRatings(ratings, onBag));
+      const hints = beanDialHints(coffee, activePersonal);
       setDraft({
         ...advice.recipe,
         id: `draft-${Date.now()}`,
@@ -294,10 +302,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       });
       setDialRationale([
         activePersonal || activeCoffee
-          ? `“${recipe.beanLabel}” on ${
+          ? `“${recipe.beanLabel}” dialed for ${
               activePersonal?.name || activeCoffee?.name
             } — brew it, then rate.`
           : `“${recipe.beanLabel}” ready — brew it, then rate.`,
+        ...hints,
         ...advice.rationale,
       ]);
     },
@@ -415,16 +424,35 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const starterCards = useMemo(() => {
-    const staticCards = STARTER_RECIPES.map((s) => {
+    const coffee = activePersonal ? null : activeCoffee;
+    const bagRoast = inferRoastFromScores(coffee, activePersonal);
+    const ranked = [...STARTER_RECIPES].sort(
+      (a, b) =>
+        roastAffinity(b.roastLevel, bagRoast) -
+        roastAffinity(a.roastLevel, bagRoast),
+    );
+    const staticCards = ranked.map((s) => {
       const { avg, count } = averageStars(ratings, s.starterId ?? s.id);
-      return { ...s, avgRating: avg, ratingCount: count };
+      const adapted =
+        coffee || activePersonal
+          ? adaptRecipeForBean(s, coffee, activePersonal)
+          : s;
+      return {
+        ...adapted,
+        starterId: s.starterId ?? s.id,
+        beanLabel: s.beanLabel,
+        tastingNotes: s.tastingNotes,
+        avgRating: avg,
+        ratingCount: count,
+      };
     });
-    // One evolving "Suggested for you" per drink, rebuilt from ratings.
+
+    // Suggested = bag dials + ratings (rebuilds when bag or ratings change).
     const suggested = ALL_DRINKS.map((d) =>
-      buildSuggestedRecipe(d, STARTER_RECIPES, ratings),
+      buildSuggestedRecipe(d, STARTER_RECIPES, ratings, coffee, activePersonal),
     );
     return [...suggested, ...staticCards];
-  }, [ratings]);
+  }, [ratings, activeCoffee, activePersonal]);
 
   const value: Store = {
     tab,

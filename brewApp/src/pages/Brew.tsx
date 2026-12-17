@@ -125,7 +125,7 @@ export function Brew() {
     ? `${activePersonal.roaster || "Your bag"}${activePersonal.caffeine === "decaf" ? " · Decaf" : ""} · ${activePersonal.roastLevel}`
     : activeCoffee
       ? `${activeCoffee.brand ? `${activeCoffee.brand} · ` : ""}${activeCoffee.country}${activeCoffee.caffeine === "decaf" ? " · Decaf" : ""}`
-      : "Optional: lock a bag in Beans — recipes work either way";
+      : "Lock a bag in Beans — Suggested dials roast, process & brew time";
 
   const drinkRecipes = useMemo(
     () => starterCards.filter((r) => r.drink === activeDrink),
@@ -200,75 +200,51 @@ export function Brew() {
 
   return (
     <div className="brew-compact">
-      <p className="eyebrow">Brewsense</p>
-      <div className="bag-head">
+      <header className="brew-hero">
+        <p className="eyebrow">Ready recipes</p>
+        <h1 className="brand brew-brand">Brewsense</h1>
+        <p className="lede brew-lede">
+          Dialed for your bag’s roast & process — try one, rate, Suggested learns.
+        </p>
+      </header>
+
+      <div className="bag-head bag-card">
         <div>
-          <h1 className="brand brew-title">{hero}</h1>
-          <p className="lede brew-lede">{sub}</p>
+          <div className="eyebrow">Bag</div>
+          <div className="li-title">{hero}</div>
+          <p className="li-meta">{sub}</p>
         </div>
         <button
           type="button"
           className="cta secondary bag-change"
           onClick={() => setTab("beans")}
         >
-          {hasBag ? "Change" : "Bag"}
+          {hasBag ? "Change" : "Pick"}
         </button>
       </div>
 
-      <div className="drink-row brew-drinks">
-        {DRINKS.map((d) => (
-          <button
-            key={d}
-            type="button"
-            className={`drink-chip${activeDrink === d ? " active" : ""}`}
-            onClick={() => pickDrink(d)}
-          >
-            {DRINK_LABELS[d]}
-          </button>
-        ))}
-      </div>
+      <section className="focus-panel" aria-label="Drink">
+        <h2 className="focus-title">Focus on the cup</h2>
+        <p className="focus-lede">
+          Pick a drink — settings are already dialed.
+        </p>
+        <div className="drink-row brew-drinks">
+          {DRINKS.map((d) => (
+            <button
+              key={d}
+              type="button"
+              className={`drink-chip${activeDrink === d ? " active" : ""}`}
+              onClick={() => pickDrink(d)}
+            >
+              {DRINK_LABELS[d]}
+            </button>
+          ))}
+        </div>
+      </section>
 
-      {suggested && (
-        <>
-          <p className="muted brew-note">
-            Suggested for you — evolves from your ratings (stronger corrections
-            from taste tags).
-            {ratings.length > 0 ? ` ${ratings.length} ratings so far.` : ""}
-          </p>
-          <div className="recipe-list">
-            <RecipeCard
-              r={suggested}
-              active={draft.starterId === suggested.starterId}
-              onPick={() => {
-                applyStarter(suggested);
-                setShowRate(false);
-              }}
-            />
-          </div>
-        </>
-      )}
-
-      <p className="muted brew-note">
-        More ready {DRINK_LABELS[activeDrink]} recipes — already dialed. Tap,
-        brew, rate.
-      </p>
-
-      <div className="recipe-list">
-        {readyList.map((r) => (
-          <RecipeCard
-            key={r.id}
-            r={r}
-            active={draft.starterId === r.starterId}
-            onPick={() => {
-              applyStarter(r);
-              setShowRate(false);
-            }}
-          />
-        ))}
-      </div>
-
+      {/* Rate sits with the selected brew — above the recipe lists so it’s not buried. */}
       {draft.starterId && (
-        <div className="selected-recipe">
+        <div className="selected-recipe" ref={ratePanelRef}>
           <div className="eyebrow">Brewing now</div>
           <div className="li-title">{draft.beanLabel}</div>
           {draft.tastingNotes && (
@@ -284,66 +260,110 @@ export function Brew() {
           {dialRationale[0] && (
             <p className="dial-hint">{dialRationale[0]}</p>
           )}
-          <div className="btn-row brew-actions">
-            <button
-              type="button"
-              className="cta"
-              onClick={() => setShowRate(true)}
-            >
-              Rate this brew
-            </button>
-          </div>
+
+          {!showRate ? (
+            <div className="btn-row brew-actions">
+              <button
+                type="button"
+                className="cta"
+                onClick={() => setShowRate(true)}
+              >
+                Rate this brew
+              </button>
+            </div>
+          ) : (
+            <div className="rate-panel section">
+              <h2 className="section-title" style={{ marginTop: 0 }}>
+                How was it?
+              </h2>
+              <p className="muted brew-note">
+                Ratings reshape Suggested for you and nudge the other recipes.
+                {ratings.length > 0 ? ` ${ratings.length} stored.` : ""}
+              </p>
+              <Stars value={rateStars} onChange={setRateStars} />
+              <div className="tag-row">
+                {TASTE_TAGS.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
+                    onClick={() => toggleTag(t.id)}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+              <input
+                className="search"
+                style={{ marginTop: 10 }}
+                placeholder="Optional note"
+                value={rateNote}
+                onChange={(e) => setRateNote(e.target.value)}
+              />
+              <div className="btn-row brew-actions">
+                <button
+                  type="button"
+                  className="cta"
+                  disabled={rateStars < 1}
+                  onClick={() => void submitRating()}
+                >
+                  {rateSaved ? "Saved — thanks" : "Save rating"}
+                </button>
+                <button
+                  type="button"
+                  className="cta ghost"
+                  onClick={() => setShowRate(false)}
+                >
+                  Collapse
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
-      {showRate && (
-        <div className="rate-panel section" ref={ratePanelRef}>
-          <h2 className="section-title" style={{ marginTop: 0 }}>
-            How was it?
-          </h2>
+      {suggested && (
+        <section className="brew-section">
+          <h2 className="section-title">More options</h2>
           <p className="muted brew-note">
-            Ratings reshape Suggested for you and nudge the other recipes.
-            {ratings.length > 0 ? ` ${ratings.length} stored.` : ""}
+            Suggested for you
+            {activePersonal || activeCoffee
+              ? " · bag roast & process"
+              : ""}
+            {ratings.length > 0 ? ` · ${ratings.length} ratings` : ""}.
           </p>
-          <Stars value={rateStars} onChange={setRateStars} />
-          <div className="tag-row">
-            {TASTE_TAGS.map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
-                onClick={() => toggleTag(t.id)}
-              >
-                {t.label}
-              </button>
-            ))}
+          <div className="recipe-list stagger">
+            <RecipeCard
+              r={suggested}
+              active={draft.starterId === suggested.starterId}
+              onPick={() => {
+                applyStarter(suggested);
+                setShowRate(false);
+              }}
+            />
           </div>
-          <input
-            className="search"
-            style={{ marginTop: 10 }}
-            placeholder="Optional note"
-            value={rateNote}
-            onChange={(e) => setRateNote(e.target.value)}
-          />
-          <div className="btn-row brew-actions">
-            <button
-              type="button"
-              className="cta"
-              disabled={rateStars < 1}
-              onClick={() => void submitRating()}
-            >
-              {rateSaved ? "Saved — thanks" : "Save rating"}
-            </button>
-            <button
-              type="button"
-              className="cta ghost"
-              onClick={() => setShowRate(false)}
-            >
-              Back
-            </button>
-          </div>
-        </div>
+        </section>
       )}
+
+      <section className="brew-section">
+        <h2 className="section-title">
+          Ready {DRINK_LABELS[activeDrink]}
+        </h2>
+        <p className="muted brew-note">Tap another recipe to switch.</p>
+        <div className="recipe-list stagger">
+          {readyList.map((r) => (
+            <RecipeCard
+              key={r.id}
+              r={r}
+              active={draft.starterId === r.starterId}
+              onPick={() => {
+                applyStarter(r);
+                setShowRate(false);
+              }}
+            />
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
