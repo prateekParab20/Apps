@@ -248,7 +248,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     beans.find((b) => b.id === activePersonalId) ?? null;
 
   const regenerateDraft = useCallback(() => {
-    setLockAutoSuggest(false);
+    if (lockAutoSuggest) return;
     const base = suggestRecipe(
       activeDrink,
       activePersonal ? null : activeCoffee,
@@ -269,7 +269,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             ...advice.rationale,
           ],
     );
-  }, [activeDrink, activeCoffee, activePersonal]);
+  }, [activeDrink, activeCoffee, activePersonal, lockAutoSuggest]);
 
   useEffect(() => {
     if (lockAutoSuggest) return;

@@ -109,10 +109,11 @@ export function Brew() {
     const first = suggested ?? readyList[0];
     if (!first) return;
     const key = `${activeDrink}|${bagKey}`;
-    if (autoKeyRef.current !== key) {
+    // Re-apply if store regen wiped starterId (mount race) or drink/bag changed.
+    if (autoKeyRef.current !== key || !draft.starterId) {
       autoKeyRef.current = key;
       applyStarter(first);
-      setExpandedId(first.starterId ?? first.id);
+      setExpandedId((cur) => cur ?? first.starterId ?? first.id);
       setShowRate(false);
       return;
     }
