@@ -39,9 +39,9 @@ export function applyTheme(mode: ThemeMode) {
   root.style.colorScheme = resolved;
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) {
-    meta.setAttribute("content", resolved === "dark" ? "#1a120e" : "#faf6f1");
+    meta.setAttribute("content", resolved === "dark" ? "#111110" : "#e3e0da");
   }
 }
 
 /** Inline boot script — keep in sync with applyTheme colors. */
-export const THEME_BOOT_SCRIPT = `(function(){try{var m=localStorage.getItem('${PREF_KEY}')||'system';var d=m==='dark'||(m!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.classList.toggle('light',!d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',d?'#1a120e':'#faf6f1');}catch(e){}})();`;
+export const THEME_BOOT_SCRIPT = `(function(){try{var m=localStorage.getItem('${PREF_KEY}')||'system';var d=m==='dark'||(m!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);var r=document.documentElement;r.classList.toggle('dark',d);r.classList.toggle('light',!d);r.dataset.theme=d?'dark':'light';r.style.colorScheme=d?'dark':'light';var meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',d?'#111110':'#e3e0da');}catch(e){}})();`;

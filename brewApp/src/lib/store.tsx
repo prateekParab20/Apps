@@ -21,6 +21,7 @@ import {
   beanDialHints,
   inferRoastFromScores,
   roastAffinity,
+  roundDose,
   suggestRecipe,
 } from "./recipeEngine";
 import { STARTER_RECIPES } from "./starters";
@@ -73,7 +74,8 @@ interface Store {
   dialRationale: string[];
   rateDraft: (stars: number, tags: TasteTag[], note?: string) => Promise<void>;
   starterCards: MerakiRecipe[];
-  saveDialIn: () => Promise<void>;
+  saveDialIn: (recipe?: MerakiRecipe) => Promise<void>;
+  loadSavedRecipe: (recipe: MerakiRecipe) => void;
   demoOpen: boolean;
   setDemoOpen: (v: boolean) => void;
   tagRecipe: MerakiRecipe | null;
@@ -247,7 +249,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     beans.find((b) => b.id === activePersonalId) ?? null;
 
   const regenerateDraft = useCallback(() => {
-    setLockAutoSuggest(false);
+    if (lockAutoSuggest) return;
     const base = suggestRecipe(
       activeDrink,
       activePersonal ? null : activeCoffee,
@@ -268,7 +270,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             ...advice.rationale,
           ],
     );
-  }, [activeDrink, activeCoffee, activePersonal]);
+  }, [activeDrink, activeCoffee, activePersonal, lockAutoSuggest]);
 
   useEffect(() => {
     if (lockAutoSuggest) return;
@@ -355,6 +357,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         starterId,
         beanLabel: recipe.beanLabel,
         tastingNotes: recipe.tastingNotes,
+        doseGrams: roundDose(advice.recipe.doseGrams),
+        yieldGrams: Math.round(advice.recipe.yieldGrams),
       });
       setDialRationale([
         activePersonal || activeCoffee
@@ -410,15 +414,36 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [draft, ratings, refreshLibrary],
   );
 
-  const saveDialIn = useCallback(async () => {
-    const saved = {
-      ...draft,
-      id: `saved-${Date.now()}`,
-      savedAt: new Date().toISOString(),
-    };
-    await db.saveRecipe(saved);
-    await refreshLibrary();
-  }, [draft, refreshLibrary]);
+  const saveDialIn = useCallback(
+    async (recipe?: MerakiRecipe) => {
+      const source = recipe ?? draft;
+      const saved = {
+        ...source,
+        doseGrams: roundDose(source.doseGrams),
+        yieldGrams: Math.round(source.yieldGrams),
+        id: `saved-${Date.now()}`,
+        savedAt: new Date().toISOString(),
+      };
+      await db.saveRecipe(saved);
+      await refreshLibrary();
+    },
+    [draft, refreshLibrary],
+  );
+
+  const loadSavedRecipe = useCallback((recipe: MerakiRecipe) => {
+    setLockAutoSuggest(true);
+    setActiveDrink(recipe.drink);
+    setDraft({
+      ...recipe,
+      starterId: recipe.starterId ?? recipe.id,
+      doseGrams: roundDose(recipe.doseGrams),
+      yieldGrams: Math.round(recipe.yieldGrams),
+    });
+    setDialRationale([
+      `“${recipe.beanLabel}” loaded from Library — brew it, then rate.`,
+    ]);
+    setTab("brew");
+  }, [setTab]);
 
   const openTagWriter = useCallback(
     (recipe?: MerakiRecipe) => {
@@ -495,6 +520,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           : s;
       return {
         ...adapted,
+        doseGrams: roundDose(adapted.doseGrams),
+        yieldGrams: Math.round(adapted.yieldGrams),
         starterId: s.starterId ?? s.id,
         beanLabel: s.beanLabel,
         tastingNotes: s.tastingNotes,
@@ -553,6 +580,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     rateDraft,
     starterCards,
     saveDialIn,
+    loadSavedRecipe,
     demoOpen,
     setDemoOpen,
     tagRecipe,

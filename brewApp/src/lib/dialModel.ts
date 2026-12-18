@@ -14,6 +14,7 @@ import type {
 import {
   adaptRecipeForBean,
   beanDialHints,
+  roundDose,
   suggestRecipe,
 } from "./recipeEngine";
 
@@ -111,7 +112,7 @@ export function applyDialModel(
   if (w.sour > w.bitter && w.sour >= threshold) {
     grind = clamp(grind - step, 8, 20);
     temp = clamp(temp + step, 88, 96);
-    yieldG = round1(yieldG + yieldStep);
+    yieldG = Math.round(yieldG + yieldStep);
     piOn = true;
     piBar = 4;
     piSec = clamp(piSec + piStep, 5, 15);
@@ -125,7 +126,7 @@ export function applyDialModel(
   } else if (w.bitter > w.sour && w.bitter >= threshold) {
     grind = clamp(grind + step, 8, 20);
     temp = clamp(temp - step, 88, 96);
-    yieldG = round1(Math.max(next.doseGrams * 1.7, yieldG - yieldStep));
+    yieldG = Math.round(Math.max(next.doseGrams * 1.7, yieldG - yieldStep));
     piSec = clamp(piSec - (hard ? 4 : 2), 5, 15);
     timeMin = clamp(timeMin - (hard ? 2 : 0), 18, 40);
     timeMax = clamp(timeMax - (hard ? 2 : 0), 22, 45);
@@ -148,7 +149,7 @@ export function applyDialModel(
 
   if (w.weak >= threshold) {
     grind = clamp(grind - step, 8, 20);
-    yieldG = round1(Math.max(next.doseGrams * 1.8, yieldG - yieldStep));
+    yieldG = Math.round(Math.max(next.doseGrams * 1.8, yieldG - yieldStep));
     rationale.push(
       hard
         ? "Weak cups → stronger: finer grind and tighter brew size."
@@ -170,7 +171,7 @@ export function applyDialModel(
 
   if (w.muted >= threshold && w.sour < 0.5) {
     temp = clamp(temp + step, 88, 96);
-    yieldG = round1(yieldG + (hard ? 3 : 1));
+    yieldG = Math.round(yieldG + (hard ? 3 : 1));
     rationale.push(
       hard
         ? "Muted cups → hotter and more brew size (strong correction)."
@@ -194,8 +195,9 @@ export function applyDialModel(
 
   next.grindSize = grind;
   next.brewTempC = temp;
-  next.yieldGrams = yieldG;
-  next.ratio = round1(yieldG / Math.max(next.doseGrams, 0.1));
+  next.doseGrams = roundDose(next.doseGrams);
+  next.yieldGrams = Math.round(yieldG);
+  next.ratio = round1(next.yieldGrams / Math.max(next.doseGrams, 0.1));
   next.preInfusion = piOn;
   next.preInfusionBar = piBar;
   next.preInfusionSec = piSec;
@@ -283,7 +285,7 @@ export function buildSuggestedRecipe(
       grindSize: Math.round(
         base.grindSize * bagWeight + snap.grindSize * rateWeight,
       ),
-      yieldGrams: round1(
+      yieldGrams: Math.round(
         base.yieldGrams * bagWeight + snap.yieldGrams * rateWeight,
       ),
       brewTempC: Math.round(
@@ -321,9 +323,7 @@ export function buildSuggestedRecipe(
     id: `suggested-${drink}`,
     starterId: `suggested-${drink}`,
     drink,
-    beanLabel: beanName
-      ? `Suggested · ${beanName}`
-      : "Suggested for you",
+    beanLabel: beanName ? `Suggested · ${beanName}` : "Suggested",
     roastLevel: advice.recipe.roastLevel,
     tastingNotes: notes,
     avgRating: averageStars(ratings, `suggested-${drink}`).avg,

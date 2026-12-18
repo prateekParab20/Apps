@@ -1,34 +1,33 @@
 # Brewsense design system
 
-Soft UI Evolution ([ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)) +
-[transitions.dev](https://github.com/Jakubantalik/transitions.dev) motion, with a **coffee** palette
-(milk paper, espresso, honey) — not forest wellness green.
+Clear, finished surfaces. Light mode follows specialty-coffee references on [Sqrap](https://www.sqrap.com/designs.md?q=coffee) such as [SEY Coffee](https://www.seycoffee.com/) and [Coffee Roasting Man](https://coffeeroastingman.rs/): a pale page, white cards, dark type. The brew list follows [Cofi](https://native-index-gilt.vercel.app/apps/cofi) on Native Index: labeled facts, one accent, high contrast. [ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) recipe and cafe rows keep brown as the accent, on cream or white.
 
 Screen references: **not Mobbin**. Prefer OSS — [Monet.Design](https://github.com/monet-design/monet-registry),
-[Sqrap](https://github.com/jaequery/sqrap), [Screen Commons](https://github.com/lmdevv/screen-commons).
+[Sqrap](https://github.com/jaequery/sqrap), [Screen Commons](https://github.com/lmdevv/screen-commons),
+[Native Index](https://github.com/r69shabh/native-index).
 
 ## Style
 
-Soft shadows, subtle depth, organic radii. Espresso product energy.
+Pale stone canvas with frosted glass cards, header, and nav. The wash stays visible through the cards so the glass reads. Espresso or honey is reserved for the selected drink and the primary action. Ink stays dark so measurements remain easy to read.
 
 ## Color
 
 | Role | Light | Dark |
 |------|-------|------|
-| Background | `#faf6f1` milk paper | `#1a120e` espresso |
-| Elevated | `#fffdfb` | `#261a14` |
-| Ink | `#2a1810` | `#f6efe7` |
-| Accent (CTA / active) | `#5c3a28` espresso | `#d4a05a` honey |
-| Warm highlight | `#c9853a` honey | `#e0b46a` |
-| Focus panel | `#3f261a` | `#2e1c14` |
+| Background | `#e3e0da` stone | `#111110` charcoal |
+| Elevated | `#ffffff` | `#1c1b19` |
+| Ink | `#1a1816` | `#f5f3f0` |
+| Muted | `#5c5854` | `#b7b2ab` |
+| Accent (CTA / active) | `#3f2a22` espresso | `#e0b56a` honey |
+| Warm highlight | `#8f5a28` | `#e0b56a` |
 
-Avoid: forest green, neon, purple→indigo gradients, flat pure black.
+Avoid: a brown page wash, low-contrast type on glass, forest green, neon, purple→indigo gradients.
 
 ## Type
 
 - Display: **Fraunces**
 - UI: **DM Sans**
-- Brand name is the hero signal on Brew
+- Brand name lives in the app header; each tab has its own page title
 
 ## Motion
 
@@ -39,5 +38,12 @@ Avoid: forest green, neon, purple→indigo gradients, flat pure black.
 ## Components
 
 - Chips: pill; active = solid accent
-- Focus panel: espresso brown with cream chips
-- Theme toggle: Light / Dark / Auto
+- Drink chips: light track; the selected drink is solid espresso or honey
+- Current dial lives once, on the card above the selected recipe: Dose is shown to one decimal gram, Yield is a whole gram, plus ratio, grind, brew temp, pre-infusion, and milk when the drink needs it. Shot time is a target to watch, not a setting. Group head is named in a note: it holds the brew temperature, and it is not a separate control
+- Theme toggle: Light / Dark / Auto, compact in the header
+- Recipe list is a name picker. Tapping a recipe opens that dial in a card that rises from below and sits directly above the selected recipe. The list does not repeat the measurements. Tapping the selected recipe again closes the card
+- Library saved dial-ins expand in place, because Library has no dial card of its own. Brew never repeats that dial on the recipe row.
+- App shell: header, scrolling main, and tab bar share the viewport so content never sits under the nav
+- Drink chips wrap; Library tools sit in a compact toolbar
+- Brew stays on the drink, the current dial, and one recipe list. Bags are picked on Beans. Suggested appears once.
+- Beans shows one catalog at a time: Mine, Roasters, Cupped, Retail. Search looks across all of them.

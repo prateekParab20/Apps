@@ -5,7 +5,7 @@ import {
   toOpenRecipeJson,
   toProfileCard,
 } from "../lib/coffeesense/exportTag";
-import { DRINK_LABELS, formatPreInfusion, formatRatio } from "../lib/recipeEngine";
+import { DRINK_LABELS, formatDose, formatGrams, formatPreInfusion, formatRatio } from "../lib/recipeEngine";
 import { useStore } from "../lib/store";
 
 export function Tag() {
@@ -15,9 +15,7 @@ export function Tag() {
   return (
     <div>
       <p className="eyebrow">NFC</p>
-      <h1 className="brand" style={{ fontSize: "1.55rem" }}>
-        Write MIFARE tag
-      </h1>
+      <h1 className="page-title">Write MIFARE tag</h1>
       <p className="lede">
         Android NFC writes a blank MIFARE Classic 1K tag; Meraki reads that tag
         on the CoffeeSense pad. Demo send is a preview only — real write is
@@ -28,8 +26,8 @@ export function Tag() {
         <h2>Recipe on this tag</h2>
         <p className="li-title">{recipe.beanLabel}</p>
         <p className="li-meta">
-          {DRINK_LABELS[recipe.drink]} · {recipe.doseGrams}g in → {recipe.yieldGrams}
-          g out · {recipe.brewTempC}°C · grind {recipe.grindSize} ·{" "}
+          {DRINK_LABELS[recipe.drink]} · {formatDose(recipe.doseGrams)} in → {formatGrams(recipe.yieldGrams)}
+          {" "}out · {recipe.brewTempC}°C · grind {recipe.grindSize} ·{" "}
           {formatRatio(recipe.ratio)}
         </p>
         {recipes.length > 0 && (
@@ -95,14 +93,7 @@ export function Tag() {
         </li>
       </ol>
 
-      <div className="btn-row" style={{ marginTop: 20 }}>
-        <button
-          type="button"
-          className="cta secondary"
-          onClick={() => setDemoOpen(true)}
-        >
-          Send to Meraki · Demo
-        </button>
+      <div className="toolbar">
         <button
           type="button"
           className="cta"
@@ -116,28 +107,37 @@ export function Tag() {
         >
           Download .mct dump
         </button>
-        <button
-          type="button"
-          className="cta secondary"
-          onClick={() =>
-            downloadText(
-              recipeFilename(recipe, "json"),
-              toOpenRecipeJson(recipe),
-              "application/json",
-            )
-          }
-        >
-          Download open JSON
-        </button>
-        <button
-          type="button"
-          className="cta ghost"
-          onClick={() =>
-            downloadText(recipeFilename(recipe, "txt"), toProfileCard(recipe))
-          }
-        >
-          Download profile card
-        </button>
+        <div className="btn-row cols-2" style={{ marginTop: 0 }}>
+          <button
+            type="button"
+            className="cta secondary"
+            onClick={() => setDemoOpen(true)}
+          >
+            Demo send
+          </button>
+          <button
+            type="button"
+            className="cta ghost"
+            onClick={() =>
+              downloadText(
+                recipeFilename(recipe, "json"),
+                toOpenRecipeJson(recipe),
+                "application/json",
+              )
+            }
+          >
+            JSON
+          </button>
+          <button
+            type="button"
+            className="cta ghost"
+            onClick={() =>
+              downloadText(recipeFilename(recipe, "txt"), toProfileCard(recipe))
+            }
+          >
+            Profile card
+          </button>
+        </div>
       </div>
 
       <div className="section">
@@ -145,7 +145,7 @@ export function Tag() {
         <div className="advanced">
           <div className="row">
             <span>Dose</span>
-            <strong>{recipe.doseGrams} g</strong>
+            <strong>{formatDose(recipe.doseGrams)}</strong>
           </div>
           <div className="row">
             <span>Grind</span>
@@ -157,7 +157,7 @@ export function Tag() {
           </div>
           <div className="row">
             <span>Brew size</span>
-            <strong>{recipe.yieldGrams} g</strong>
+            <strong>{formatGrams(recipe.yieldGrams)}</strong>
           </div>
           {recipe.milkTempC != null && (
             <div className="row">

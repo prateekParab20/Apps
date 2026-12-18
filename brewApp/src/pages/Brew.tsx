@@ -1,9 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  DRINK_LABELS,
-  formatPreInfusion,
-  formatRatio,
-} from "../lib/recipeEngine";
+import { RecipeDialGrid } from "../components/RecipeExpand";
+import { DRINK_LABELS } from "../lib/recipeEngine";
 import { useStore } from "../lib/store";
 import type { DrinkKind, MerakiRecipe, TasteTag } from "../lib/types";
 
@@ -29,6 +26,9 @@ function isSuggested(r: MerakiRecipe) {
   return (r.starterId ?? r.id).startsWith("suggested-");
 }
 
+// Survives Brew unmount so Library → Brew this is not overwritten by Suggested.
+let lastBrewAutoKey = "";
+
 function Stars({
   value,
   onChange,
@@ -53,50 +53,6 @@ function Stars({
   );
 }
 
-function RecipeCard({
-  r,
-  active,
-  onPick,
-}: {
-  r: MerakiRecipe;
-  active: boolean;
-  onPick: () => void;
-}) {
-  const suggested = isSuggested(r);
-  return (
-    <button
-      type="button"
-      className={`recipe-option${active ? " active" : ""}${suggested ? " suggested" : ""}`}
-      onClick={onPick}
-    >
-      <div className="ro-top">
-        <div className="rc-title">
-          {suggested && <span className="ro-badge">For you</span>}
-          {r.beanLabel}
-        </div>
-        <div className="rc-rating">
-          {r.ratingCount ? `${r.avgRating?.toFixed(1)}★` : suggested ? "Learn" : "Try"}
-        </div>
-      </div>
-      <div className="rc-meta">{r.tastingNotes}</div>
-      <div className="ro-stats">
-        <span>
-          {r.doseGrams}→{r.yieldGrams}g
-        </span>
-        <span>{r.brewTempC}°C</span>
-        <span>
-          {r.targetTimeSecMin}–{r.targetTimeSecMax}s
-        </span>
-        <span>PI {formatPreInfusion(r)}</span>
-        {(r.drink === "latte" ||
-          r.drink === "cappuccino" ||
-          r.drink === "flat_white") && <span>milk {r.milkGrams}g</span>}
-        {r.drink === "americano" && <span>+{r.hotWaterGrams}g H₂O</span>}
-      </div>
-    </button>
-  );
-}
-
 export function Brew() {
   const {
     activeCoffee,
@@ -106,10 +62,9 @@ export function Brew() {
     draft,
     starterCards,
     applyStarter,
-    dialRationale,
     rateDraft,
-    ratings,
-    setTab,
+    saveDialIn,
+    openTagWriter,
   } = useStore();
 
   const [rateStars, setRateStars] = useState(0);
@@ -117,15 +72,9 @@ export function Brew() {
   const [rateNote, setRateNote] = useState("");
   const [rateSaved, setRateSaved] = useState(false);
   const [showRate, setShowRate] = useState(false);
+  const [savedFlash, setSavedFlash] = useState(false);
   const ratePanelRef = useRef<HTMLDivElement>(null);
-
-  const hasBag = Boolean(activePersonal || activeCoffee);
-  const hero = activePersonal?.name || activeCoffee?.name || "Pick a bag";
-  const sub = activePersonal
-    ? `${activePersonal.roaster || "Your bag"}${activePersonal.caffeine === "decaf" ? " · Decaf" : ""} · ${activePersonal.roastLevel}`
-    : activeCoffee
-      ? `${activeCoffee.brand ? `${activeCoffee.brand} · ` : ""}${activeCoffee.country}${activeCoffee.caffeine === "decaf" ? " · Decaf" : ""}`
-      : "Lock a bag in Beans — Suggested dials roast, process & brew time";
+  const [sheetOpen, setSheetOpen] = useState(true);
 
   const drinkRecipes = useMemo(
     () => starterCards.filter((r) => r.drink === activeDrink),
@@ -140,27 +89,43 @@ export function Brew() {
     [drinkRecipes],
   );
 
-  // Prefer Suggested for you when entering a drink / when bag dials catch up after reload.
+  const bagKey = activePersonal?.id || activeCoffee?.id || "";
+  const recipes = useMemo(
+    () => (suggested ? [suggested, ...readyList] : readyList),
+    [suggested, readyList],
+  );
+
+  // Auto-pick Suggested only when drink or bag changes — never overwrite a user's tap.
   useEffect(() => {
     const first = suggested ?? readyList[0];
     if (!first) return;
-    const sameDial =
-      draft.starterId === first.starterId &&
-      draft.drink === first.drink &&
-      draft.grindSize === first.grindSize &&
-      draft.brewTempC === first.brewTempC &&
-      draft.yieldGrams === first.yieldGrams &&
-      draft.beanLabel === first.beanLabel;
-    if (sameDial) return;
-    applyStarter(first);
-    setShowRate(false);
+    const key = `${activeDrink}|${bagKey}`;
+    // Re-apply if store regen wiped starterId (mount race) or drink/bag changed.
+    // Skip on remount when a saved/library pick is already in the draft.
+    if (lastBrewAutoKey !== key || !draft.starterId) {
+      lastBrewAutoKey = key;
+      applyStarter(first);
+      setShowRate(false);
+      return;
+    }
+    // Keep Suggested dials in sync after bag/ratings catch up, only if that slot is selected.
+    if (
+      suggested &&
+      (draft.starterId ?? "").startsWith("suggested-") &&
+      (draft.grindSize !== suggested.grindSize ||
+        draft.brewTempC !== suggested.brewTempC ||
+        draft.yieldGrams !== suggested.yieldGrams ||
+        draft.beanLabel !== suggested.beanLabel)
+    ) {
+      applyStarter(suggested);
+    }
   }, [
     activeDrink,
+    bagKey,
     suggested,
     readyList,
     applyStarter,
     draft.starterId,
-    draft.drink,
     draft.grindSize,
     draft.brewTempC,
     draft.yieldGrams,
@@ -168,19 +133,27 @@ export function Brew() {
   ]);
 
   useEffect(() => {
-    if (!showRate) return;
+    if (!sheetOpen) return;
     ratePanelRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
     });
-  }, [showRate]);
+  }, [draft.starterId, sheetOpen, showRate]);
 
   function pickDrink(d: DrinkKind) {
     setActiveDrink(d);
-    const first =
-      starterCards.find((r) => r.drink === d && isSuggested(r)) ??
-      starterCards.find((r) => r.drink === d);
-    if (first) applyStarter(first);
+    setSheetOpen(true);
+    setShowRate(false);
+  }
+
+  function brewRecipe(r: MerakiRecipe) {
+    if (sheetOpen && draft.starterId === r.starterId) {
+      setSheetOpen(false);
+      setShowRate(false);
+      return;
+    }
+    applyStarter(r);
+    setSheetOpen(true);
     setShowRate(false);
   }
 
@@ -200,45 +173,119 @@ export function Brew() {
     window.setTimeout(() => setRateSaved(false), 2000);
   }
 
-  const milkBits =
-    draft.drink === "latte" ||
-    draft.drink === "cappuccino" ||
-    draft.drink === "flat_white"
-      ? ` · milk ${draft.milkGrams ?? "—"}g`
-      : draft.drink === "americano"
-        ? ` · +${draft.hotWaterGrams ?? 120}g water`
-        : "";
+  async function saveCurrent() {
+    await saveDialIn();
+    setSavedFlash(true);
+    window.setTimeout(() => setSavedFlash(false), 1800);
+  }
+
+  const selectedInList = recipes.some((r) => draft.starterId === r.starterId);
+
+  function renderDialCard() {
+    return (
+      <div className="selected-recipe" ref={ratePanelRef} key={draft.starterId}>
+        <div className="rc-title selected-recipe-name">{draft.beanLabel}</div>
+        <RecipeDialGrid r={draft} />
+
+        {!showRate ? (
+          <div className="btn-row cols-2 brew-actions">
+            <button
+              type="button"
+              className="cta"
+              onClick={() => setShowRate(true)}
+            >
+              Rate
+            </button>
+            <button
+              type="button"
+              className="cta ghost"
+              onClick={() => void saveCurrent()}
+            >
+              {savedFlash ? "Saved" : "Save"}
+            </button>
+            <button
+              type="button"
+              className="cta ghost"
+              onClick={() => openTagWriter()}
+            >
+              NFC
+            </button>
+          </div>
+        ) : (
+          <div className="rate-panel">
+            <h2 className="section-title">How was it?</h2>
+            <Stars value={rateStars} onChange={setRateStars} />
+            <div className="tag-row">
+              {TASTE_TAGS.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
+                  onClick={() => toggleTag(t.id)}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <input
+              className="search"
+              style={{ marginTop: 10 }}
+              placeholder="Optional note"
+              value={rateNote}
+              onChange={(e) => setRateNote(e.target.value)}
+            />
+            <div className="btn-row cols-2 brew-actions">
+              <button
+                type="button"
+                className="cta"
+                disabled={rateStars < 1}
+                onClick={() => void submitRating()}
+              >
+                {rateSaved ? "Saved" : "Save rating"}
+              </button>
+              <button
+                type="button"
+                className="cta ghost"
+                onClick={() => setShowRate(false)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  function renderCard(r: MerakiRecipe) {
+    const id = r.starterId ?? r.id;
+    const active = draft.starterId === r.starterId;
+    return (
+      <div className="recipe-slot" key={id}>
+        {sheetOpen && active ? renderDialCard() : null}
+        <button
+          type="button"
+          className={`recipe-option recipe-pick${active ? " active" : ""}${isSuggested(r) ? " suggested" : ""}`}
+          aria-pressed={active}
+          aria-expanded={active ? sheetOpen : undefined}
+          onClick={() => brewRecipe(r)}
+        >
+          <span className="rc-title">{r.beanLabel}</span>
+          {r.ratingCount ? (
+            <span className="rc-rating">{r.avgRating?.toFixed(1)}★</span>
+          ) : null}
+        </button>
+      </div>
+    );
+  }
 
   return (
     <div className="brew-compact">
       <header className="brew-hero">
-        <p className="eyebrow">Ready recipes</p>
-        <h1 className="brand brew-brand">Brewsense</h1>
-        <p className="lede brew-lede">
-          Dialed for your bag’s roast & process — try one, rate, Suggested learns.
-        </p>
+        <h1 className="page-title">Brew</h1>
       </header>
 
-      <div className="bag-head bag-card">
-        <div>
-          <div className="eyebrow">Bag</div>
-          <div className="li-title">{hero}</div>
-          <p className="li-meta">{sub}</p>
-        </div>
-        <button
-          type="button"
-          className="cta secondary bag-change"
-          onClick={() => setTab("beans")}
-        >
-          {hasBag ? "Change" : "Pick"}
-        </button>
-      </div>
-
       <section className="focus-panel" aria-label="Drink">
-        <h2 className="focus-title">Focus on the cup</h2>
-        <p className="focus-lede">
-          Pick a drink — settings are already dialed.
-        </p>
         <div className="drink-row brew-drinks">
           {DRINKS.map((d) => (
             <button
@@ -253,126 +300,11 @@ export function Brew() {
         </div>
       </section>
 
-      {/* Rate sits with the selected brew — above the recipe lists so it’s not buried. */}
-      {draft.starterId && (
-        <div className="selected-recipe" ref={ratePanelRef}>
-          <div className="eyebrow">Brewing now</div>
-          <div className="li-title">{draft.beanLabel}</div>
-          {draft.tastingNotes && (
-            <p className="rc-meta">{draft.tastingNotes}</p>
-          )}
-          <p className="li-meta">
-            {draft.doseGrams}→{draft.yieldGrams}g · {formatRatio(draft.ratio)} ·
-            grind {draft.grindSize} · {draft.brewTempC}°C ·{" "}
-            {draft.targetTimeSecMin}–{draft.targetTimeSecMax}s · PI{" "}
-            {formatPreInfusion(draft)}
-            {milkBits}
-          </p>
-          {dialRationale[0] && (
-            <p className="dial-hint">{dialRationale[0]}</p>
-          )}
-
-          {!showRate ? (
-            <div className="btn-row brew-actions">
-              <button
-                type="button"
-                className="cta"
-                onClick={() => setShowRate(true)}
-              >
-                Rate this brew
-              </button>
-            </div>
-          ) : (
-            <div className="rate-panel section">
-              <h2 className="section-title" style={{ marginTop: 0 }}>
-                How was it?
-              </h2>
-              <p className="muted brew-note">
-                Ratings reshape Suggested for you and nudge the other recipes.
-                {ratings.length > 0 ? ` ${ratings.length} stored.` : ""}
-              </p>
-              <Stars value={rateStars} onChange={setRateStars} />
-              <div className="tag-row">
-                {TASTE_TAGS.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
-                    onClick={() => toggleTag(t.id)}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-              <input
-                className="search"
-                style={{ marginTop: 10 }}
-                placeholder="Optional note"
-                value={rateNote}
-                onChange={(e) => setRateNote(e.target.value)}
-              />
-              <div className="btn-row brew-actions">
-                <button
-                  type="button"
-                  className="cta"
-                  disabled={rateStars < 1}
-                  onClick={() => void submitRating()}
-                >
-                  {rateSaved ? "Saved — thanks" : "Save rating"}
-                </button>
-                <button
-                  type="button"
-                  className="cta ghost"
-                  onClick={() => setShowRate(false)}
-                >
-                  Collapse
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {suggested && (
-        <section className="brew-section">
-          <h2 className="section-title">More options</h2>
-          <p className="muted brew-note">
-            Suggested for you
-            {activePersonal || activeCoffee
-              ? " · bag roast & process"
-              : ""}
-            {ratings.length > 0 ? ` · ${ratings.length} ratings` : ""}.
-          </p>
-          <div className="recipe-list stagger">
-            <RecipeCard
-              r={suggested}
-              active={draft.starterId === suggested.starterId}
-              onPick={() => {
-                applyStarter(suggested);
-                setShowRate(false);
-              }}
-            />
-          </div>
-        </section>
-      )}
-
       <section className="brew-section">
-        <h2 className="section-title">
-          Ready {DRINK_LABELS[activeDrink]}
-        </h2>
-        <p className="muted brew-note">Tap another recipe to switch.</p>
+        <h2 className="section-title">Recipes</h2>
+        {sheetOpen && draft.starterId && !selectedInList ? renderDialCard() : null}
         <div className="recipe-list stagger">
-          {readyList.map((r) => (
-            <RecipeCard
-              key={r.id}
-              r={r}
-              active={draft.starterId === r.starterId}
-              onPick={() => {
-                applyStarter(r);
-                setShowRate(false);
-              }}
-            />
-          ))}
+          {recipes.map((r) => renderCard(r))}
         </div>
       </section>
     </div>
