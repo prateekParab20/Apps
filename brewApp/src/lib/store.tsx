@@ -21,6 +21,7 @@ import {
   beanDialHints,
   inferRoastFromScores,
   roastAffinity,
+  roundDose,
   suggestRecipe,
 } from "./recipeEngine";
 import { STARTER_RECIPES } from "./starters";
@@ -356,7 +357,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         starterId,
         beanLabel: recipe.beanLabel,
         tastingNotes: recipe.tastingNotes,
-        doseGrams: Math.round(advice.recipe.doseGrams),
+        doseGrams: roundDose(advice.recipe.doseGrams),
         yieldGrams: Math.round(advice.recipe.yieldGrams),
       });
       setDialRationale([
@@ -418,7 +419,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const source = recipe ?? draft;
       const saved = {
         ...source,
-        doseGrams: Math.round(source.doseGrams),
+        doseGrams: roundDose(source.doseGrams),
         yieldGrams: Math.round(source.yieldGrams),
         id: `saved-${Date.now()}`,
         savedAt: new Date().toISOString(),
@@ -435,7 +436,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setDraft({
       ...recipe,
       starterId: recipe.starterId ?? recipe.id,
-      doseGrams: Math.round(recipe.doseGrams),
+      doseGrams: roundDose(recipe.doseGrams),
       yieldGrams: Math.round(recipe.yieldGrams),
     });
     setDialRationale([
@@ -519,7 +520,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           : s;
       return {
         ...adapted,
-        doseGrams: Math.round(adapted.doseGrams),
+        doseGrams: roundDose(adapted.doseGrams),
         yieldGrams: Math.round(adapted.yieldGrams),
         starterId: s.starterId ?? s.id,
         beanLabel: s.beanLabel,

@@ -15,7 +15,16 @@ function round1(n: number) {
   return Math.round(n * 10) / 10;
 }
 
-/** Dose and yield are whole grams. */
+/** Dose keeps one decimal, the way a 0.1g scale reads it. */
+export function roundDose(n: number) {
+  return Math.round(n * 10) / 10;
+}
+
+export function formatDose(n: number) {
+  return `${roundDose(n).toFixed(1)}g`;
+}
+
+/** Yield stays in whole grams. */
 export function roundGrams(n: number) {
   return Math.round(n);
 }
@@ -274,7 +283,7 @@ export function adaptRecipeForBean(
   const grindSize = Math.round((recipe.grindSize + bean.grindSize) / 2);
   const brewTempC = Math.round((recipe.brewTempC + bean.brewTempC) / 2);
   const yieldGrams = roundGrams((recipe.yieldGrams + bean.yieldGrams) / 2);
-  const doseGrams = roundGrams(bean.doseGrams || recipe.doseGrams);
+  const doseGrams = roundDose(bean.doseGrams || recipe.doseGrams);
   const preInfusion = bean.preInfusion || recipe.preInfusion;
   const preInfusionBar =
     bean.preInfusionBar === 4 || recipe.preInfusionBar === 4 ? 4 : 3;

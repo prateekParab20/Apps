@@ -14,6 +14,7 @@ import type {
 import {
   adaptRecipeForBean,
   beanDialHints,
+  roundDose,
   suggestRecipe,
 } from "./recipeEngine";
 
@@ -194,7 +195,7 @@ export function applyDialModel(
 
   next.grindSize = grind;
   next.brewTempC = temp;
-  next.doseGrams = Math.round(next.doseGrams);
+  next.doseGrams = roundDose(next.doseGrams);
   next.yieldGrams = Math.round(yieldG);
   next.ratio = round1(next.yieldGrams / Math.max(next.doseGrams, 0.1));
   next.preInfusion = piOn;

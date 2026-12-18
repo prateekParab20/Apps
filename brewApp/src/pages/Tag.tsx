@@ -5,7 +5,7 @@ import {
   toOpenRecipeJson,
   toProfileCard,
 } from "../lib/coffeesense/exportTag";
-import { DRINK_LABELS, formatGrams, formatPreInfusion, formatRatio } from "../lib/recipeEngine";
+import { DRINK_LABELS, formatDose, formatGrams, formatPreInfusion, formatRatio } from "../lib/recipeEngine";
 import { useStore } from "../lib/store";
 
 export function Tag() {
@@ -26,7 +26,7 @@ export function Tag() {
         <h2>Recipe on this tag</h2>
         <p className="li-title">{recipe.beanLabel}</p>
         <p className="li-meta">
-          {DRINK_LABELS[recipe.drink]} · {formatGrams(recipe.doseGrams)} in → {formatGrams(recipe.yieldGrams)}
+          {DRINK_LABELS[recipe.drink]} · {formatDose(recipe.doseGrams)} in → {formatGrams(recipe.yieldGrams)}
           {" "}out · {recipe.brewTempC}°C · grind {recipe.grindSize} ·{" "}
           {formatRatio(recipe.ratio)}
         </p>
@@ -145,7 +145,7 @@ export function Tag() {
         <div className="advanced">
           <div className="row">
             <span>Dose</span>
-            <strong>{formatGrams(recipe.doseGrams)}</strong>
+            <strong>{formatDose(recipe.doseGrams)}</strong>
           </div>
           <div className="row">
             <span>Grind</span>
