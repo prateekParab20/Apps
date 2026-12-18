@@ -88,16 +88,11 @@ export function RecipeExpandCard({
         <div className="recipe-expand-copy">
           <div className="ro-top">
             <div className="rc-title">
-              {suggested && <span className="ro-badge">For you</span>}
               {r.beanLabel}
             </div>
-            <div className="rc-rating">
-              {r.ratingCount
-                ? `${r.avgRating?.toFixed(1)}★`
-                : suggested
-                  ? "Learn"
-                  : "Open"}
-            </div>
+            {r.ratingCount ? (
+              <div className="rc-rating">{r.avgRating?.toFixed(1)}★</div>
+            ) : null}
           </div>
           <div className="rc-meta">
             {DRINK_LABELS[r.drink]} · {r.doseGrams}→{r.yieldGrams}g · {r.brewTempC}

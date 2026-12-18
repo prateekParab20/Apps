@@ -66,10 +66,7 @@ export function Brew() {
     draft,
     starterCards,
     applyStarter,
-    dialRationale,
     rateDraft,
-    ratings,
-    setTab,
     saveDialIn,
     openTagWriter,
   } = useStore();
@@ -82,8 +79,6 @@ export function Brew() {
   const [savedFlash, setSavedFlash] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const ratePanelRef = useRef<HTMLDivElement>(null);
-
-  const hasBag = Boolean(activePersonal || activeCoffee);
 
   const drinkRecipes = useMemo(
     () => starterCards.filter((r) => r.drink === activeDrink),
@@ -99,6 +94,10 @@ export function Brew() {
   );
 
   const bagKey = activePersonal?.id || activeCoffee?.id || "";
+  const recipes = useMemo(
+    () => (suggested ? [suggested, ...readyList] : readyList),
+    [suggested, readyList],
+  );
 
   // Auto-pick Suggested only when drink or bag changes — never overwrite a user's tap.
   useEffect(() => {
@@ -184,15 +183,6 @@ export function Brew() {
     window.setTimeout(() => setSavedFlash(false), 1800);
   }
 
-  const milkBits =
-    draft.drink === "latte" ||
-    draft.drink === "cappuccino" ||
-    draft.drink === "flat_white"
-      ? ` · milk ${draft.milkGrams ?? "—"}g`
-      : draft.drink === "americano"
-        ? ` · +${draft.hotWaterGrams ?? 120}g water`
-        : "";
-
   function renderCard(r: MerakiRecipe) {
     const id = r.starterId ?? r.id;
     const expanded = expandedId === id;
@@ -227,37 +217,10 @@ export function Brew() {
   return (
     <div className="brew-compact">
       <header className="brew-hero">
-        <p className="eyebrow">Ready recipes</p>
-        <h1 className="page-title">Dial a cup</h1>
-        <p className="lede brew-lede">
-          Open a recipe, then brew and rate.
-        </p>
+        <h1 className="page-title">Brew</h1>
       </header>
 
-      {!hasBag && (
-        <div className="bag-head bag-card">
-          <div>
-            <div className="eyebrow">Bag</div>
-            <div className="li-title">Pick a bag</div>
-            <p className="li-meta">
-              Lock a bag in Beans — Suggested dials roast, process & brew time
-            </p>
-          </div>
-          <button
-            type="button"
-            className="cta secondary bag-change"
-            onClick={() => setTab("beans")}
-          >
-            Pick
-          </button>
-        </div>
-      )}
-
       <section className="focus-panel" aria-label="Drink">
-        <h2 className="focus-title">Focus on the cup</h2>
-        <p className="focus-lede">
-          Pick a drink, then tap a recipe to expand it.
-        </p>
         <div className="drink-row brew-drinks">
           {DRINKS.map((d) => (
             <button
@@ -274,11 +237,6 @@ export function Brew() {
 
       {draft.starterId && (
         <div className="selected-recipe" ref={ratePanelRef}>
-          <div className="eyebrow">Brewing now</div>
-          <div className="li-title">{draft.beanLabel}</div>
-          {draft.tastingNotes && (
-            <p className="rc-meta">{draft.tastingNotes}</p>
-          )}
           <div className="now-stats">
             <span>{draft.doseGrams}→{draft.yieldGrams}g</span>
             <span>{formatRatio(draft.ratio)}</span>
@@ -288,11 +246,7 @@ export function Brew() {
               {draft.targetTimeSecMin}–{draft.targetTimeSecMax}s
             </span>
             <span>PI {formatPreInfusion(draft)}</span>
-            {milkBits ? <span>{milkBits.replace(/^ · /, "")}</span> : null}
           </div>
-          {dialRationale[0] && (
-            <p className="dial-hint">{dialRationale[0]}</p>
-          )}
 
           {!showRate ? (
             <div className="btn-row cols-2 brew-actions">
@@ -301,7 +255,7 @@ export function Brew() {
                 className="cta"
                 onClick={() => setShowRate(true)}
               >
-                Rate this brew
+                Rate
               </button>
               <button
                 type="button"
@@ -312,14 +266,8 @@ export function Brew() {
               </button>
             </div>
           ) : (
-            <div className="rate-panel section">
-              <h2 className="section-title" style={{ marginTop: 0 }}>
-                How was it?
-              </h2>
-              <p className="muted brew-note">
-                Ratings reshape Suggested for you and nudge the other recipes.
-                {ratings.length > 0 ? ` ${ratings.length} stored.` : ""}
-              </p>
+            <div className="rate-panel">
+              <h2 className="section-title">How was it?</h2>
               <Stars value={rateStars} onChange={setRateStars} />
               <div className="tag-row">
                 {TASTE_TAGS.map((t) => (
@@ -347,14 +295,14 @@ export function Brew() {
                   disabled={rateStars < 1}
                   onClick={() => void submitRating()}
                 >
-                  {rateSaved ? "Saved — thanks" : "Save rating"}
+                  {rateSaved ? "Saved" : "Save rating"}
                 </button>
                 <button
                   type="button"
                   className="cta ghost"
                   onClick={() => setShowRate(false)}
                 >
-                  Collapse
+                  Close
                 </button>
               </div>
             </div>
@@ -362,26 +310,10 @@ export function Brew() {
         </div>
       )}
 
-      {suggested && (
-        <section className="brew-section">
-          <h2 className="section-title">Suggested</h2>
-          <p className="muted brew-note">
-            Evolves from your bag and ratings. Tap to open the full dial.
-            {ratings.length > 0 ? ` · ${ratings.length} ratings` : ""}
-          </p>
-          <div className="recipe-list stagger">{renderCard(suggested)}</div>
-        </section>
-      )}
-
       <section className="brew-section">
-        <h2 className="section-title">
-          Ready {DRINK_LABELS[activeDrink]}
-        </h2>
-        <p className="muted brew-note">
-          Tap a recipe to expand dose, grind, temp, PI, and milk — then Brew this.
-        </p>
+        <h2 className="section-title">Recipes</h2>
         <div className="recipe-list stagger">
-          {readyList.map((r) => renderCard(r))}
+          {recipes.map((r) => renderCard(r))}
         </div>
       </section>
     </div>

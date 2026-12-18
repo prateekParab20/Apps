@@ -46,5 +46,5 @@ Avoid: forest green, neon, purple→indigo gradients, flat pure black.
 - Library beans and saved dial-ins use the same expand pattern
 - App shell: header, scrolling main, and tab bar share the viewport so content never sits under the nav
 - Drink chips wrap; Library tools sit in a compact toolbar
-- Brew shows a Pick bag card only until a bag is locked; after that the bag lives on Beans
+- Brew stays on the drink, the current dial, and one recipe list. Bags are picked on Beans. Suggested appears once.
 - Beans shows one catalog at a time: Mine, Roasters, Cupped, Retail. Search looks across all of them.

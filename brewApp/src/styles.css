@@ -430,8 +430,8 @@ html.dark .theme-toggle button.on {
 }
 
 .focus-panel {
-  margin: 8px 0 22px;
-  padding: 18px 16px 16px;
+  margin: 4px 0 14px;
+  padding: 12px;
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--panel) 78%, transparent);
   color: var(--panel-ink);
@@ -1252,7 +1252,7 @@ html.dark .cta.ghost {
 }
 
 .brew-drinks {
-  margin-top: 12px;
+  margin-top: 0;
 }
 
 .brew-note {
@@ -1524,8 +1524,8 @@ html.dark .ro-badge {
 }
 
 .selected-recipe {
-  margin: 0 0 18px;
-  padding: 14px;
+  margin: 0 0 8px;
+  padding: 12px 14px;
   border-radius: var(--radius);
   border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--glass-line));
   background: color-mix(in srgb, var(--accent-soft) 55%, var(--glass));
@@ -1540,7 +1540,7 @@ html.dark .ro-badge {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 10px;
+  margin-top: 0;
 }
 
 .now-stats span {

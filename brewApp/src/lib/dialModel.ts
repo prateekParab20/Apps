@@ -321,9 +321,7 @@ export function buildSuggestedRecipe(
     id: `suggested-${drink}`,
     starterId: `suggested-${drink}`,
     drink,
-    beanLabel: beanName
-      ? `Suggested · ${beanName}`
-      : "Suggested for you",
+    beanLabel: beanName ? `Suggested · ${beanName}` : "Suggested",
     roastLevel: advice.recipe.roastLevel,
     tastingNotes: notes,
     avgRating: averageStars(ratings, `suggested-${drink}`).avg,
