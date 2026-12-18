@@ -2,9 +2,9 @@
 html.light {
   /* Clear paper canvas, espresso only for actions. Brown is not the page. */
   color-scheme: light;
-  --bg: #f4f3f0;
+  --bg: #e3e0da;
   --bg-elevated: #ffffff;
-  --bg-soft: #eceae6;
+  --bg-soft: #d9d5ce;
   --ink: #1a1816;
   --ink-muted: #5c5854;
   --accent: #3f2a22;
@@ -19,11 +19,11 @@ html.light {
   --shadow-soft: 0 1px 2px rgba(26, 24, 22, 0.05);
   --glow-a: transparent;
   --glow-b: transparent;
-  --nav-bg: #ffffff;
-  --glass: #ffffff;
-  --glass-strong: #ffffff;
-  --glass-line: rgba(26, 24, 22, 0.12);
-  --glass-shine: transparent;
+  --nav-bg: rgba(255, 255, 255, 0.48);
+  --glass: rgba(255, 255, 255, 0.38);
+  --glass-strong: rgba(255, 255, 255, 0.55);
+  --glass-line: rgba(26, 24, 22, 0.1);
+  --glass-shine: rgba(255, 255, 255, 0.72);
   --panel: #ffffff;
   --panel-ink: #1a1816;
   --on-accent: #ffffff;
@@ -56,11 +56,11 @@ html.dark {
   --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.04);
   --glow-a: transparent;
   --glow-b: transparent;
-  --nav-bg: #1c1b19;
-  --glass: #1c1b19;
-  --glass-strong: #1c1b19;
+  --nav-bg: rgba(18, 18, 16, 0.55);
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-strong: rgba(255, 255, 255, 0.1);
   --glass-line: rgba(245, 243, 240, 0.14);
-  --glass-shine: transparent;
+  --glass-shine: rgba(255, 255, 255, 0.08);
   --panel: #1c1b19;
   --panel-ink: #f5f3f0;
   --on-accent: #1a1816;
@@ -86,11 +86,11 @@ html.dark {
     --shadow-soft: 0 1px 0 rgba(255, 255, 255, 0.04);
     --glow-a: transparent;
     --glow-b: transparent;
-    --nav-bg: #1c1b19;
-    --glass: #1c1b19;
-    --glass-strong: #1c1b19;
+    --nav-bg: rgba(18, 18, 16, 0.55);
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-strong: rgba(255, 255, 255, 0.1);
     --glass-line: rgba(245, 243, 240, 0.14);
-    --glass-shine: transparent;
+    --glass-shine: rgba(255, 255, 255, 0.08);
     --panel: #1c1b19;
     --panel-ink: #f5f3f0;
     --on-accent: #1a1816;
@@ -117,12 +117,35 @@ body,
 }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse 70% 46% at 0% 0%, rgba(255, 255, 255, 0.92), transparent 55%),
+    radial-gradient(ellipse 58% 40% at 100% 12%, rgba(168, 160, 148, 0.55), transparent 58%),
+    radial-gradient(ellipse 52% 38% at 30% 100%, rgba(196, 188, 176, 0.62), transparent 56%),
+    linear-gradient(165deg, #f4f2ee 0%, #e3e0da 48%, #d5d1c9 100%);
+}
+
+html.dark body {
+  background:
+    radial-gradient(ellipse 70% 46% at 0% 0%, rgba(92, 86, 74, 0.55), transparent 55%),
+    radial-gradient(ellipse 58% 40% at 100% 12%, rgba(64, 58, 48, 0.7), transparent 58%),
+    radial-gradient(ellipse 52% 38% at 30% 100%, rgba(48, 44, 38, 0.65), transparent 56%),
+    linear-gradient(165deg, #1a1916 0%, #121210 52%, #0c0c0b 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not(.dark) body {
+    background:
+      radial-gradient(ellipse 70% 46% at 0% 0%, rgba(92, 86, 74, 0.55), transparent 55%),
+      radial-gradient(ellipse 58% 40% at 100% 12%, rgba(64, 58, 48, 0.7), transparent 58%),
+      radial-gradient(ellipse 52% 38% at 30% 100%, rgba(48, 44, 38, 0.65), transparent 56%),
+      linear-gradient(165deg, #1a1916 0%, #121210 52%, #0c0c0b 100%);
+  }
 }
 
 #root {
   position: relative;
   z-index: 1;
+  background: transparent;
 }
 
 .glass {
@@ -214,7 +237,7 @@ a {
   position: relative;
   overflow: hidden;
   border-inline: 1px solid var(--line);
-  background: var(--bg);
+  background: transparent;
   box-shadow: none;
   transition: background-color 0.45s var(--ease), border-color 0.35s var(--ease);
 }
@@ -226,8 +249,9 @@ a {
   gap: 10px;
   flex-shrink: 0;
   padding: 10px 16px;
-  border-bottom: 1px solid var(--line);
-  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--glass-line);
+  background: var(--glass-strong);
+  backdrop-filter: blur(18px) saturate(1.3);
   position: relative;
   overflow: hidden;
 }
@@ -386,10 +410,13 @@ a {
   margin: 4px 0 14px;
   padding: 10px;
   border-radius: var(--radius);
-  background: var(--bg-elevated);
+  background: var(--glass-strong);
   color: var(--ink);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 var(--glass-shine),
+    var(--shadow-soft);
+  backdrop-filter: blur(16px) saturate(1.25);
 }
 
 .focus-title {
@@ -419,7 +446,8 @@ a {
 }
 
 .focus-panel .drink-chip {
-  background: var(--bg-soft);
+  background: var(--glass-strong);
+  backdrop-filter: blur(12px) saturate(1.2);
   border-color: transparent;
   color: var(--ink);
   box-shadow: none;
@@ -844,7 +872,6 @@ html.dark .cta.ghost {
 
 .nav button:hover {
   color: var(--ink);
-  background: var(--accent-soft);
 }
 
 .nav button.active {
@@ -1377,8 +1404,8 @@ html.dark .cta.ghost {
 }
 
 .recipe-option.suggested {
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
-  background: var(--bg-elevated);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--glass-line));
+  background: var(--glass);
 }
 
 .ro-badge {
@@ -1428,9 +1455,12 @@ html.dark .cta.ghost {
   margin: 0 0 8px;
   padding: 12px 14px;
   border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--bg-elevated);
-  box-shadow: var(--shadow-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--glass-line));
+  background: var(--glass-strong);
+  box-shadow:
+    inset 0 1px 0 var(--glass-shine),
+    var(--shadow-soft);
+  backdrop-filter: blur(18px) saturate(1.3);
   animation: riseIn 0.4s var(--ease) both;
 }
 
@@ -1663,35 +1693,18 @@ html.dark .cta.ghost {
   font-size: 0.75rem;
 }
 
-/* Solid surfaces: frost made the brown wash look unfinished. */
-.glass,
-.nav,
-.shell-top,
-.theme-toggle,
-.drink-chip,
-.cta.secondary,
-.cta.ghost,
-.dial,
-.row,
-.form input,
-.form select,
-.form textarea,
-.sheet,
-.pwa-banner,
-.warn,
-.dial-cell,
-.seg-btn,
-.panel-tabs,
-.pi-strip,
-.recipe-card,
-.recipe-option,
-.search,
-.bag-card,
-.active-bag {
-  backdrop-filter: none;
+.recipe-pick {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
 }
 
-.nav {
-  border-top-color: var(--line);
-  box-shadow: none;
+.selected-recipe-name {
+  margin-bottom: 10px;
+}
+
+.selected-recipe .dial-grid {
+  margin-bottom: 4px;
 }

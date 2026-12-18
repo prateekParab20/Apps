@@ -15,6 +15,15 @@ function round1(n: number) {
   return Math.round(n * 10) / 10;
 }
 
+/** Dose and yield are whole grams. */
+export function roundGrams(n: number) {
+  return Math.round(n);
+}
+
+export function formatGrams(n: number) {
+  return `${roundGrams(n)}g`;
+}
+
 export function inferRoastFromScores(
   coffee: CatalogCoffee | null,
   personal: PersonalBean | null,
@@ -122,7 +131,7 @@ export function suggestRecipe(
     grindSize = clamp(grindSize - 1, 10, 16);
   }
 
-  const yieldGrams = round1(doseGrams * ratio);
+  const yieldGrams = roundGrams(doseGrams * ratio);
   ratio = round1(yieldGrams / doseGrams);
 
   const beanLabel =
@@ -264,8 +273,8 @@ export function adaptRecipeForBean(
   // Keep style name from the starter; take extraction from bean dial + style blend.
   const grindSize = Math.round((recipe.grindSize + bean.grindSize) / 2);
   const brewTempC = Math.round((recipe.brewTempC + bean.brewTempC) / 2);
-  const yieldGrams = round1((recipe.yieldGrams + bean.yieldGrams) / 2);
-  const doseGrams = bean.doseGrams || recipe.doseGrams;
+  const yieldGrams = roundGrams((recipe.yieldGrams + bean.yieldGrams) / 2);
+  const doseGrams = roundGrams(bean.doseGrams || recipe.doseGrams);
   const preInfusion = bean.preInfusion || recipe.preInfusion;
   const preInfusionBar =
     bean.preInfusionBar === 4 || recipe.preInfusionBar === 4 ? 4 : 3;

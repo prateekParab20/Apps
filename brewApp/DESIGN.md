@@ -8,20 +8,20 @@ Screen references: **not Mobbin**. Prefer OSS — [Monet.Design](https://github.
 
 ## Style
 
-Solid surfaces, hairline borders, and dark ink. Espresso or honey is reserved for the selected drink and the primary action. Cards, forms, header, and nav stay opaque so measurements stay easy to read.
+Pale stone canvas with frosted glass cards, header, and nav. The wash stays visible through the cards so the glass reads. Espresso or honey is reserved for the selected drink and the primary action. Ink stays dark so measurements remain easy to read.
 
 ## Color
 
 | Role | Light | Dark |
 |------|-------|------|
-| Background | `#f4f3f0` paper | `#111110` charcoal |
+| Background | `#e3e0da` stone | `#111110` charcoal |
 | Elevated | `#ffffff` | `#1c1b19` |
 | Ink | `#1a1816` | `#f5f3f0` |
 | Muted | `#5c5854` | `#b7b2ab` |
 | Accent (CTA / active) | `#3f2a22` espresso | `#e0b56a` honey |
 | Warm highlight | `#8f5a28` | `#e0b56a` |
 
-Avoid: a brown page wash, frosted low-contrast cards, forest green, neon, purple→indigo gradients.
+Avoid: a brown page wash, low-contrast type on glass, forest green, neon, purple→indigo gradients.
 
 ## Type
 
@@ -39,10 +39,10 @@ Avoid: a brown page wash, frosted low-contrast cards, forest green, neon, purple
 
 - Chips: pill; active = solid accent
 - Drink chips: light track; the selected drink is solid espresso or honey
-- Current dial: labeled Dose, Ratio, Grind, Temp, Time, and Pre-infusion
+- Current dial lives once, on the selected recipe card: Dose and Yield are whole grams, plus ratio, grind, temp, time, pre-infusion, and milk when the drink needs it
 - Theme toggle: Light / Dark / Auto, compact in the header
-- Recipe cards expand in place: summary → full Meraki dial grid + Brew / Rate / Save / NFC in a 2-column action grid
-- Library beans and saved dial-ins use the same expand pattern
+- Recipe list is a name picker. Tapping a recipe loads that dial into the card above. The list does not repeat the measurements
+- Library saved dial-ins expand in place, because Library has no dial card of its own. Brew never repeats that dial on the recipe row.
 - App shell: header, scrolling main, and tab bar share the viewport so content never sits under the nav
 - Drink chips wrap; Library tools sit in a compact toolbar
 - Brew stays on the drink, the current dial, and one recipe list. Bags are picked on Beans. Suggested appears once.

@@ -1,5 +1,6 @@
 import {
   DRINK_LABELS,
+  formatGrams,
   formatPreInfusion,
   formatRatio,
 } from "../lib/recipeEngine";
@@ -23,8 +24,8 @@ export function RecipeDialGrid({ r }: { r: MerakiRecipe }) {
     r.drink === "latte" || r.drink === "cappuccino" || r.drink === "flat_white";
   return (
     <div className="dial-grid" aria-label="Recipe settings">
-      <DialCell label="Dose" value={`${r.doseGrams}g`} />
-      <DialCell label="Yield" value={`${r.yieldGrams}g`} />
+      <DialCell label="Dose" value={formatGrams(r.doseGrams)} />
+      <DialCell label="Yield" value={formatGrams(r.yieldGrams)} />
       <DialCell label="Ratio" value={formatRatio(r.ratio)} />
       <DialCell label="Grind" value={String(r.grindSize)} />
       <DialCell label="Temp" value={`${r.brewTempC}°C`} />
@@ -95,7 +96,7 @@ export function RecipeExpandCard({
             ) : null}
           </div>
           <div className="rc-meta">
-            {DRINK_LABELS[r.drink]} · {r.doseGrams}→{r.yieldGrams}g · {r.brewTempC}
+            {DRINK_LABELS[r.drink]} · {formatGrams(r.doseGrams).replace("g", "")}→{formatGrams(r.yieldGrams)} · {r.brewTempC}
             °C · {r.targetTimeSecMin}–{r.targetTimeSecMax}s
           </div>
         </div>

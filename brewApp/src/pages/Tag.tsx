@@ -5,7 +5,7 @@ import {
   toOpenRecipeJson,
   toProfileCard,
 } from "../lib/coffeesense/exportTag";
-import { DRINK_LABELS, formatPreInfusion, formatRatio } from "../lib/recipeEngine";
+import { DRINK_LABELS, formatGrams, formatPreInfusion, formatRatio } from "../lib/recipeEngine";
 import { useStore } from "../lib/store";
 
 export function Tag() {
@@ -26,8 +26,8 @@ export function Tag() {
         <h2>Recipe on this tag</h2>
         <p className="li-title">{recipe.beanLabel}</p>
         <p className="li-meta">
-          {DRINK_LABELS[recipe.drink]} · {recipe.doseGrams}g in → {recipe.yieldGrams}
-          g out · {recipe.brewTempC}°C · grind {recipe.grindSize} ·{" "}
+          {DRINK_LABELS[recipe.drink]} · {formatGrams(recipe.doseGrams)} in → {formatGrams(recipe.yieldGrams)}
+          {" "}out · {recipe.brewTempC}°C · grind {recipe.grindSize} ·{" "}
           {formatRatio(recipe.ratio)}
         </p>
         {recipes.length > 0 && (
@@ -145,7 +145,7 @@ export function Tag() {
         <div className="advanced">
           <div className="row">
             <span>Dose</span>
-            <strong>{recipe.doseGrams} g</strong>
+            <strong>{formatGrams(recipe.doseGrams)}</strong>
           </div>
           <div className="row">
             <span>Grind</span>
@@ -157,7 +157,7 @@ export function Tag() {
           </div>
           <div className="row">
             <span>Brew size</span>
-            <strong>{recipe.yieldGrams} g</strong>
+            <strong>{formatGrams(recipe.yieldGrams)}</strong>
           </div>
           {recipe.milkTempC != null && (
             <div className="row">

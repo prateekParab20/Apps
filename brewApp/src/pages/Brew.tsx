@@ -1,10 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { RecipeExpandCard } from "../components/RecipeExpand";
-import {
-  DRINK_LABELS,
-  formatPreInfusion,
-  formatRatio,
-} from "../lib/recipeEngine";
+import { RecipeDialGrid } from "../components/RecipeExpand";
+import { DRINK_LABELS } from "../lib/recipeEngine";
 import { useStore } from "../lib/store";
 import type { DrinkKind, MerakiRecipe, TasteTag } from "../lib/types";
 
@@ -77,7 +73,6 @@ export function Brew() {
   const [rateSaved, setRateSaved] = useState(false);
   const [showRate, setShowRate] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
-  const [expandedId, setExpandedId] = useState<string | null>(null);
   const ratePanelRef = useRef<HTMLDivElement>(null);
 
   const drinkRecipes = useMemo(
@@ -109,7 +104,6 @@ export function Brew() {
     if (lastBrewAutoKey !== key || !draft.starterId) {
       lastBrewAutoKey = key;
       applyStarter(first);
-      setExpandedId(null);
       setShowRate(false);
       return;
     }
@@ -150,14 +144,8 @@ export function Brew() {
     setShowRate(false);
   }
 
-  function toggleExpand(r: MerakiRecipe) {
-    const id = r.starterId ?? r.id;
-    setExpandedId((cur) => (cur === id ? null : id));
-  }
-
   function brewRecipe(r: MerakiRecipe) {
     applyStarter(r);
-    setExpandedId(r.starterId ?? r.id);
     setShowRate(false);
   }
 
@@ -185,32 +173,20 @@ export function Brew() {
 
   function renderCard(r: MerakiRecipe) {
     const id = r.starterId ?? r.id;
-    const expanded = expandedId === id;
     const active = draft.starterId === r.starterId;
     return (
-      <RecipeExpandCard
+      <button
         key={id}
-        r={r}
-        expanded={expanded}
-        active={active}
-        onToggle={() => toggleExpand(r)}
-        onBrew={() => brewRecipe(r)}
-        onRate={() => {
-          brewRecipe(r);
-          setShowRate(true);
-        }}
-        onSave={() => {
-          brewRecipe(r);
-          void saveDialIn(r).then(() => {
-            setSavedFlash(true);
-            window.setTimeout(() => setSavedFlash(false), 1800);
-          });
-        }}
-        onTag={() => {
-          brewRecipe(r);
-          openTagWriter();
-        }}
-      />
+        type="button"
+        className={`recipe-option recipe-pick${active ? " active" : ""}${isSuggested(r) ? " suggested" : ""}`}
+        aria-pressed={active}
+        onClick={() => brewRecipe(r)}
+      >
+        <span className="rc-title">{r.beanLabel}</span>
+        {r.ratingCount ? (
+          <span className="rc-rating">{r.avgRating?.toFixed(1)}★</span>
+        ) : null}
+      </button>
     );
   }
 
@@ -237,32 +213,8 @@ export function Brew() {
 
       {draft.starterId && (
         <div className="selected-recipe" ref={ratePanelRef}>
-          <div className="now-stats">
-            <span>
-              <small>Dose</small>
-              {draft.doseGrams}→{draft.yieldGrams}g
-            </span>
-            <span>
-              <small>Ratio</small>
-              {formatRatio(draft.ratio)}
-            </span>
-            <span>
-              <small>Grind</small>
-              {draft.grindSize}
-            </span>
-            <span>
-              <small>Temp</small>
-              {draft.brewTempC}°C
-            </span>
-            <span>
-              <small>Time</small>
-              {draft.targetTimeSecMin}–{draft.targetTimeSecMax}s
-            </span>
-            <span>
-              <small>Pre-infusion</small>
-              {formatPreInfusion(draft)}
-            </span>
-          </div>
+          <div className="rc-title selected-recipe-name">{draft.beanLabel}</div>
+          <RecipeDialGrid r={draft} />
 
           {!showRate ? (
             <div className="btn-row cols-2 brew-actions">
@@ -279,6 +231,13 @@ export function Brew() {
                 onClick={() => void saveCurrent()}
               >
                 {savedFlash ? "Saved" : "Save"}
+              </button>
+              <button
+                type="button"
+                className="cta ghost"
+                onClick={() => openTagWriter()}
+              >
+                NFC
               </button>
             </div>
           ) : (
