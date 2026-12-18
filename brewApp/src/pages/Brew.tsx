@@ -238,14 +238,30 @@ export function Brew() {
       {draft.starterId && (
         <div className="selected-recipe" ref={ratePanelRef}>
           <div className="now-stats">
-            <span>{draft.doseGrams}→{draft.yieldGrams}g</span>
-            <span>{formatRatio(draft.ratio)}</span>
-            <span>grind {draft.grindSize}</span>
-            <span>{draft.brewTempC}°C</span>
             <span>
+              <small>Dose</small>
+              {draft.doseGrams}→{draft.yieldGrams}g
+            </span>
+            <span>
+              <small>Ratio</small>
+              {formatRatio(draft.ratio)}
+            </span>
+            <span>
+              <small>Grind</small>
+              {draft.grindSize}
+            </span>
+            <span>
+              <small>Temp</small>
+              {draft.brewTempC}°C
+            </span>
+            <span>
+              <small>Time</small>
               {draft.targetTimeSecMin}–{draft.targetTimeSecMax}s
             </span>
-            <span>PI {formatPreInfusion(draft)}</span>
+            <span>
+              <small>Pre-infusion</small>
+              {formatPreInfusion(draft)}
+            </span>
           </div>
 
           {!showRate ? (
