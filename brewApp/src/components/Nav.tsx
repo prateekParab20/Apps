@@ -68,7 +68,7 @@ export function Nav() {
           onClick={() => setTab(item.id)}
         >
           {item.icon}
-          {item.label}
+          <span>{item.label}</span>
         </button>
       ))}
     </nav>

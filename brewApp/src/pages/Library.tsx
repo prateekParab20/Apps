@@ -79,32 +79,32 @@ export function Library() {
   return (
     <div>
       <p className="eyebrow">Yours</p>
-      <h1 className="brand" style={{ fontSize: "1.6rem" }}>
-        Library
-      </h1>
+      <h1 className="page-title">Library</h1>
       <p className="lede">
         Tap a bean or saved recipe to open details — then brew, rate, or write NFC.
       </p>
 
-      <div className="btn-row" style={{ marginTop: 16 }}>
+      <div className="toolbar">
         <button type="button" className="cta" onClick={() => setAdding((v) => !v)}>
-          {adding ? "Cancel" : "Add bean manually"}
+          {adding ? "Cancel" : "Add bean"}
         </button>
-        <button type="button" className="cta secondary" onClick={() => void doExport()}>
-          Export backup
-        </button>
-        <label className="cta ghost" style={{ cursor: "pointer" }}>
-          Import backup
-          <input
-            type="file"
-            accept="application/json,.json"
-            hidden
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) void doImport(f);
-            }}
-          />
-        </label>
+        <div className="btn-row cols-2" style={{ marginTop: 0 }}>
+          <button type="button" className="cta secondary" onClick={() => void doExport()}>
+            Export
+          </button>
+          <label className="cta ghost" style={{ cursor: "pointer" }}>
+            Import
+            <input
+              type="file"
+              accept="application/json,.json"
+              hidden
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) void doImport(f);
+              }}
+            />
+          </label>
+        </div>
       </div>
 
       {adding && (
@@ -186,16 +186,15 @@ export function Library() {
                   aria-expanded={open}
                   onClick={() => setOpenBeanId(open ? null : b.id)}
                 >
-                  <div className="li-title">{b.name}</div>
-                  <div className="li-meta">
-                    {[b.roaster, b.origin, b.roastLevel].filter(Boolean).join(" · ")}
+                  <div className="recipe-expand-copy">
+                    <div className="li-title">{b.name}</div>
+                    <div className="li-meta">
+                      {[b.roaster, b.origin, b.roastLevel].filter(Boolean).join(" · ")}
+                    </div>
                   </div>
-                  <div className="recipe-expand-hint">
-                    {open ? "Tap to collapse" : "Tap for bean details"}
-                    <span className="recipe-chevron" aria-hidden="true">
-                      {open ? "▴" : "▾"}
-                    </span>
-                  </div>
+                  <span className="recipe-chevron" aria-hidden="true">
+                    {open ? "▴" : "▾"}
+                  </span>
                 </button>
                 {open && (
                   <div className="recipe-expand-body">
@@ -220,7 +219,7 @@ export function Library() {
                     {b.tastingNotes && (
                       <p className="rc-meta recipe-notes">{b.tastingNotes}</p>
                     )}
-                    <div className="btn-row recipe-expand-actions">
+                    <div className="btn-row cols-2 recipe-expand-actions">
                       <button
                         type="button"
                         className="cta"

@@ -19,6 +19,7 @@ function Screens() {
   return (
     <>
       <header className="shell-top">
+        <div className="shell-mark">Brewsense</div>
         <ThemeToggle />
       </header>
       <InstallPwa />

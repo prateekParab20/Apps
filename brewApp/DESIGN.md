@@ -28,7 +28,7 @@ Avoid: forest green, neon, purple→indigo gradients, flat pure black.
 
 - Display: **Fraunces**
 - UI: **DM Sans**
-- Brand name is the hero signal on Brew
+- Brand name lives in the app header; each tab has its own page title
 
 ## Motion
 
@@ -40,6 +40,8 @@ Avoid: forest green, neon, purple→indigo gradients, flat pure black.
 
 - Chips: pill; active = solid accent
 - Focus panel: espresso brown with cream chips
-- Theme toggle: Light / Dark / Auto
-- Recipe cards expand in place: summary → full Meraki dial grid + Brew / Rate / Save / NFC
+- Theme toggle: Light / Dark / Auto, compact in the header
+- Recipe cards expand in place: summary → full Meraki dial grid + Brew / Rate / Save / NFC in a 2-column action grid
 - Library beans and saved dial-ins use the same expand pattern
+- App shell: header, scrolling main, and tab bar share the viewport so content never sits under the nav
+- Drink chips wrap; Library tools sit in a compact toolbar

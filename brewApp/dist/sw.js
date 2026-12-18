@@ -1,5 +1,5 @@
 /* Brewsense minimal service worker — required for installability */
-const CACHE = "brewsense-v2";
+const CACHE = "brewsense-v3";
 const PRECACHE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", (event) => {

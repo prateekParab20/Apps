@@ -113,7 +113,7 @@ export function Brew() {
     if (autoKeyRef.current !== key || !draft.starterId) {
       autoKeyRef.current = key;
       applyStarter(first);
-      setExpandedId((cur) => cur ?? first.starterId ?? first.id);
+      setExpandedId(null);
       setShowRate(false);
       return;
     }
@@ -231,9 +231,9 @@ export function Brew() {
     <div className="brew-compact">
       <header className="brew-hero">
         <p className="eyebrow">Ready recipes</p>
-        <h1 className="brand brew-brand">Brewsense</h1>
+        <h1 className="page-title">Dial a cup</h1>
         <p className="lede brew-lede">
-          Open a recipe for the full dial — dose, grind, PI, milk — then brew and rate.
+          Open a recipe, then brew and rate.
         </p>
       </header>
 
@@ -255,7 +255,7 @@ export function Brew() {
       <section className="focus-panel" aria-label="Drink">
         <h2 className="focus-title">Focus on the cup</h2>
         <p className="focus-lede">
-          Pick a drink — tap a recipe card to expand it.
+          Pick a drink, then tap a recipe to expand it.
         </p>
         <div className="drink-row brew-drinks">
           {DRINKS.map((d) => (
@@ -278,19 +278,23 @@ export function Brew() {
           {draft.tastingNotes && (
             <p className="rc-meta">{draft.tastingNotes}</p>
           )}
-          <p className="li-meta">
-            {draft.doseGrams}→{draft.yieldGrams}g · {formatRatio(draft.ratio)} ·
-            grind {draft.grindSize} · {draft.brewTempC}°C ·{" "}
-            {draft.targetTimeSecMin}–{draft.targetTimeSecMax}s · PI{" "}
-            {formatPreInfusion(draft)}
-            {milkBits}
-          </p>
+          <div className="now-stats">
+            <span>{draft.doseGrams}→{draft.yieldGrams}g</span>
+            <span>{formatRatio(draft.ratio)}</span>
+            <span>grind {draft.grindSize}</span>
+            <span>{draft.brewTempC}°C</span>
+            <span>
+              {draft.targetTimeSecMin}–{draft.targetTimeSecMax}s
+            </span>
+            <span>PI {formatPreInfusion(draft)}</span>
+            {milkBits ? <span>{milkBits.replace(/^ · /, "")}</span> : null}
+          </div>
           {dialRationale[0] && (
             <p className="dial-hint">{dialRationale[0]}</p>
           )}
 
           {!showRate ? (
-            <div className="btn-row brew-actions">
+            <div className="btn-row cols-2 brew-actions">
               <button
                 type="button"
                 className="cta"
@@ -303,7 +307,7 @@ export function Brew() {
                 className="cta ghost"
                 onClick={() => void saveCurrent()}
               >
-                {savedFlash ? "Saved to Library" : "Save to Library"}
+                {savedFlash ? "Saved" : "Save"}
               </button>
             </div>
           ) : (
@@ -335,7 +339,7 @@ export function Brew() {
                 value={rateNote}
                 onChange={(e) => setRateNote(e.target.value)}
               />
-              <div className="btn-row brew-actions">
+              <div className="btn-row cols-2 brew-actions">
                 <button
                   type="button"
                   className="cta"
@@ -362,7 +366,7 @@ export function Brew() {
           <h2 className="section-title">Suggested</h2>
           <p className="muted brew-note">
             Evolves from your bag and ratings. Tap to open the full dial.
-            {ratings.length > 0 ? ` · ${ratings.length} ratings` : ""}.
+            {ratings.length > 0 ? ` · ${ratings.length} ratings` : ""}
           </p>
           <div className="recipe-list stagger">{renderCard(suggested)}</div>
         </section>

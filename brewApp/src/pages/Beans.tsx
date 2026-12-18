@@ -38,9 +38,7 @@ function BeanDetail({
         ← Beans
       </button>
       <p className="eyebrow">{sourceLabel}</p>
-      <h1 className="brand" style={{ fontSize: "1.55rem" }}>
-        {coffee.name}
-      </h1>
+      <h1 className="page-title">{coffee.name}</h1>
       <p className="lede">
         {coffee.brand ? `${coffee.brand} · ` : ""}
         {coffee.country || "—"}
@@ -226,9 +224,7 @@ export function Beans() {
   return (
     <div>
       <p className="eyebrow">Coffee search</p>
-      <h1 className="brand" style={{ fontSize: "1.6rem" }}>
-        Beans
-      </h1>
+      <h1 className="page-title">Beans</h1>
       <p className="lede">
         Specialty roasters (Counter Culture &amp; more),{" "}
         <a

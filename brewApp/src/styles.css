@@ -94,7 +94,9 @@ html,
 body,
 #root {
   margin: 0;
-  min-height: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--body);
@@ -136,29 +138,44 @@ a {
 
 .app-shell {
   width: var(--shell);
+  height: 100dvh;
   margin: 0 auto;
-  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   position: relative;
+  overflow: hidden;
   border-inline: 1px solid var(--line);
-  /* No backdrop-filter here — it makes position:fixed nav stick to the shell, not the viewport. */
   background: color-mix(in srgb, var(--bg-elevated) 82%, transparent);
   transition: background-color 0.45s var(--ease), border-color 0.35s var(--ease);
 }
 
 .shell-top {
   display: flex;
-  justify-content: flex-end;
-  padding: 10px 16px 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+}
+
+.shell-mark {
+  font-family: var(--display);
+  font-weight: 650;
+  font-size: 1.12rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  min-width: 0;
 }
 
 .pwa-banner {
+  flex-shrink: 0;
   margin: 8px 16px 0;
-  padding: 12px 14px;
+  padding: 10px 12px;
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 14px;
+  gap: 8px 12px;
   align-items: center;
   justify-content: space-between;
   border-radius: var(--radius);
@@ -196,6 +213,7 @@ a {
 
 .theme-toggle {
   display: inline-flex;
+  flex-shrink: 0;
   gap: 2px;
   padding: 3px;
   border-radius: 999px;
@@ -205,11 +223,11 @@ a {
 }
 
 .theme-toggle button {
-  padding: 6px 12px;
+  padding: 5px 8px;
   border-radius: 999px;
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   color: var(--ink-muted);
 }
 
@@ -225,8 +243,12 @@ html.dark .theme-toggle button.on {
 
 .main {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 12px 20px calc(var(--nav-h) + var(--safe-b) + 20px);
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 16px 20px;
   animation: riseIn 0.45s var(--ease) both;
 }
 
@@ -257,8 +279,17 @@ html.dark .theme-toggle button.on {
 }
 
 .brew-hero {
-  margin-top: 4px;
-  margin-bottom: 18px;
+  margin-top: 0;
+  margin-bottom: 14px;
+}
+
+.page-title {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 1.45rem;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
 }
 
 .brew-brand {
@@ -324,6 +355,8 @@ html.dark .focus-panel {
   position: relative;
   z-index: 1;
   margin-top: 0;
+  flex-wrap: wrap;
+  overflow: visible;
 }
 
 .focus-panel .drink-chip {
@@ -405,25 +438,23 @@ html.dark .focus-panel .drink-chip.active {
 
 .drink-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 4px;
+  overflow: visible;
+  padding-bottom: 0;
   margin-top: 20px;
-  scrollbar-width: none;
-}
-
-.drink-row::-webkit-scrollbar {
-  display: none;
 }
 
 .drink-chip {
   flex: 0 0 auto;
-  padding: 10px 16px;
+  padding: 8px 12px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--bg-elevated);
   color: var(--ink-muted);
   box-shadow: var(--shadow-soft);
+  font-size: 0.86rem;
+  white-space: nowrap;
 }
 
 .drink-chip.active {
@@ -443,11 +474,12 @@ html.dark .drink-chip.active {
   justify-content: center;
   gap: 8px;
   width: 100%;
-  padding: 14px 18px;
+  padding: 12px 14px;
   border-radius: var(--radius-sm);
   background: var(--accent);
   color: var(--bg-elevated);
   font-weight: 650;
+  font-size: 0.92rem;
   box-shadow: var(--shadow);
 }
 
@@ -484,6 +516,10 @@ html.dark .cta.secondary {
   border: 1px solid var(--line);
 }
 
+label.cta {
+  box-sizing: border-box;
+}
+
 html.dark .cta.ghost {
   background: color-mix(in srgb, var(--bg-elevated) 70%, var(--ink) 8%);
   color: var(--ink);
@@ -492,8 +528,32 @@ html.dark .cta.ghost {
 
 .btn-row {
   display: grid;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.btn-row.cols-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.btn-row.cols-2 > :nth-child(odd):last-child {
+  grid-column: 1 / -1;
+}
+
+.btn-row.cols-2 .cta {
+  padding: 11px 10px;
+  font-size: 0.86rem;
+}
+
+.toolbar {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.toolbar .cta {
+  padding: 11px 12px;
+  font-size: 0.86rem;
 }
 
 .instrument {
@@ -619,13 +679,22 @@ html.dark .cta.ghost {
 
 .list-item {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 14px 0;
+  padding: 12px 0;
   border-bottom: 1px solid var(--line);
   text-align: left;
   width: 100%;
+}
+
+.list-item > div {
+  min-width: 0;
+}
+
+.li-title,
+.li-meta {
+  overflow-wrap: anywhere;
 }
 
 .list-item:hover .li-title {
@@ -678,21 +747,19 @@ html.dark .cta.ghost {
 }
 
 .nav {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 0;
-  width: min(100vw, var(--shell));
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
   height: calc(var(--nav-h) + var(--safe-b));
-  padding: 8px 8px var(--safe-b);
+  padding: 6px 4px var(--safe-b);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   background: var(--nav-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--line);
   box-shadow: 0 -10px 28px color-mix(in srgb, var(--ink) 6%, transparent);
-  z-index: 100;
+  z-index: 40;
   transition: background-color 0.4s var(--ease);
 }
 
@@ -700,13 +767,23 @@ html.dark .cta.ghost {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  font-size: 0.65rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
   color: var(--ink-muted);
-  padding: 6px 2px;
+  padding: 4px 2px;
   border-radius: 10px;
+}
+
+.nav button span {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .nav button:hover {
@@ -726,7 +803,7 @@ html.dark .cta.ghost {
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: 80;
   background: rgba(43, 26, 18, 0.35);
   display: flex;
   align-items: flex-end;
@@ -882,7 +959,8 @@ html.dark .cta.ghost {
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 3;
+  max-height: min(42dvh, 280px);
   background: #000;
   border: 1px solid var(--line);
 }
@@ -965,6 +1043,10 @@ html.dark .cta.ghost {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+}
+
+.bag-head > div {
+  min-width: 0;
 }
 
 .bag-change {
@@ -1124,10 +1206,17 @@ html.dark .cta.ghost {
 }
 
 .recipe-expand-head {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
   text-align: left;
-  padding: 14px 16px 12px;
+  padding: 12px 14px;
+}
+
+.recipe-expand-copy {
+  flex: 1;
+  min-width: 0;
 }
 
 .recipe-expand-hint {
@@ -1140,8 +1229,10 @@ html.dark .cta.ghost {
 }
 
 .recipe-chevron {
+  flex: 0 0 auto;
   font-size: 0.85rem;
   color: var(--accent);
+  line-height: 1;
 }
 
 .recipe-expand-body {
@@ -1231,9 +1322,18 @@ html.dark .ro-badge {
 
 .ro-top {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
+}
+
+.ro-top .rc-title {
+  min-width: 0;
+}
+
+.ro-top .rc-rating {
+  flex-shrink: 0;
+  margin-top: 0;
 }
 
 .ro-stats {
@@ -1250,13 +1350,29 @@ html.dark .ro-badge {
 }
 
 .selected-recipe {
-  margin: 14px 0 20px;
-  padding: 16px;
+  margin: 0 0 18px;
+  padding: 14px;
   border-radius: var(--radius);
   border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
   background: color-mix(in srgb, var(--accent-soft) 70%, var(--bg-elevated));
   box-shadow: var(--shadow-soft);
   animation: riseIn 0.4s var(--ease) both;
+}
+
+.now-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.now-stats span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  font-size: 0.74rem;
+  color: var(--ink);
 }
 
 .selected-recipe .rate-panel {

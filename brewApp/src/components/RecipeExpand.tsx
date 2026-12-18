@@ -85,29 +85,28 @@ export function RecipeExpandCard({
         aria-expanded={expanded}
         onClick={onToggle}
       >
-        <div className="ro-top">
-          <div className="rc-title">
-            {suggested && <span className="ro-badge">For you</span>}
-            {r.beanLabel}
+        <div className="recipe-expand-copy">
+          <div className="ro-top">
+            <div className="rc-title">
+              {suggested && <span className="ro-badge">For you</span>}
+              {r.beanLabel}
+            </div>
+            <div className="rc-rating">
+              {r.ratingCount
+                ? `${r.avgRating?.toFixed(1)}★`
+                : suggested
+                  ? "Learn"
+                  : "Open"}
+            </div>
           </div>
-          <div className="rc-rating">
-            {r.ratingCount
-              ? `${r.avgRating?.toFixed(1)}★`
-              : suggested
-                ? "Learn"
-                : "Open"}
+          <div className="rc-meta">
+            {DRINK_LABELS[r.drink]} · {r.doseGrams}→{r.yieldGrams}g · {r.brewTempC}
+            °C · {r.targetTimeSecMin}–{r.targetTimeSecMax}s
           </div>
         </div>
-        <div className="rc-meta">
-          {DRINK_LABELS[r.drink]} · {r.doseGrams}→{r.yieldGrams}g · {r.brewTempC}
-          °C · {r.targetTimeSecMin}–{r.targetTimeSecMax}s
-        </div>
-        <div className="recipe-expand-hint">
-          {expanded ? "Tap to collapse" : "Tap for full recipe"}
-          <span className="recipe-chevron" aria-hidden="true">
-            {expanded ? "▴" : "▾"}
-          </span>
-        </div>
+        <span className="recipe-chevron" aria-hidden="true">
+          {expanded ? "▴" : "▾"}
+        </span>
       </button>
 
       {expanded && (
@@ -119,7 +118,7 @@ export function RecipeExpandCard({
             {r.brewMode ? ` · brew ${r.brewMode}` : ""}
           </p>
           <RecipeDialGrid r={r} />
-          <div className="btn-row recipe-expand-actions">
+          <div className="btn-row cols-2 recipe-expand-actions">
             {onBrew && (
               <button type="button" className="cta" onClick={onBrew}>
                 Brew this
@@ -127,17 +126,17 @@ export function RecipeExpandCard({
             )}
             {onRate && (
               <button type="button" className="cta secondary" onClick={onRate}>
-                Rate this brew
+                Rate
               </button>
             )}
             {onSave && (
               <button type="button" className="cta ghost" onClick={onSave}>
-                Save to Library
+                Save
               </button>
             )}
             {onTag && (
               <button type="button" className="cta ghost" onClick={onTag}>
-                Write NFC tag
+                NFC
               </button>
             )}
           </div>

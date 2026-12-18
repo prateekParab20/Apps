@@ -106,9 +106,7 @@ export function Scan() {
   return (
     <div>
       <p className="eyebrow">Capture</p>
-      <h1 className="brand" style={{ fontSize: "1.6rem" }}>
-        Scan
-      </h1>
+      <h1 className="page-title">Scan</h1>
       <p className="lede">
         Photograph a bag label (OCR) or scan a barcode — confirm before saving.
       </p>
@@ -196,19 +194,21 @@ export function Scan() {
           {barcode && (
             <p className="muted">Barcode: {barcode}</p>
           )}
-          <button type="button" className="cta" onClick={() => void saveBean()}>
-            Save to library & brew
-          </button>
-          <button
-            type="button"
-            className="cta secondary"
-            onClick={() => {
-              setFields(null);
-              setStatus("Point at the bag label or barcode");
-            }}
-          >
-            Retake
-          </button>
+          <div className="btn-row cols-2">
+            <button type="button" className="cta" onClick={() => void saveBean()}>
+              Save & brew
+            </button>
+            <button
+              type="button"
+              className="cta secondary"
+              onClick={() => {
+                setFields(null);
+                setStatus("Point at the bag label or barcode");
+              }}
+            >
+              Retake
+            </button>
+          </div>
         </div>
       )}
     </div>
