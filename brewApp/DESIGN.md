@@ -41,3 +41,5 @@ Avoid: forest green, neon, purple→indigo gradients, flat pure black.
 - Chips: pill; active = solid accent
 - Focus panel: espresso brown with cream chips
 - Theme toggle: Light / Dark / Auto
+- Recipe cards expand in place: summary → full Meraki dial grid + Brew / Rate / Save / NFC
+- Library beans and saved dial-ins use the same expand pattern

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { RecipeExpandCard } from "../components/RecipeExpand";
 import {
   DRINK_LABELS,
   formatPreInfusion,
@@ -53,50 +54,6 @@ function Stars({
   );
 }
 
-function RecipeCard({
-  r,
-  active,
-  onPick,
-}: {
-  r: MerakiRecipe;
-  active: boolean;
-  onPick: () => void;
-}) {
-  const suggested = isSuggested(r);
-  return (
-    <button
-      type="button"
-      className={`recipe-option${active ? " active" : ""}${suggested ? " suggested" : ""}`}
-      onClick={onPick}
-    >
-      <div className="ro-top">
-        <div className="rc-title">
-          {suggested && <span className="ro-badge">For you</span>}
-          {r.beanLabel}
-        </div>
-        <div className="rc-rating">
-          {r.ratingCount ? `${r.avgRating?.toFixed(1)}★` : suggested ? "Learn" : "Try"}
-        </div>
-      </div>
-      <div className="rc-meta">{r.tastingNotes}</div>
-      <div className="ro-stats">
-        <span>
-          {r.doseGrams}→{r.yieldGrams}g
-        </span>
-        <span>{r.brewTempC}°C</span>
-        <span>
-          {r.targetTimeSecMin}–{r.targetTimeSecMax}s
-        </span>
-        <span>PI {formatPreInfusion(r)}</span>
-        {(r.drink === "latte" ||
-          r.drink === "cappuccino" ||
-          r.drink === "flat_white") && <span>milk {r.milkGrams}g</span>}
-        {r.drink === "americano" && <span>+{r.hotWaterGrams}g H₂O</span>}
-      </div>
-    </button>
-  );
-}
-
 export function Brew() {
   const {
     activeCoffee,
@@ -110,6 +67,8 @@ export function Brew() {
     rateDraft,
     ratings,
     setTab,
+    saveDialIn,
+    openTagWriter,
   } = useStore();
 
   const [rateStars, setRateStars] = useState(0);
@@ -117,7 +76,10 @@ export function Brew() {
   const [rateNote, setRateNote] = useState("");
   const [rateSaved, setRateSaved] = useState(false);
   const [showRate, setShowRate] = useState(false);
+  const [savedFlash, setSavedFlash] = useState(false);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const ratePanelRef = useRef<HTMLDivElement>(null);
+  const autoKeyRef = useRef("");
 
   const hasBag = Boolean(activePersonal || activeCoffee);
   const hero = activePersonal?.name || activeCoffee?.name || "Pick a bag";
@@ -140,27 +102,38 @@ export function Brew() {
     [drinkRecipes],
   );
 
-  // Prefer Suggested for you when entering a drink / when bag dials catch up after reload.
+  const bagKey = activePersonal?.id || activeCoffee?.id || "";
+
+  // Auto-pick Suggested only when drink or bag changes — never overwrite a user's tap.
   useEffect(() => {
     const first = suggested ?? readyList[0];
     if (!first) return;
-    const sameDial =
-      draft.starterId === first.starterId &&
-      draft.drink === first.drink &&
-      draft.grindSize === first.grindSize &&
-      draft.brewTempC === first.brewTempC &&
-      draft.yieldGrams === first.yieldGrams &&
-      draft.beanLabel === first.beanLabel;
-    if (sameDial) return;
-    applyStarter(first);
-    setShowRate(false);
+    const key = `${activeDrink}|${bagKey}`;
+    if (autoKeyRef.current !== key) {
+      autoKeyRef.current = key;
+      applyStarter(first);
+      setExpandedId(first.starterId ?? first.id);
+      setShowRate(false);
+      return;
+    }
+    // Keep Suggested dials in sync after bag/ratings catch up, only if that slot is selected.
+    if (
+      suggested &&
+      (draft.starterId ?? "").startsWith("suggested-") &&
+      (draft.grindSize !== suggested.grindSize ||
+        draft.brewTempC !== suggested.brewTempC ||
+        draft.yieldGrams !== suggested.yieldGrams ||
+        draft.beanLabel !== suggested.beanLabel)
+    ) {
+      applyStarter(suggested);
+    }
   }, [
     activeDrink,
+    bagKey,
     suggested,
     readyList,
     applyStarter,
     draft.starterId,
-    draft.drink,
     draft.grindSize,
     draft.brewTempC,
     draft.yieldGrams,
@@ -177,10 +150,17 @@ export function Brew() {
 
   function pickDrink(d: DrinkKind) {
     setActiveDrink(d);
-    const first =
-      starterCards.find((r) => r.drink === d && isSuggested(r)) ??
-      starterCards.find((r) => r.drink === d);
-    if (first) applyStarter(first);
+    setShowRate(false);
+  }
+
+  function toggleExpand(r: MerakiRecipe) {
+    const id = r.starterId ?? r.id;
+    setExpandedId((cur) => (cur === id ? null : id));
+  }
+
+  function brewRecipe(r: MerakiRecipe) {
+    applyStarter(r);
+    setExpandedId(r.starterId ?? r.id);
     setShowRate(false);
   }
 
@@ -200,6 +180,12 @@ export function Brew() {
     window.setTimeout(() => setRateSaved(false), 2000);
   }
 
+  async function saveCurrent() {
+    await saveDialIn();
+    setSavedFlash(true);
+    window.setTimeout(() => setSavedFlash(false), 1800);
+  }
+
   const milkBits =
     draft.drink === "latte" ||
     draft.drink === "cappuccino" ||
@@ -209,13 +195,44 @@ export function Brew() {
         ? ` · +${draft.hotWaterGrams ?? 120}g water`
         : "";
 
+  function renderCard(r: MerakiRecipe) {
+    const id = r.starterId ?? r.id;
+    const expanded = expandedId === id;
+    const active = draft.starterId === r.starterId;
+    return (
+      <RecipeExpandCard
+        key={id}
+        r={r}
+        expanded={expanded}
+        active={active}
+        onToggle={() => toggleExpand(r)}
+        onBrew={() => brewRecipe(r)}
+        onRate={() => {
+          brewRecipe(r);
+          setShowRate(true);
+        }}
+        onSave={() => {
+          brewRecipe(r);
+          void saveDialIn(r).then(() => {
+            setSavedFlash(true);
+            window.setTimeout(() => setSavedFlash(false), 1800);
+          });
+        }}
+        onTag={() => {
+          brewRecipe(r);
+          openTagWriter();
+        }}
+      />
+    );
+  }
+
   return (
     <div className="brew-compact">
       <header className="brew-hero">
         <p className="eyebrow">Ready recipes</p>
         <h1 className="brand brew-brand">Brewsense</h1>
         <p className="lede brew-lede">
-          Dialed for your bag’s roast & process — try one, rate, Suggested learns.
+          Open a recipe for the full dial — dose, grind, PI, milk — then brew and rate.
         </p>
       </header>
 
@@ -237,7 +254,7 @@ export function Brew() {
       <section className="focus-panel" aria-label="Drink">
         <h2 className="focus-title">Focus on the cup</h2>
         <p className="focus-lede">
-          Pick a drink — settings are already dialed.
+          Pick a drink — tap a recipe card to expand it.
         </p>
         <div className="drink-row brew-drinks">
           {DRINKS.map((d) => (
@@ -253,7 +270,6 @@ export function Brew() {
         </div>
       </section>
 
-      {/* Rate sits with the selected brew — above the recipe lists so it’s not buried. */}
       {draft.starterId && (
         <div className="selected-recipe" ref={ratePanelRef}>
           <div className="eyebrow">Brewing now</div>
@@ -280,6 +296,13 @@ export function Brew() {
                 onClick={() => setShowRate(true)}
               >
                 Rate this brew
+              </button>
+              <button
+                type="button"
+                className="cta ghost"
+                onClick={() => void saveCurrent()}
+              >
+                {savedFlash ? "Saved to Library" : "Save to Library"}
               </button>
             </div>
           ) : (
@@ -335,24 +358,12 @@ export function Brew() {
 
       {suggested && (
         <section className="brew-section">
-          <h2 className="section-title">More options</h2>
+          <h2 className="section-title">Suggested</h2>
           <p className="muted brew-note">
-            Suggested for you
-            {activePersonal || activeCoffee
-              ? " · bag roast & process"
-              : ""}
+            Evolves from your bag and ratings. Tap to open the full dial.
             {ratings.length > 0 ? ` · ${ratings.length} ratings` : ""}.
           </p>
-          <div className="recipe-list stagger">
-            <RecipeCard
-              r={suggested}
-              active={draft.starterId === suggested.starterId}
-              onPick={() => {
-                applyStarter(suggested);
-                setShowRate(false);
-              }}
-            />
-          </div>
+          <div className="recipe-list stagger">{renderCard(suggested)}</div>
         </section>
       )}
 
@@ -360,19 +371,11 @@ export function Brew() {
         <h2 className="section-title">
           Ready {DRINK_LABELS[activeDrink]}
         </h2>
-        <p className="muted brew-note">Tap another recipe to switch.</p>
+        <p className="muted brew-note">
+          Tap a recipe to expand dose, grind, temp, PI, and milk — then Brew this.
+        </p>
         <div className="recipe-list stagger">
-          {readyList.map((r) => (
-            <RecipeCard
-              key={r.id}
-              r={r}
-              active={draft.starterId === r.starterId}
-              onPick={() => {
-                applyStarter(r);
-                setShowRate(false);
-              }}
-            />
-          ))}
+          {readyList.map((r) => renderCard(r))}
         </div>
       </section>
     </div>

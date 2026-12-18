@@ -73,7 +73,8 @@ interface Store {
   dialRationale: string[];
   rateDraft: (stars: number, tags: TasteTag[], note?: string) => Promise<void>;
   starterCards: MerakiRecipe[];
-  saveDialIn: () => Promise<void>;
+  saveDialIn: (recipe?: MerakiRecipe) => Promise<void>;
+  loadSavedRecipe: (recipe: MerakiRecipe) => void;
   demoOpen: boolean;
   setDemoOpen: (v: boolean) => void;
   tagRecipe: MerakiRecipe | null;
@@ -410,15 +411,29 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [draft, ratings, refreshLibrary],
   );
 
-  const saveDialIn = useCallback(async () => {
-    const saved = {
-      ...draft,
-      id: `saved-${Date.now()}`,
-      savedAt: new Date().toISOString(),
-    };
-    await db.saveRecipe(saved);
-    await refreshLibrary();
-  }, [draft, refreshLibrary]);
+  const saveDialIn = useCallback(
+    async (recipe?: MerakiRecipe) => {
+      const source = recipe ?? draft;
+      const saved = {
+        ...source,
+        id: `saved-${Date.now()}`,
+        savedAt: new Date().toISOString(),
+      };
+      await db.saveRecipe(saved);
+      await refreshLibrary();
+    },
+    [draft, refreshLibrary],
+  );
+
+  const loadSavedRecipe = useCallback((recipe: MerakiRecipe) => {
+    setLockAutoSuggest(true);
+    setActiveDrink(recipe.drink);
+    setDraft({
+      ...recipe,
+      starterId: recipe.starterId ?? recipe.id,
+    });
+    setTab("brew");
+  }, []);
 
   const openTagWriter = useCallback(
     (recipe?: MerakiRecipe) => {
@@ -553,6 +568,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     rateDraft,
     starterCards,
     saveDialIn,
+    loadSavedRecipe,
     demoOpen,
     setDemoOpen,
     tagRecipe,

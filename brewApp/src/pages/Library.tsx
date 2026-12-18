@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { RecipeExpandCard } from "../components/RecipeExpand";
 import * as db from "../lib/db";
 import { useStore } from "../lib/store";
 import type { PersonalBean } from "../lib/types";
@@ -11,8 +12,11 @@ export function Library() {
     setActivePersonal,
     setTab,
     openTagWriter,
+    loadSavedRecipe,
   } = useStore();
   const [adding, setAdding] = useState(false);
+  const [openBeanId, setOpenBeanId] = useState<string | null>(null);
+  const [openRecipeId, setOpenRecipeId] = useState<string | null>(null);
   const [form, setForm] = useState({
     name: "",
     roaster: "",
@@ -78,7 +82,9 @@ export function Library() {
       <h1 className="brand" style={{ fontSize: "1.6rem" }}>
         Library
       </h1>
-      <p className="lede">Personal beans and saved dial-ins.</p>
+      <p className="lede">
+        Tap a bean or saved recipe to open details — then brew, rate, or write NFC.
+      </p>
 
       <div className="btn-row" style={{ marginTop: 16 }}>
         <button type="button" className="cta" onClick={() => setAdding((v) => !v)}>
@@ -166,62 +172,98 @@ export function Library() {
       <div className="section">
         <h2>Beans</h2>
         {!beans.length && <p className="empty">No personal beans yet — scan or add.</p>}
-        <div className="list">
-          {beans.map((b) => (
-            <div key={b.id} className="list-item" style={{ display: "block" }}>
-              <div style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-                <div>
+        <div className="list recipe-list">
+          {beans.map((b) => {
+            const open = openBeanId === b.id;
+            return (
+              <article
+                key={b.id}
+                className={`recipe-option recipe-expand${open ? " open" : ""}`}
+              >
+                <button
+                  type="button"
+                  className="recipe-expand-head"
+                  aria-expanded={open}
+                  onClick={() => setOpenBeanId(open ? null : b.id)}
+                >
                   <div className="li-title">{b.name}</div>
                   <div className="li-meta">
                     {[b.roaster, b.origin, b.roastLevel].filter(Boolean).join(" · ")}
                   </div>
-                </div>
-              </div>
-              <div className="btn-row" style={{ marginTop: 10, gridTemplateColumns: "1fr 1fr" }}>
-                <button
-                  type="button"
-                  className="cta ghost"
-                  onClick={() => {
-                    setActivePersonal(b.id);
-                    setTab("brew");
-                  }}
-                >
-                  Use
+                  <div className="recipe-expand-hint">
+                    {open ? "Tap to collapse" : "Tap for bean details"}
+                    <span className="recipe-chevron" aria-hidden="true">
+                      {open ? "▴" : "▾"}
+                    </span>
+                  </div>
                 </button>
-                <button
-                  type="button"
-                  className="cta secondary"
-                  onClick={() => void remove(b.id)}
-                >
-                  Delete
-                </button>
-              </div>
-            </div>
-          ))}
+                {open && (
+                  <div className="recipe-expand-body">
+                    <div className="dial-grid">
+                      <div className="dial-cell">
+                        <span className="dial-label">Roast</span>
+                        <span className="dial-value">{b.roastLevel}</span>
+                      </div>
+                      <div className="dial-cell">
+                        <span className="dial-label">Process</span>
+                        <span className="dial-value">{b.process || "—"}</span>
+                      </div>
+                      <div className="dial-cell">
+                        <span className="dial-label">Origin</span>
+                        <span className="dial-value">{b.origin || "—"}</span>
+                      </div>
+                      <div className="dial-cell">
+                        <span className="dial-label">Caffeine</span>
+                        <span className="dial-value">{b.caffeine || "unknown"}</span>
+                      </div>
+                    </div>
+                    {b.tastingNotes && (
+                      <p className="rc-meta recipe-notes">{b.tastingNotes}</p>
+                    )}
+                    <div className="btn-row recipe-expand-actions">
+                      <button
+                        type="button"
+                        className="cta"
+                        onClick={() => {
+                          setActivePersonal(b.id);
+                          setTab("brew");
+                        }}
+                      >
+                        Use on Brew
+                      </button>
+                      <button
+                        type="button"
+                        className="cta secondary"
+                        onClick={() => void remove(b.id)}
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </div>
       </div>
 
       <div className="section">
         <h2>Saved dial-ins</h2>
-        {!recipes.length && <p className="empty">Save a recipe from Brew to see it here.</p>}
-        <div className="list">
+        {!recipes.length && (
+          <p className="empty">Open a recipe on Brew, then Save to Library.</p>
+        )}
+        <div className="list recipe-list">
           {recipes.map((r) => (
-            <div key={r.id} className="list-item" style={{ display: "block" }}>
-              <div className="li-title">{r.beanLabel}</div>
-              <div className="li-meta">
-                {r.drink} · {r.doseGrams}g → {r.yieldGrams}g · {r.brewTempC}°C · grind{" "}
-                {r.grindSize}
-              </div>
-              <div className="btn-row" style={{ marginTop: 10 }}>
-                <button
-                  type="button"
-                  className="cta secondary"
-                  onClick={() => openTagWriter(r)}
-                >
-                  Write MIFARE tag
-                </button>
-              </div>
-            </div>
+            <RecipeExpandCard
+              key={r.id}
+              r={r}
+              expanded={openRecipeId === r.id}
+              onToggle={() =>
+                setOpenRecipeId((cur) => (cur === r.id ? null : r.id))
+              }
+              onBrew={() => loadSavedRecipe(r)}
+              onTag={() => openTagWriter(r)}
+            />
           ))}
         </div>
       </div>
