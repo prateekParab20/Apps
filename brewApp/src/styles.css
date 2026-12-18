@@ -23,7 +23,7 @@ html.light {
   --nav-bg: rgba(255, 253, 251, 0.72);
   --glass: rgba(255, 253, 251, 0.46);
   --glass-strong: rgba(255, 253, 251, 0.7);
-  --glass-line: rgba(255, 255, 255, 0.62);
+  --glass-line: rgba(42, 24, 16, 0.16);
   --glass-shine: rgba(255, 255, 255, 0.55);
   --panel: #3f261a;
   --panel-ink: #f6efe7;
@@ -158,17 +158,48 @@ body::before {
     inset 0 1px 0 var(--glass-shine),
     0 10px 28px color-mix(in srgb, var(--ink) 8%, transparent);
   backdrop-filter: blur(18px) saturate(1.35);
-  -webkit-backdrop-filter: blur(18px) saturate(1.35);
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .glass,
   .nav,
   .shell-top,
-  .theme-toggle {
+  .theme-toggle,
+  .app-shell,
+  .drink-chip,
+  .cta.secondary,
+  .cta.ghost,
+  .dial,
+  .row,
+  .form input,
+  .form select,
+  .form textarea,
+  .sheet,
+  .pwa-banner,
+  .warn,
+  .dial-cell,
+  .now-stats span,
+  .seg-btn,
+  .panel-tabs,
+  .pi-strip,
+  .selected-recipe,
+  .recipe-card,
+  .recipe-option,
+  .search,
+  .bag-card,
+  .active-bag,
+  .overlay {
     backdrop-filter: none;
-    -webkit-backdrop-filter: none;
     background: var(--bg-elevated);
+  }
+
+  .focus-panel {
+    backdrop-filter: none;
+    background: var(--panel);
+  }
+
+  .overlay {
+    background: rgba(43, 26, 18, 0.45);
   }
 
   body::before {
@@ -208,8 +239,10 @@ a {
   flex-direction: column;
   position: relative;
   overflow: hidden;
-  border-inline: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg-elevated) 82%, transparent);
+  border-inline: 1px solid var(--glass-line);
+  background: color-mix(in srgb, var(--glass) 55%, var(--glass-strong));
+  backdrop-filter: blur(22px) saturate(1.25);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
   transition: background-color 0.45s var(--ease), border-color 0.35s var(--ease);
 }
 
@@ -223,7 +256,6 @@ a {
   border-bottom: 1px solid var(--glass-line);
   background: var(--glass-strong);
   backdrop-filter: blur(18px) saturate(1.3);
-  -webkit-backdrop-filter: blur(18px) saturate(1.3);
   position: relative;
   overflow: hidden;
 }
@@ -263,9 +295,12 @@ a {
   align-items: center;
   justify-content: space-between;
   border-radius: var(--radius);
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-soft);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 var(--glass-shine),
+    var(--shadow-soft);
+  backdrop-filter: blur(16px) saturate(1.3);
 }
 
 .pwa-banner-copy {
@@ -305,7 +340,6 @@ a {
   border: 1px solid var(--glass-line);
   box-shadow: inset 0 1px 0 var(--glass-shine);
   backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 
 .theme-toggle button {
@@ -392,7 +426,6 @@ html.dark .theme-toggle button.on {
     inset 0 1px 0 var(--glass-shine),
     var(--shadow-soft);
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   margin-bottom: 16px;
 }
 
@@ -400,9 +433,13 @@ html.dark .theme-toggle button.on {
   margin: 8px 0 22px;
   padding: 18px 16px 16px;
   border-radius: var(--radius);
-  background: var(--panel);
+  background: color-mix(in srgb, var(--panel) 78%, transparent);
   color: var(--panel-ink);
-  box-shadow: var(--shadow);
+  border: 1px solid color-mix(in srgb, var(--glass-shine) 35%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 210, 0.22),
+    var(--shadow);
+  backdrop-filter: blur(16px) saturate(1.2);
   position: relative;
   overflow: hidden;
 }
@@ -426,8 +463,8 @@ html.dark .theme-toggle button.on {
 }
 
 html.dark .focus-panel {
-  background: linear-gradient(160deg, #3a2418 0%, #2a1810 100%);
-  border: 1px solid color-mix(in srgb, var(--warm) 35%, var(--line));
+  background: color-mix(in srgb, var(--panel) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--warm) 28%, var(--glass-line));
 }
 
 .focus-title {
@@ -546,10 +583,11 @@ html.dark .focus-panel .drink-chip.active {
   flex: 0 0 auto;
   padding: 8px 12px;
   border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--bg-elevated);
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
   color: var(--ink-muted);
-  box-shadow: var(--shadow-soft);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(12px);
   font-size: 0.86rem;
   white-space: nowrap;
 }
@@ -593,10 +631,11 @@ html.dark .cta {
 }
 
 .cta.secondary {
-  background: var(--bg-elevated);
-  border: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
   color: var(--ink);
-  box-shadow: var(--shadow-soft);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(12px);
 }
 
 html.dark .cta.secondary {
@@ -607,10 +646,11 @@ html.dark .cta.secondary {
 }
 
 .cta.ghost {
-  background: var(--bg-soft);
+  background: color-mix(in srgb, var(--glass) 80%, var(--bg-soft));
   color: var(--ink);
-  box-shadow: none;
-  border: 1px solid var(--line);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(12px);
 }
 
 label.cta {
@@ -618,9 +658,9 @@ label.cta {
 }
 
 html.dark .cta.ghost {
-  background: color-mix(in srgb, var(--bg-elevated) 70%, var(--ink) 8%);
+  background: var(--glass);
   color: var(--ink);
-  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
+  border-color: var(--glass-line);
 }
 
 .btn-row {
@@ -661,11 +701,13 @@ html.dark .cta.ghost {
 }
 
 .dial {
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
   border-radius: 16px;
   padding: 12px 10px;
   text-align: center;
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(14px);
 }
 
 .dial label {
@@ -713,9 +755,11 @@ html.dark .cta.ghost {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 14px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
   border-radius: 12px;
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(12px);
 }
 
 .row span {
@@ -760,10 +804,10 @@ html.dark .cta.ghost {
   padding: 12px 14px;
   border-radius: 14px;
   border: 1px solid var(--glass-line);
-  background: var(--glass);
+  background: var(--glass-strong);
+  color: var(--ink);
   outline: none;
   backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
   box-shadow: inset 0 1px 0 var(--glass-shine);
 }
 
@@ -856,7 +900,6 @@ html.dark .cta.ghost {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   background: var(--nav-bg);
   backdrop-filter: blur(22px) saturate(1.4);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4);
   border-top: 1px solid var(--glass-line);
   box-shadow:
     inset 0 1px 0 var(--glass-shine),
@@ -902,11 +945,17 @@ html.dark .cta.ghost {
   height: 20px;
 }
 
-.overlay {
+  .search,
+  .overlay {
+    backdrop-filter: none;
+  }
+
+  .overlay {
   position: fixed;
   inset: 0;
   z-index: 80;
-  background: rgba(43, 26, 18, 0.35);
+  background: rgba(43, 26, 18, 0.28);
+  backdrop-filter: blur(12px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -917,9 +966,11 @@ html.dark .cta.ghost {
   width: var(--shell);
   max-height: 88dvh;
   overflow-y: auto;
-  background: var(--bg-elevated);
+  background: color-mix(in srgb, var(--glass-strong) 55%, var(--bg-elevated));
   border-radius: 20px 20px 0 0;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(22px) saturate(1.3);
   padding: 20px 20px calc(24px + var(--safe-b));
   animation: slideUp 0.28s ease;
 }
@@ -1043,8 +1094,8 @@ html.dark .cta.ghost {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
   display: grid;
   place-items: center;
   color: var(--accent);
@@ -1064,7 +1115,10 @@ html.dark .cta.ghost {
   aspect-ratio: 4 / 3;
   max-height: min(42dvh, 280px);
   background: #000;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 var(--glass-shine),
+    var(--shadow-soft);
 }
 
 .viewfinder video,
@@ -1102,9 +1156,12 @@ html.dark .cta.ghost {
 .form textarea {
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--bg-elevated);
+  border: 1px solid var(--glass-line);
+  background: var(--glass-strong);
+  color: var(--ink);
   outline: none;
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(12px);
 }
 
 .form textarea {
@@ -1122,8 +1179,10 @@ html.dark .cta.ghost {
   margin-top: 12px;
   padding: 12px 14px;
   border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--warm) 45%, transparent);
-  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--warm) 45%, var(--glass-line));
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--glass));
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(12px);
   font-size: 0.85rem;
   line-height: 1.45;
 }
@@ -1164,6 +1223,8 @@ html.dark .cta.ghost {
   border-radius: 16px;
   border: 1px solid var(--glass-line);
   background: var(--glass);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(16px) saturate(1.25);
 }
 
 .section-title {
@@ -1210,8 +1271,10 @@ html.dark .cta.ghost {
   margin-top: 14px;
   padding: 4px;
   border-radius: 12px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(12px);
 }
 
 .panel-tabs button {
@@ -1231,10 +1294,12 @@ html.dark .cta.ghost {
   margin-top: 12px;
   padding: 12px;
   border-radius: 14px;
-  border: 1px solid var(--line);
-  background: var(--bg-elevated);
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
   display: grid;
   gap: 10px;
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(12px);
 }
 
 .pi-strip-head {
@@ -1297,7 +1362,6 @@ html.dark .cta.ghost {
     inset 0 1px 0 var(--glass-shine),
     var(--shadow-soft);
   backdrop-filter: blur(16px) saturate(1.25);
-  -webkit-backdrop-filter: blur(16px) saturate(1.25);
 }
 
 .recipe-expand {
@@ -1364,8 +1428,10 @@ html.dark .cta.ghost {
 .dial-cell {
   padding: 10px 12px;
   border-radius: var(--radius-sm);
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(10px);
 }
 
 .dial-label {
@@ -1398,14 +1464,16 @@ html.dark .cta.ghost {
 }
 
 .recipe-option.active {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
-  background: color-mix(in srgb, var(--accent-soft) 80%, var(--bg-elevated));
-  box-shadow: var(--shadow);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-line));
+  background: color-mix(in srgb, var(--accent-soft) 70%, var(--glass));
+  box-shadow:
+    inset 0 1px 0 var(--glass-shine),
+    var(--shadow);
 }
 
 .recipe-option.suggested {
-  border-color: color-mix(in srgb, var(--warm) 50%, var(--line));
-  background: color-mix(in srgb, var(--warm-soft) 65%, var(--bg-elevated));
+  border-color: color-mix(in srgb, var(--warm) 50%, var(--glass-line));
+  background: color-mix(in srgb, var(--warm-soft) 55%, var(--glass));
 }
 
 .ro-badge {
@@ -1459,9 +1527,12 @@ html.dark .ro-badge {
   margin: 0 0 18px;
   padding: 14px;
   border-radius: var(--radius);
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
-  background: color-mix(in srgb, var(--accent-soft) 70%, var(--bg-elevated));
-  box-shadow: var(--shadow-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--glass-line));
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--glass));
+  box-shadow:
+    inset 0 1px 0 var(--glass-shine),
+    var(--shadow-soft);
+  backdrop-filter: blur(16px) saturate(1.25);
   animation: riseIn 0.4s var(--ease) both;
 }
 
@@ -1475,10 +1546,11 @@ html.dark .ro-badge {
 .now-stats span {
   padding: 4px 8px;
   border-radius: 999px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--line);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
   font-size: 0.74rem;
   color: var(--ink);
+  box-shadow: inset 0 1px 0 var(--glass-shine);
 }
 
 .selected-recipe .rate-panel {
@@ -1493,9 +1565,11 @@ html.dark .ro-badge {
   text-align: left;
   padding: 10px 12px;
   border-radius: 12px;
-  border: 1px solid var(--line);
-  background: var(--bg-elevated);
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
   transition: border-color 0.15s, background 0.15s;
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(12px);
 }
 
 .recipe-card.active {
@@ -1532,9 +1606,12 @@ html.dark .ro-badge {
 .seg-btn {
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
   color: var(--ink-muted);
   font-size: 0.85rem;
+  box-shadow: inset 0 1px 0 var(--glass-shine);
+  backdrop-filter: blur(10px);
 }
 
 .seg-btn.on {

@@ -10,7 +10,7 @@ Screen references: **not Mobbin**. Prefer OSS — [Monet.Design](https://github.
 ## Style
 
 Soft shadows, subtle depth, organic radii. Espresso product energy.
-Liquid glass: frosted translucent panels, specular top edge, and a wide anamorphic honey streak.
+Liquid glass across the whole app: frosted shell, header, nav, chips, cards, forms, and sheets, with a wide anamorphic honey streak. Primary actions stay solid espresso or honey so they remain easy to tap.
 
 ## Color
 
@@ -40,7 +40,7 @@ Avoid: forest green, neon, purple→indigo gradients, flat pure black.
 ## Components
 
 - Chips: pill; active = solid accent
-- Focus panel: espresso brown with cream chips
+- Focus panel: frosted espresso glass with cream chips
 - Theme toggle: Light / Dark / Auto, compact in the header
 - Recipe cards expand in place: summary → full Meraki dial grid + Brew / Rate / Save / NFC in a 2-column action grid
 - Library beans and saved dial-ins use the same expand pattern
