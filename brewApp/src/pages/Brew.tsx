@@ -84,12 +84,6 @@ export function Brew() {
   const ratePanelRef = useRef<HTMLDivElement>(null);
 
   const hasBag = Boolean(activePersonal || activeCoffee);
-  const hero = activePersonal?.name || activeCoffee?.name || "Pick a bag";
-  const sub = activePersonal
-    ? `${activePersonal.roaster || "Your bag"}${activePersonal.caffeine === "decaf" ? " · Decaf" : ""} · ${activePersonal.roastLevel}`
-    : activeCoffee
-      ? `${activeCoffee.brand ? `${activeCoffee.brand} · ` : ""}${activeCoffee.country}${activeCoffee.caffeine === "decaf" ? " · Decaf" : ""}`
-      : "Lock a bag in Beans — Suggested dials roast, process & brew time";
 
   const drinkRecipes = useMemo(
     () => starterCards.filter((r) => r.drink === activeDrink),
@@ -240,20 +234,24 @@ export function Brew() {
         </p>
       </header>
 
-      <div className="bag-head bag-card">
-        <div>
-          <div className="eyebrow">Bag</div>
-          <div className="li-title">{hero}</div>
-          <p className="li-meta">{sub}</p>
+      {!hasBag && (
+        <div className="bag-head bag-card">
+          <div>
+            <div className="eyebrow">Bag</div>
+            <div className="li-title">Pick a bag</div>
+            <p className="li-meta">
+              Lock a bag in Beans — Suggested dials roast, process & brew time
+            </p>
+          </div>
+          <button
+            type="button"
+            className="cta secondary bag-change"
+            onClick={() => setTab("beans")}
+          >
+            Pick
+          </button>
         </div>
-        <button
-          type="button"
-          className="cta secondary bag-change"
-          onClick={() => setTab("beans")}
-        >
-          {hasBag ? "Change" : "Pick"}
-        </button>
-      </div>
+      )}
 
       <section className="focus-panel" aria-label="Drink">
         <h2 className="focus-title">Focus on the cup</h2>
