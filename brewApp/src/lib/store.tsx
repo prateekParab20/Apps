@@ -161,33 +161,35 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  // Hash / history sync — Back returns to prior tab (or Brew), instead of leaving the PWA.
+  // Hash / history sync — Back walks tabs; a sentinel entry keeps the first
+  // Back-from-home on Brew instead of exiting the PWA.
   useEffect(() => {
     const initial = parseTabHash() || "brew";
     setTabState(initial);
-    window.history.replaceState(
-      { brewsense: true, tab: initial },
+    const entry = { brewsense: true as const, tab: initial };
+    window.history.replaceState(entry, "", tabUrl(initial));
+    // Sentinel duplicate so one Back from the first screen stays in-app on Brew.
+    window.history.pushState(
+      { brewsense: true, tab: initial, sentinel: true },
       "",
       tabUrl(initial),
     );
 
     const onPop = (event: PopStateEvent) => {
-      const fromState =
-        event.state && typeof event.state === "object" && "tab" in event.state
-          ? (event.state as { tab?: string }).tab
+      const state =
+        event.state && typeof event.state === "object"
+          ? (event.state as { tab?: string; brewsense?: boolean })
           : null;
       const next =
-        (fromState as TabId | null) ||
-        parseTabHash() ||
-        null;
-      if (next) {
+        (state?.tab as TabId | undefined) || parseTabHash() || null;
+      if (next && state?.brewsense) {
         setTabState(next);
         queueMicrotask(scrollMainToTop);
         return;
       }
-      // About to leave the app — land on Brew (main) instead of exiting.
+      // Left our history stack — re-enter on Brew (main screen).
       window.history.pushState(
-        { brewsense: true, tab: "brew" },
+        { brewsense: true, tab: "brew", sentinel: true },
         "",
         tabUrl("brew"),
       );
