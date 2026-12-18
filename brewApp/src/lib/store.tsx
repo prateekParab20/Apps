@@ -24,6 +24,7 @@ import {
   suggestRecipe,
 } from "./recipeEngine";
 import { STARTER_RECIPES } from "./starters";
+import { parseTabHash, scrollMainToTop, tabUrl } from "./tabHistory";
 import type {
   CatalogCoffee,
   DrinkKind,
@@ -121,7 +122,9 @@ function specialtyMatches(c: CatalogCoffee, q: string): boolean {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [tab, setTab] = useState<TabId>("brew");
+  const [tab, setTabState] = useState<TabId>(
+    () => (typeof window !== "undefined" && parseTabHash()) || "brew",
+  );
   const [coffees, setCoffees] = useState<CatalogCoffee[]>([]);
   const [specialty, setSpecialty] = useState<CatalogCoffee[]>([]);
   const [catalogReady, setCatalogReady] = useState(false);
@@ -144,6 +147,59 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [lockAutoSuggest, setLockAutoSuggest] = useState(false);
   const ratingsRef = useRef(ratings);
   ratingsRef.current = ratings;
+
+  const setTab = useCallback((next: TabId) => {
+    setTabState((prev) => {
+      if (prev === next) return prev;
+      const state = { brewsense: true as const, tab: next };
+      const cur = window.history.state as { tab?: string } | null;
+      if (cur?.tab !== next) {
+        window.history.pushState(state, "", tabUrl(next));
+      }
+      queueMicrotask(scrollMainToTop);
+      return next;
+    });
+  }, []);
+
+  // Hash / history sync — Back walks tabs; a sentinel entry keeps the first
+  // Back-from-home on Brew instead of exiting the PWA.
+  useEffect(() => {
+    const initial = parseTabHash() || "brew";
+    setTabState(initial);
+    const entry = { brewsense: true as const, tab: initial };
+    window.history.replaceState(entry, "", tabUrl(initial));
+    // Sentinel duplicate so one Back from the first screen stays in-app on Brew.
+    window.history.pushState(
+      { brewsense: true, tab: initial, sentinel: true },
+      "",
+      tabUrl(initial),
+    );
+
+    const onPop = (event: PopStateEvent) => {
+      const state =
+        event.state && typeof event.state === "object"
+          ? (event.state as { tab?: string; brewsense?: boolean })
+          : null;
+      const next =
+        (state?.tab as TabId | undefined) || parseTabHash() || null;
+      if (next && state?.brewsense) {
+        setTabState(next);
+        queueMicrotask(scrollMainToTop);
+        return;
+      }
+      // Left our history stack — re-enter on Brew (main screen).
+      window.history.pushState(
+        { brewsense: true, tab: "brew", sentinel: true },
+        "",
+        tabUrl("brew"),
+      );
+      setTabState("brew");
+      queueMicrotask(scrollMainToTop);
+    };
+
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   const refreshLibrary = useCallback(async () => {
     const [b, r, ratingsList] = await Promise.all([
