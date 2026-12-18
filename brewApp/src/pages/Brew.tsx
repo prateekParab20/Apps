@@ -30,6 +30,9 @@ function isSuggested(r: MerakiRecipe) {
   return (r.starterId ?? r.id).startsWith("suggested-");
 }
 
+// Survives Brew unmount so Library → Brew this is not overwritten by Suggested.
+let lastBrewAutoKey = "";
+
 function Stars({
   value,
   onChange,
@@ -79,7 +82,6 @@ export function Brew() {
   const [savedFlash, setSavedFlash] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const ratePanelRef = useRef<HTMLDivElement>(null);
-  const autoKeyRef = useRef("");
 
   const hasBag = Boolean(activePersonal || activeCoffee);
   const hero = activePersonal?.name || activeCoffee?.name || "Pick a bag";
@@ -110,8 +112,9 @@ export function Brew() {
     if (!first) return;
     const key = `${activeDrink}|${bagKey}`;
     // Re-apply if store regen wiped starterId (mount race) or drink/bag changed.
-    if (autoKeyRef.current !== key || !draft.starterId) {
-      autoKeyRef.current = key;
+    // Skip on remount when a saved/library pick is already in the draft.
+    if (lastBrewAutoKey !== key || !draft.starterId) {
+      lastBrewAutoKey = key;
       applyStarter(first);
       setExpandedId(null);
       setShowRate(false);

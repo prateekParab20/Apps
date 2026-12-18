@@ -432,8 +432,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       ...recipe,
       starterId: recipe.starterId ?? recipe.id,
     });
+    setDialRationale([
+      `“${recipe.beanLabel}” loaded from Library — brew it, then rate.`,
+    ]);
     setTab("brew");
-  }, []);
+  }, [setTab]);
 
   const openTagWriter = useCallback(
     (recipe?: MerakiRecipe) => {
