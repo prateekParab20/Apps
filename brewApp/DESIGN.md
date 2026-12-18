@@ -39,7 +39,7 @@ Avoid: a brown page wash, low-contrast type on glass, forest green, neon, purple
 
 - Chips: pill; active = solid accent
 - Drink chips: light track; the selected drink is solid espresso or honey
-- Current dial lives once, on the card above the selected recipe: Dose is shown to one decimal gram, Yield is a whole gram, plus ratio, grind, temp, time, pre-infusion, and milk when the drink needs it
+- Current dial lives once, on the card above the selected recipe: Dose is shown to one decimal gram, Yield is a whole gram, plus ratio, grind, brew temp, pre-infusion, and milk when the drink needs it. Shot time is a target to watch, not a setting. Group head is named in a note: it holds the brew temperature, and it is not a separate control
 - Theme toggle: Light / Dark / Auto, compact in the header
 - Recipe list is a name picker. Tapping a recipe opens that dial in a card that rises from below and sits directly above the selected recipe. The list does not repeat the measurements. Tapping the selected recipe again closes the card
 - Library saved dial-ins expand in place, because Library has no dial card of its own. Brew never repeats that dial on the recipe row.

@@ -1382,6 +1382,14 @@ html.dark .cta.ghost {
   font-size: 1.02rem;
 }
 
+.dial-note {
+  grid-column: 1 / -1;
+  margin: 2px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
 .recipe-expand-actions {
   margin-top: 14px;
 }

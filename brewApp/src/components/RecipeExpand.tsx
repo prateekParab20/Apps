@@ -29,13 +29,8 @@ export function RecipeDialGrid({ r }: { r: MerakiRecipe }) {
       <DialCell label="Yield" value={formatGrams(r.yieldGrams)} />
       <DialCell label="Ratio" value={formatRatio(r.ratio)} />
       <DialCell label="Grind" value={String(r.grindSize)} />
-      <DialCell label="Temp" value={`${r.brewTempC}°C`} />
-      <DialCell
-        label="Time"
-        value={`${r.targetTimeSecMin}–${r.targetTimeSecMax}s`}
-      />
+      <DialCell label="Brew temp" value={`${r.brewTempC}°C`} />
       <DialCell label="Pre-infuse" value={formatPreInfusion(r)} />
-      <DialCell label="Group" value={`${r.groupHeadTempC}°C`} />
       {milk && (
         <>
           <DialCell label="Milk" value={`${r.milkGrams ?? "—"}g`} />
@@ -53,6 +48,15 @@ export function RecipeDialGrid({ r }: { r: MerakiRecipe }) {
       {r.drink === "americano" && (
         <DialCell label="Water" value={`${r.hotWaterGrams ?? 120}g`} />
       )}
+      <p className="dial-note">
+        Shot time is the pour, not a setting. Aim for {r.targetTimeSecMin}–
+        {r.targetTimeSecMax}s. A faster shot usually wants a finer grind.
+      </p>
+      <p className="dial-note">
+        Group is the group head, where the portafilter locks. Its heater holds
+        the brew temperature at the puck. There is no separate group temperature
+        to set.
+      </p>
     </div>
   );
 }
@@ -98,7 +102,7 @@ export function RecipeExpandCard({
           </div>
           <div className="rc-meta">
             {DRINK_LABELS[r.drink]} · {formatDose(r.doseGrams).replace("g", "")}→{formatGrams(r.yieldGrams)} · {r.brewTempC}
-            °C · {r.targetTimeSecMin}–{r.targetTimeSecMax}s
+            °C · aim {r.targetTimeSecMin}–{r.targetTimeSecMax}s
           </div>
         </div>
         <span className="recipe-chevron" aria-hidden="true">
