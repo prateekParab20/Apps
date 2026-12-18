@@ -10,6 +10,7 @@ Screen references: **not Mobbin**. Prefer OSS — [Monet.Design](https://github.
 ## Style
 
 Soft shadows, subtle depth, organic radii. Espresso product energy.
+Liquid glass: frosted translucent panels, specular top edge, and a wide anamorphic honey streak.
 
 ## Color
 
@@ -46,3 +47,4 @@ Avoid: forest green, neon, purple→indigo gradients, flat pure black.
 - App shell: header, scrolling main, and tab bar share the viewport so content never sits under the nav
 - Drink chips wrap; Library tools sit in a compact toolbar
 - Brew shows a Pick bag card only until a bag is locked; after that the bag lives on Beans
+- Beans shows one catalog at a time: Mine, Roasters, Cupped, Retail. Search looks across all of them.
