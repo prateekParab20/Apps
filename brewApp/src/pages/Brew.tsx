@@ -140,11 +140,18 @@ export function Brew() {
     [drinkRecipes],
   );
 
-  // Prefer Suggested for you when entering a drink.
+  // Prefer Suggested for you when entering a drink / when bag dials catch up after reload.
   useEffect(() => {
     const first = suggested ?? readyList[0];
     if (!first) return;
-    if (draft.drink === activeDrink && draft.starterId) return;
+    const sameDial =
+      draft.starterId === first.starterId &&
+      draft.drink === first.drink &&
+      draft.grindSize === first.grindSize &&
+      draft.brewTempC === first.brewTempC &&
+      draft.yieldGrams === first.yieldGrams &&
+      draft.beanLabel === first.beanLabel;
+    if (sameDial) return;
     applyStarter(first);
     setShowRate(false);
   }, [
@@ -152,8 +159,12 @@ export function Brew() {
     suggested,
     readyList,
     applyStarter,
-    draft.drink,
     draft.starterId,
+    draft.drink,
+    draft.grindSize,
+    draft.brewTempC,
+    draft.yieldGrams,
+    draft.beanLabel,
   ]);
 
   useEffect(() => {

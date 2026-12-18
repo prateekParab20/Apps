@@ -142,8 +142,8 @@ a {
   flex-direction: column;
   position: relative;
   border-inline: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg-elevated) 58%, transparent);
-  backdrop-filter: blur(10px);
+  /* No backdrop-filter here — it makes position:fixed nav stick to the shell, not the viewport. */
+  background: color-mix(in srgb, var(--bg-elevated) 82%, transparent);
   transition: background-color 0.45s var(--ease), border-color 0.35s var(--ease);
 }
 
@@ -481,6 +481,13 @@ html.dark .cta.secondary {
   background: var(--bg-soft);
   color: var(--ink);
   box-shadow: none;
+  border: 1px solid var(--line);
+}
+
+html.dark .cta.ghost {
+  background: color-mix(in srgb, var(--bg-elevated) 70%, var(--ink) 8%);
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 28%, transparent);
 }
 
 .btn-row {
@@ -675,16 +682,17 @@ html.dark .cta.secondary {
   left: 50%;
   transform: translateX(-50%);
   bottom: 0;
-  width: var(--shell);
+  width: min(100vw, var(--shell));
   height: calc(var(--nav-h) + var(--safe-b));
   padding: 8px 8px var(--safe-b);
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   background: var(--nav-bg);
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-top: 1px solid var(--line);
   box-shadow: 0 -10px 28px color-mix(in srgb, var(--ink) 6%, transparent);
-  z-index: 40;
+  z-index: 100;
   transition: background-color 0.4s var(--ease);
 }
 
