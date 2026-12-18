@@ -79,7 +79,7 @@ export function suggestRecipe(
     preInfusionSec = 10;
     groupHeadTempC = 94;
   } else if (roast === "dark") {
-    grindSize = 14;
+    grindSize = 12;
     brewTempC = 91;
     ratio = 1.9;
     targetTimeSecMin = 23;

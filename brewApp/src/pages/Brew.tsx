@@ -74,6 +74,7 @@ export function Brew() {
   const [showRate, setShowRate] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
   const ratePanelRef = useRef<HTMLDivElement>(null);
+  const [sheetOpen, setSheetOpen] = useState(true);
 
   const drinkRecipes = useMemo(
     () => starterCards.filter((r) => r.drink === activeDrink),
@@ -132,20 +133,27 @@ export function Brew() {
   ]);
 
   useEffect(() => {
-    if (!showRate) return;
+    if (!sheetOpen) return;
     ratePanelRef.current?.scrollIntoView({
       behavior: "smooth",
       block: "nearest",
     });
-  }, [showRate]);
+  }, [draft.starterId, sheetOpen, showRate]);
 
   function pickDrink(d: DrinkKind) {
     setActiveDrink(d);
+    setSheetOpen(true);
     setShowRate(false);
   }
 
   function brewRecipe(r: MerakiRecipe) {
+    if (sheetOpen && draft.starterId === r.starterId) {
+      setSheetOpen(false);
+      setShowRate(false);
+      return;
+    }
     applyStarter(r);
+    setSheetOpen(true);
     setShowRate(false);
   }
 
@@ -171,22 +179,103 @@ export function Brew() {
     window.setTimeout(() => setSavedFlash(false), 1800);
   }
 
+  const selectedInList = recipes.some((r) => draft.starterId === r.starterId);
+
+  function renderDialCard() {
+    return (
+      <div className="selected-recipe" ref={ratePanelRef} key={draft.starterId}>
+        <div className="rc-title selected-recipe-name">{draft.beanLabel}</div>
+        <RecipeDialGrid r={draft} />
+
+        {!showRate ? (
+          <div className="btn-row cols-2 brew-actions">
+            <button
+              type="button"
+              className="cta"
+              onClick={() => setShowRate(true)}
+            >
+              Rate
+            </button>
+            <button
+              type="button"
+              className="cta ghost"
+              onClick={() => void saveCurrent()}
+            >
+              {savedFlash ? "Saved" : "Save"}
+            </button>
+            <button
+              type="button"
+              className="cta ghost"
+              onClick={() => openTagWriter()}
+            >
+              NFC
+            </button>
+          </div>
+        ) : (
+          <div className="rate-panel">
+            <h2 className="section-title">How was it?</h2>
+            <Stars value={rateStars} onChange={setRateStars} />
+            <div className="tag-row">
+              {TASTE_TAGS.map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
+                  onClick={() => toggleTag(t.id)}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <input
+              className="search"
+              style={{ marginTop: 10 }}
+              placeholder="Optional note"
+              value={rateNote}
+              onChange={(e) => setRateNote(e.target.value)}
+            />
+            <div className="btn-row cols-2 brew-actions">
+              <button
+                type="button"
+                className="cta"
+                disabled={rateStars < 1}
+                onClick={() => void submitRating()}
+              >
+                {rateSaved ? "Saved" : "Save rating"}
+              </button>
+              <button
+                type="button"
+                className="cta ghost"
+                onClick={() => setShowRate(false)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   function renderCard(r: MerakiRecipe) {
     const id = r.starterId ?? r.id;
     const active = draft.starterId === r.starterId;
     return (
-      <button
-        key={id}
-        type="button"
-        className={`recipe-option recipe-pick${active ? " active" : ""}${isSuggested(r) ? " suggested" : ""}`}
-        aria-pressed={active}
-        onClick={() => brewRecipe(r)}
-      >
-        <span className="rc-title">{r.beanLabel}</span>
-        {r.ratingCount ? (
-          <span className="rc-rating">{r.avgRating?.toFixed(1)}★</span>
-        ) : null}
-      </button>
+      <div className="recipe-slot" key={id}>
+        {sheetOpen && active ? renderDialCard() : null}
+        <button
+          type="button"
+          className={`recipe-option recipe-pick${active ? " active" : ""}${isSuggested(r) ? " suggested" : ""}`}
+          aria-pressed={active}
+          aria-expanded={active ? sheetOpen : undefined}
+          onClick={() => brewRecipe(r)}
+        >
+          <span className="rc-title">{r.beanLabel}</span>
+          {r.ratingCount ? (
+            <span className="rc-rating">{r.avgRating?.toFixed(1)}★</span>
+          ) : null}
+        </button>
+      </div>
     );
   }
 
@@ -211,82 +300,9 @@ export function Brew() {
         </div>
       </section>
 
-      {draft.starterId && (
-        <div className="selected-recipe" ref={ratePanelRef}>
-          <div className="rc-title selected-recipe-name">{draft.beanLabel}</div>
-          <RecipeDialGrid r={draft} />
-
-          {!showRate ? (
-            <div className="btn-row cols-2 brew-actions">
-              <button
-                type="button"
-                className="cta"
-                onClick={() => setShowRate(true)}
-              >
-                Rate
-              </button>
-              <button
-                type="button"
-                className="cta ghost"
-                onClick={() => void saveCurrent()}
-              >
-                {savedFlash ? "Saved" : "Save"}
-              </button>
-              <button
-                type="button"
-                className="cta ghost"
-                onClick={() => openTagWriter()}
-              >
-                NFC
-              </button>
-            </div>
-          ) : (
-            <div className="rate-panel">
-              <h2 className="section-title">How was it?</h2>
-              <Stars value={rateStars} onChange={setRateStars} />
-              <div className="tag-row">
-                {TASTE_TAGS.map((t) => (
-                  <button
-                    key={t.id}
-                    type="button"
-                    className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
-                    onClick={() => toggleTag(t.id)}
-                  >
-                    {t.label}
-                  </button>
-                ))}
-              </div>
-              <input
-                className="search"
-                style={{ marginTop: 10 }}
-                placeholder="Optional note"
-                value={rateNote}
-                onChange={(e) => setRateNote(e.target.value)}
-              />
-              <div className="btn-row cols-2 brew-actions">
-                <button
-                  type="button"
-                  className="cta"
-                  disabled={rateStars < 1}
-                  onClick={() => void submitRating()}
-                >
-                  {rateSaved ? "Saved" : "Save rating"}
-                </button>
-                <button
-                  type="button"
-                  className="cta ghost"
-                  onClick={() => setShowRate(false)}
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
       <section className="brew-section">
         <h2 className="section-title">Recipes</h2>
+        {sheetOpen && draft.starterId && !selectedInList ? renderDialCard() : null}
         <div className="recipe-list stagger">
           {recipes.map((r) => renderCard(r))}
         </div>

@@ -41,7 +41,7 @@ Avoid: a brown page wash, low-contrast type on glass, forest green, neon, purple
 - Drink chips: light track; the selected drink is solid espresso or honey
 - Current dial lives once, on the selected recipe card: Dose and Yield are whole grams, plus ratio, grind, temp, time, pre-infusion, and milk when the drink needs it
 - Theme toggle: Light / Dark / Auto, compact in the header
-- Recipe list is a name picker. Tapping a recipe loads that dial into the card above. The list does not repeat the measurements
+- Recipe list is a name picker. Tapping a recipe opens that dial in a card that rises from below and sits directly above the selected recipe. The list does not repeat the measurements. Tapping the selected recipe again closes the card
 - Library saved dial-ins expand in place, because Library has no dial card of its own. Brew never repeats that dial on the recipe row.
 - App shell: header, scrolling main, and tab bar share the viewport so content never sits under the nav
 - Drink chips wrap; Library tools sit in a compact toolbar
