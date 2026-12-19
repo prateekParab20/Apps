@@ -697,3 +697,77 @@ test('lift, mobility, and cardio use separate weekly days', function () {
   assert.ok(sat.plannedModes.indexOf('cardio') >= 0);
   assert.ok(sat.plannedModes.indexOf('strength') < 0);
 });
+
+require('./library.js');
+const Lib = global.GymLibrary;
+
+test('plan equipment defaults to gym and keeps a saved choice', function () {
+  assert.equal(L.normalizePlan({}, new Date()).equipment, 'gym');
+  assert.equal(L.normalizePlan({ equipment: 'home' }, new Date()).equipment, 'home');
+  assert.equal(L.normalizePlan({ equipment: 'spaceship' }, new Date()).equipment, 'gym');
+  assert.equal(L.equipmentLabel('home-weights'), 'Home with weights');
+  assert.equal(L.equipmentLabel('calisthenics'), 'Calisthenics');
+});
+
+test('home and calisthenics libraries drop gym-only machines', function () {
+  const home = L.filterLibraryByEquipment(Lib.library, 'home');
+  const gym = L.filterLibraryByEquipment(Lib.library, 'gym');
+  const bells = L.filterLibraryByEquipment(Lib.library, 'home-weights');
+  const bars = L.filterLibraryByEquipment(Lib.library, 'calisthenics');
+  assert.equal(gym.length, Lib.library.length);
+  assert.ok(home.length < gym.length);
+  assert.ok(home.every(function (ex) { return L.availableForEquipment(ex, 'home'); }));
+  assert.ok(!home.some(function (ex) { return /barbell back squat|leg press|cable chest fly/i.test(ex.name); }));
+  assert.ok(home.some(function (ex) { return ex.name === 'Push-Up'; }));
+  assert.ok(home.some(function (ex) { return ex.name === 'Bodyweight Cossack Reach'; }));
+  assert.ok(!home.some(function (ex) { return ex.name === 'Cossack Squat Halo'; }));
+  assert.ok(bells.some(function (ex) { return ex.name === 'Cossack Squat Halo'; }));
+  assert.ok(!bells.some(function (ex) { return ex.name === 'Barbell Back Squat'; }));
+  assert.ok(bars.some(function (ex) { return /pull-up/i.test(ex.name); }));
+  assert.ok(!bars.some(function (ex) { return ex.name === 'Kettlebell Swing'; }));
+});
+
+test('strength sessions stay inside the chosen equipment', function () {
+  ['home', 'calisthenics', 'home-weights'].forEach(function (equipment) {
+    const plan = L.normalizePlan({
+      goal: 'strength', days: 4, split: 'upper-lower', equipment: equipment, blockStart: '2026-11-01'
+    }, new Date(2026, 10, 1));
+    const session = L.buildSession({ library: Lib.library, plan: plan, week: 1, slot: 0 });
+    assert.ok(session.exercises.length >= 4);
+    session.exercises.forEach(function (ex) {
+      assert.equal(L.availableForEquipment(ex, equipment), true, equipment + ' leaked ' + ex.name);
+    });
+  });
+});
+
+test('loaded mobility uses weights when you have them and bodyweight at home', function () {
+  const loaded = L.loadedMobilitySession(Lib.library, 'home-weights');
+  const plain = L.loadedMobilitySession(Lib.library, 'home');
+  assert.deepEqual(loaded.map(function (ex) { return ex.name; }), [
+    'Cossack Squat Halo',
+    'Cossack Twist + Lunge Chop',
+    'ISO Lunge Hold Chop',
+    'Lunge Twist Halo'
+  ]);
+  assert.deepEqual(plain.map(function (ex) { return ex.name; }), [
+    'Bodyweight Cossack Reach',
+    'Bodyweight Cossack Twist to Lunge',
+    'Iso Split Squat Reach',
+    'Bodyweight Lunge Twist'
+  ]);
+  assert.ok(loaded.every(function (ex) { return ex.sets === 4; }));
+  const homeFlow = L.homeStrengthSession(Lib.library, 'home');
+  assert.ok(homeFlow.length >= 4);
+  homeFlow.forEach(function (ex) {
+    assert.equal(L.availableForEquipment(ex, 'home'), true, ex.name);
+  });
+});
+
+test('a gym push routine swaps to home moves when equipment is home', function () {
+  const adapted = L.adaptExercisesForEquipment(Lib.programs.push.exercises, Lib.library, 'home');
+  assert.ok(adapted.length >= 4);
+  adapted.forEach(function (ex) {
+    assert.equal(L.availableForEquipment(ex, 'home'), true, ex.name);
+  });
+  assert.ok(!adapted.some(function (ex) { return /cable|dumbbell bench/i.test(ex.name); }));
+});

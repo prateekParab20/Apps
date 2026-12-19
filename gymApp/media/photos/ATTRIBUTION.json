@@ -234,6 +234,18 @@
       "license": "Educational fair use / Spotebi exercise guide illustration",
       "source": "https://www.spotebi.com/exercise-guide/inchworm/",
       "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "cossack-squat.jpg",
+      "exerciseIds": [
+        756,
+        904
+      ],
+      "title": "Cossack Squat exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/cossack-squat/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "free-exercise-db has no Cossack squat demo; illustration shows the wide side-squat shape."
     }
   ],
   "source": "free-exercise-db (Unlicense) https://github.com/yuhonas/free-exercise-db",
