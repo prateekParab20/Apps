@@ -1122,9 +1122,9 @@
     const splitBtn = function (value, label, detail) {
       return '<button class="choice" data-action="set-setup" data-field="split" data-value="' + value + '" aria-pressed="' + (draft.split === value ? 'true' : 'false') + '"><strong>' + label + '</strong><small>' + detail + '</small></button>';
     };
-    const equipBtn = function (value, label, detail) {
+    const equipBtn = function (value, label) {
       const on = draft.equipment.indexOf(value) >= 0;
-      return '<button class="choice" data-action="set-setup" data-field="equipment" data-value="' + value + '" aria-pressed="' + (on ? 'true' : 'false') + '"><strong>' + label + '</strong><small>' + detail + '</small></button>';
+      return '<button type="button" class="gear-pill" data-action="set-setup" data-field="equipment" data-value="' + value + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + label + '</button>';
     };
     const asking = !state.plan.onboarded || needsEquipmentAnswer();
     return '<section class="page setup-page">' +
@@ -1133,16 +1133,16 @@
       '<p class="lede">' + (asking ? 'What equipment do you have? Pick every option you can use. Workouts only use what you select.' : 'Update your goal, routine, and equipment. Everything stays on this device.') + '</p>' +
       (state.plan.onboarded && state.plan.gearChosen ? '<h2 class="setup-sub">Your training</h2>' : '<h2 class="setup-sub">Get set</h2>') +
       '<label class="field" style="margin-top:18px;border-radius:12px"><span class="label">Name</span><input id="setup-name" value="' + esc(draft.name) + '" placeholder="Optional"></label>' +
-      '<div class="section-label">Equipment</div><div class="choice-list">' +
-      equipBtn('bodyweight', 'Bodyweight only', 'Floor space. No bench, weights, or bar') +
-      equipBtn('chair', 'Chair or table', 'A sturdy chair, table, or counter') +
-      equipBtn('dumbbells', 'Dumbbells', 'A pair of dumbbells. A bench is separate') +
-      equipBtn('kettlebell', 'Kettlebell', 'One or more kettlebells') +
-      equipBtn('bench', 'Bench', 'A flat or incline bench') +
-      equipBtn('bar', 'Pull-up bar', 'A bar you can hang from') +
-      equipBtn('dip', 'Dip bars', 'Parallel bars for dips') +
-      equipBtn('bands', 'Bands', 'Resistance bands') +
-      equipBtn('gym', 'Full gym', 'Barbells, machines, cables, bench, and bars') +
+      '<div class="section-label">Equipment</div><div class="gear-pills" role="group" aria-label="Equipment">' +
+      equipBtn('bodyweight', 'Bodyweight') +
+      equipBtn('chair', 'Chair or table') +
+      equipBtn('dumbbells', 'Dumbbells') +
+      equipBtn('kettlebell', 'Kettlebell') +
+      equipBtn('bench', 'Bench') +
+      equipBtn('bar', 'Pull-up bar') +
+      equipBtn('dip', 'Dip bars') +
+      equipBtn('bands', 'Bands') +
+      equipBtn('gym', 'Full gym') +
       '</div>' +
       '<div class="section-label">Goal</div><div class="choice-list">' +
       goalBtn('strength', 'Get stronger', 'Heavier sets, longer rest') +

@@ -556,6 +556,18 @@ html.dark .brand-hero {
   border: 1px solid var(--separator);
 }
 .chips button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: transparent; }
+.gear-pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 4px; }
+.gear-pill {
+  border: 1px solid var(--separator);
+  background: var(--card);
+  color: var(--label);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.gear-pill[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: transparent; }
 
 .tabbar {
   position: fixed;
