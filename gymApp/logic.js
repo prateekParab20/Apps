@@ -118,8 +118,33 @@
     return best;
   }
 
-  function weekStreakStrip(workouts, now, protectedDays) {
+  /* Null means every calendar day counts. A set means only those weekdays are planned. */
+  function plannedWeekdaySet(schedule) {
+    if (!schedule || !schedule.modeDays || typeof schedule.modeDays !== 'object') return null;
+    const set = {};
+    let any = false;
+    ['strength', 'mobility', 'cardio'].forEach(function (mode) {
+      (schedule.modeDays[mode] || []).forEach(function (day) {
+        const n = Number(day);
+        if (n >= 0 && n <= 6) {
+          set[n] = true;
+          any = true;
+        }
+      });
+    });
+    return any ? set : null;
+  }
+
+  function isPlannedDate(schedule, date) {
+    const set = plannedWeekdaySet(schedule);
+    if (!set) return true;
+    return !!set[date.getDay()];
+  }
+
+  function weekStreakStrip(workouts, now, protectedDays, schedule) {
     const days = trainingDaySet(workouts, protectedDays);
+    const protectedSet = {};
+    (protectedDays || []).forEach(function (key) { if (key) protectedSet[String(key)] = true; });
     const cursor = new Date(now || new Date());
     cursor.setHours(0, 0, 0, 0);
     const start = startOfWeek(cursor);
@@ -134,11 +159,82 @@
         label: labels[i],
         key: key,
         trained: days.has(key),
+        shielded: !!protectedSet[key],
+        rest: !isPlannedDate(schedule, d),
         today: key === todayKey,
         future: d > cursor
       });
     }
     return items;
+  }
+
+  function trainingStreakFromDays(days, now, schedule) {
+    if (!plannedWeekdaySet(schedule)) return streakFromDays(days, now);
+    const cursor = new Date(now || new Date());
+    cursor.setHours(0, 0, 0, 0);
+    if (!days.has(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+    let count = 0;
+    for (let i = 0; i < 400; i += 1) {
+      if (days.has(dayKey(cursor))) count += 1;
+      else if (isPlannedDate(schedule, cursor)) break;
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    return count;
+  }
+
+  function bestTrainingStreak(workouts, protectedDays, schedule) {
+    if (!plannedWeekdaySet(schedule)) return bestStreak(workouts, protectedDays);
+    const days = trainingDaySet(workouts, protectedDays);
+    if (!days.size) return 0;
+    const sorted = Array.from(days).map(function (key) {
+      const parts = String(key).split('-').map(Number);
+      return new Date(parts[0], parts[1], parts[2]);
+    }).filter(function (d) { return !isNaN(d.getTime()); }).sort(function (a, b) { return a - b; });
+    let best = 0;
+    let run = 0;
+    const cursor = new Date(sorted[0]);
+    const end = sorted[sorted.length - 1];
+    while (cursor <= end) {
+      if (days.has(dayKey(cursor))) {
+        run += 1;
+        if (run > best) best = run;
+      } else if (isPlannedDate(schedule, cursor)) {
+        run = 0;
+      }
+      cursor.setDate(cursor.getDate() + 1);
+    }
+    return best;
+  }
+
+  /* One missed planned day can spend a shield. Rest days between sessions do not count as a miss. */
+  function shieldDayForMiss(days, schedule, todayDate) {
+    if (!plannedWeekdaySet(schedule)) {
+      const y = new Date(todayDate);
+      y.setDate(y.getDate() - 1);
+      const y2 = new Date(todayDate);
+      y2.setDate(y2.getDate() - 2);
+      if (!days.has(dayKey(y)) && days.has(dayKey(y2))) return dayKey(y);
+      return null;
+    }
+    const cursor = new Date(todayDate);
+    cursor.setDate(cursor.getDate() - 1);
+    let guard = 0;
+    while (guard < 8 && !days.has(dayKey(cursor)) && !isPlannedDate(schedule, cursor)) {
+      cursor.setDate(cursor.getDate() - 1);
+      guard += 1;
+    }
+    if (guard >= 8 || days.has(dayKey(cursor)) || !isPlannedDate(schedule, cursor)) return null;
+    const missed = dayKey(cursor);
+    const back = new Date(cursor);
+    back.setDate(back.getDate() - 1);
+    guard = 0;
+    while (guard < 8) {
+      if (days.has(dayKey(back))) return missed;
+      if (isPlannedDate(schedule, back)) return null;
+      back.setDate(back.getDate() - 1);
+      guard += 1;
+    }
+    return null;
   }
 
   function normalizeStreakMeta(raw) {
@@ -158,8 +254,8 @@
     };
   }
 
-  /* Earn a streak shield every 7 finished sessions (cap 2). Auto-spend one if a single day was missed. */
-  function reconcileStreakMeta(workouts, meta, now) {
+  /* Earn a streak shield every 7 finished sessions (cap 2). Auto-spend one if a single planned day was missed. */
+  function reconcileStreakMeta(workouts, meta, now, schedule) {
     const next = normalizeStreakMeta(meta);
     const sessions = (workouts || []).filter(function (w) { return w && w.date; }).length;
     while (sessions >= next.earnedFromSessions + 7 && next.freezes < 2) {
@@ -170,35 +266,35 @@
     const cursor = new Date(now || new Date());
     cursor.setHours(0, 0, 0, 0);
     const today = dayKey(cursor);
-    const y = new Date(cursor);
-    y.setDate(y.getDate() - 1);
-    const yesterday = dayKey(y);
-    const y2 = new Date(cursor);
-    y2.setDate(y2.getDate() - 2);
-    const twoAgo = dayKey(y2);
-    const current = streakFromDays(days, cursor);
-    if (current === 0 && next.freezes > 0 && !days.has(today) && !days.has(yesterday) && days.has(twoAgo)) {
-      next.protectedDays.push(yesterday);
-      next.freezes -= 1;
+    const current = trainingStreakFromDays(days, cursor, schedule);
+    if (current === 0 && next.freezes > 0 && !days.has(today)) {
+      const missed = shieldDayForMiss(days, schedule, cursor);
+      if (missed && next.protectedDays.indexOf(missed) < 0) {
+        next.protectedDays.push(missed);
+        next.freezes -= 1;
+      }
     }
     return next;
   }
 
-  function streakSnapshot(workouts, meta, now) {
-    const ready = reconcileStreakMeta(workouts, meta, now);
-    const current = streak(workouts, now, ready.protectedDays);
-    const best = Math.max(current, bestStreak(workouts, ready.protectedDays));
+  function streakSnapshot(workouts, meta, now, schedule) {
+    const ready = reconcileStreakMeta(workouts, meta, now, schedule);
     const days = trainingDaySet(workouts, ready.protectedDays);
+    const current = trainingStreakFromDays(days, now, schedule);
+    const best = Math.max(current, bestTrainingStreak(workouts, ready.protectedDays, schedule));
     const cursor = new Date(now || new Date());
     cursor.setHours(0, 0, 0, 0);
     const trainedToday = days.has(dayKey(cursor));
+    const plannedToday = isPlannedDate(schedule, cursor);
     return {
       current: current,
       best: best,
       freezes: ready.freezes,
-      atRisk: current > 0 && !trainedToday,
+      atRisk: current > 0 && !trainedToday && plannedToday,
       trainedToday: trainedToday,
-      week: weekStreakStrip(workouts, now, ready.protectedDays),
+      restToday: !plannedToday,
+      kind: plannedWeekdaySet(schedule) ? 'training' : 'day',
+      week: weekStreakStrip(workouts, now, ready.protectedDays, schedule),
       meta: ready
     };
   }
@@ -423,12 +519,12 @@
     { id: 'twentyfive', group: 'sessions', title: '25 sessions', line: 'A real body of work. Be proud of the count.', need: 'Finish 25 workouts' },
     { id: 'fifty', group: 'sessions', title: '50 sessions', line: 'Half a hundred. The habit is you now.', need: 'Finish 50 workouts' },
     { id: 'hundred', group: 'sessions', title: '100 sessions', line: 'A hundred finishes. That is a chapter.', need: 'Finish 100 workouts' },
-    { id: 'streak3', group: 'streaks', title: '3-day streak', line: 'Three days in a row. Keep it up.', need: 'Train 3 days running' },
-    { id: 'streak7', group: 'streaks', title: '7-day streak', line: 'A full week of showing up.', need: 'Train 7 days running' },
-    { id: 'streak14', group: 'streaks', title: '14-day streak', line: 'Two weeks locked in. That is rare.', need: 'Train 14 days running' },
-    { id: 'streak30', group: 'streaks', title: '30-day streak', line: 'A whole month of consecutive days.', need: 'Train 30 days running' },
-    { id: 'streak50', group: 'streaks', title: '50-day streak', line: 'Fifty days. The streak is a lifestyle.', need: 'Train 50 days running' },
-    { id: 'streak100', group: 'streaks', title: '100-day streak', line: 'One hundred days. Legendary showing up.', need: 'Train 100 days running' },
+    { id: 'streak3', group: 'streaks', title: '3-session streak', line: 'Three planned sessions in a row. Keep it up.', need: 'Finish 3 planned sessions in a row' },
+    { id: 'streak7', group: 'streaks', title: '7-session streak', line: 'A full week of planned sessions.', need: 'Finish 7 planned sessions in a row' },
+    { id: 'streak14', group: 'streaks', title: '14-session streak', line: 'Two weeks of planned sessions. That is rare.', need: 'Finish 14 planned sessions in a row' },
+    { id: 'streak30', group: 'streaks', title: '30-session streak', line: 'Thirty planned sessions kept alive.', need: 'Finish 30 planned sessions in a row' },
+    { id: 'streak50', group: 'streaks', title: '50-session streak', line: 'Fifty planned sessions. The streak is a lifestyle.', need: 'Finish 50 planned sessions in a row' },
+    { id: 'streak100', group: 'streaks', title: '100-session streak', line: 'One hundred planned sessions. Legendary showing up.', need: 'Finish 100 planned sessions in a row' },
     { id: 'week', group: 'streaks', title: 'Busy week', line: 'Three sessions in one week. That is a trophy.', need: '3 sessions in one week' },
     { id: 'weekFive', group: 'streaks', title: 'Packed week', line: 'Five sessions in seven days. Serious pace.', need: '5 sessions in one week' },
     { id: 'strength', group: 'modes', title: 'Strength', line: 'The heavy work has a first day.', need: 'Finish a strength session' },
@@ -457,7 +553,7 @@
     }, 0);
   }
 
-  function earnedMilestoneIds(workouts, now, streakMeta) {
+  function earnedMilestoneIds(workouts, now, streakMeta, schedule) {
     const list = (workouts || []).filter(function (workout) { return workout && workout.date; });
     const ids = [];
     if (list.length >= 1) ids.push('first');
@@ -467,7 +563,10 @@
     if (list.length >= 50) ids.push('fifty');
     if (list.length >= 100) ids.push('hundred');
     const protectedDays = streakMeta && streakMeta.protectedDays ? streakMeta.protectedDays : [];
-    const run = Math.max(streak(list, now, protectedDays), bestStreak(list, protectedDays));
+    const run = Math.max(
+      trainingStreakFromDays(trainingDaySet(list, protectedDays), now, schedule),
+      bestTrainingStreak(list, protectedDays, schedule)
+    );
     if (run >= 3) ids.push('streak3');
     if (run >= 7) ids.push('streak7');
     if (run >= 14) ids.push('streak14');
@@ -516,17 +615,17 @@
     return Array.from(new Set(ids));
   }
 
-  function freshMilestones(workouts, seen, now, streakMeta) {
+  function freshMilestones(workouts, seen, now, streakMeta, schedule) {
     const have = {};
     (seen || []).forEach(function (id) { have[id] = true; });
     const earned = {};
-    earnedMilestoneIds(workouts, now, streakMeta).forEach(function (id) { earned[id] = true; });
+    earnedMilestoneIds(workouts, now, streakMeta, schedule).forEach(function (id) { earned[id] = true; });
     return MILESTONES.filter(function (item) { return earned[item.id] && !have[item.id]; });
   }
 
-  function milestoneBoard(workouts, now, streakMeta) {
+  function milestoneBoard(workouts, now, streakMeta, schedule) {
     const earned = {};
-    earnedMilestoneIds(workouts, now, streakMeta).forEach(function (id) { earned[id] = true; });
+    earnedMilestoneIds(workouts, now, streakMeta, schedule).forEach(function (id) { earned[id] = true; });
     return MILESTONES.map(function (item) {
       return {
         id: item.id,
@@ -969,6 +1068,14 @@
     const split = source.split === 'push-pull' || source.split === 'full' || source.split === 'upper-lower'
       ? source.split : 'upper-lower';
     const equipment = normalizeGear(source.gear || source.equipment, true);
+    const sectionRotation = {};
+    const rotatedAt = {};
+    ['upper', 'lower', 'full', 'push', 'pull', 'legs'].forEach(function (section) {
+      const n = Number(source.sectionRotation && source.sectionRotation[section]);
+      sectionRotation[section] = Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+      const when = source.rotatedAt && source.rotatedAt[section];
+      if (/^\d{4}-\d{2}-\d{2}$/.test(when)) rotatedAt[section] = when;
+    });
     return {
       goal: goal,
       days: days,
@@ -983,7 +1090,9 @@
       blockIndex: Number.isFinite(Number(source.blockIndex)) ? Number(source.blockIndex) : 0,
       variation: Number.isFinite(Number(source.variation)) ? Number(source.variation) : 0,
       lastNote: source.lastNote || '',
-      lastNoteBlock: source.lastNoteBlock == null ? -1 : source.lastNoteBlock
+      lastNoteBlock: source.lastNoteBlock == null ? -1 : source.lastNoteBlock,
+      sectionRotation: sectionRotation,
+      rotatedAt: rotatedAt
     };
   }
 
@@ -1496,6 +1605,8 @@
     const next = normalizePlan(ready, now);
     next.blockStart = today;
     next.blockIndex = ready.blockIndex + 1;
+    next.sectionRotation = { upper: 0, lower: 0, full: 0, push: 0, pull: 0, legs: 0 };
+    next.rotatedAt = {};
     if (progressed) {
       next.variation = ready.variation + 1;
       next.lastNote = 'You got stronger. The routine stays ' + splitLabel(ready.split) + ', with different exercises this block.';
@@ -1507,6 +1618,161 @@
     }
     next.lastNoteBlock = next.blockIndex;
     return { plan: next, changed: true, message: next.lastNote };
+  }
+
+  function planSections(plan) {
+    const ready = normalizePlan(plan);
+    const pattern = SPLIT_DAYS[ready.split] || SPLIT_DAYS['upper-lower'];
+    const days = pattern[ready.days] || pattern[4];
+    const seen = {};
+    const sections = [];
+    days.forEach(function (day) {
+      if (!seen[day]) {
+        seen[day] = true;
+        sections.push(day);
+      }
+    });
+    return sections;
+  }
+
+  function workoutEffort(workout) {
+    let volume = 0;
+    let best = 0;
+    let reps = 0;
+    (workout && workout.exercises || []).forEach(function (ex) {
+      if (ex && ex.phase === 'warmup') return;
+      setsOf(ex).forEach(function (set) {
+        const weight = Number(set.weight) || 0;
+        const setReps = Number(set.reps) || 0;
+        if (setReps > 0) reps += setReps;
+        if (weight > 0 && setReps > 0) volume += weight * setReps;
+        const estimate = epley(weight, setReps);
+        if (estimate > best) best = estimate;
+        if (weight <= 0 && setReps > best) best = setReps;
+      });
+    });
+    return { volume: volume > 0 ? volume : reps, best: best, reps: reps };
+  }
+
+  function sectionWindow(workouts, section, fromIso, untilIso) {
+    const from = parseDay(fromIso).getTime();
+    const until = untilIso ? parseDay(untilIso).getTime() : Infinity;
+    const stats = { sessions: 0, volume: 0, best: 0 };
+    (workouts || []).forEach(function (workout) {
+      if (!workout || !workout.date) return;
+      if (strengthLoggedType(workout) !== section) return;
+      const when = new Date(workout.date).getTime();
+      if (when < from || when >= until) return;
+      const effort = workoutEffort(workout);
+      if (!effort.reps && !effort.volume) return;
+      stats.sessions += 1;
+      stats.volume += effort.volume;
+      if (effort.best > stats.best) stats.best = effort.best;
+    });
+    return stats;
+  }
+
+  function sectionProgressed(recent, previous) {
+    if (recent.sessions < 2) return false;
+    if (previous.sessions === 0) return recent.sessions >= 2 && recent.volume > 0;
+    if (previous.volume > 0 && recent.volume >= previous.volume * 1.05) return true;
+    if (previous.best > 0 && recent.best >= previous.best * 1.02) return true;
+    if (recent.sessions >= 3 && recent.volume >= previous.volume) return true;
+    return false;
+  }
+
+  function sessionsSince(workouts, section, fromIso) {
+    if (!fromIso) return Infinity;
+    const from = parseDay(fromIso).getTime();
+    let count = 0;
+    (workouts || []).forEach(function (workout) {
+      if (!workout || !workout.date || strengthLoggedType(workout) !== section) return;
+      if (new Date(workout.date).getTime() >= from) count += 1;
+    });
+    return count;
+  }
+
+  function progressReport(workouts, plan, now) {
+    const ready = normalizePlan(plan, now);
+    const today = isoDay(now || new Date());
+    const recentFrom = shiftIso(today, -13);
+    const previousFrom = shiftIso(today, -27);
+    const previousUntil = recentFrom;
+    const sections = planSections(ready).map(function (section) {
+      const recent = sectionWindow(workouts, section, recentFrom, shiftIso(today, 1));
+      const previous = sectionWindow(workouts, section, previousFrom, previousUntil);
+      const good = sectionProgressed(recent, previous);
+      const rotated = ready.rotatedAt[section] || '';
+      const sinceSwitch = sessionsSince(workouts, section, rotated);
+      const cooling = rotated && sinceSwitch < 2;
+      let status = 'building';
+      let line = 'Finish a couple of ' + (DAY_LABEL[section] || section) + ' sessions and the numbers will show up here.';
+      if (recent.sessions >= 1 && !good) {
+        status = recent.sessions >= 2 ? 'holding' : 'building';
+        line = recent.sessions >= 2
+          ? (DAY_LABEL[section] || section) + ' is holding steady. Keep the same lifts and add a rep when they feel clean.'
+          : 'One ' + (DAY_LABEL[section] || section) + ' session is in. Another one will show whether the lifts are moving.';
+      }
+      if (good && cooling) {
+        status = 'switched';
+        line = (DAY_LABEL[section] || section) + ' already has a fresh exercise list. Train it twice before switching again.';
+      } else if (good) {
+        status = 'ready';
+        line = (DAY_LABEL[section] || section) + ' is progressing. Switch to different exercises so the next sessions are not copies.';
+      }
+      return {
+        id: section,
+        title: DAY_LABEL[section] || section,
+        sessions: recent.sessions,
+        previousSessions: previous.sessions,
+        volume: recent.volume,
+        previousVolume: previous.volume,
+        best: recent.best,
+        previousBest: previous.best,
+        status: status,
+        ready: status === 'ready',
+        line: line
+      };
+    });
+    const readySections = sections.filter(function (row) { return row.ready; });
+    let headline = 'Progress shows up after a couple of sessions in each section.';
+    if (readySections.length) {
+      headline = readySections.map(function (row) { return row.title; }).join(' and ') + ' can switch to different exercises.';
+    } else if (sections.some(function (row) { return row.status === 'holding'; })) {
+      headline = 'Keep logging. A section switches exercises once the lifts are moving.';
+    } else if (sections.some(function (row) { return row.sessions > 0; })) {
+      headline = 'The first sessions are in. Keep showing up and the trend will be clear.';
+    }
+    return { sections: sections, headline: headline, ready: readySections };
+  }
+
+  function rotateSection(plan, section, now) {
+    const ready = normalizePlan(plan, now);
+    if (!DAY_LABEL[section]) return ready;
+    ready.sectionRotation[section] = (ready.sectionRotation[section] || 0) + 1;
+    ready.rotatedAt[section] = isoDay(now || new Date());
+    ready.lastNote = DAY_LABEL[section] + ' is progressing. The next ' + DAY_LABEL[section] + ' sessions use different exercises.';
+    ready.lastNoteBlock = ready.blockIndex;
+    return ready;
+  }
+
+  function recentSectionIds(workouts, section, now, days) {
+    const lookback = Number(days) > 0 ? Number(days) : 14;
+    const end = new Date(now || new Date());
+    end.setHours(23, 59, 59, 999);
+    const start = new Date(end);
+    start.setDate(start.getDate() - lookback);
+    const ids = [];
+    (workouts || []).forEach(function (workout) {
+      if (!workout || !workout.date || strengthLoggedType(workout) !== section) return;
+      const when = new Date(workout.date);
+      if (when < start || when > end) return;
+      (workout.exercises || []).forEach(function (ex) {
+        if (ex && ex.phase === 'warmup') return;
+        if (ex && ex.id != null) ids.push(ex.id);
+      });
+    });
+    return ids;
   }
 
   function modeCount(plan, mode) {
@@ -2124,7 +2390,7 @@
       if (score) return score;
       return (Number(a.id) || 0) - (Number(b.id) || 0);
     });
-    const window = ranked.slice(0, Math.min(ranked.length, Math.max(count + 3, count)));
+    const window = ranked.slice(0, Math.min(ranked.length, Math.max(count + 6, count)));
     const fresh = window.filter(function (ex) { return !avoidSet[String(ex.id)]; });
     const freshAll = ranked.filter(function (ex) { return !avoidSet[String(ex.id)]; });
     const spare = ranked.filter(function (ex) { return avoidSet[String(ex.id)]; });
@@ -2235,10 +2501,17 @@
       ? layoutForDay(plan, forcedDay, options.variant || 0)
       : sessionParts(plan, slot);
     const avoid = (options.avoidIds || []).slice();
+    if (options.workouts && layout.day) {
+      const rotated = plan.rotatedAt && plan.rotatedAt[layout.day];
+      recentSectionIds(options.workouts, layout.day, options.now || new Date(), rotated ? 14 : 5).forEach(function (id) {
+        avoid.push(id);
+      });
+    }
     const chosen = [];
+    const sectionSpin = (plan.sectionRotation && plan.sectionRotation[layout.day]) || 0;
     layout.parts.forEach(function (part, partIndex) {
       const pool = poolFor(library, part.group, part.kind);
-      const seed = plan.variation * 100 + week * 17 + slot * 5 + partIndex * 3 + plan.blockIndex + (layout.variant || 0) * 11;
+      const seed = plan.variation * 100 + week * 17 + slot * 5 + partIndex * 3 + plan.blockIndex + (layout.variant || 0) * 11 + sectionSpin * 53;
       pickExercises(pool, part.count, seed, avoid.concat(chosen.map(function (ex) { return ex.id; })), part.group, part.kind, part.bias).forEach(function (ex) {
         chosen.push(schemeFor(fitExerciseForGear(ex, plan.equipment), plan.goal, week, part.kind));
       });
@@ -2338,6 +2611,7 @@
     normalizeStreakMeta: normalizeStreakMeta,
     reconcileStreakMeta: reconcileStreakMeta,
     streakSnapshot: streakSnapshot,
+    plannedWeekdaySet: plannedWeekdaySet,
     normalizeProfile: normalizeProfile,
     encodeBuddyCard: encodeBuddyCard,
     decodeBuddyCard: decodeBuddyCard,
@@ -2374,6 +2648,10 @@
     normalizePlan: normalizePlan,
     blockWeek: blockWeek,
     advancePlan: advancePlan,
+    planSections: planSections,
+    progressReport: progressReport,
+    rotateSection: rotateSection,
+    recentSectionIds: recentSectionIds,
     nextSlot: nextSlot,
     weekIds: weekIds,
     buildSession: buildSession,

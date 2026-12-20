@@ -912,3 +912,100 @@ test('gym library rows keep a place label even when category is missing', functi
   assert.equal(L.placeLabel(legPress, 'gym'), 'Gym');
   assert.equal(L.placeLabel(legPress, 'home'), 'Gym');
 });
+
+test('a rest day does not break the training streak', function () {
+  /* 2026-09-24 is a Thursday. Planned Mon/Tue/Thu/Fri. Wednesday is rest. */
+  const schedule = { modeDays: { strength: [1, 2, 4, 5], mobility: [], cardio: [] } };
+  const now = new Date('2026-09-24T18:00:00');
+  const workouts = [
+    { date: '2026-09-24T08:00:00' },
+    { date: '2026-09-22T08:00:00' },
+    { date: '2026-09-21T08:00:00' }
+  ];
+  const snap = L.streakSnapshot(workouts, { freezes: 0, earnedFromSessions: 0, protectedDays: [] }, now, schedule);
+  assert.equal(snap.current, 3);
+  assert.equal(snap.atRisk, false);
+  const missed = L.streakSnapshot([
+    { date: '2026-09-22T08:00:00' },
+    { date: '2026-09-21T08:00:00' }
+  ], { freezes: 0, earnedFromSessions: 0, protectedDays: [] }, new Date('2026-09-25T18:00:00'), schedule);
+  assert.equal(missed.current, 0);
+});
+
+test('a shield covers one missed planned day', function () {
+  const schedule = { modeDays: { strength: [1, 2, 4, 5], mobility: [], cardio: [] } };
+  /* Friday 2026-09-25. Thursday was planned and missed. Tuesday and Monday were trained. Wednesday is rest. */
+  const workouts = [
+    { date: '2026-09-22T08:00:00' },
+    { date: '2026-09-21T08:00:00' }
+  ];
+  const meta = L.reconcileStreakMeta(workouts, { freezes: 1, earnedFromSessions: 7, protectedDays: [] }, new Date('2026-09-25T18:00:00'), schedule);
+  assert.equal(meta.freezes, 0);
+  assert.equal(meta.protectedDays.length, 1);
+  const snap = L.streakSnapshot(workouts, meta, new Date('2026-09-25T18:00:00'), schedule);
+  assert.equal(snap.current, 3);
+  assert.equal(snap.atRisk, true);
+});
+
+test('good section progress offers a switch and rotation changes that section', function () {
+  const plan = L.normalizePlan({
+    goal: 'strength', days: 4, split: 'upper-lower', equipment: ['gym'], gearChosen: true,
+    blockStart: '2026-12-01', variation: 0, blockIndex: 0
+  }, new Date('2026-12-01'));
+  const workouts = [
+    {
+      date: '2026-12-02T08:00:00',
+      plan: { day: 'upper', mode: 'strength' },
+      exercises: [{ id: 301, muscles: ['Chest'], completedSets: [{ weight: 40, reps: 6 }] }]
+    },
+    {
+      date: '2026-12-04T08:00:00',
+      plan: { day: 'lower', mode: 'strength' },
+      exercises: [{ id: 1, muscles: ['Quads'], completedSets: [{ weight: 60, reps: 6 }] }]
+    },
+    {
+      date: '2026-12-09T08:00:00',
+      plan: { day: 'upper', mode: 'strength' },
+      exercises: [{ id: 301, muscles: ['Chest'], completedSets: [{ weight: 45, reps: 6 }] }]
+    },
+    {
+      date: '2026-12-11T08:00:00',
+      plan: { day: 'lower', mode: 'strength' },
+      exercises: [{ id: 1, muscles: ['Quads'], completedSets: [{ weight: 62, reps: 6 }] }]
+    }
+  ];
+  const report = L.progressReport(workouts, plan, new Date('2026-12-12T12:00:00'));
+  const upper = report.sections.find(function (row) { return row.id === 'upper'; });
+  const lower = report.sections.find(function (row) { return row.id === 'lower'; });
+  assert.equal(upper.ready, true);
+  assert.equal(lower.ready, true);
+  const beforeUpper = L.buildSession({ library: Lib.library, plan: plan, week: 2, slot: 0, day: 'upper' });
+  const beforeLower = L.buildSession({ library: Lib.library, plan: plan, week: 2, slot: 1, day: 'lower' });
+  const rotated = L.rotateSection(plan, 'upper', new Date('2026-12-12T12:00:00'));
+  assert.equal(rotated.sectionRotation.upper, 1);
+  assert.equal(rotated.sectionRotation.lower, 0);
+  const afterUpper = L.buildSession({
+    library: Lib.library, plan: rotated, week: 2, slot: 0, day: 'upper',
+    workouts: workouts
+  });
+  const afterLower = L.buildSession({ library: Lib.library, plan: rotated, week: 2, slot: 1, day: 'lower' });
+  const ids = function (session) { return session.exercises.map(function (ex) { return ex.id; }).join(','); };
+  assert.notEqual(ids(beforeUpper), ids(afterUpper));
+  assert.equal(ids(beforeLower), ids(afterLower));
+  const again = L.progressReport(workouts, rotated, new Date('2026-12-12T18:00:00'));
+  assert.equal(again.sections.find(function (row) { return row.id === 'upper'; }).ready, false);
+  assert.equal(L.normalizePlan(rotated).sectionRotation.upper, 1);
+});
+
+test('full body progress is tracked as its own section', function () {
+  const plan = L.normalizePlan({ goal: 'muscle', days: 3, split: 'full', blockStart: '2026-12-01' }, new Date('2026-12-01'));
+  assert.deepEqual(L.planSections(plan), ['full']);
+  const workouts = [
+    { date: '2026-12-02T08:00:00', plan: { day: 'full', mode: 'strength' }, exercises: [{ id: 2, completedSets: [{ weight: 20, reps: 10 }] }] },
+    { date: '2026-12-05T08:00:00', plan: { day: 'full', mode: 'strength' }, exercises: [{ id: 2, completedSets: [{ weight: 22, reps: 10 }] }] }
+  ];
+  const report = L.progressReport(workouts, plan, new Date('2026-12-06T12:00:00'));
+  assert.equal(report.sections.length, 1);
+  assert.equal(report.sections[0].id, 'full');
+  assert.equal(report.sections[0].ready, true);
+});
