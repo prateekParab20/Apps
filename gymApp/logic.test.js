@@ -723,6 +723,18 @@ test('dumbbells without a bench do not program bench presses', function () {
   assert.equal(L.availableForEquipment({ name: 'Dumbbell Bench Press', description: 'Lie on bench.' }, bells), false);
   assert.equal(L.availableForEquipment({ name: 'Floor Press', description: 'Lie on floor, press dumbbells.' }, bells), true);
   assert.equal(L.availableForEquipment({ name: 'Incline Dumbbell Press' }, ['dumbbells', 'bench']), true);
+  assert.equal(L.availableForEquipment({ name: 'Dumbbell Bench' }, ['dumbbells']), false);
+  assert.equal(L.availableForEquipment({ name: 'Incline Push-Up' }, ['dumbbells', 'chair']), false);
+  assert.equal(L.availableForEquipment({ name: 'Dumbbell Bench' }, ['dumbbells', 'bench']), true);
+  assert.equal(L.availableForEquipment({ name: 'Seated Dumbbell Shoulder Press' }, ['dumbbells']), true);
+  const standingPress = L.fitExerciseForGear({ name: 'Seated Dumbbell Shoulder Press', description: 'Sit with back supported.' }, ['dumbbells']);
+  assert.equal(standingPress.name, 'Standing Dumbbell Shoulder Press');
+  assert.ok(!/bench|sit /i.test(standingPress.description));
+  const floorRow = L.fitExerciseForGear({ name: 'Single Arm Dumbbell Row', description: 'Support on bench or knee.' }, ['dumbbells']);
+  assert.ok(!/bench/i.test(floorRow.description));
+  const chairCopenhagen = L.fitExerciseForGear({ name: 'Copenhagen Plank (modified)', description: 'Top leg supported on bench.' }, ['chair']);
+  assert.ok(/chair/i.test(chairCopenhagen.description));
+  assert.ok(!/bench/i.test(chairCopenhagen.description));
   const adapted = L.adaptExercisesForEquipment(Lib.programs.push.exercises, Lib.library, bells);
   assert.ok(adapted.length >= 4);
   adapted.forEach(function (ex) {
@@ -849,6 +861,31 @@ test('home library demos stay off commercial-gym photo frames', function () {
   assert.ok(/Dumbbell_Bicep_Curl/.test(Media.photoUrl(206, ['dumbbells']) || ''), 'dumbbell curl should keep its demo when dumbbells are selected');
   assert.ok(/media\/photos\/push-up/.test(Media.photoUrl(705, ['bodyweight']) || ''), 'push-up should keep its home demo');
   assert.equal(Media.photoUrl(102, ['dumbbells']), null);
+  assert.ok(/Bent_Over_Two-Dumbbell_Row/.test(Media.photoUrl(204, ['dumbbells']) || ''), 'row without a bench should not use the bench demo');
+  assert.ok(/One-Arm_Dumbbell_Row/.test(Media.photoUrl(204, ['dumbbells', 'bench']) || ''), 'row keeps the bench demo when a bench is selected');
+  assert.ok(/Standing_Dumbbell_Press/.test(Media.photoUrl(103, ['dumbbells', 'chair']) || ''), 'shoulder press without a bench should stand');
+  assert.ok(/Seated_Dumbbell_Press/.test(Media.photoUrl(103, ['dumbbells', 'bench']) || ''), 'shoulder press keeps the bench demo when a bench is selected');
+  assert.equal(Media.photoUrl(728, ['dumbbells']), null);
+  assert.ok(/Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension/.test(Media.photoUrl(746, ['dumbbells']) || ''));
+  assert.equal(Media.photoUrl(843, ['bands']), null);
+});
+
+test('sessions without a bench never show a bench move or bench demo', function () {
+  [['dumbbells'], ['dumbbells', 'chair'], ['bodyweight'], ['bands']].forEach(function (equipment) {
+    const plan = L.normalizePlan({
+      goal: 'strength', days: 4, split: 'upper-lower', equipment: equipment, gearChosen: true, blockStart: '2026-12-15'
+    }, new Date('2026-12-19'));
+    for (let slot = 0; slot < 4; slot += 1) {
+      const session = L.buildSession({ library: Lib.library, plan: plan, week: 1, slot: slot, now: new Date('2026-12-19') });
+      session.exercises.forEach(function (ex) {
+        const fitted = L.fitExerciseForGear(ex, equipment);
+        const text = [fitted.name, fitted.description, fitted.cue].join(' ');
+        assert.ok(!/\bbench\b/i.test(text), equipment.join('+') + ' programmed ' + fitted.name + ': ' + text);
+        const url = Media.photoUrl(fitted.id, equipment) || '';
+        assert.ok(!/bench|incline|One-Arm_Dumbbell_Row|Seated_Dumbbell_Press|Seated_Bent-Over_Rear_Delt|Tricep_Dumbbell_Kickback|Seated_Band_Hamstring/i.test(url), fitted.name + ' ' + url);
+      });
+    }
+  });
 });
 
 test('some home bodyweight moves are labeled Home outside the Home category', function () {

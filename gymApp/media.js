@@ -58,10 +58,27 @@
     return false;
   }
 
+  function benchSelected(equipment) {
+    if (gymSelected(equipment)) return true;
+    return Array.isArray(equipment) && equipment.indexOf('bench') >= 0;
+  }
+
+  /* These demos show the lifter on a bench. Use a standing version when no bench was selected. */
+  const NO_BENCH_PHOTO = {
+    'One-Arm_Dumbbell_Row/0.jpg': 'Bent_Over_Two-Dumbbell_Row/0.jpg',
+    'Seated_Dumbbell_Press/0.jpg': 'Standing_Dumbbell_Press/0.jpg',
+    'Tricep_Dumbbell_Kickback/0.jpg': 'Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension/0.jpg'
+  };
+  const BENCH_ONLY_DEMO = /bench|incline|Seated_Bent-Over_Rear_Delt_Raise|Seated_Band_Hamstring_Curl|Dumbbell_Lying_Rear|Lying_Rear_Delt|Reverse_Flyes/i;
+
   function photoUrl(id, equipment) {
     if (id == null || id === '') return null;
-    const path = PHOTOS[String(id)];
+    let path = PHOTOS[String(id)];
     if (!path) return null;
+    if (!benchSelected(equipment) && path.indexOf('local:') !== 0) {
+      if (NO_BENCH_PHOTO[path]) path = NO_BENCH_PHOTO[path];
+      else if (BENCH_ONLY_DEMO.test(path) && !/dip/i.test(path)) return null;
+    }
     let url;
     if (/^https?:\/\//i.test(path)) url = path;
     else if (path.indexOf('local:') === 0) url = LOCAL_BASE + path.slice(6);
@@ -71,8 +88,6 @@
         if (HOME_UNSAFE_LOCAL.test(url)) return null;
         return url;
       }
-      const benchOk = Array.isArray(equipment) ? equipment.indexOf('bench') >= 0 : equipment === 'gym';
-      if (!benchOk && /bench|incline/i.test(path) && !/dip/i.test(path)) return null;
       /* Show the real demo when the move uses gear they selected. Bodyweight stays on local art. */
       if (EQUIPMENT_DEMO.test(url) || EQUIPMENT_DEMO.test(path)) return url;
       return null;

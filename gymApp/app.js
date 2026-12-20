@@ -215,8 +215,12 @@
     return !!Media.photoUrl(visualId, state.plan && state.plan.equipment);
   }
 
+  function fittedExercise(ex) {
+    return ex ? L.fitExerciseForGear(ex, state.plan && state.plan.equipment) : ex;
+  }
+
   function availableLibrary() {
-    return L.filterLibraryByEquipment(Lib.library, state.plan && state.plan.equipment).filter(hasDemo);
+    return L.filterLibraryByEquipment(Lib.library, state.plan && state.plan.equipment).filter(hasDemo).map(fittedExercise);
   }
 
   function loadedMobilityDetail(equipment) {
@@ -258,11 +262,12 @@
     }
     const q = state.query.trim().toLowerCase();
     if (!q) return true;
-    return [ex.name, (ex.muscles || []).join(' '), exercisePlace(ex), ex.cue || ''].join(' ').toLowerCase().indexOf(q) !== -1;
+    const fitted = fittedExercise(ex);
+    return [fitted.name, ex.name, (ex.muscles || []).join(' '), exercisePlace(ex), fitted.cue || '', ex.cue || ''].join(' ').toLowerCase().indexOf(q) !== -1;
   }
 
   function filteredLibrary() {
-    return Lib.library.filter(libraryMatches).slice().sort(function (a, b) {
+    return Lib.library.filter(libraryMatches).map(fittedExercise).sort(function (a, b) {
       return a.name.localeCompare(b.name);
     });
   }
@@ -2107,20 +2112,21 @@
       : '<p class="footnote tight">Log this exercise twice and a chart of volume and estimated 1RM shows up here.</p>';
     const alts = (ex.alternatives || []).map(function (name) {
       const match = state.session ? L.resolveExerciseByName(Lib.all, name) : null;
-      if (match && !L.availableForEquipment(match, state.plan.equipment)) return '';
-      if (!match && !L.availableForEquipment({ name: name }, state.plan.equipment)) return '';
-      if (match && !sameId(match.id, ex.id) &&
+      if (!match || !L.availableForEquipment(match, state.plan.equipment) || !hasDemo(match)) return '';
+      const fitted = fittedExercise(match);
+      if (!sameId(match.id, ex.id) &&
           !(state.sessionExercises || []).some(function (item) { return sameId(item.id, match.id); })) {
         return '<button class="log-row lib-row" data-action="do-swap" data-id="' + esc(match.id) + '">' +
-          exerciseVisual(match, 'sm') +
-          '<span class="choice-copy"><strong>' + esc(name) + '</strong><small>Alternative · ' + esc(match.name) + '</small></span></button>';
+          exerciseVisual(fitted, 'sm') +
+          '<span class="choice-copy"><strong>' + esc(fitted.name) + '</strong><small>Alternative</small></span></button>';
       }
-      if (match && sameId(match.id, ex.id)) {
+      if (sameId(match.id, ex.id)) {
         /* Chair Dip aliases to Bench Dip. Offer the home name instead of hiding the swap. */
         if (String(name || '').toLowerCase() === String(ex.name || '').toLowerCase()) return '';
+        if (!L.availableForEquipment({ name: name }, state.plan.equipment)) return '';
         return '<button class="log-row" data-action="swap-name" data-name="' + esc(name) + '"><span class="choice-copy"><strong>' + esc(name) + '</strong><small>Alternative</small></span></button>';
       }
-      return '<button class="log-row" data-action="swap-name" data-name="' + esc(name) + '"><span class="choice-copy"><strong>' + esc(name) + '</strong><small>Alternative</small></span></button>';
+      return '';
     }).join('');
     return '<h1 style="font-size:28px">' + esc(ex.name) + '</h1>' +
       exerciseVisual(ex, 'lg') +
@@ -2138,7 +2144,8 @@
   }
 
   function exerciseForHowTo(id) {
-    return sessionExercise(id) || Lib.byId[id] || Lib.all.find(function (ex) { return sameId(ex.id, id); });
+    const found = sessionExercise(id) || Lib.byId[id] || Lib.all.find(function (ex) { return sameId(ex.id, id); });
+    return fittedExercise(found);
   }
 
   function pickSheet() {
@@ -2150,16 +2157,19 @@
       if (alts.length && !q) {
         const suggested = alts.map(function (name) {
           const match = L.resolveExerciseByName(Lib.all, name);
-          if (match && current && !sameId(match.id, current.id) &&
-              L.availableForEquipment(match, state.plan.equipment) &&
+          if (!match || !current || !L.availableForEquipment(match, state.plan.equipment) || !hasDemo(match)) return '';
+          const fitted = fittedExercise(match);
+          if (!sameId(match.id, current.id) &&
               !state.sessionExercises.some(function (item) { return sameId(item.id, match.id); })) {
             return '<button class="log-row lib-row" data-action="do-swap" data-id="' + esc(match.id) + '">' +
-              exerciseVisual(match, 'sm') +
-              '<span class="choice-copy"><strong>' + esc(name) + '</strong><small>' + esc(match.name) + '</small></span></button>';
+              exerciseVisual(fitted, 'sm') +
+              '<span class="choice-copy"><strong>' + esc(fitted.name) + '</strong><small>Alternative</small></span></button>';
           }
-          if (match && !L.availableForEquipment(match, state.plan.equipment)) return '';
-          if (!match && !L.availableForEquipment({ name: name }, state.plan.equipment)) return '';
-          return '<button class="log-row" data-action="swap-name" data-name="' + esc(name) + '"><span class="choice-copy"><strong>' + esc(name) + '</strong></span></button>';
+          if (sameId(match.id, current.id) && String(name || '').toLowerCase() !== String(current.name || '').toLowerCase() &&
+              L.availableForEquipment({ name: name }, state.plan.equipment)) {
+            return '<button class="log-row" data-action="swap-name" data-name="' + esc(name) + '"><span class="choice-copy"><strong>' + esc(name) + '</strong></span></button>';
+          }
+          return '';
         }).join('');
         if (suggested) html += '<div class="section-label">Suggested</div><div class="group">' + suggested + '</div>';
       }
@@ -2510,6 +2520,7 @@
       toast('That move needs equipment you did not pick.');
       return;
     }
+    ex = fittedExercise(ex);
     if (sameId(ex.id, oldId)) {
       closeSheet();
       return;

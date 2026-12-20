@@ -1077,8 +1077,9 @@
     if (/bench dip|chair dip/.test(name)) needs.push('bench');
     else if (/decline push-up|bulgarian|rear foot|copenhagen|sit-to-stand|chair squat|standing hip extension|countertop push-up/.test(name)) needs.push('support');
     if (/inverted row/.test(name)) needs.push('row-support');
-    if (/bench press|incline dumbbell|incline curl|dumbbell pullover|flat dumbbell|single-arm dumbbell press/.test(name)) needs.push('bench');
-    if (/seated dumbbell/.test(name)) needs.push('support');
+    if (/bench press|incline dumbbell|incline curl|incline push-up|incline push up|dumbbell pullover|flat dumbbell|single-arm dumbbell press/.test(name)) needs.push('bench');
+    if (/\bbench\b/.test(name) && !/chair dip/.test(name) && needs.indexOf('bench') < 0) needs.push('bench');
+    if (/seated dumbbell curl|seated dumbbell wrist/.test(name)) needs.push('support');
     if (/\bbench\b/.test(text) && !/bench dip|chair dip|or knee|bench or/.test(text) && needs.indexOf('support') < 0 && needs.indexOf('bench') < 0 && /press|curl|pullover|thrust|row/.test(name)) needs.push('bench');
     if (/pallof/.test(name) && /cable/.test(text)) return ['gym'];
     if (needs.length) return uniqueNeeds(needs);
@@ -1120,9 +1121,23 @@
       if (copy.description) copy.description = String(copy.description).replace(/bench/ig, 'chair');
       if (copy.cue) copy.cue = String(copy.cue).replace(/bench/ig, 'chair');
     }
-    if (/bulgarian|rear foot/i.test(name) && !hasGear(equipment, 'bench') && hasGear(equipment, 'chair')) {
+    if (/bulgarian|rear foot|copenhagen/i.test(name) && !hasGear(equipment, 'bench') && hasGear(equipment, 'chair')) {
       if (copy.description) copy.description = String(copy.description).replace(/bench/ig, 'chair');
       if (copy.cue) copy.cue = String(copy.cue).replace(/bench/ig, 'chair');
+    }
+    if (!hasGear(equipment, 'bench')) {
+      if (/single arm dumbbell row|one-arm dumbbell row/i.test(name)) {
+        copy.description = 'Hinge forward and row the dumbbell to your hip. Keep your torso still.';
+        copy.cue = 'Pull your elbow back. Do not twist.';
+      }
+      if (/seated dumbbell shoulder press/i.test(name)) {
+        copy.name = 'Standing Dumbbell Shoulder Press';
+        copy.description = 'Stand tall and press the dumbbells overhead. Lower to ear level.';
+        copy.cue = 'Brace your core. Do not lean back.';
+      }
+      if (/kickback/i.test(name) && /dumbbell/i.test(name)) {
+        copy.description = 'Hinge forward, keep your upper arm still, and extend your forearm back.';
+      }
     }
     return copy;
   }
