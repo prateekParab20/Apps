@@ -890,6 +890,24 @@
 
   const PLAN_GOALS = ['strength', 'muscle', 'mobility', 'mixed'];
   const PLAN_EQUIPMENT = ['gym', 'home-weights', 'calisthenics', 'home'];
+  const PLAN_GEAR = ['bodyweight', 'chair', 'dumbbells', 'kettlebell', 'bench', 'bar', 'dip', 'bands', 'gym'];
+  const LEGACY_GEAR = {
+    gym: ['gym'],
+    home: ['bodyweight'],
+    'home-weights': ['dumbbells', 'kettlebell'],
+    calisthenics: ['bodyweight', 'bar']
+  };
+  const GEAR_LABEL = {
+    bodyweight: 'Bodyweight',
+    chair: 'Chair',
+    dumbbells: 'Dumbbells',
+    kettlebell: 'Kettlebell',
+    bench: 'Bench',
+    bar: 'Pull-up bar',
+    dip: 'Dip bars',
+    bands: 'Bands',
+    gym: 'Gym'
+  };
   const PLAN_GROUPS = ['push', 'pull', 'legs', 'core'];
   const EMPHASIS_CYCLE = [
     ['push', 'pull'],
@@ -950,12 +968,14 @@
     const blockStart = /^\d{4}-\d{2}-\d{2}$/.test(source.blockStart) ? source.blockStart : isoDay(now || new Date());
     const split = source.split === 'push-pull' || source.split === 'full' || source.split === 'upper-lower'
       ? source.split : 'upper-lower';
-    const equipment = PLAN_EQUIPMENT.indexOf(source.equipment) >= 0 ? source.equipment : 'gym';
+    const equipment = normalizeGear(source.gear || source.equipment, true);
     return {
       goal: goal,
       days: days,
       split: split,
       equipment: equipment,
+      gear: equipment.slice(),
+      gearChosen: source.gearChosen === true,
       name: String(source.name || '').trim(),
       onboarded: source.onboarded === true,
       emphasis: emphasis,
@@ -987,37 +1007,125 @@
     return 'Upper / Lower';
   }
 
+  function normalizeGear(value, fallbackGym) {
+    const out = [];
+    function add(item) {
+      if (PLAN_GEAR.indexOf(item) >= 0 && out.indexOf(item) < 0) out.push(item);
+    }
+    if (Array.isArray(value)) {
+      value.forEach(add);
+      return out;
+    }
+    if (typeof value === 'string' && LEGACY_GEAR[value]) return LEGACY_GEAR[value].slice();
+    if (typeof value === 'string' && PLAN_GEAR.indexOf(value) >= 0) return [value];
+    return fallbackGym ? ['gym'] : [];
+  }
+
   function normalizeEquipment(value) {
-    return PLAN_EQUIPMENT.indexOf(value) >= 0 ? value : 'gym';
+    return normalizeGear(value, true);
+  }
+
+  function gearSet(equipment) {
+    const list = normalizeGear(equipment, false);
+    const set = {};
+    list.forEach(function (item) { set[item] = true; });
+    if (set.gym) PLAN_GEAR.forEach(function (item) { set[item] = true; });
+    if (list.length) set.bodyweight = true;
+    return set;
+  }
+
+  function hasGear(equipment, item) {
+    return !!gearSet(equipment)[item];
+  }
+
+  function isGym(equipment) {
+    return normalizeGear(equipment, false).indexOf('gym') >= 0;
   }
 
   function equipmentLabel(equipment) {
-    if (equipment === 'home') return 'Home';
-    if (equipment === 'home-weights') return 'Home with weights';
-    if (equipment === 'calisthenics') return 'Calisthenics';
-    return 'Gym';
+    const list = normalizeGear(equipment, false);
+    if (!list.length) return '';
+    if (list.indexOf('gym') >= 0) return 'Gym';
+    const picked = list.filter(function (item) { return item !== 'bodyweight'; });
+    if (!picked.length) return 'Home';
+    return picked.map(function (item) { return GEAR_LABEL[item] || item; }).join(', ');
+  }
+
+  function uniqueNeeds(list) {
+    const out = [];
+    (list || []).forEach(function (item) {
+      if (item && out.indexOf(item) < 0) out.push(item);
+    });
+    return out;
+  }
+
+  /* Concrete gear a move needs. A bench is never implied by dumbbells or floor space. */
+  function requiredNeeds(ex) {
+    if (!ex) return ['gym'];
+    if (Array.isArray(ex.needs) && ex.needs.length) return uniqueNeeds(ex.needs);
+    const name = String(ex.name || '').toLowerCase();
+    const cat = String(ex.category || '');
+    const text = (name + ' ' + String(ex.description || '') + ' ' + String(ex.cue || '')).toLowerCase();
+    if (/smith|machine|cable|pec deck|leg press|hack squat|landmine|trap bar|assisted (pull-up|dip)|captain'?s chair|preacher|reverse pec|elliptical|rowing machine|bike \(stationary\)|battle rope|medicine ball|stability ball|foam roller|box jump|box squat/.test(name)) return ['gym'];
+    if (/barbell|pendlay|meadows|t-bar|front squat|sumo deadlift|conventional deadlift|good morning|close-grip bench|skull crusher|hip thrust|seal row|helms row|spider curl|jm press/.test(name) && name.indexOf('dumbbell') < 0 && name.indexOf('band') < 0) return ['gym'];
+    const needs = [];
+    if (/\bbands?\b/.test(name) || /resistance band/.test(name)) needs.push('bands');
+    if (/kettlebell/.test(name)) needs.push('kettlebell');
+    else if (/dumbbell/.test(name)) needs.push('dumbbells');
+    else if (/goblet|farmer|\bhalo\b|floor press|windmill|thruster|kettlebell swing/.test(name) && needs.indexOf('bands') < 0) needs.push('weights');
+    if (cat === 'Pull-up Bar' || /pull-up|chin-up|muscle-up|toes-to-bar|dead hang|active hang|scapular depression|hanging (knee|leg|scapular)/.test(name)) needs.push('bar');
+    if (/chest dip|parallel bar/.test(name)) needs.push('dip');
+    if (/bench dip|chair dip/.test(name)) needs.push('bench');
+    else if (/decline push-up|bulgarian|rear foot|copenhagen|sit-to-stand|chair squat|standing hip extension|countertop push-up/.test(name)) needs.push('support');
+    if (/inverted row/.test(name)) needs.push('row-support');
+    if (/bench press|incline dumbbell|incline curl|dumbbell pullover|flat dumbbell|single-arm dumbbell press/.test(name)) needs.push('bench');
+    if (/seated dumbbell/.test(name)) needs.push('support');
+    if (/\bbench\b/.test(text) && !/bench dip|chair dip|or knee|bench or/.test(text) && needs.indexOf('support') < 0 && needs.indexOf('bench') < 0 && /press|curl|pullover|thrust|row/.test(name)) needs.push('bench');
+    if (/pallof/.test(name) && /cable/.test(text)) return ['gym'];
+    if (needs.length) return uniqueNeeds(needs);
+    if (ex.gear === 'gym') return ['gym'];
+    if (ex.gear === 'band') return ['bands'];
+    if (ex.gear === 'bar') return ['bar'];
+    if (ex.gear === 'weights') return ['weights'];
+    if (/walking lunge|lateral lunge|reverse lunge|split squat|step-up|push-up|cossack|glute bridge|plank|crunch|stretch/.test(name) && !/barbell|smith|machine|cable|dumbbell|kettlebell/.test(name)) return [];
+    if (cat === 'Home' || cat === 'Core' || cat === 'Calisthenics') return [];
+    if (cat === 'Gym') return ['gym'];
+    if (/push-up|\bsquat\b|plank|dead bug/.test(name)) return [];
+    return ['gym'];
   }
 
   /* What the move needs: bodyweight, a band, a bar, free weights, or a full gym. */
   function requiredGear(ex) {
-    if (!ex) return 'gym';
-    if (ex.gear === 'bodyweight' || ex.gear === 'band' || ex.gear === 'bar' || ex.gear === 'weights' || ex.gear === 'gym') return ex.gear;
-    const name = String(ex.name || '').toLowerCase();
-    const cat = String(ex.category || '');
-    const text = (name + ' ' + String(ex.description || '') + ' ' + String(ex.cue || '')).toLowerCase();
-    if (/smith|machine|cable|pec deck|leg press|hack squat|landmine|trap bar|assisted (pull-up|dip)|captain'?s chair|preacher|reverse pec|elliptical|rowing machine|bike \(stationary\)|battle rope|medicine ball|stability ball|foam roller|box jump/.test(name)) return 'gym';
-    if (/\bbands?\b/.test(name) || /resistance band/.test(text)) return 'band';
-    if (/barbell|pendlay|meadows|t-bar|front squat|sumo deadlift|conventional deadlift|good morning|close-grip bench/.test(name) && name.indexOf('dumbbell') < 0) return 'gym';
-    if (cat === 'Pull-up Bar' || /pull-up|chin-up|muscle-up|toes-to-bar|dead hang|active hang|scapular depression|hanging (knee|leg|scapular)/.test(name)) return 'bar';
-    if (/chest dip|parallel bar/.test(name)) return 'bar';
-    if (/\bdip\b/.test(name) && !/assisted|machine|weighted/.test(name)) return 'bodyweight';
-    if (/kettlebell|dumbbell|\bgoblet\b|farmer|\bhalo\b|floor press/.test(name)) return 'weights';
-    if (/walking lunge|lateral lunge|reverse lunge|split squat|bulgarian|step-up|push-up|cossack|glute bridge|plank|crunch|stretch/.test(name) && !/barbell|smith|machine|cable|dumbbell|kettlebell/.test(name)) return 'bodyweight';
-    if (/pallof/.test(name) && /cable/.test(text)) return 'gym';
-    if (cat === 'Home' || cat === 'Core' || cat === 'Calisthenics') return 'bodyweight';
-    if (cat === 'Gym') return 'gym';
-    if (/push-up|\bsquat\b|plank|dead bug/.test(name)) return 'bodyweight';
-    return 'gym';
+    const needs = requiredNeeds(ex);
+    if (needs.indexOf('gym') >= 0) return 'gym';
+    if (needs.indexOf('bar') >= 0 || needs.indexOf('dip') >= 0) return 'bar';
+    if (needs.indexOf('bands') >= 0) return 'band';
+    if (needs.indexOf('weights') >= 0 || needs.indexOf('dumbbells') >= 0 || needs.indexOf('kettlebell') >= 0) return 'weights';
+    return 'bodyweight';
+  }
+
+  function needsMet(need, have) {
+    if (need === 'weights') return !!(have.dumbbells || have.kettlebell || have.gym);
+    if (need === 'support') return !!(have.chair || have.bench || have.gym);
+    if (need === 'row-support') return !!(have.bar || have.chair || have.bench || have.gym);
+    if (need === 'bodyweight') return true;
+    return !!have[need];
+  }
+
+  function fitExerciseForGear(ex, equipment) {
+    if (!ex) return ex;
+    const copy = clone(ex);
+    const name = String(copy.name || '');
+    if (/^bench dip$/i.test(name) && !hasGear(equipment, 'bench') && hasGear(equipment, 'chair')) {
+      copy.name = 'Chair Dip';
+      if (copy.description) copy.description = String(copy.description).replace(/bench/ig, 'chair');
+      if (copy.cue) copy.cue = String(copy.cue).replace(/bench/ig, 'chair');
+    }
+    if (/bulgarian|rear foot/i.test(name) && !hasGear(equipment, 'bench') && hasGear(equipment, 'chair')) {
+      if (copy.description) copy.description = String(copy.description).replace(/bench/ig, 'chair');
+      if (copy.cue) copy.cue = String(copy.cue).replace(/bench/ig, 'chair');
+    }
+    return copy;
   }
 
   /* Same movement under two titles, such as Bulgarian Split Squat and the rear-foot label. */
@@ -1031,29 +1139,28 @@
   }
 
   function availableForEquipment(ex, equipment) {
-    const need = requiredGear(ex);
-    const gear = normalizeEquipment(equipment);
-    if (gear === 'gym') return true;
-    if (gear === 'home-weights') return need === 'bodyweight' || need === 'weights' || need === 'band';
-    if (gear === 'calisthenics') return need === 'bodyweight' || need === 'bar';
-    return need === 'bodyweight';
+    const have = gearSet(equipment);
+    if (!normalizeGear(equipment, false).length) return false;
+    if (have.gym) return true;
+    return requiredNeeds(ex).every(function (need) { return needsMet(need, have); });
   }
 
   function placeLabel(ex, equipment) {
     if (!ex) return '';
-    if (normalizeEquipment(equipment) === 'gym') {
+    if (isGym(equipment)) {
       if (ex.category) return ex.category;
       const need = requiredGear(ex);
       if (need === 'bar') return 'Pull-up Bar';
       if (need === 'bodyweight') return 'Home';
       return 'Gym';
     }
+    const needs = requiredNeeds(ex);
+    if (needs.indexOf('bar') >= 0 || needs.indexOf('dip') >= 0) return 'Bar';
+    if (needs.indexOf('dumbbells') >= 0 || needs.indexOf('kettlebell') >= 0 || needs.indexOf('weights') >= 0) return 'Weights';
+    if (needs.indexOf('bands') >= 0) return 'Band';
+    if (needs.indexOf('gym') >= 0) return 'Gym';
+    if (needs.indexOf('bench') >= 0) return 'Bench';
     if (ex.category && ex.category !== 'Gym') return ex.category;
-    const need = requiredGear(ex);
-    if (need === 'bar') return 'Bar';
-    if (need === 'weights') return 'Weights';
-    if (need === 'band') return 'Band';
-    if (need === 'gym') return 'Gym';
     return 'Home';
   }
 
@@ -1138,7 +1245,7 @@
       if (!ex) return;
       if (availableForEquipment(ex, equipment) && !taken(ex)) {
         remember(ex);
-        out.push(clone(ex));
+        out.push(fitExerciseForGear(ex, equipment));
         return;
       }
       let found = null;
@@ -1152,7 +1259,7 @@
       if (!found) found = bestReplacement(ex, avail, used, usedName);
       if (!found) return;
       remember(found);
-      const copy = clone(found);
+      const copy = fitExerciseForGear(found, equipment);
       if (ex.sets) copy.sets = ex.sets;
       if (ex.reps) copy.reps = ex.reps;
       if (ex.rest != null) copy.rest = ex.rest;
@@ -2119,7 +2226,7 @@
       const pool = poolFor(library, part.group, part.kind);
       const seed = plan.variation * 100 + week * 17 + slot * 5 + partIndex * 3 + plan.blockIndex + (layout.variant || 0) * 11;
       pickExercises(pool, part.count, seed, avoid.concat(chosen.map(function (ex) { return ex.id; })), part.group, part.kind, part.bias).forEach(function (ex) {
-        chosen.push(schemeFor(ex, plan.goal, week, part.kind));
+        chosen.push(schemeFor(fitExerciseForGear(ex, plan.equipment), plan.goal, week, part.kind));
       });
     });
     const slotOut = forcedDay
@@ -2147,8 +2254,7 @@
   ];
 
   function loadedMobilitySession(library, equipment) {
-    const gear = normalizeEquipment(equipment);
-    const useLoad = gear === 'gym' || gear === 'home-weights';
+    const useLoad = hasGear(equipment, 'dumbbells') || hasGear(equipment, 'kettlebell') || isGym(equipment);
     const byId = {};
     (library || []).forEach(function (ex) { if (ex && ex.id != null) byId[String(ex.id)] = ex; });
     return LOADED_MOBILITY.map(function (row) {
@@ -2174,7 +2280,7 @@
       const pool = poolFor(avail, group, 'main');
       pickExercises(pool, count, 21 + index * 3, used, group, 'main').forEach(function (ex) {
         used.push(ex.id);
-        const copy = clone(ex);
+        const copy = fitExerciseForGear(ex, equipment);
         copy.sets = copy.sets || 3;
         out.push(copy);
       });
@@ -2266,8 +2372,14 @@
     splitLabel: splitLabel,
     equipmentLabel: equipmentLabel,
     normalizeEquipment: normalizeEquipment,
+    normalizeGear: normalizeGear,
+    hasGear: hasGear,
+    isGym: isGym,
     requiredGear: requiredGear,
+    requiredNeeds: requiredNeeds,
+    fitExerciseForGear: fitExerciseForGear,
     availableForEquipment: availableForEquipment,
+    PLAN_GEAR: PLAN_GEAR,
     placeLabel: placeLabel,
     movementKey: movementKey,
     filterLibraryByEquipment: filterLibraryByEquipment,
