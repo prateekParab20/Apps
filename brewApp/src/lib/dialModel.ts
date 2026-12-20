@@ -302,20 +302,66 @@ export function buildSuggestedRecipe(
 
   const pool = relevantRatings(ratings, { ...base, drink });
   const advice = applyDialModel(base, pool, "aggressive");
-  const learned = drinkRatings.length > 0;
   const hints = beanDialHints(coffee, personal);
   const beanName =
     personal?.name ||
     (coffee ? `${coffee.name} · ${coffee.country}` : null);
+  const latest = drinkRatings[0];
+
+  // After a rating, the Suggested slot is the next shot to try — not a repeat
+  // of the dial that was just rated.
+  if (latest) {
+    const ratedKey = shotKey(latest.snapshot);
+    const candidates = chooseNextStyle(forDrink, latest);
+    let chosen = candidates[0] ?? best ?? classic;
+    let nextRecipe = chosen
+      ? recipeFromStyle(chosen, drink, ratings, coffee, personal)
+      : advice.recipe;
+    for (const style of candidates) {
+      const built = recipeFromStyle(style, drink, ratings, coffee, personal);
+      if (shotKey(built) !== ratedKey) {
+        chosen = style;
+        nextRecipe = built;
+        break;
+      }
+    }
+    if (shotKey(nextRecipe) === ratedKey) {
+      nextRecipe = {
+        ...nextRecipe,
+        grindSize: clamp(
+          nextRecipe.grindSize + (latest.stars <= 3 ? -1 : 1),
+          8,
+          20,
+        ),
+      };
+    }
+    const styleName = chosen?.beanLabel ?? "next dial";
+    const notes = [
+      `Next shot from your ${ratingPhrase(latest)} rating`,
+      styleName,
+    ].join(" · ");
+    return {
+      ...nextRecipe,
+      id: `suggested-${drink}`,
+      starterId: `suggested-${drink}`,
+      suggestedStyleId: chosen?.starterId ?? chosen?.id,
+      drink,
+      beanLabel: `Suggested · ${styleName}`,
+      roastLevel: nextRecipe.roastLevel,
+      tastingNotes: notes,
+      doseGrams: roundDose(nextRecipe.doseGrams),
+      yieldGrams: Math.round(nextRecipe.yieldGrams),
+      ratio: round1(nextRecipe.yieldGrams / Math.max(nextRecipe.doseGrams, 0.1)),
+      avgRating: averageStars(ratings, `suggested-${drink}`).avg,
+      ratingCount: averageStars(ratings, `suggested-${drink}`).count,
+    };
+  }
 
   const notes = [
     ...(hints.length ? hints.slice(0, 2) : []),
-    learned
-      ? advice.rationale[0] ??
-        `Tuned from ${drinkRatings.length} of your ${drink} ratings`
-      : hasBag
-        ? "Bag dial first — rate shots to personalize further"
-        : "Rate a few shots — this slot will evolve from your taste tags",
+    hasBag
+      ? "Bag dial first — rate shots to personalize further"
+      : "Rate a few shots — this slot will evolve from your taste tags",
   ].join(" · ");
 
   return {
@@ -329,6 +375,120 @@ export function buildSuggestedRecipe(
     avgRating: averageStars(ratings, `suggested-${drink}`).avg,
     ratingCount: averageStars(ratings, `suggested-${drink}`).count,
   };
+}
+
+function shotKey(shot: {
+  doseGrams: number;
+  grindSize: number;
+  yieldGrams: number;
+  brewTempC: number;
+  preInfusion: boolean;
+  preInfusionBar: number;
+  preInfusionSec: number;
+}): string {
+  return [
+    shot.doseGrams,
+    shot.grindSize,
+    shot.yieldGrams,
+    shot.brewTempC,
+    shot.preInfusion ? 1 : 0,
+    shot.preInfusionBar,
+    shot.preInfusionSec,
+  ].join("|");
+}
+
+function styleText(recipe: MerakiRecipe): string {
+  return `${recipe.beanLabel} ${recipe.starterId ?? recipe.id}`.toLowerCase();
+}
+
+/** Style the next suggestion should try, from the shot just rated. */
+function styleMatchers(latest: RecipeRating): ((recipe: MerakiRecipe) => boolean)[] {
+  const tags = latest.tags;
+  const wantsMoreExtraction =
+    tags.includes("sour") || tags.includes("muted");
+  const wantsShorter =
+    tags.includes("bitter") || tags.includes("weak");
+  if (wantsMoreExtraction) {
+    return [
+      (s) => /bright|lungo|long shot|light cup|long ratio/.test(styleText(s)),
+      (s) => /long pi|long pre|soft long|velvety|assertive/.test(styleText(s)),
+    ];
+  }
+  if (wantsShorter) {
+    return [
+      (s) => /short|ristretto|strong|dry foam|cortado/.test(styleText(s)),
+    ];
+  }
+  if (tags.includes("harsh")) {
+    return [
+      (s) => /long pi|long pre|soft long|velvety|assertive/.test(styleText(s)),
+    ];
+  }
+  return [];
+}
+
+function rotateStyle(
+  forDrink: MerakiRecipe[],
+  latest: RecipeRating,
+): MerakiRecipe[] {
+  if (!forDrink.length) return [];
+    const ratedId = latest.styleId ?? latest.starterId ?? latest.recipeId;
+    const idx = forDrink.findIndex((s) => (s.starterId ?? s.id) === ratedId);
+  // A suggested slot has no starter index — start after the first style so the
+  // next card is not the same classic dial that suggestion was built from.
+  const start = idx >= 0 ? idx : 0;
+  const ordered: MerakiRecipe[] = [];
+  for (let step = 1; step <= forDrink.length; step++) {
+    ordered.push(forDrink[(start + step) % forDrink.length]);
+  }
+  return ordered;
+}
+
+function chooseNextStyle(
+  forDrink: MerakiRecipe[],
+  latest: RecipeRating,
+): MerakiRecipe[] {
+  const preferred: MerakiRecipe[] = [];
+  const seen = new Set<string>();
+  const add = (recipe: MerakiRecipe | undefined) => {
+    if (!recipe) return;
+    const id = recipe.starterId ?? recipe.id;
+    if (seen.has(id)) return;
+    seen.add(id);
+    preferred.push(recipe);
+  };
+  for (const match of styleMatchers(latest)) {
+    for (const starter of forDrink) {
+      const ratedStyle = latest.styleId ?? latest.starterId ?? latest.recipeId;
+      if ((starter.starterId ?? starter.id) === ratedStyle) {
+        continue;
+      }
+      if (match(starter)) add(starter);
+    }
+  }
+  for (const starter of rotateStyle(forDrink, latest)) add(starter);
+  return preferred;
+}
+
+function ratingPhrase(latest: RecipeRating): string {
+  const taste = latest.tags.length ? ` ${latest.tags.join(", ")}` : "";
+  return `${latest.stars}★${taste}`;
+}
+
+function recipeFromStyle(
+  style: MerakiRecipe,
+  drink: MerakiRecipe["drink"],
+  ratings: RecipeRating[],
+  coffee: CatalogCoffee | null,
+  personal: PersonalBean | null,
+): MerakiRecipe {
+  const hasBag = !!(coffee || personal);
+  let base: MerakiRecipe = hasBag
+    ? adaptRecipeForBean(style, coffee, personal)
+    : { ...style };
+  const pool = relevantRatings(ratings, { ...base, drink });
+  const advice = applyDialModel(base, pool, "aggressive");
+  return advice.recipe;
 }
 
 export function averageStars(ratings: RecipeRating[], recipeId: string): {

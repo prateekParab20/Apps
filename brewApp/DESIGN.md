@@ -45,5 +45,5 @@ Avoid: a brown page wash, low-contrast type on glass, forest green, neon, purple
 - Library saved dial-ins expand in place, because Library has no dial card of its own. Brew never repeats that dial on the recipe row.
 - App shell: header, scrolling main, and tab bar share the viewport so content never sits under the nav
 - Drink chips wrap; Library tools sit in a compact toolbar
-- Brew stays on the drink, the current dial, and one recipe list. Bags are picked on Beans. Suggested appears once.
+- Brew stays on the drink, the current dial, and one recipe list. Bags are picked on Beans. Suggested appears once. After a rating, Suggested becomes the next shot, chosen from that rating.
 - Beans shows one catalog at a time: Mine, Roasters, Cupped, Retail. Search looks across all of them.

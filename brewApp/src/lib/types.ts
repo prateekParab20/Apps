@@ -96,6 +96,8 @@ export interface MerakiRecipe {
   savedAt?: string;
   /** Starter pack id when from curated library */
   starterId?: string;
+  /** Style the current Suggested card was built from, after a rating */
+  suggestedStyleId?: string;
   /** Average user rating 1–5 when shown in lists */
   avgRating?: number;
   ratingCount?: number;
@@ -114,6 +116,8 @@ export interface RecipeRating {
   id: string;
   recipeId: string;
   starterId?: string;
+  /** Style id when the rated card was a Suggested recipe */
+  styleId?: string;
   stars: number;
   tags: TasteTag[];
   note: string;
