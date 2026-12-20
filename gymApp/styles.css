@@ -556,6 +556,7 @@ html.dark .brand-hero {
   border: 1px solid var(--separator);
 }
 .chips button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: transparent; }
+.gear-hint { margin: -4px 0 8px; color: var(--secondary); font-size: 13px; }
 .gear-pills { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 4px; }
 .gear-pill {
   border: 1px solid var(--separator);

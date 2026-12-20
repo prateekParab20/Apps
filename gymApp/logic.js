@@ -1045,10 +1045,9 @@
   function equipmentLabel(equipment) {
     const list = normalizeGear(equipment, false);
     if (!list.length) return '';
-    if (list.indexOf('gym') >= 0) return 'Gym';
     const picked = list.filter(function (item) { return item !== 'bodyweight'; });
     if (!picked.length) return 'Home';
-    return picked.map(function (item) { return GEAR_LABEL[item] || item; }).join(', ');
+    return picked.map(function (item) { return item === 'gym' ? 'Full gym' : (GEAR_LABEL[item] || item); }).join(', ');
   }
 
   function uniqueNeeds(list) {

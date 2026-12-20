@@ -708,6 +708,7 @@ test('plan equipment defaults to gym and keeps a saved choice', function () {
   assert.equal(L.normalizePlan({ equipment: 'home' }, new Date()).gearChosen, false);
   assert.equal(L.equipmentLabel('home'), 'Home');
   assert.equal(L.equipmentLabel(['dumbbells', 'chair']), 'Dumbbells, Chair');
+  assert.equal(L.equipmentLabel(['bodyweight', 'dumbbells', 'bench', 'gym']), 'Dumbbells, Bench, Full gym');
   assert.equal(L.equipmentLabel('calisthenics'), 'Pull-up bar');
   assert.equal(L.requiredGear({ name: 'Chair Dip' }), 'bodyweight');
   assert.equal(L.availableForEquipment({ name: 'Chair Dip' }, 'home'), false);

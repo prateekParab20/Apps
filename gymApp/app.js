@@ -1130,10 +1130,10 @@
     return '<section class="page setup-page">' +
       (state.plan.onboarded && state.plan.gearChosen ? backBar('You') : '<p class="brand">Train local</p>') +
       '<h1 class="brand-hero">StrongLean</h1>' +
-      '<p class="lede">' + (asking ? 'What equipment do you have? Pick every option you can use. Workouts only use what you select.' : 'Update your goal, routine, and equipment. Everything stays on this device.') + '</p>' +
+      '<p class="lede">' + (asking ? 'What equipment do you have? Select every option you can use. Workouts only use what you select.' : 'Update your goal, routine, and equipment. Everything stays on this device.') + '</p>' +
       (state.plan.onboarded && state.plan.gearChosen ? '<h2 class="setup-sub">Your training</h2>' : '<h2 class="setup-sub">Get set</h2>') +
       '<label class="field" style="margin-top:18px;border-radius:12px"><span class="label">Name</span><input id="setup-name" value="' + esc(draft.name) + '" placeholder="Optional"></label>' +
-      '<div class="section-label">Equipment</div><div class="gear-pills" role="group" aria-label="Equipment">' +
+      '<div class="section-label">Equipment</div><p class="gear-hint">Select all that apply</p><div class="gear-pills" role="group" aria-label="Equipment" aria-multiselectable="true">' +
       equipBtn('bodyweight', 'Bodyweight') +
       equipBtn('chair', 'Chair or table') +
       equipBtn('dumbbells', 'Dumbbells') +
@@ -2987,10 +2987,8 @@
         const picked = Array.isArray(state.setup.equipment) ? state.setup.equipment.slice() : [];
         const value = el.dataset.value;
         const index = picked.indexOf(value);
-        if (value === 'gym') state.setup.equipment = index >= 0 ? [] : ['gym'];
-        else if (value === 'bodyweight') state.setup.equipment = index >= 0 ? [] : ['bodyweight'];
-        else if (index >= 0) state.setup.equipment = picked.filter(function (item) { return item !== value; });
-        else state.setup.equipment = picked.filter(function (item) { return item !== 'bodyweight' && item !== 'gym'; }).concat([value]);
+        if (index >= 0) state.setup.equipment = picked.filter(function (item) { return item !== value; });
+        else state.setup.equipment = picked.concat([value]);
       } else if (el.dataset.value === '3' || el.dataset.value === '4') state.setup.days = Number(el.dataset.value);
       const name = document.getElementById('setup-name');
       if (name) state.setup.name = name.value;
