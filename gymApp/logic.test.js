@@ -697,3 +697,218 @@ test('lift, mobility, and cardio use separate weekly days', function () {
   assert.ok(sat.plannedModes.indexOf('cardio') >= 0);
   assert.ok(sat.plannedModes.indexOf('strength') < 0);
 });
+
+require('./library.js');
+const Lib = global.GymLibrary;
+
+test('plan equipment defaults to gym and keeps a saved choice', function () {
+  assert.deepEqual(L.normalizePlan({}, new Date()).equipment, ['gym']);
+  assert.deepEqual(L.normalizePlan({ equipment: 'home' }, new Date()).equipment, ['bodyweight']);
+  assert.deepEqual(L.normalizePlan({ equipment: 'spaceship' }, new Date()).equipment, ['gym']);
+  assert.equal(L.normalizePlan({ equipment: 'home' }, new Date()).gearChosen, false);
+  assert.equal(L.equipmentLabel('home'), 'Home');
+  assert.equal(L.equipmentLabel(['dumbbells', 'chair']), 'Dumbbells, Chair');
+  assert.equal(L.equipmentLabel(['bodyweight', 'dumbbells', 'bench', 'gym']), 'Dumbbells, Bench, Full gym');
+  assert.equal(L.equipmentLabel('calisthenics'), 'Pull-up bar');
+  assert.equal(L.requiredGear({ name: 'Chair Dip' }), 'bodyweight');
+  assert.equal(L.availableForEquipment({ name: 'Chair Dip' }, 'home'), false);
+  assert.equal(L.availableForEquipment({ name: 'Bench Dip' }, ['chair']), false);
+  assert.equal(L.availableForEquipment({ name: 'Bench Dip' }, ['bench']), true);
+  assert.equal(L.placeLabel({ name: 'Bench Dip' }, ['bench']), 'Bench');
+});
+
+test('dumbbells without a bench do not program bench presses', function () {
+  const bells = ['dumbbells'];
+  assert.equal(L.availableForEquipment({ name: 'Incline Dumbbell Press', description: 'Set bench to 30-45 degrees.' }, bells), false);
+  assert.equal(L.availableForEquipment({ name: 'Dumbbell Bench Press', description: 'Lie on bench.' }, bells), false);
+  assert.equal(L.availableForEquipment({ name: 'Floor Press', description: 'Lie on floor, press dumbbells.' }, bells), true);
+  assert.equal(L.availableForEquipment({ name: 'Incline Dumbbell Press' }, ['dumbbells', 'bench']), true);
+  assert.equal(L.availableForEquipment({ name: 'Dumbbell Bench' }, ['dumbbells']), false);
+  assert.equal(L.availableForEquipment({ name: 'Incline Push-Up' }, ['dumbbells', 'chair']), false);
+  assert.equal(L.availableForEquipment({ name: 'Dumbbell Bench' }, ['dumbbells', 'bench']), true);
+  assert.equal(L.availableForEquipment({ name: 'Seated Dumbbell Shoulder Press' }, ['dumbbells']), true);
+  const standingPress = L.fitExerciseForGear({ name: 'Seated Dumbbell Shoulder Press', description: 'Sit with back supported.' }, ['dumbbells']);
+  assert.equal(standingPress.name, 'Standing Dumbbell Shoulder Press');
+  assert.ok(!/bench|sit /i.test(standingPress.description));
+  const floorRow = L.fitExerciseForGear({ name: 'Single Arm Dumbbell Row', description: 'Support on bench or knee.' }, ['dumbbells']);
+  assert.ok(!/bench/i.test(floorRow.description));
+  const chairCopenhagen = L.fitExerciseForGear({ name: 'Copenhagen Plank (modified)', description: 'Top leg supported on bench.' }, ['chair']);
+  assert.ok(/chair/i.test(chairCopenhagen.description));
+  assert.ok(!/bench/i.test(chairCopenhagen.description));
+  const adapted = L.adaptExercisesForEquipment(Lib.programs.push.exercises, Lib.library, bells);
+  assert.ok(adapted.length >= 4);
+  adapted.forEach(function (ex) {
+    assert.equal(L.availableForEquipment(ex, bells), true, ex.name);
+    assert.ok(!/bench|incline/i.test(ex.name), ex.name);
+  });
+  const withChair = L.adaptExercisesForEquipment(Lib.programs.push.exercises, Lib.library, ['chair']);
+  assert.ok(!withChair.some(function (ex) { return /dip|bench|incline/i.test(ex.name); }));
+  const withBench = L.adaptExercisesForEquipment(Lib.programs.push.exercises, Lib.library, ['bench']);
+  assert.ok(withBench.some(function (ex) { return /bench dip/i.test(ex.name); }));
+});
+
+test('home and calisthenics libraries drop gym-only machines', function () {
+  const home = L.filterLibraryByEquipment(Lib.library, 'home');
+  const gym = L.filterLibraryByEquipment(Lib.library, 'gym');
+  const bells = L.filterLibraryByEquipment(Lib.library, 'home-weights');
+  const bars = L.filterLibraryByEquipment(Lib.library, 'calisthenics');
+  assert.equal(gym.length, Lib.library.length);
+  assert.ok(home.length < gym.length);
+  assert.ok(home.every(function (ex) { return L.availableForEquipment(ex, 'home'); }));
+  assert.ok(!home.some(function (ex) { return /barbell back squat|leg press|cable chest fly/i.test(ex.name); }));
+  assert.ok(home.some(function (ex) { return ex.name === 'Push-Up'; }));
+  assert.ok(home.some(function (ex) { return ex.name === 'Bodyweight Cossack Reach'; }));
+  assert.ok(!home.some(function (ex) { return ex.name === 'Cossack Squat Halo'; }));
+  assert.ok(bells.some(function (ex) { return ex.name === 'Cossack Squat Halo'; }));
+  assert.ok(!bells.some(function (ex) { return ex.name === 'Barbell Back Squat'; }));
+  assert.ok(bars.some(function (ex) { return /pull-up/i.test(ex.name); }));
+  assert.ok(!bars.some(function (ex) { return ex.name === 'Kettlebell Swing'; }));
+  assert.ok(!home.some(function (ex) { return /band|pallof|cable|machine|barbell/i.test(ex.name); }));
+  assert.ok(!bars.some(function (ex) { return /band|dumbbell|kettlebell|barbell/i.test(ex.name); }));
+  assert.ok(!bells.some(function (ex) { return /bench|incline/i.test(ex.name); }));
+  const bands = L.filterLibraryByEquipment(Lib.library, ['bands']);
+  assert.ok(bands.some(function (ex) { return ex.name === 'Resistance Band Chest Press'; }));
+  assert.ok(bands.some(function (ex) { return ex.name === 'Band Good Morning'; }));
+  assert.ok(!home.some(function (ex) { return /box jump|foam roller/i.test(ex.name); }));
+  assert.ok(!bars.some(function (ex) { return /box jump|foam roller/i.test(ex.name); }));
+  assert.equal(L.placeLabel(Lib.library.find(function (ex) { return ex.name === 'Walking Lunge'; }), 'home'), 'Home');
+});
+
+test('strength sessions stay inside the chosen equipment', function () {
+  ['home', 'calisthenics', 'home-weights'].forEach(function (equipment) {
+    const plan = L.normalizePlan({
+      goal: 'strength', days: 4, split: 'upper-lower', equipment: equipment, blockStart: '2026-11-01'
+    }, new Date(2026, 10, 1));
+    const session = L.buildSession({ library: Lib.library, plan: plan, week: 1, slot: 0 });
+    assert.ok(session.exercises.length >= 4);
+    session.exercises.forEach(function (ex) {
+      assert.equal(L.availableForEquipment(ex, equipment), true, equipment + ' leaked ' + ex.name);
+      if (equipment === 'home') {
+        assert.ok(!/band|cable|barbell|machine|dumbbell|kettlebell/i.test(ex.name), ex.name);
+      }
+    });
+  });
+});
+
+test('loaded mobility uses weights when you have them and bodyweight at home', function () {
+  const loaded = L.loadedMobilitySession(Lib.library, 'home-weights');
+  const plain = L.loadedMobilitySession(Lib.library, 'home');
+  assert.deepEqual(loaded.map(function (ex) { return ex.name; }), [
+    'Cossack Squat Halo',
+    'Cossack Twist + Lunge Chop',
+    'ISO Lunge Hold Chop',
+    'Lunge Twist Halo'
+  ]);
+  assert.deepEqual(plain.map(function (ex) { return ex.name; }), [
+    'Bodyweight Cossack Reach',
+    'Bodyweight Cossack Twist to Lunge',
+    'Iso Split Squat Reach',
+    'Bodyweight Lunge Twist'
+  ]);
+  assert.ok(loaded.every(function (ex) { return ex.sets === 4; }));
+  const homeFlow = L.homeStrengthSession(Lib.library, 'home');
+  assert.ok(homeFlow.length >= 4);
+  homeFlow.forEach(function (ex) {
+    assert.equal(L.availableForEquipment(ex, 'home'), true, ex.name);
+  });
+});
+
+test('a home lower routine does not repeat the same split squat', function () {
+  const adapted = L.adaptExercisesForEquipment(Lib.programs.lower.exercises, Lib.library, ['chair']);
+  const keys = adapted.map(function (ex) { return L.movementKey(ex.name); });
+  assert.equal(keys.filter(function (key) { return key === 'bulgarian split squat'; }).length, 1);
+  assert.equal(new Set(keys).size, keys.length);
+  const bare = L.adaptExercisesForEquipment(Lib.programs.lower.exercises, Lib.library, 'home');
+  assert.ok(!bare.some(function (ex) { return /bulgarian|bench/i.test(ex.name); }));
+});
+
+test('a gym push routine swaps to home moves when equipment is home', function () {
+  const adapted = L.adaptExercisesForEquipment(Lib.programs.push.exercises, Lib.library, 'home');
+  assert.ok(adapted.length >= 4);
+  adapted.forEach(function (ex) {
+    assert.equal(L.availableForEquipment(ex, 'home'), true, ex.name);
+  });
+  assert.ok(!adapted.some(function (ex) { return /cable|dumbbell bench|band/i.test(ex.name); }));
+});
+
+test('a gym pull routine stays a pull when equipment is home', function () {
+  const adapted = L.adaptExercisesForEquipment(Lib.programs.pull.exercises, Lib.library, 'home');
+  assert.ok(adapted.length >= 3);
+  adapted.forEach(function (ex) {
+    assert.equal(L.availableForEquipment(ex, 'home'), true, ex.name);
+  });
+  assert.ok(!adapted.some(function (ex) { return /pike|push-up|band|cable|dumbbell/i.test(ex.name); }));
+  assert.ok(adapted.some(function (ex) { return /row|curl|superman|inverted/i.test(ex.name); }));
+});
+
+require('./media.js');
+const Media = global.GymMedia;
+
+test('home library demos stay off commercial-gym photo frames', function () {
+  const gymFrame = /Barbell|Dumbbell|Cable|Machine|Smith|Kettlebell|Band_|Leg_Press|Pulldown|Air_Bike|Side_Bridge|Bear_Crawl_Sled|Handstand_Push|Step-up_with_Knee|Flat_Bench|Glute_Kickback|Stability_Ball|Russian_Twist|Mountain_Climbers|Flutter_Kicks|Jackknife|Single_Leg_Glute|Plyo_Push|Scissor_Kick|Isometric_Wipers|Push_Up_to_Side|Single-Arm_Push|Push-Ups_With_Feet|cdn\.jsdelivr\.net/i;
+  const blockedLocal = /brisk-walk|chin-tuck|thoracic-stretch|l-sit|march-place|box-jump|bike\.jpg|elliptical|rower|assisted-pull-up|svend-press|trap-bar|landmine|smith-|battling|med-ball/i;
+  [['bodyweight'], ['bodyweight', 'chair'], ['dumbbells'], ['bar']].forEach(function (equipment) {
+    L.filterLibraryByEquipment(Lib.library, equipment).forEach(function (ex) {
+      const url = Media.photoUrl(ex.id, equipment) || '';
+      assert.ok(!blockedLocal.test(url), equipment.join('+') + ' ' + ex.name + ' still uses a blocked local photo: ' + url);
+      if (equipment.indexOf('dumbbells') < 0 && equipment.indexOf('bar') < 0) {
+        assert.ok(!gymFrame.test(url), equipment.join('+') + ' ' + ex.name + ' still uses a gym frame: ' + url);
+        assert.ok(!url || url.indexOf('media/photos/') === 0, ex.name + ' should use a local home demo or the fallback icon');
+      }
+    });
+  });
+  assert.ok(/cdn\.jsdelivr\.net/.test(Media.photoUrl(401, 'gym') || ''), 'gym leg press should keep its gym demo');
+  assert.ok(/Dumbbell_Bicep_Curl/.test(Media.photoUrl(206, ['dumbbells']) || ''), 'dumbbell curl should keep its demo when dumbbells are selected');
+  assert.ok(/media\/photos\/push-up/.test(Media.photoUrl(705, ['bodyweight']) || ''), 'push-up should keep its home demo');
+  assert.equal(Media.photoUrl(102, ['dumbbells']), null);
+  assert.ok(/Bent_Over_Two-Dumbbell_Row/.test(Media.photoUrl(204, ['dumbbells']) || ''), 'row without a bench should not use the bench demo');
+  assert.ok(/One-Arm_Dumbbell_Row/.test(Media.photoUrl(204, ['dumbbells', 'bench']) || ''), 'row keeps the bench demo when a bench is selected');
+  assert.ok(/Standing_Dumbbell_Press/.test(Media.photoUrl(103, ['dumbbells', 'chair']) || ''), 'shoulder press without a bench should stand');
+  assert.ok(/Seated_Dumbbell_Press/.test(Media.photoUrl(103, ['dumbbells', 'bench']) || ''), 'shoulder press keeps the bench demo when a bench is selected');
+  assert.equal(Media.photoUrl(728, ['dumbbells']), null);
+  assert.ok(/Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension/.test(Media.photoUrl(746, ['dumbbells']) || ''));
+  assert.equal(Media.photoUrl(843, ['bands']), null);
+});
+
+test('sessions without a bench never show a bench move or bench demo', function () {
+  [['dumbbells'], ['dumbbells', 'chair'], ['bodyweight'], ['bands']].forEach(function (equipment) {
+    const plan = L.normalizePlan({
+      goal: 'strength', days: 4, split: 'upper-lower', equipment: equipment, gearChosen: true, blockStart: '2026-12-15'
+    }, new Date('2026-12-19'));
+    for (let slot = 0; slot < 4; slot += 1) {
+      const session = L.buildSession({ library: Lib.library, plan: plan, week: 1, slot: slot, now: new Date('2026-12-19') });
+      session.exercises.forEach(function (ex) {
+        const fitted = L.fitExerciseForGear(ex, equipment);
+        const text = [fitted.name, fitted.description, fitted.cue].join(' ');
+        assert.ok(!/\bbench\b/i.test(text), equipment.join('+') + ' programmed ' + fitted.name + ': ' + text);
+        const url = Media.photoUrl(fitted.id, equipment) || '';
+        assert.ok(!/bench|incline|One-Arm_Dumbbell_Row|Seated_Dumbbell_Press|Seated_Bent-Over_Rear_Delt|Tricep_Dumbbell_Kickback|Seated_Band_Hamstring/i.test(url), fitted.name + ' ' + url);
+      });
+    }
+  });
+});
+
+test('some home bodyweight moves are labeled Home outside the Home category', function () {
+  const hidden = ['Walking Lunge', 'Lateral Lunge', 'Bulgarian Split Squat', 'Plank (or Dead Bug)', 'Copenhagen Plank (modified)'];
+  hidden.forEach(function (name) {
+    const ex = Lib.library.find(function (item) { return item.name === name; });
+    assert.ok(ex, name);
+    const gear = /bulgarian|copenhagen/i.test(name) ? ['chair'] : 'home';
+    assert.equal(L.availableForEquipment(ex, gear), true, name);
+    assert.equal(L.placeLabel(ex, gear), 'Home', name);
+    assert.notEqual(ex.category, 'Home', name + ' is stored outside the Home category');
+  });
+  const bulgarian = Lib.library.find(function (item) { return item.name === 'Bulgarian Split Squat'; });
+  assert.equal(L.availableForEquipment(bulgarian, 'home'), false);
+});
+
+test('gym library rows keep a place label even when category is missing', function () {
+  const unlabeled = Lib.library.filter(function (ex) { return !ex.category; });
+  assert.ok(unlabeled.length > 0);
+  unlabeled.forEach(function (ex) {
+    assert.ok(L.placeLabel(ex, 'gym'), ex.name + ' has no gym place label');
+  });
+  const legPress = Lib.library.find(function (ex) { return ex.name === 'Leg Press'; });
+  assert.equal(L.placeLabel(legPress, 'gym'), 'Gym');
+  assert.equal(L.placeLabel(legPress, 'home'), 'Gym');
+});
