@@ -1020,6 +1020,16 @@
     return 'gym';
   }
 
+  /* Same movement under two titles, such as Bulgarian Split Squat and the rear-foot label. */
+  function movementKey(name) {
+    return String(name || '')
+      .toLowerCase()
+      .replace(/\(.*?\)/g, ' ')
+      .replace(/\bbodyweight\b/g, ' ')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
   function availableForEquipment(ex, equipment) {
     const need = requiredGear(ex);
     const gear = normalizeEquipment(equipment);
@@ -1098,7 +1108,7 @@
     let best = null;
     let bestScore = -Infinity;
     (avail || []).forEach(function (item) {
-      if (!item || used[String(item.id)] || (usedName && usedName[String(item.name || '').toLowerCase()])) return;
+      if (!item || used[String(item.id)] || (usedName && usedName[movementKey(item.name)])) return;
       const itemGroup = exerciseGroup(item);
       if (group && itemGroup && itemGroup !== group) return;
       if (group && !itemGroup && !muscleOverlap(source.muscles, item.muscles)) return;
@@ -1118,11 +1128,11 @@
     const usedName = {};
     const out = [];
     function taken(item) {
-      return !item || used[String(item.id)] || usedName[String(item.name || '').toLowerCase()];
+      return !item || used[String(item.id)] || usedName[movementKey(item.name)];
     }
     function remember(item) {
       used[String(item.id)] = true;
-      usedName[String(item.name || '').toLowerCase()] = true;
+      usedName[movementKey(item.name)] = true;
     }
     (exercises || []).forEach(function (ex) {
       if (!ex) return;
@@ -1972,13 +1982,15 @@
     return score;
   }
 
-  function takeFrom(list, count, seed, out, seen) {
+  function takeFrom(list, count, seed, out, seen, seenKeys) {
     if (!list.length || out.length >= count) return;
     const start = Math.abs(seed) % list.length;
     for (let i = 0; i < list.length && out.length < count; i += 1) {
       const ex = list[(start + i) % list.length];
-      if (seen[String(ex.id)]) continue;
+      const key = movementKey(ex.name);
+      if (seen[String(ex.id)] || (key && seenKeys[key])) continue;
       seen[String(ex.id)] = true;
+      if (key) seenKeys[key] = true;
       out.push(ex);
     }
   }
@@ -1997,9 +2009,16 @@
     const spare = ranked.filter(function (ex) { return avoidSet[String(ex.id)]; });
     const out = [];
     const seen = {};
-    takeFrom(fresh, count, seed, out, seen);
-    takeFrom(freshAll, count, seed + 1, out, seen);
-    takeFrom(spare, count, seed, out, seen);
+    const seenKeys = {};
+    (pool || []).forEach(function (ex) {
+      if (ex && avoidSet[String(ex.id)]) {
+        const key = movementKey(ex.name);
+        if (key) seenKeys[key] = true;
+      }
+    });
+    takeFrom(fresh, count, seed, out, seen, seenKeys);
+    takeFrom(freshAll, count, seed + 1, out, seen, seenKeys);
+    takeFrom(spare, count, seed, out, seen, seenKeys);
     out.sort(function (a, b) { return scoreExercise(b, group, kind, bias) - scoreExercise(a, group, kind, bias); });
     return out;
   }
@@ -2250,6 +2269,7 @@
     requiredGear: requiredGear,
     availableForEquipment: availableForEquipment,
     placeLabel: placeLabel,
+    movementKey: movementKey,
     filterLibraryByEquipment: filterLibraryByEquipment,
     adaptExercisesForEquipment: adaptExercisesForEquipment,
     loadedMobilitySession: loadedMobilitySession,

@@ -777,6 +777,13 @@ test('loaded mobility uses weights when you have them and bodyweight at home', f
   });
 });
 
+test('a home lower routine does not repeat the same split squat', function () {
+  const adapted = L.adaptExercisesForEquipment(Lib.programs.lower.exercises, Lib.library, 'home');
+  const keys = adapted.map(function (ex) { return L.movementKey(ex.name); });
+  assert.equal(keys.filter(function (key) { return key === 'bulgarian split squat'; }).length, 1);
+  assert.equal(new Set(keys).size, keys.length);
+});
+
 test('a gym push routine swaps to home moves when equipment is home', function () {
   const adapted = L.adaptExercisesForEquipment(Lib.programs.push.exercises, Lib.library, 'home');
   assert.ok(adapted.length >= 4);

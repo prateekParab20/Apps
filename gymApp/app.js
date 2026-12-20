@@ -2096,7 +2096,11 @@
           exerciseVisual(match, 'sm') +
           '<span class="choice-copy"><strong>' + esc(name) + '</strong><small>Alternative · ' + esc(match.name) + '</small></span></button>';
       }
-      if (match && sameId(match.id, ex.id)) return '';
+      if (match && sameId(match.id, ex.id)) {
+        /* Chair Dip aliases to Bench Dip. Offer the home name instead of hiding the swap. */
+        if (String(name || '').toLowerCase() === String(ex.name || '').toLowerCase()) return '';
+        return '<button class="log-row" data-action="swap-name" data-name="' + esc(name) + '"><span class="choice-copy"><strong>' + esc(name) + '</strong><small>Alternative</small></span></button>';
+      }
       return '<button class="log-row" data-action="swap-name" data-name="' + esc(name) + '"><span class="choice-copy"><strong>' + esc(name) + '</strong><small>Alternative</small></span></button>';
     }).join('');
     return '<h1 style="font-size:28px">' + esc(ex.name) + '</h1>' +
