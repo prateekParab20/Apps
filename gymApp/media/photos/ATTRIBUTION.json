@@ -41,7 +41,7 @@
       "title": "Smith Machine Pistol Squat (frame 1)",
       "license": "Unlicense (free-exercise-db)",
       "source": "https://github.com/yuhonas/free-exercise-db/tree/main/exercises/Smith_Machine_Pistol_Squat",
-      "note": "Letterboxed 1.jpg mid-pistol; 0.jpg standing crop hid the movement."
+      "note": "Kept for gym pistol framing. Home assisted pistol uses the Spotebi pistol illustration."
     },
     {
       "file": "trap-bar-deadlift.jpg",
@@ -88,40 +88,41 @@
       "exerciseIds": [
         858
       ],
-      "title": "Woman doing one legged pigeons pose",
-      "license": "CC0",
-      "source": "https://www.rawpixel.com/image/5971642/woman-doing-one-legged-pigeons-pose",
-      "author": "rawpixel / freepik (CC0)"
+      "title": "Pigeon glute stretch exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/pigeon-glute-stretch/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
     },
     {
       "file": "bird-dog.jpg",
       "exerciseIds": [
         888
       ],
-      "title": "Bird dog exercise.jpg",
-      "license": "CC BY 2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Bird_dog_exercise.jpg",
-      "author": "PTPioneer"
+      "title": "Bird dog exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/bird-dogs/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
     },
     {
       "file": "cat-cow.jpg",
       "exerciseIds": [
         788
       ],
-      "title": "Yoga at Your Park - Bitilasana.jpg",
-      "license": "Public domain (US NPS)",
-      "source": "https://commons.wikimedia.org/wiki/File:Yoga_at_Your_Park_-_Bitilasana.jpg",
-      "author": "Mary O'Neill / National Park Service"
+      "title": "Cat-cow exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/cat-back-stretch/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
     },
     {
       "file": "burpee.jpg",
       "exerciseIds": [
         853
       ],
-      "title": "Burpee 7 Land.jpg",
-      "license": "CC BY-SA 4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Burpee_7_Land.jpg",
-      "author": "Taco fleur"
+      "title": "Burpee exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/burpees/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Step-back burpee shape on a plain background, not an outdoor photo."
     },
     {
       "file": "jumping-jacks.jpg",
@@ -208,6 +209,7 @@
     {
       "file": "bodyweight-squats.jpg",
       "exerciseIds": [
+        783,
         897
       ],
       "title": "Bodyweight Squat exercise illustration (Spotebi)",
@@ -239,35 +241,460 @@
       "file": "cossack-squat.jpg",
       "exerciseIds": [
         756,
-        904
+        904,
+        905
       ],
       "title": "Cossack Squat exercise illustration (Spotebi)",
       "license": "Educational fair use / Spotebi exercise guide illustration",
       "source": "https://spotebi.com/exercise-guide/cossack-squat/",
       "author": "Spotebi (retrieved via Crawl4AI)",
       "note": "free-exercise-db has no Cossack squat demo; illustration shows the wide side-squat shape."
+    },
+    {
+      "file": "push-up.jpg",
+      "exerciseIds": [
+        705,
+        706,
+        784,
+        820,
+        869
+      ],
+      "title": "Push Up exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/push-up/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Used for home push-up demos because the free-exercise-db frames are shot on a gym floor."
+    },
+    {
+      "file": "decline-push-up.jpg",
+      "exerciseIds": [
+        702
+      ],
+      "title": "Decline Push Up exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/decline-push-up/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "bench-dip.jpg",
+      "exerciseIds": [
+        747,
+        868
+      ],
+      "title": "Tricep dips exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/tricep-dips/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Bench or chair dip shape, without a commercial gym floor."
+    },
+    {
+      "file": "walking-lunge.jpg",
+      "exerciseIds": [
+        754,
+        907,
+        912
+      ],
+      "title": "Walking lunges exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/walking-lunge/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "side-lunge.jpg",
+      "exerciseIds": [
+        755
+      ],
+      "title": "Side lunge exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/side-lunge/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "crunch.jpg",
+      "exerciseIds": [
+        771
+      ],
+      "title": "Crunches exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/crunches/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "reverse-crunch.jpg",
+      "exerciseIds": [
+        772
+      ],
+      "title": "Reverse crunches exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/reverse-crunches/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "split-squat.jpg",
+      "exerciseIds": [
+        405,
+        838,
+        906
+      ],
+      "title": "Split squat exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/split-squat/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "bulgarian-split-squat.jpg",
+      "exerciseIds": [
+        837,
+        874
+      ],
+      "title": "Bulgarian split squat exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/bulgarian-split-squat/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "pike-push-up.jpg",
+      "exerciseIds": [
+        733,
+        871
+      ],
+      "title": "Pike push up exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/pike-push-up/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "bicycle-crunch.jpg",
+      "exerciseIds": [
+        773
+      ],
+      "title": "Bicycle crunches exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/bicycle-crunches/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Replaces a free-exercise-db frame shot in a commercial gym."
+    },
+    {
+      "file": "russian-twist.jpg",
+      "exerciseIds": [
+        774
+      ],
+      "title": "Russian twist exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/russian-twist/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "side-plank.jpg",
+      "exerciseIds": [
+        775,
+        847
+      ],
+      "title": "Side plank exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/side-plank/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "mountain-climber.jpg",
+      "exerciseIds": [
+        776
+      ],
+      "title": "Mountain climbers exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/mountain-climbers/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "mountain-climber-twist.jpg",
+      "exerciseIds": [
+        890
+      ],
+      "title": "Mountain climber twist exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/mountain-climber-twist/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "toe-touch.jpg",
+      "exerciseIds": [
+        781
+      ],
+      "title": "Toe touch exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/toe-touch/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "single-leg-bridge.jpg",
+      "exerciseIds": [
+        762
+      ],
+      "title": "Single leg bridge exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/single-leg-bridge/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "chest-stretch.jpg",
+      "exerciseIds": [
+        791
+      ],
+      "title": "Chest stretch exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/chest-stretch/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Doorway chest stretch shape, without a stability ball or gym floor."
+    },
+    {
+      "file": "step-up.jpg",
+      "exerciseIds": [
+        794
+      ],
+      "title": "Step-up with knee raise exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/step-up-with-knee-raise/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "v-up.jpg",
+      "exerciseIds": [
+        846
+      ],
+      "title": "V-ups exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/v-ups/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "v-sit.jpg",
+      "exerciseIds": [
+        845,
+        881
+      ],
+      "title": "V-sit exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/v-sit/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Hollow-body shape for hold and rock, without a gym bench."
+    },
+    {
+      "file": "bear-crawl.jpg",
+      "exerciseIds": [
+        877
+      ],
+      "title": "Bear walks exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/bear-walk/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "flutter-kicks.jpg",
+      "exerciseIds": [
+        882
+      ],
+      "title": "Flutter kicks exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/flutter-kicks/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "scissor-kicks.jpg",
+      "exerciseIds": [
+        883
+      ],
+      "title": "Scissor kicks exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/scissor-kicks/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "lying-leg-raise.jpg",
+      "exerciseIds": [
+        884
+      ],
+      "title": "Straight leg raise exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/straight-leg-raise/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "windshield-wipers.jpg",
+      "exerciseIds": [
+        885
+      ],
+      "title": "Windshield wipers exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/windshield-wipers/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "up-down-plank.jpg",
+      "exerciseIds": [
+        887
+      ],
+      "title": "Up-down plank exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/up-down-plank/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "march-in-place.jpg",
+      "exerciseIds": [
+        802
+      ],
+      "title": "March in place exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/march-in-place/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Standing march. Seated March has no matching illustration, so that move uses the fallback icon."
+    },
+    {
+      "file": "calf-raise.jpg",
+      "exerciseIds": [
+        768
+      ],
+      "title": "Calf raises exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/calf-raises/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "plank.jpg",
+      "exerciseIds": [
+        504
+      ],
+      "title": "Plank exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/plank/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Replaces a free-exercise-db frame that showed a kneeling stretch on a gym floor."
+    },
+    {
+      "file": "plank-shoulder-taps.jpg",
+      "exerciseIds": [
+        886
+      ],
+      "title": "Plank shoulder taps exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/plank-shoulder-taps/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "superman.jpg",
+      "exerciseIds": [
+        720
+      ],
+      "title": "Superman exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/superman/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Replaces a gym-floor frame with squat racks."
+    },
+    {
+      "file": "quad-stretch.jpg",
+      "exerciseIds": [
+        862
+      ],
+      "title": "Quad stretch exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/quad-stretch/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "calf-stretch.jpg",
+      "exerciseIds": [
+        864
+      ],
+      "title": "Calf stretch exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/calf-stretch/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "ankle-circles.jpg",
+      "exerciseIds": [
+        787
+      ],
+      "title": "Ankle circles exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/ankle-circles/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Used for ankle mobility rocks; Spotebi has no separate ankle-rock illustration."
+    },
+    {
+      "file": "couch-stretch.jpg",
+      "exerciseIds": [
+        863
+      ],
+      "title": "Hip flexor stretch exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/hip-flexor-stretch/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Kneeling hip-flexor shape for the couch stretch, without a studio floor."
+    },
+    {
+      "file": "childs-pose.jpg",
+      "exerciseIds": [
+        860
+      ],
+      "title": "Child's pose exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/childs-pose/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "figure-four.jpg",
+      "exerciseIds": [
+        859
+      ],
+      "title": "Figure-four glute stretch exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/glute-stretch/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
+    },
+    {
+      "file": "worlds-greatest-stretch.jpg",
+      "exerciseIds": [
+        856
+      ],
+      "title": "Lunge twist illustration used for World's Greatest Stretch (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/lunge-twist/",
+      "author": "Spotebi (retrieved via Crawl4AI)",
+      "note": "Closest home illustration for the lunge-and-rotate shape."
+    },
+    {
+      "file": "pistol-squat.jpg",
+      "exerciseIds": [
+        873
+      ],
+      "title": "Pistol squat exercise illustration (Spotebi)",
+      "license": "Educational fair use / Spotebi exercise guide illustration",
+      "source": "https://spotebi.com/exercise-guide/pistol-squat/",
+      "author": "Spotebi (retrieved via Crawl4AI)"
     }
   ],
   "source": "free-exercise-db (Unlicense) https://github.com/yuhonas/free-exercise-db",
   "local_mirrors": {
-    "worlds-greatest-stretch.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "ninety-ninety.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "childs-pose.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "couch-stretch.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "open-book.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "quad-stretch.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "calf-stretch.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "chin-tuck.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "figure-four.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "thoracic-stretch.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "brisk-walk.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
+    "worlds-greatest-stretch.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/lunge-twist",
+    "ninety-ninety.jpg": "kept for reference; home sessions use the fallback icon because the old frame looked like a gym or studio",
+    "childs-pose.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/childs-pose",
+    "couch-stretch.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/hip-flexor-stretch",
+    "open-book.jpg": "kept for reference; home sessions use the fallback icon because the old frame looked like a gym or studio",
+    "quad-stretch.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/quad-stretch",
+    "calf-stretch.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/calf-stretch",
+    "chin-tuck.jpg": "kept for reference; home sessions use the fallback icon because the old frame looked like a gym or studio",
+    "figure-four.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/glute-stretch",
+    "thoracic-stretch.jpg": "kept for reference; home sessions use the fallback icon because the old frame looked like a gym or studio",
+    "brisk-walk.jpg": "kept for reference; home sessions use the fallback icon because the old frame looked like a gym or studio",
     "march-place.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
     "bike.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
     "elliptical.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
     "rower.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
     "dead-bug.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "plank.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
-    "superman.jpg": "mirrored from free-exercise-db for reliable offline/demo display",
+    "plank.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/plank",
+    "superman.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/superman",
     "standing-side-stretch.jpg": "exercise illustration via Crawl4AI from spotebi standing-side-bend guide",
     "arm-circles.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/arm-circles",
     "shoulder-rolls.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/shoulder-rolls",
@@ -275,7 +702,43 @@
     "bodyweight-squats.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/squat",
     "hip-circles.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/hip-circles",
     "inchworm.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/inchworm",
+    "push-up.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/push-up",
+    "decline-push-up.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/decline-push-up",
+    "bench-dip.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/tricep-dips",
+    "walking-lunge.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/walking-lunge",
+    "side-lunge.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/side-lunge",
+    "crunch.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/crunches",
+    "reverse-crunch.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/reverse-crunches",
+    "split-squat.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/split-squat",
+    "bulgarian-split-squat.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/bulgarian-split-squat",
+    "pike-push-up.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/pike-push-up",
     "jumping-jacks.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/jumping-jacks",
-    "high-knees.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/high-knees"
+    "high-knees.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/high-knees",
+    "bicycle-crunch.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/bicycle-crunches",
+    "russian-twist.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/russian-twist",
+    "side-plank.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/side-plank",
+    "mountain-climber.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/mountain-climbers",
+    "mountain-climber-twist.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/mountain-climber-twist",
+    "toe-touch.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/toe-touch",
+    "single-leg-bridge.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/single-leg-bridge",
+    "chest-stretch.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/chest-stretch",
+    "step-up.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/step-up-with-knee-raise",
+    "v-up.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/v-ups",
+    "v-sit.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/v-sit",
+    "bear-crawl.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/bear-walk",
+    "flutter-kicks.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/flutter-kicks",
+    "scissor-kicks.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/scissor-kicks",
+    "lying-leg-raise.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/straight-leg-raise",
+    "windshield-wipers.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/windshield-wipers",
+    "up-down-plank.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/up-down-plank",
+    "march-in-place.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/march-in-place",
+    "calf-raise.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/calf-raises",
+    "plank-shoulder-taps.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/plank-shoulder-taps",
+    "bird-dog.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/bird-dogs",
+    "cat-cow.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/cat-back-stretch",
+    "burpee.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/burpees",
+    "ankle-circles.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/ankle-circles",
+    "pigeon-pose.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/pigeon-glute-stretch",
+    "pistol-squat.jpg": "exercise illustration via Crawl4AI from spotebi.com/exercise-guide/pistol-squat"
   }
 }

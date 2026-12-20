@@ -992,27 +992,31 @@
   }
 
   function equipmentLabel(equipment) {
-    if (equipment === 'home') return 'Home, no equipment';
+    if (equipment === 'home') return 'Home';
     if (equipment === 'home-weights') return 'Home with weights';
     if (equipment === 'calisthenics') return 'Calisthenics';
     return 'Gym';
   }
 
-  /* What the move needs: bodyweight, a bar, free weights, or a full gym. */
+  /* What the move needs: bodyweight, a band, a bar, free weights, or a full gym. */
   function requiredGear(ex) {
     if (!ex) return 'gym';
-    if (ex.gear === 'bodyweight' || ex.gear === 'bar' || ex.gear === 'weights' || ex.gear === 'gym') return ex.gear;
+    if (ex.gear === 'bodyweight' || ex.gear === 'band' || ex.gear === 'bar' || ex.gear === 'weights' || ex.gear === 'gym') return ex.gear;
     const name = String(ex.name || '').toLowerCase();
     const cat = String(ex.category || '');
-    if (/smith|machine|cable|pec deck|leg press|hack squat|landmine|trap bar|assisted (pull-up|dip)|captain'?s chair|preacher|reverse pec|elliptical|rowing machine|bike \(stationary\)|battle rope|medicine ball|stability ball/.test(name)) return 'gym';
+    const text = (name + ' ' + String(ex.description || '') + ' ' + String(ex.cue || '')).toLowerCase();
+    if (/smith|machine|cable|pec deck|leg press|hack squat|landmine|trap bar|assisted (pull-up|dip)|captain'?s chair|preacher|reverse pec|elliptical|rowing machine|bike \(stationary\)|battle rope|medicine ball|stability ball|foam roller|box jump/.test(name)) return 'gym';
+    if (/\bbands?\b/.test(name) || /resistance band/.test(text)) return 'band';
     if (/barbell|pendlay|meadows|t-bar|front squat|sumo deadlift|conventional deadlift|good morning|close-grip bench/.test(name) && name.indexOf('dumbbell') < 0) return 'gym';
     if (cat === 'Pull-up Bar' || /pull-up|chin-up|muscle-up|toes-to-bar|dead hang|active hang|scapular depression|hanging (knee|leg|scapular)/.test(name)) return 'bar';
     if (/chest dip|parallel bar/.test(name)) return 'bar';
-    if (/kettlebell|dumbbell|\bgoblet\b|farmer|\bhalo\b|woodchop|wood chop|floor press/.test(name)) return 'weights';
+    if (/\bdip\b/.test(name) && !/assisted|machine|weighted/.test(name)) return 'bodyweight';
+    if (/kettlebell|dumbbell|\bgoblet\b|farmer|\bhalo\b|floor press/.test(name)) return 'weights';
     if (/walking lunge|lateral lunge|reverse lunge|split squat|bulgarian|step-up|push-up|cossack|glute bridge|plank|crunch|stretch/.test(name) && !/barbell|smith|machine|cable|dumbbell|kettlebell/.test(name)) return 'bodyweight';
+    if (/pallof/.test(name) && /cable/.test(text)) return 'gym';
     if (cat === 'Home' || cat === 'Core' || cat === 'Calisthenics') return 'bodyweight';
     if (cat === 'Gym') return 'gym';
-    if (/push-up|\bsquat\b|plank|dead bug|pallof/.test(name)) return 'bodyweight';
+    if (/push-up|\bsquat\b|plank|dead bug/.test(name)) return 'bodyweight';
     return 'gym';
   }
 
@@ -1020,50 +1024,124 @@
     const need = requiredGear(ex);
     const gear = normalizeEquipment(equipment);
     if (gear === 'gym') return true;
-    if (gear === 'home-weights') return need === 'bodyweight' || need === 'weights';
+    if (gear === 'home-weights') return need === 'bodyweight' || need === 'weights' || need === 'band';
     if (gear === 'calisthenics') return need === 'bodyweight' || need === 'bar';
     return need === 'bodyweight';
+  }
+
+  function placeLabel(ex, equipment) {
+    if (!ex) return '';
+    if (normalizeEquipment(equipment) === 'gym') {
+      if (ex.category) return ex.category;
+      const need = requiredGear(ex);
+      if (need === 'bar') return 'Pull-up Bar';
+      if (need === 'bodyweight') return 'Home';
+      return 'Gym';
+    }
+    if (ex.category && ex.category !== 'Gym') return ex.category;
+    const need = requiredGear(ex);
+    if (need === 'bar') return 'Bar';
+    if (need === 'weights') return 'Weights';
+    if (need === 'band') return 'Band';
+    if (need === 'gym') return 'Gym';
+    return 'Home';
   }
 
   function filterLibraryByEquipment(library, equipment) {
     return (library || []).filter(function (ex) { return availableForEquipment(ex, equipment); });
   }
 
+  function muscleTokens(list) {
+    return (list || []).map(function (item) {
+      return String(item || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    }).filter(Boolean);
+  }
+
   function muscleOverlap(a, b) {
-    const left = (a || []).map(function (item) { return String(item).toLowerCase(); });
-    return (b || []).some(function (item) {
-      const key = String(item).toLowerCase();
-      return left.some(function (have) { return have.indexOf(key) !== -1 || key.indexOf(have) !== -1; });
+    const left = muscleTokens(a);
+    return muscleTokens(b).some(function (key) {
+      return left.some(function (have) {
+        if (have === key) return true;
+        const haveParts = have.split(' ');
+        const keyParts = key.split(' ');
+        return haveParts.some(function (token) {
+          return token.length > 3 && keyParts.indexOf(token) !== -1;
+        });
+      });
     });
+  }
+
+  function exerciseGroup(ex) {
+    const name = String(ex && ex.name || '').toLowerCase();
+    const muscles = String((ex && ex.muscles || []).join(' ')).toLowerCase();
+    if (isMobility(ex) || /stretch|pose|foam roller/.test(name)) return 'mobility';
+    if (/crunch|plank|dead bug|pallof|knee raise|leg raise|hollow|woodchop|wood chop|russian twist|mountain climber/.test(name) ||
+        (/abs|core|oblique/.test(muscles) && !/back|lat|chest|quad/.test(muscles))) return 'core';
+    if (/squat|lunge|leg press|leg extension|step-up|step up|calf|abduct|adduct|deadlift|hinge|thrust|bridge|hack squat/.test(name) ||
+        /quad|glute|hamstring|calv|adduct/.test(muscles)) return 'legs';
+    if (/row|pull-up|pulldown|chin-up|face pull|pullover|curl|superman/.test(name) || /lat|back|bicep|trap|rear delt/.test(muscles)) return 'pull';
+    if (/press|push-up|fly|dip|raise|pushdown|skull|extension/.test(name) || /chest|tricep|shoulder|delt|pec/.test(muscles)) return 'push';
+    return '';
+  }
+
+  function alternativeMatch(itemName, want) {
+    const name = String(itemName || '').toLowerCase();
+    const alt = String(want || '').toLowerCase().trim();
+    if (!name || !alt) return false;
+    if (name === alt) return true;
+    if (alt.length < 5) return false;
+    return name.indexOf(alt) !== -1 || alt.indexOf(name) !== -1;
+  }
+
+  function bestReplacement(source, avail, used, usedName) {
+    const group = exerciseGroup(source);
+    let best = null;
+    let bestScore = -Infinity;
+    (avail || []).forEach(function (item) {
+      if (!item || used[String(item.id)] || (usedName && usedName[String(item.name || '').toLowerCase()])) return;
+      const itemGroup = exerciseGroup(item);
+      if (group && itemGroup && itemGroup !== group) return;
+      if (group && !itemGroup && !muscleOverlap(source.muscles, item.muscles)) return;
+      if (!group && !muscleOverlap(source.muscles, item.muscles)) return;
+      const score = scoreExercise(item, group || 'push', 'main') + (muscleOverlap(source.muscles, item.muscles) ? 5 : 0);
+      if (score > bestScore) {
+        bestScore = score;
+        best = item;
+      }
+    });
+    return best;
   }
 
   function adaptExercisesForEquipment(exercises, library, equipment) {
     const avail = filterLibraryByEquipment(library, equipment);
     const used = {};
+    const usedName = {};
     const out = [];
+    function taken(item) {
+      return !item || used[String(item.id)] || usedName[String(item.name || '').toLowerCase()];
+    }
+    function remember(item) {
+      used[String(item.id)] = true;
+      usedName[String(item.name || '').toLowerCase()] = true;
+    }
     (exercises || []).forEach(function (ex) {
       if (!ex) return;
-      if (availableForEquipment(ex, equipment) && !used[String(ex.id)]) {
-        used[String(ex.id)] = true;
+      if (availableForEquipment(ex, equipment) && !taken(ex)) {
+        remember(ex);
         out.push(clone(ex));
         return;
       }
       let found = null;
       (ex.alternatives || []).some(function (name) {
-        const want = String(name || '').toLowerCase();
         const match = avail.find(function (item) {
-          return !used[String(item.id)] && (item.name.toLowerCase() === want || item.name.toLowerCase().indexOf(want) !== -1);
+          return !taken(item) && alternativeMatch(item.name, name);
         });
         if (match) { found = match; return true; }
         return false;
       });
-      if (!found) {
-        found = avail.find(function (item) {
-          return !used[String(item.id)] && muscleOverlap(ex.muscles, item.muscles);
-        }) || null;
-      }
+      if (!found) found = bestReplacement(ex, avail, used, usedName);
       if (!found) return;
-      used[String(found.id)] = true;
+      remember(found);
       const copy = clone(found);
       if (ex.sets) copy.sets = ex.sets;
       if (ex.reps) copy.reps = ex.reps;
@@ -1078,7 +1156,7 @@
   }
 
   function isMobility(ex) {
-    return /stretch|pose|mobility|cat-cow|child|couch|chin tuck|open book|90\/90|pigeon|figure-4|ankle mobility|world's greatest|side stretch|hip circle|inchworm|arm circle|shoulder roll|torso twist|hip switch/i.test(ex && ex.name || '');
+    return /stretch|pose|mobility|cat-cow|child|couch|chin tuck|open book|90\/90|pigeon|figure-4|ankle mobility|world's greatest|side stretch|hip circle|inchworm|arm circle|shoulder roll|torso twist|hip switch|thoracic|foam roller/i.test(ex && ex.name || '');
   }
 
   function isDynamicWarmup(ex) {
@@ -1877,7 +1955,7 @@
     if (/behind-the-neck|careful/.test(name)) score -= 5;
     if (/press|squat|deadlift|row|pull-up|pulldown|lunge|thrust|dip/.test(name)) score += kind === 'main' ? 3 : 1;
     if (Number(ex.id) > 0 && Number(ex.id) < 700) score += 2;
-    if (ex.category === 'Gym' && kind === 'main') score += 1;
+    if (requiredGear(ex) === 'gym' && kind === 'main') score += 1;
     if (bias === 'press') {
       if (/bench|chest press|incline|dip|overhead|shoulder press|fly/.test(name) || /chest|pec|tricep/.test(muscles)) score += 3;
       if (/row|pulldown|pull-up|face pull|curl/.test(name)) score -= 1;
@@ -2171,6 +2249,7 @@
     normalizeEquipment: normalizeEquipment,
     requiredGear: requiredGear,
     availableForEquipment: availableForEquipment,
+    placeLabel: placeLabel,
     filterLibraryByEquipment: filterLibraryByEquipment,
     adaptExercisesForEquipment: adaptExercisesForEquipment,
     loadedMobilitySession: loadedMobilitySession,

@@ -213,18 +213,41 @@
     return L.filterLibraryByEquipment(Lib.library, state.plan && state.plan.equipment);
   }
 
+  function loadedMobilityDetail(equipment) {
+    const gear = L.normalizeEquipment(equipment);
+    if (gear === 'gym' || gear === 'home-weights') return 'Cossack, lunge, halo, and chop';
+    return 'Cossack, lunge, and reach';
+  }
+
+  function libraryFilterAllowed(id) {
+    const equipment = state.plan && state.plan.equipment;
+    if (id === 'all' || id === 'Home' || id === 'Core' || id === 'Calisthenics') return true;
+    if (id === 'Gym') return equipment === 'gym';
+    if (id === 'Pull-up Bar') return equipment === 'gym' || equipment === 'calisthenics';
+    return true;
+  }
+
+  function visibleLibraryFilters() {
+    return FILTERS.filter(function (filter) { return libraryFilterAllowed(filter.id); });
+  }
+
+  function exercisePlace(ex) {
+    return L.placeLabel(ex, state.plan && state.plan.equipment);
+  }
+
   function libraryMatches(ex) {
     if (!L.availableForEquipment(ex, state.plan && state.plan.equipment)) return false;
-    if (state.filter === 'Core') {
+    const filter = libraryFilterAllowed(state.filter) ? state.filter : 'all';
+    if (filter === 'Core') {
       const muscles = (ex.muscles || []).join(' ').toLowerCase();
       const core = ex.category === 'Core' || /abs|core|oblique/.test(muscles);
       if (!core) return false;
-    } else if (state.filter !== 'all' && ex.category !== state.filter) {
+    } else if (filter !== 'all' && ex.category !== filter && exercisePlace(ex) !== filter) {
       return false;
     }
     const q = state.query.trim().toLowerCase();
     if (!q) return true;
-    return [ex.name, (ex.muscles || []).join(' '), ex.category || '', ex.cue || ''].join(' ').toLowerCase().indexOf(q) !== -1;
+    return [ex.name, (ex.muscles || []).join(' '), exercisePlace(ex), ex.cue || ''].join(' ').toLowerCase().indexOf(q) !== -1;
   }
 
   function filteredLibrary() {
@@ -1100,7 +1123,7 @@
       equipBtn('gym', 'Gym', 'Barbells, machines, cables, and a full floor') +
       equipBtn('home-weights', 'Home with weights', 'Dumbbells or a kettlebell, plus floor space') +
       equipBtn('calisthenics', 'Calisthenics', 'Bodyweight, a pull-up bar, and maybe dip bars') +
-      equipBtn('home', 'Home, no equipment', 'Floor space only. Sessions stay doable there') +
+      equipBtn('home', 'Home', 'Bodyweight at home. A chair, wall, towel, or table is enough') +
       '</div>' +
       '<div class="section-label">Goal</div><div class="choice-list">' +
       goalBtn('strength', 'Get stronger', 'Heavier sets, longer rest') +
@@ -1168,6 +1191,7 @@
     const bits = [];
     if (built.focus) bits.push(built.focus);
     bits.push(built.exercises.length + ' ' + (built.exercises.length === 1 ? 'piece' : 'exercises'));
+    if (state.plan && state.plan.equipment) bits.push(L.equipmentLabel(state.plan.equipment));
     return bits.join(' · ');
   }
 
@@ -1301,7 +1325,7 @@
     }
     /* This block opens the 4-week plan — keep it out of the calendar so day count matches plan.days. */
     const planEntry = state.area === 'strength'
-      ? '<div class="section-label" style="margin-top:18px">Plan</div><button class="plan-entry" data-action="open-plan"><span class="choice-copy"><strong>This block</strong><small>' + esc(L.splitLabel(state.plan.split)) + ' · ' + esc(L.goalLabel(state.plan.goal)) + ' · 4 weeks</small></span><span class="chevron">›</span></button>'
+      ? '<div class="section-label" style="margin-top:18px">Plan</div><button class="plan-entry" data-action="open-plan"><span class="choice-copy"><strong>This block</strong><small>' + esc(L.splitLabel(state.plan.split)) + ' · ' + esc(L.goalLabel(state.plan.goal)) + ' · 4 weeks · ' + esc(L.equipmentLabel(state.plan.equipment)) + '</small></span><span class="chevron">›</span></button>'
       : '';
     const kicker = state.area === 'strength'
       ? 'Week ' + built.week + ' of 4 · ' + built.weekName
@@ -1380,7 +1404,7 @@
     const homeFlow = L.homeStrengthSession(Lib.library, state.plan.equipment);
     const featured = state.area === 'strength'
       ? '<div class="section-label">Featured</div><div class="group">' +
-        '<button class="log-row" data-action="start" data-type="loaded-mobility"><span class="choice-copy"><strong>Loaded mobility</strong><small>Cossack, lunge, halo, and chop · ' + loaded.length + ' exercises · ' + esc(L.equipmentLabel(state.plan.equipment)) + '</small></span><span class="chevron">›</span></button>' +
+        '<button class="log-row" data-action="start" data-type="loaded-mobility"><span class="choice-copy"><strong>Loaded mobility</strong><small>' + esc(loadedMobilityDetail(state.plan.equipment)) + ' · ' + loaded.length + ' exercises · ' + esc(L.equipmentLabel(state.plan.equipment)) + '</small></span><span class="chevron">›</span></button>' +
         (state.plan.equipment === 'gym' ? '' : '<button class="log-row" data-action="start" data-type="home-strength"><span class="choice-copy"><strong>Home strength</strong><small>Push, pull, legs, and core with what you have · ' + homeFlow.length + ' exercises</small></span><span class="chevron">›</span></button>') +
         '</div>'
       : '';
@@ -1390,7 +1414,8 @@
       return '<button class="log-row" data-action="start" data-type="' + esc(program.id) + '"><span class="choice-copy"><strong>' + esc(program.name) + '</strong><small>' + esc(program.detail) + ' · ' + adapted.length + ' exercises</small></span><span class="chevron">›</span></button>';
     }).join('');
     const custom = state.templates.map(function (template) {
-      return '<div class="food-row"><button class="food-main" data-action="start" data-type="' + esc(template.id) + '"><span class="choice-copy"><strong>' + esc(template.name) + '</strong><small>' + template.exercises.length + ' exercises</small></span></button>' +
+      const adapted = L.adaptExercisesForEquipment(template.exercises, Lib.library, state.plan.equipment);
+      return '<div class="food-row"><button class="food-main" data-action="start" data-type="' + esc(template.id) + '"><span class="choice-copy"><strong>' + esc(template.name) + '</strong><small>' + adapted.length + ' exercises</small></span></button>' +
         '<button class="icon-btn" data-action="edit-template" data-id="' + esc(template.id) + '" aria-label="Edit ' + esc(template.name) + '">Edit</button></div>';
     }).join('');
     const weekNow = Math.min(4, L.blockWeek(state.plan, new Date()));
@@ -1558,7 +1583,12 @@
     if (!Media || !ex) return '';
     /* Name-only swaps keep the old id; hidePhoto / mediaId keep the demo from sticking to the previous move. */
     const visualId = ex.hidePhoto ? null : (ex.mediaId != null ? ex.mediaId : ex.id);
-    return Media.visualHTML(visualId, { name: ex.name, muscles: ex.muscles, size: size || 'md' });
+    return Media.visualHTML(visualId, {
+      name: ex.name,
+      muscles: ex.muscles,
+      size: size || 'md',
+      equipment: state.plan && state.plan.equipment
+    });
   }
 
   function isRecord(ex, set) {
@@ -1657,8 +1687,9 @@
     return '<section class="page">' + pageChrome({ switcher: false }) +
       '<header class="page-head"><div><h1>Library</h1><p class="lede" id="library-count">' + filteredLibrary().length + ' exercises</p></div></header>' +
       '<label class="search"><span class="sr-only">Search exercises</span><input id="library-search" type="search" placeholder="Search" value="' + esc(state.query) + '" autocomplete="off"></label>' +
-      '<div class="chips">' + FILTERS.map(function (filter) {
-        return '<button type="button" data-action="filter" data-filter="' + esc(filter.id) + '" aria-pressed="' + (state.filter === filter.id ? 'true' : 'false') + '">' + esc(filter.label) + '</button>';
+      '<div class="chips">' + visibleLibraryFilters().map(function (filter) {
+        const pressed = (libraryFilterAllowed(state.filter) ? state.filter : 'all') === filter.id;
+        return '<button type="button" data-action="filter" data-filter="' + esc(filter.id) + '" aria-pressed="' + (pressed ? 'true' : 'false') + '">' + esc(filter.label) + '</button>';
       }).join('') + '</div><div id="library-list">' + libraryListHTML() + '</div></section>';
   }
 
@@ -1673,7 +1704,7 @@
     });
     return '<div class="lib-grid">' + groups.map(function (group) {
       return '<section><div class="section-label">' + esc(group.letter) + '</div><div class="group">' + group.items.map(function (ex) {
-        const meta = [ex.category || '', (ex.muscles || []).slice(0, 2).join(', ')].filter(Boolean).join(' · ');
+        const meta = [exercisePlace(ex), (ex.muscles || []).slice(0, 2).join(', ')].filter(Boolean).join(' · ');
         return '<button class="log-row lib-row" data-action="open-howto" data-id="' + esc(ex.id) + '">' + exerciseVisual(ex, 'sm') + '<span class="choice-copy"><strong class="clip">' + esc(ex.name) + '</strong><small>' + esc(meta) + '</small></span><span class="chevron">›</span></button>';
       }).join('') + '</div></section>';
     }).join('') + '</div>';
@@ -2032,7 +2063,7 @@
     const blocks = [
       { mode: 'strength', title: 'Lift', detail: 'Strength days · types rotate here', days: md.strength },
       { mode: 'mobility', title: 'Mobility', detail: 'Separate from lifting', days: md.mobility },
-      { mode: 'cardio', title: 'Cardio', detail: 'Walks, bike, row', days: md.cardio }
+      { mode: 'cardio', title: 'Cardio', detail: state.plan.equipment === 'gym' ? 'Walks, bike, row' : 'Walks, marching, and easy cardio', days: md.cardio }
     ].map(function (block) {
       return '<div class="mode-day-block mode-' + block.mode + '">' +
         '<div class="mode-day-head"><strong>' + esc(block.title) + '</strong><small>' + esc(block.detail) + '</small></div>' +
@@ -2057,19 +2088,22 @@
       : '<p class="footnote tight">Log this exercise twice and a chart of volume and estimated 1RM shows up here.</p>';
     const alts = (ex.alternatives || []).map(function (name) {
       const match = state.session ? L.resolveExerciseByName(Lib.all, name) : null;
+      if (match && !L.availableForEquipment(match, state.plan.equipment)) return '';
+      if (!match && !L.availableForEquipment({ name: name }, state.plan.equipment)) return '';
       if (match && !sameId(match.id, ex.id) &&
           !(state.sessionExercises || []).some(function (item) { return sameId(item.id, match.id); })) {
         return '<button class="log-row lib-row" data-action="do-swap" data-id="' + esc(match.id) + '">' +
           exerciseVisual(match, 'sm') +
           '<span class="choice-copy"><strong>' + esc(name) + '</strong><small>Alternative · ' + esc(match.name) + '</small></span></button>';
       }
+      if (match && sameId(match.id, ex.id)) return '';
       return '<button class="log-row" data-action="swap-name" data-name="' + esc(name) + '"><span class="choice-copy"><strong>' + esc(name) + '</strong><small>Alternative</small></span></button>';
     }).join('');
     return '<h1 style="font-size:28px">' + esc(ex.name) + '</h1>' +
       exerciseVisual(ex, 'lg') +
       '<div class="muscle-pills" style="margin:12px 0">' + (ex.muscles || []).map(function (muscle) {
       return '<span class="pill">' + esc(muscle) + '</span>';
-    }).join('') + (ex.category ? '<span class="pill">' + esc(ex.category) + '</span>' : '') + '</div>' +
+    }).join('') + (exercisePlace(ex) ? '<span class="pill">' + esc(exercisePlace(ex)) + '</span>' : '') + '</div>' +
       muscleSVG(ex.muscles) +
       '<div class="section-head"><h2>How to</h2></div><p>' + esc(ex.description || 'Move with control through a full range.') + '</p>' +
       (ex.cue ? '<div class="banner banner-ok"><strong>Cue. </strong>' + esc(ex.cue) + '</div>' : '') +
@@ -2091,7 +2125,7 @@
       const current = sessionExercise(state.sheet.id);
       const alts = (current && current.alternatives) || [];
       if (alts.length && !q) {
-        html += '<div class="section-label">Suggested</div><div class="group">' + alts.map(function (name) {
+        const suggested = alts.map(function (name) {
           const match = L.resolveExerciseByName(Lib.all, name);
           if (match && current && !sameId(match.id, current.id) &&
               L.availableForEquipment(match, state.plan.equipment) &&
@@ -2101,18 +2135,21 @@
               '<span class="choice-copy"><strong>' + esc(name) + '</strong><small>' + esc(match.name) + '</small></span></button>';
           }
           if (match && !L.availableForEquipment(match, state.plan.equipment)) return '';
+          if (!match && !L.availableForEquipment({ name: name }, state.plan.equipment)) return '';
           return '<button class="log-row" data-action="swap-name" data-name="' + esc(name) + '"><span class="choice-copy"><strong>' + esc(name) + '</strong></span></button>';
-        }).join('') + '</div>';
+        }).join('');
+        if (suggested) html += '<div class="section-label">Suggested</div><div class="group">' + suggested + '</div>';
       }
     }
     const list = availableLibrary().filter(function (ex) {
       if (!q) return true;
       return ex.name.toLowerCase().indexOf(q) !== -1 || (ex.muscles || []).join(' ').toLowerCase().indexOf(q) !== -1;
     }).slice(0, 30);
-    html += '<div class="section-label">Library</div><div class="group">' + list.map(function (ex) {
+    const rows = list.map(function (ex) {
       const action = state.sheet.type === 'swap' ? 'do-swap' : 'do-add';
       return '<button class="log-row lib-row" data-action="' + action + '" data-id="' + esc(ex.id) + '">' + exerciseVisual(ex, 'sm') + '<span class="choice-copy"><strong>' + esc(ex.name) + '</strong><small>' + esc((ex.muscles || []).slice(0, 3).join(', ')) + '</small></span></button>';
-    }).join('') + '</div>';
+    }).join('');
+    html += '<div class="section-label">Library</div>' + (rows ? '<div class="group">' + rows + '</div>' : '<p class="empty">No matches.</p>');
     return html;
   }
 
@@ -2393,6 +2430,10 @@
   }
 
   function addExerciseToSession(ex) {
+    if (!L.availableForEquipment(ex, state.plan.equipment)) {
+      toast('That move needs equipment you did not pick.');
+      return;
+    }
     if (state.sessionExercises.some(function (item) { return sameId(item.id, ex.id); })) {
       toast('Already in this workout.');
       return;
@@ -2442,6 +2483,10 @@
   function swapTo(ex) {
     const oldId = state.sheet && (state.sheet.swapId != null ? state.sheet.swapId : state.sheet.id);
     if (oldId == null) return;
+    if (!L.availableForEquipment(ex, state.plan.equipment)) {
+      toast('That move needs equipment you did not pick.');
+      return;
+    }
     if (sameId(ex.id, oldId)) {
       closeSheet();
       return;
@@ -2494,6 +2539,14 @@
     const sourceId = state.sheet && (state.sheet.swapId != null ? state.sheet.swapId : state.sheet.id);
     const known = L.resolveExerciseByName(Lib.all, name) ||
       Lib.library.find(function (ex) { return ex.name.toLowerCase() === name.toLowerCase(); });
+    if (known && !L.availableForEquipment(known, state.plan.equipment)) {
+      toast('That move needs equipment you did not pick.');
+      return;
+    }
+    if (!known && !L.availableForEquipment({ name: name }, state.plan.equipment)) {
+      toast('That move needs equipment you did not pick.');
+      return;
+    }
     if (known && sourceId != null && !sameId(known.id, sourceId)) {
       if (state.sessionExercises.some(function (item) { return sameId(item.id, known.id); })) {
         toast('That exercise is already in this workout.');
@@ -2503,7 +2556,23 @@
       return;
     }
     if (known && sourceId != null && sameId(known.id, sourceId)) {
-      closeSheet();
+      const current = sessionExercise(sourceId);
+      if (!current || current.name.toLowerCase() === String(name || '').toLowerCase()) {
+        closeSheet();
+        return;
+      }
+      /* Alias labels such as Chair Dip are the same move. Keep the demo and coaching. */
+      const previousAlias = current.name;
+      current.name = name;
+      if (state.rest && state.rest.name === previousAlias) state.rest.name = name;
+      const aliasLog = findLog(current.id);
+      if (aliasLog) aliasLog.name = name;
+      if (!state.session.overrides) state.session.overrides = {};
+      state.session.overrides[current.id] = { name: name };
+      saveActive();
+      state.sheet = null;
+      render({ keepScroll: true });
+      toast('Swapped to ' + name);
       return;
     }
     if (sourceId == null) return;
@@ -2918,6 +2987,8 @@
       state.plan.onboarded = true;
       state.plan.name = String(draft.name || '').trim();
       state.plan.equipment = equipment;
+      if (!libraryFilterAllowed(state.filter)) state.filter = 'all';
+      state.query = '';
       savePlan();
       state.profile = L.normalizeProfile(Object.assign({}, state.profile || {}, { name: state.plan.name || (state.profile && state.profile.name) }), state.plan.name);
       saveProfile();
@@ -3282,6 +3353,10 @@
     'template-add': function (el) {
       const ex = Lib.byId[idFrom(el)];
       if (!ex) return;
+      if (!L.availableForEquipment(ex, state.plan.equipment)) {
+        toast('That move needs equipment you did not pick.');
+        return;
+      }
       if (state.draft.exercises.some(function (item) { return sameId(item.id, ex.id); })) {
         toast('Already in this routine.');
         return;
