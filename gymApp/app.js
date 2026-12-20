@@ -399,7 +399,7 @@
   }
 
   function liveStreak() {
-    const snap = L.streakSnapshot(state.workouts, state.streakMeta, new Date());
+    const snap = L.streakSnapshot(state.workouts, state.streakMeta, new Date(), state.schedule);
     if (JSON.stringify(snap.meta) !== JSON.stringify(state.streakMeta)) {
       state.streakMeta = snap.meta;
       saveStreakMeta();
@@ -437,6 +437,7 @@
       week: week,
       slot: slot,
       day: mode === 'strength' ? day : null,
+      workouts: mode === 'strength' ? state.workouts : [],
       avoidIds: week === current ? L.weekIds(state.workouts, state.plan, new Date(), mode) : []
     });
   }
@@ -534,14 +535,14 @@
     const nowCal = new Date();
     state.calendarCursor = { year: nowCal.getFullYear(), month: nowCal.getMonth() };
     state.streakMeta = L.normalizeStreakMeta(readJSON('stronglean_streak', null));
-    state.streakMeta = L.reconcileStreakMeta(state.workouts, state.streakMeta, new Date());
+    state.streakMeta = L.reconcileStreakMeta(state.workouts, state.streakMeta, new Date(), state.schedule);
     saveStreakMeta();
     state.profile = L.normalizeProfile(readJSON('stronglean_profile', null), state.plan && state.plan.name);
     saveProfile();
     state.friends = L.normalizeFriends(readJSON('stronglean_friends', []));
     const storedSeen = readJSON('stronglean_milestones', null);
     if (storedSeen == null) {
-      state.seen = L.milestoneBoard(state.workouts, new Date(), state.streakMeta).filter(function (item) { return item.earned; }).map(function (item) { return item.id; });
+      state.seen = L.milestoneBoard(state.workouts, new Date(), state.streakMeta, state.schedule).filter(function (item) { return item.earned; }).map(function (item) { return item.id; });
       localStorage.setItem('stronglean_milestones', JSON.stringify(state.seen));
     } else {
       state.seen = Array.isArray(storedSeen) ? storedSeen : [];
@@ -889,6 +890,83 @@
     } catch (e) {}
   }
 
+  let fireworkFrame = 0;
+
+  function stopFireworks() {
+    if (fireworkFrame) cancelAnimationFrame(fireworkFrame);
+    fireworkFrame = 0;
+    const canvas = document.getElementById('fireworks');
+    if (canvas) canvas.remove();
+  }
+
+  function startFireworks() {
+    stopFireworks();
+    if (!state.sheet || state.sheet.type !== 'cheers') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.createElement('canvas');
+    canvas.id = 'fireworks';
+    canvas.className = 'fireworks';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    const colors = ['#e76f51', '#2f9e96', '#e0913a', '#f4d35e', '#ffffff'];
+    const bursts = [];
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    function burst(x, y) {
+      for (let i = 0; i < 42; i += 1) {
+        const angle = (Math.PI * 2 * i) / 42;
+        const speed = 2.2 + Math.random() * 3.6;
+        bursts.push({
+          x: x,
+          y: y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          life: 1,
+          size: 3.2 + Math.random() * 2.4,
+          color: colors[i % colors.length]
+        });
+      }
+    }
+    resize();
+    burst(canvas.width * 0.22, canvas.height * 0.24);
+    burst(canvas.width * 0.78, canvas.height * 0.18);
+    burst(canvas.width * 0.5, canvas.height * 0.14);
+    setTimeout(function () {
+      if (document.getElementById('fireworks')) burst(canvas.width * 0.36, canvas.height * 0.2);
+    }, 420);
+    setTimeout(function () {
+      if (document.getElementById('fireworks')) burst(canvas.width * 0.66, canvas.height * 0.26);
+    }, 780);
+    const started = Date.now();
+    function tick() {
+      if (!document.getElementById('fireworks')) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = bursts.length - 1; i >= 0; i -= 1) {
+        const p = bursts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.life -= 0.008;
+        if (p.life <= 0) {
+          bursts.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (Date.now() - started < 3200 && bursts.length) fireworkFrame = requestAnimationFrame(tick);
+      else stopFireworks();
+    }
+    fireworkFrame = requestAnimationFrame(tick);
+  }
+
   function render(options) {
     syncPlan();
     const opts = options || {};
@@ -913,6 +991,7 @@
     ensureElapsed();
     document.body.classList.remove('area-strength', 'area-mobility', 'area-cardio');
     document.body.classList.add('area-' + (state.area || 'strength'));
+    startFireworks();
   }
 
   function renderDrawer() {
@@ -926,7 +1005,7 @@
       ? state.friends.slice(0, 5).map(function (friend) {
         return '<button type="button" class="menu-row drawer-friend" data-action="open-friends">' +
           '<span class="drawer-friend-mark" aria-hidden="true">' + esc((friend.name || '?').slice(0, 1).toUpperCase()) + '</span>' +
-          '<span class="choice-copy"><strong>' + esc(friend.name) + '</strong><small>' + friend.streak + '-day streak · best ' + friend.best + '</small></span>' +
+          '<span class="choice-copy"><strong>' + esc(friend.name) + '</strong><small>' + friend.streak + '-session streak · best ' + friend.best + '</small></span>' +
           '</button>';
       }).join('')
       : '<p class="drawer-empty">Nobody on your list yet. Invite someone with a share code.</p>';
@@ -1177,8 +1256,9 @@
     if (state.area === 'mobility') return 'Slow is the point. Keep it easy.';
     if (state.area === 'cardio') return 'Easy pace. You should still be able to talk.';
     const snap = liveStreak();
-    if (snap.atRisk && snap.current >= 1) return 'Train today to keep your ' + snap.current + '-day streak.';
-    if (snap.current >= 3) return 'Keep it up. ' + snap.current + ' days in a row.';
+    if (snap.atRisk && snap.current >= 1) return 'Train today to keep your ' + snap.current + '-session streak.';
+    if (snap.restToday && snap.current >= 1) return 'Rest day. Your ' + snap.current + '-session streak stays put.';
+    if (snap.current >= 3) return 'Keep it up. ' + snap.current + ' planned sessions in a row.';
     if (view.built.week === 3) return 'Heavy week. You have got this.';
     if (view.built.week === 4) return 'Lighter sets this week. You earned them.';
     if (!state.workouts.length) return 'One session is a real start.';
@@ -1190,6 +1270,8 @@
     const week = snap.week.map(function (day) {
       const cls = ['streak-day'];
       if (day.trained) cls.push('on');
+      if (day.shielded) cls.push('shielded');
+      if (day.rest) cls.push('rest');
       if (day.today) cls.push('today');
       if (day.future) cls.push('future');
       return '<span class="' + cls.join(' ') + '" title="' + esc(day.label) + '"><i></i><small>' + esc(day.label) + '</small></span>';
@@ -1198,10 +1280,24 @@
       ? '<span class="streak-shields">' + snap.freezes + ' shield' + (snap.freezes === 1 ? '' : 's') + '</span>'
       : '';
     const risk = snap.atRisk ? '<span class="streak-risk">At risk</span>' : '';
+    const rest = snap.restToday && !snap.atRisk ? '<span class="streak-shields">Rest day</span>' : '';
     return '<button type="button" class="streak-rail" data-action="open-streak">' +
-      '<div class="streak-rail-top"><strong>' + snap.current + '</strong><span>day streak' + (snap.best > snap.current ? ' · best ' + snap.best : '') + '</span>' + risk + shields + '</div>' +
+      '<div class="streak-rail-top"><strong>' + snap.current + '</strong><span>training streak' + (snap.best > snap.current ? ' · best ' + snap.best : '') + '</span>' + risk + rest + shields + '</div>' +
       '<div class="streak-week" aria-hidden="true">' + week + '</div>' +
       '</button>';
+  }
+
+  function progressCard(force) {
+    if ((!force && state.area !== 'strength') || !state.plan) return '';
+    const report = L.progressReport(state.workouts, state.plan, new Date());
+    const rows = report.sections.map(function (row) {
+      const action = row.ready
+        ? '<button type="button" class="btn btn-secondary" data-action="rotate-section" data-part="' + esc(row.id) + '">Switch ' + esc(row.title) + '</button>'
+        : '';
+      return '<article class="progress-section' + (row.ready ? ' ready' : '') + '"><div><strong>' + esc(row.title) + '</strong><small>' + esc(row.line) + '</small></div>' + action + '</article>';
+    }).join('');
+    return '<div class="section-label" style="margin-top:18px">Progress</div>' +
+      '<div class="progress-card"><p class="progress-headline">' + esc(report.headline) + '</p>' + rows + '</div>';
   }
 
   function weekDots(week) {
@@ -1355,7 +1451,7 @@
       ? 'Week ' + built.week + ' of 4 · ' + built.weekName
       : areaTitle();
     const lede = snap.current
-      ? snap.current + '-day streak' + (snap.atRisk ? ' · train today' : '')
+      ? snap.current + '-session streak' + (snap.atRisk ? ' · train today' : (snap.restToday ? ' · rest day' : ''))
       : esc(state.area === 'strength' ? L.splitLabel(state.plan.split) : areaTitle());
     return '<section class="page">' +
       pageChrome() +
@@ -1368,6 +1464,7 @@
       '<p class="session-meta">' + esc(sessionMeta(built)) + '</p>' +
       start + '</div>' +
       planEntry +
+      progressCard() +
       renderWeekStrip() + '</section>';
   }
 
@@ -1704,7 +1801,7 @@
     return '<section class="page">' + pageChrome({ switcher: false }) +
       '<header class="page-head"><div><h1>History</h1><p class="lede">Calendar and sessions for Lift, Mobility, and Cardio.</p></div></header>' +
       renderCalendar() +
-      charts + sessions + progress + clear + '</section>';
+      progressCard(true) + charts + sessions + progress + clear + '</section>';
   }
 
   function renderLibrary() {
@@ -1735,7 +1832,7 @@
   }
 
   function trophyCase() {
-    const board = L.milestoneBoard(state.workouts, new Date(), state.streakMeta);
+    const board = L.milestoneBoard(state.workouts, new Date(), state.streakMeta, state.schedule);
     const groups = L.milestoneGroups(board);
     const next = board.find(function (item) { return !item.earned; });
     const earnedCount = board.filter(function (item) { return item.earned; }).length;
@@ -1751,13 +1848,33 @@
       sections;
   }
 
+  function celebrateLine(sheet, snap) {
+    const marked = (sheet.items || []).some(function (item) { return item.id === 'pr'; });
+    if ((sheet.prs && sheet.prs.length) || marked) return 'New best. That lift is yours now.';
+    if (snap.current >= 7) return snap.current + ' planned sessions in a row. That is a real streak.';
+    if (snap.current >= 3) return 'The streak is alive. Come back for the next planned day.';
+    if (sheet.ready && sheet.ready.length) return sheet.ready[0].title + ' is progressing. You can switch the exercises.';
+    return 'Session saved. The next one is already lined up.';
+  }
+
   function cheersSheet() {
-    const items = (state.sheet && state.sheet.items) || [];
+    const sheet = state.sheet || {};
+    const items = sheet.items || [];
     const snap = liveStreak();
-    return '<div class="cheer-hero"><p class="eyebrow">Keep it up</p><h2>' + snap.current + '-day streak</h2><p>You earned this.</p></div>' +
+    const ready = sheet.ready || [];
+    const stats = sheet.volume != null
+      ? '<div class="celebrate-stats"><span><strong>' + esc(shownVolume(sheet.volume)) + '</strong> ' + esc(state.unit) + '</span><span><strong>' + (sheet.minutes || 1) + '</strong> min</span><span><strong>' + snap.current + '</strong> streak</span></div>'
+      : '';
+    const switcher = ready.map(function (row) {
+      return '<button type="button" class="btn btn-secondary" style="margin-top:10px" data-action="rotate-section" data-part="' + esc(row.id) + '">Switch ' + esc(row.title) + ' exercises</button>';
+    }).join('');
+    return '<div class="cheer-hero"><p class="eyebrow">Workout saved</p><h2>' + snap.current + '-session streak</h2><p>' + esc(celebrateLine(sheet, snap)) + '</p></div>' +
+      stats +
       items.map(function (item) {
         return '<article class="award earned"><strong>' + esc(item.title) + '</strong><span>' + esc(item.line) + '</span></article>';
       }).join('') +
+      (sheet.switched ? '<p class="banner banner-ok">' + esc(sheet.switched) + '</p>' : '') +
+      switcher +
       '<button class="btn btn-primary" style="margin-top:16px" data-action="close-cheers">Continue</button>';
   }
 
@@ -1766,17 +1883,25 @@
     const week = snap.week.map(function (day) {
       const cls = ['streak-day'];
       if (day.trained) cls.push('on');
+      if (day.shielded) cls.push('shielded');
+      if (day.rest) cls.push('rest');
       if (day.today) cls.push('today');
       if (day.future) cls.push('future');
       return '<span class="' + cls.join(' ') + '"><i></i><small>' + esc(day.label) + '</small></span>';
     }).join('');
-    return '<div class="streak-sheet-hero"><p class="eyebrow">Showing up</p><p class="streak-big">' + snap.current + '</p><p class="lede">day streak · best ' + snap.best + '</p></div>' +
+    const next = [3, 7, 14, 30, 50, 100].find(function (n) { return snap.current < n; });
+    const nextLine = next
+      ? 'Next mark · ' + next + ' planned sessions.'
+      : 'You have reached the longest streak mark.';
+    return '<div class="streak-sheet-hero"><p class="eyebrow">Showing up</p><p class="streak-big">' + snap.current + '</p><p class="lede">training streak · best ' + snap.best + '</p></div>' +
       '<div class="streak-week large" aria-label="This week">' + week + '</div>' +
       '<div class="group" style="margin-top:16px">' +
-      '<div class="log-row static"><span class="choice-copy"><strong>Streak shields</strong><small>Earn 1 every 7 sessions. Caps at 2. Auto-covers one missed day.</small></span><span class="chevron">' + snap.freezes + '</span></div>' +
+      '<div class="log-row static"><span class="choice-copy"><strong>Next streak mark</strong><small>' + esc(nextLine) + '</small></span></div>' +
+      '<div class="log-row static"><span class="choice-copy"><strong>Streak shields</strong><small>Earn 1 every 7 sessions. Caps at 2. Auto-covers one missed planned day.</small></span><span class="chevron">' + snap.freezes + '</span></div>' +
       (snap.atRisk ? '<p class="banner banner-ok">Train today to keep this streak alive.</p>' : '') +
+      (snap.restToday ? '<p class="banner banner-ok">Today is a rest day. The streak does not need a session.</p>' : '') +
       '</div>' +
-      '<p class="footnote tight">Streaks count calendar days with a finished session. Shields keep a one-day miss from resetting you. Friends live in the side menu (⋯).</p>';
+      '<p class="footnote tight">The streak counts planned training days. Rest days do not break it. Shields cover one missed planned day. Friends live in the side menu (⋯).</p>';
   }
 
   function friendsSheet() {
@@ -1785,7 +1910,7 @@
     const rows = state.friends.length
       ? state.friends.map(function (friend) {
         return '<div class="friend-row">' +
-          '<span class="choice-copy"><strong>' + esc(friend.name) + '</strong><small>' + friend.streak + '-day streak · best ' + friend.best + ' · ' + friend.sessions + ' sessions</small></span>' +
+          '<span class="choice-copy"><strong>' + esc(friend.name) + '</strong><small>' + friend.streak + '-session streak · best ' + friend.best + ' · ' + friend.sessions + ' sessions</small></span>' +
           '<button type="button" class="tiny" data-action="nudge-friend" data-id="' + esc(friend.id) + '">Nudge</button>' +
           '<button type="button" class="tiny" data-action="remove-friend" data-id="' + esc(friend.id) + '" aria-label="Remove">×</button>' +
           '</div>';
@@ -1867,7 +1992,7 @@
     let body = '';
     let title = '';
     if (sheet.type === 'log') body = logSheet();
-    else if (sheet.type === 'cheers') { title = 'Keep it up'; body = cheersSheet(); }
+    else if (sheet.type === 'cheers') { title = 'Nice work'; body = cheersSheet(); }
     else if (sheet.type === 'finish') { title = 'Complete'; body = finishSheet(); }
     else if (sheet.type === 'howto') { title = 'How to'; body = howtoSheet(); }
     else if (sheet.type === 'add' || sheet.type === 'swap') { title = sheet.type === 'swap' ? 'Swap' : 'Add'; body = pickSheet(); }
@@ -2901,7 +3026,7 @@
               saveSeen();
             }
             if (parsed.streakMeta) {
-              state.streakMeta = L.reconcileStreakMeta(state.workouts, parsed.streakMeta, new Date());
+              state.streakMeta = L.reconcileStreakMeta(state.workouts, parsed.streakMeta, new Date(), state.schedule);
               saveStreakMeta();
             }
             if (parsed.profile) {
@@ -3708,17 +3833,57 @@
         clearInterval(elapsedTimer);
         elapsedTimer = null;
       }
-      state.streakMeta = L.reconcileStreakMeta(state.workouts, state.streakMeta, new Date());
+      state.streakMeta = L.reconcileStreakMeta(state.workouts, state.streakMeta, new Date(), state.schedule);
       saveStreakMeta();
-      const fresh = L.freshMilestones(state.workouts, state.seen, new Date(), state.streakMeta);
+      const fresh = L.freshMilestones(state.workouts, state.seen, new Date(), state.streakMeta, state.schedule);
       state.seen = state.seen.concat(fresh.map(function (item) { return item.id; }));
       saveSeen();
+      const finishedDay = L.strengthLoggedType(workout);
+      const report = L.progressReport(state.workouts, state.plan, new Date());
+      const ready = report.ready.filter(function (row) { return !finishedDay || row.id === finishedDay; });
       state.section = 'today';
-      state.sheet = fresh.length ? { type: 'cheers', items: fresh } : null;
+      state.sheet = {
+        type: 'cheers',
+        items: fresh,
+        volume: workout.totalVolume,
+        minutes: workout.durationMin,
+        prs: state.pendingPrs || [],
+        ready: ready
+      };
+      state.pendingPrs = [];
       const toastEl = document.getElementById('toast');
       if (toastEl) toastEl.classList.remove('show');
       render();
-      if (!fresh.length) toast('Workout saved');
+    },
+    'rotate-section': function (el) {
+      const section = el.dataset.part;
+      const before = L.buildSession({
+        library: availableLibrary(),
+        plan: state.plan,
+        mode: 'strength',
+        week: Math.min(4, L.blockWeek(state.plan, new Date())),
+        slot: 0,
+        day: section
+      }).exercises.map(function (ex) { return ex.name; }).join(', ');
+      state.plan = L.rotateSection(state.plan, section, new Date());
+      savePlan();
+      const after = L.buildSession({
+        library: availableLibrary(),
+        plan: state.plan,
+        mode: 'strength',
+        week: Math.min(4, L.blockWeek(state.plan, new Date())),
+        slot: 0,
+        day: section,
+        avoidIds: L.recentSectionIds(state.workouts, section, new Date(), 14)
+      }).exercises.map(function (ex) { return ex.name; }).join(', ');
+      if (state.sheet && state.sheet.type === 'cheers') {
+        state.sheet.ready = (state.sheet.ready || []).filter(function (row) { return row.id !== section; });
+        state.sheet.switched = (L.DAY_LABEL[section] || section) + ' exercises are switched for the next sessions.';
+      }
+      render();
+      if (!state.sheet || state.sheet.type !== 'cheers') {
+        toast(before === after ? 'Exercise list updated' : 'Switched ' + (L.DAY_LABEL[section] || section));
+      }
     },
     'close-cheers': function () {
       state.sheet = null;

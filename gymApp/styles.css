@@ -1007,6 +1007,7 @@ body.ex-dragging .ex-grip { cursor: grabbing; }
   font-weight: 700;
 }
 
+.restbar[hidden] { display: none; }
 .restbar {
   position: fixed;
   z-index: 30;
@@ -1458,6 +1459,71 @@ body.kb-open.resting .toast { bottom: calc(var(--kb, 0px) + 16px); }
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 .streak-day.future { opacity: 0.4; }
+.streak-day.rest i {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--separator);
+}
+.streak-day.shielded i {
+  background: var(--blue);
+}
+.progress-card {
+  border: 1px solid var(--separator);
+  border-radius: 18px;
+  padding: 14px;
+  background: var(--card);
+  margin-bottom: 8px;
+}
+.progress-headline {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.progress-section {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--separator);
+}
+.progress-section strong { display: block; }
+.progress-section small {
+  display: block;
+  color: var(--secondary);
+  font-size: 13px;
+  line-height: 1.35;
+  margin-top: 2px;
+}
+.progress-section.ready strong { color: var(--accent-ink, var(--accent)); }
+.progress-section .btn { width: 100%; padding: 10px 12px; font-size: 14px; }
+.celebrate-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 4px 0 12px;
+  text-align: center;
+}
+.celebrate-stats span {
+  background: var(--fill);
+  border-radius: 14px;
+  padding: 10px 6px;
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 650;
+}
+.celebrate-stats strong {
+  display: block;
+  color: var(--label);
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+.fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 95;
+}
 .streak-day small {
   font-size: 11px;
   color: var(--secondary);
