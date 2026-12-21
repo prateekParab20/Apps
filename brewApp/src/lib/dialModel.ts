@@ -70,10 +70,10 @@ export function relevantRatings(
 
 /**
  * Tweak a recipe from taste feedback.
- * Sour → finer, hotter, longer PI / higher PI bar, longer yield
- * Bitter → coarser, cooler, shorter PI, shorter yield
+ * Sour → finer, hotter, longer yield
+ * Bitter → coarser, cooler, shorter yield
  * Weak → finer or less yield
- * Harsh → longer gentler PI (3 bar longer) or lower temp
+ * Harsh → longer 3 bar pre-infusion, within the Gen 2 5–15 s range
  */
 export function applyDialModel(
   recipe: MerakiRecipe,
@@ -110,45 +110,31 @@ export function applyDialModel(
     ratings.reduce((s, r) => s + r.stars, 0) / Math.max(ratings.length, 1);
 
   if (w.sour > w.bitter && w.sour >= threshold) {
-    grind = clamp(grind - step, 8, 20);
+    grind = clamp(grind - step, 1, 45);
     temp = clamp(temp + step, 88, 96);
     yieldG = Math.round(yieldG + yieldStep);
-    piOn = true;
-    piBar = 4;
-    piSec = clamp(piSec + piStep, 5, 15);
     timeMin = clamp(timeMin + (hard ? 2 : 0), 18, 40);
     timeMax = clamp(timeMax + (hard ? 3 : 0), 22, 45);
     rationale.push(
       hard
-        ? "Your sour tags → stronger push: finer grind, hotter, longer yield, 4 bar PI."
-        : "Recent shots rated sour → finer grind, +1°C, longer yield, 4 bar pre-infusion.",
+        ? "Your sour tags → stronger push: finer grind, hotter, longer yield."
+        : "Recent shots rated sour → finer grind, +1°C, longer yield.",
     );
   } else if (w.bitter > w.sour && w.bitter >= threshold) {
-    grind = clamp(grind + step, 8, 20);
+    grind = clamp(grind + step, 1, 45);
     temp = clamp(temp - step, 88, 96);
     yieldG = Math.round(Math.max(next.doseGrams * 1.7, yieldG - yieldStep));
-    piSec = clamp(piSec - (hard ? 4 : 2), 5, 15);
     timeMin = clamp(timeMin - (hard ? 2 : 0), 18, 40);
     timeMax = clamp(timeMax - (hard ? 2 : 0), 22, 45);
-    if (next.roastLevel === "dark" || next.roastLevel === "medium-dark") {
-      piOn = false;
-      rationale.push(
-        hard
-          ? "Bitter + darker roast → aggressive: coarser, cooler, shorter, PI off."
-          : "Bitter + darker roast → coarser, cooler, shorter yield, pre-infusion off.",
-      );
-    } else {
-      piBar = 3;
-      rationale.push(
-        hard
-          ? "Your bitter tags → stronger push: coarser, cooler, shorter yield, gentler PI."
-          : "Recent shots rated bitter → coarser grind, −1°C, shorter yield, gentler PI.",
-      );
-    }
+    rationale.push(
+      hard
+        ? "Your bitter tags → stronger push: coarser grind, cooler, shorter yield."
+        : "Recent shots rated bitter → coarser grind, −1°C, shorter yield.",
+    );
   }
 
   if (w.weak >= threshold) {
-    grind = clamp(grind - step, 8, 20);
+    grind = clamp(grind - step, 1, 45);
     yieldG = Math.round(Math.max(next.doseGrams * 1.8, yieldG - yieldStep));
     rationale.push(
       hard
@@ -160,7 +146,7 @@ export function applyDialModel(
   if (w.harsh >= threshold) {
     piOn = true;
     piBar = 3;
-    piSec = clamp(Math.max(piSec, hard ? 10 : 8), 5, 15);
+    piSec = clamp(piSec + piStep, 5, 15);
     temp = clamp(temp - step, 88, 96);
     rationale.push(
       hard
@@ -330,8 +316,8 @@ export function buildSuggestedRecipe(
         ...nextRecipe,
         grindSize: clamp(
           nextRecipe.grindSize + (latest.stars <= 3 ? -1 : 1),
-          8,
-          20,
+          1,
+          45,
         ),
       };
     }
@@ -410,8 +396,8 @@ function styleMatchers(latest: RecipeRating): ((recipe: MerakiRecipe) => boolean
     tags.includes("bitter") || tags.includes("weak");
   if (wantsMoreExtraction) {
     return [
-      (s) => /bright|lungo|long shot|light cup|long ratio/.test(styleText(s)),
-      (s) => /long pi|long pre|soft long|velvety|assertive/.test(styleText(s)),
+      (s) => /bright|lungo|long shot|light cup|long ratio|longer yield|longer flat|longer americano/.test(styleText(s)),
+      (s) => /long-pi|long-shot|hot-pi|velvety|soft milk|hot shot|foam cappuccino/.test(styleText(s)),
     ];
   }
   if (wantsShorter) {
@@ -421,7 +407,7 @@ function styleMatchers(latest: RecipeRating): ((recipe: MerakiRecipe) => boolean
   }
   if (tags.includes("harsh")) {
     return [
-      (s) => /long pi|long pre|soft long|velvety|assertive/.test(styleText(s)),
+      (s) => /long-pi|hot-pi|velvety|soft milk|hot shot|foam cappuccino/.test(styleText(s)),
     ];
   }
   return [];

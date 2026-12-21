@@ -7,10 +7,6 @@ import type {
   SteamLevel,
 } from "./types";
 
-function clamp(n: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, n));
-}
-
 function round1(n: number) {
   return Math.round(n * 10) / 10;
 }
@@ -63,7 +59,6 @@ export function suggestRecipe(
 ): MerakiRecipe {
   const roast = inferRoastFromScores(coffee, personal);
   const process = personal?.process || coffee?.process || "";
-  const acidity = coffee?.acidity ?? (roast === "light" ? 8.4 : 7.6);
   const natural = isNatural(process);
 
   let doseGrams = 18;
@@ -77,54 +72,28 @@ export function suggestRecipe(
   let preInfusionSec = 5;
   let groupHeadTempC = 93;
 
+  // Gen 2 start: grind 13, pre-infusion 3 bar / 5 s.
+  // Published cards change yield and brew temperature by coffee, not grind or PI.
   if (roast === "light") {
-    grindSize = 12;
     brewTempC = 94;
-    ratio = natural ? 2.4 : 2.3;
+    ratio = 2.3;
     targetTimeSecMin = 27;
-    targetTimeSecMax = 34;
-    preInfusion = true;
-    preInfusionBar = 4;
-    preInfusionSec = 10;
-    groupHeadTempC = 94;
+    targetTimeSecMax = 35;
   } else if (roast === "dark") {
-    grindSize = 12;
-    brewTempC = 91;
-    ratio = 1.9;
-    targetTimeSecMin = 23;
-    targetTimeSecMax = 28;
-    preInfusion = false;
-    preInfusionBar = 3;
-    preInfusionSec = 5;
-    groupHeadTempC = 91;
+    brewTempC = 92;
+    ratio = 2.1;
+    targetTimeSecMin = 25;
+    targetTimeSecMax = 35;
   } else if (roast === "medium-dark") {
-    grindSize = 13;
-    brewTempC = 92;
+    brewTempC = 93;
     ratio = 2.0;
-    targetTimeSecMin = 24;
-    targetTimeSecMax = 30;
-    preInfusion = true;
-    preInfusionBar = 3;
-    preInfusionSec = 5;
-    groupHeadTempC = 92;
-  } else {
-    grindSize = 13;
-    brewTempC = 92;
-    ratio = 2.0;
-    preInfusionSec = 5;
+    targetTimeSecMin = 25;
+    targetTimeSecMax = 35;
   }
 
-  if (acidity >= 8.4) {
-    grindSize = clamp(grindSize - 1, 10, 16);
-    brewTempC = clamp(brewTempC + 1, 90, 96);
-    ratio = round1(ratio + 0.1);
-    preInfusion = true;
-    preInfusionBar = 4;
-    preInfusionSec = clamp(preInfusionSec + 2, 5, 15);
-  }
-
-  if (natural && roast !== "dark") {
-    preInfusionSec = clamp(preInfusionSec + 2, 5, 15);
+  if (natural && roast !== "light" && roast !== "dark") {
+    brewTempC = 93;
+    ratio = 2.2;
   }
 
   const decaf =
@@ -133,14 +102,12 @@ export function suggestRecipe(
     /decaf/i.test(process) ||
     /decaf/i.test(personal?.name || coffee?.name || "");
   if (decaf) {
-    // Decaf often extracts unevenly / tastes muted — soft longer PI + slight heat.
-    brewTempC = clamp(brewTempC + 1, 90, 96);
-    preInfusion = true;
-    preInfusionSec = clamp(preInfusionSec + 2, 5, 15);
-    grindSize = clamp(grindSize - 1, 10, 16);
+    brewTempC = 91;
+    ratio = 2.0;
   }
 
-  const yieldGrams = roundGrams(doseGrams * ratio);
+  // Community light-roast card is 18 g to 42 g. 18 × 2.3 rounds to 41, so keep 42.
+  const yieldGrams = roast === "light" && !decaf ? 42 : roundGrams(doseGrams * ratio);
   ratio = round1(yieldGrams / doseGrams);
 
   const beanLabel =
@@ -233,13 +200,8 @@ export function formatPreInfusion(r: MerakiRecipe): string {
 }
 
 /**
- * Bean → extraction heuristics (specialty espresso practice):
- * - Light roast: denser / less soluble → finer, hotter, longer ratio & PI, longer shot
- * - Dark roast: more soluble → coarser, cooler, shorter ratio/time; PI often off
- * - Natural/honey: more fines / fruit → longer gentler PI
- * - High acidity cup scores → hotter + finer + 4 bar PI
- * - Decaf: often muted / uneven → slightly hotter, longer soft PI
- * - Blend (multi-origin label): keep closer to classic 1:2; SO light pushes long ratio
+ * Gen 2 starting hints. Grind stays at 13 until the shot says otherwise.
+ * Light / honey / decaf yield and temperature follow published community cards.
  */
 export function beanDialHints(
   coffee: CatalogCoffee | null,
@@ -254,18 +216,23 @@ export function beanDialHints(
     coffee?.caffeine === "decaf" ||
     /decaf/i.test(process) ||
     /decaf/i.test(personal?.name || coffee?.name || "");
-  const hints: string[] = [];
+  const hints: string[] = [
+    "Gen 2 grind start 13 — finer if the shot is fast, coarser if it is slow",
+    "Pre-infusion start: 3 bar for 5 s, then change one setting if needed",
+  ];
   if (roast === "light") {
-    hints.push("Light roast → finer, hotter, longer yield & pre-infusion");
+    hints.push("Light roast card: 18 g to 42 g at 94°C, then dial grind from flow");
   } else if (roast === "dark") {
-    hints.push("Dark roast → coarser, cooler, shorter shot; PI often off");
+    hints.push("Dark roast card: 18 g to 38 g at 92°C");
   } else if (roast === "medium-dark") {
-    hints.push("Medium-dark → classic dial with a touch cooler");
+    hints.push("Medium-dark card: 18 g to 36 g at 93°C");
   }
-  if (natural) hints.push("Natural/honey process → longer soft pre-infusion");
-  if (decaf) hints.push("Decaf → slightly hotter + longer gentle PI");
+  if (natural && roast !== "light" && roast !== "dark") {
+    hints.push("Honey-process card: 18 g to 40 g at 93°C");
+  }
+  if (decaf) hints.push("Decaf card: 18 g to 36 g at 91°C");
   if ((coffee?.acidity ?? 0) >= 8.4) {
-    hints.push("High acidity cup → hotter, finer, 4 bar PI");
+    hints.push("If the cup is still sharp, grind one step finer before changing temperature");
   }
   return hints;
 }
@@ -284,14 +251,9 @@ export function adaptRecipeForBean(
   const brewTempC = Math.round((recipe.brewTempC + bean.brewTempC) / 2);
   const yieldGrams = roundGrams((recipe.yieldGrams + bean.yieldGrams) / 2);
   const doseGrams = roundDose(bean.doseGrams || recipe.doseGrams);
-  const preInfusion = bean.preInfusion || recipe.preInfusion;
-  const preInfusionBar =
-    bean.preInfusionBar === 4 || recipe.preInfusionBar === 4 ? 4 : 3;
-  const preInfusionSec = clamp(
-    Math.round((recipe.preInfusionSec + bean.preInfusionSec) / 2),
-    5,
-    15,
-  );
+  const preInfusion = true;
+  const preInfusionBar: PreInfusionBar = 3;
+  const preInfusionSec = 5;
   const targetTimeSecMin = Math.round(
     (recipe.targetTimeSecMin + bean.targetTimeSecMin) / 2,
   );
