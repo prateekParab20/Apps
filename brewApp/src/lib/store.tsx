@@ -385,6 +385,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         id: `rating-${Date.now()}`,
         recipeId: draft.starterId ?? draft.id,
         starterId: draft.starterId,
+        styleId: draft.suggestedStyleId ?? draft.starterId,
         stars,
         tags,
         note,
@@ -403,15 +404,31 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       };
       await db.saveRating(rating);
       await refreshLibrary();
-      const nextRatings = [rating, ...ratings];
-      const advice = applyDialModel(
-        draft,
-        relevantRatings(nextRatings, draft),
+      const nextRatings = await db.listRatings();
+      const coffee = activePersonal ? null : activeCoffee;
+      const next = buildSuggestedRecipe(
+        draft.drink,
+        STARTER_RECIPES,
+        nextRatings,
+        coffee,
+        activePersonal,
       );
-      setDraft(advice.recipe);
-      setDialRationale([`Saved ${stars}★ rating.`, ...advice.rationale]);
+      setLockAutoSuggest(true);
+      setActiveDrink(draft.drink);
+      setDraft({
+        ...next,
+        id: `draft-${Date.now()}`,
+        starterId: next.starterId ?? next.id,
+        suggestedStyleId: next.suggestedStyleId,
+        doseGrams: roundDose(next.doseGrams),
+        yieldGrams: Math.round(next.yieldGrams),
+      });
+      setDialRationale([
+        `Saved ${stars}★ rating.`,
+        next.tastingNotes || "Next suggestion is ready — brew it, then rate.",
+      ]);
     },
-    [draft, ratings, refreshLibrary],
+    [draft, activePersonal, activeCoffee, refreshLibrary],
   );
 
   const saveDialIn = useCallback(

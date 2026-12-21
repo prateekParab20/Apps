@@ -1390,6 +1390,10 @@ html.dark .cta.ghost {
   line-height: 1.4;
 }
 
+.suggestion-why {
+  margin: 6px 0 10px;
+}
+
 .recipe-expand-actions {
   margin-top: 14px;
 }

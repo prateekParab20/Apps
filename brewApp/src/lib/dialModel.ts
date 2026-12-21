@@ -70,10 +70,10 @@ export function relevantRatings(
 
 /**
  * Tweak a recipe from taste feedback.
- * Sour → finer, hotter, longer PI / higher PI bar, longer yield
- * Bitter → coarser, cooler, shorter PI, shorter yield
+ * Sour → finer, hotter, longer yield
+ * Bitter → coarser, cooler, shorter yield
  * Weak → finer or less yield
- * Harsh → longer gentler PI (3 bar longer) or lower temp
+ * Harsh → longer 3 bar pre-infusion, within the Gen 2 5–15 s range
  */
 export function applyDialModel(
   recipe: MerakiRecipe,
@@ -110,45 +110,31 @@ export function applyDialModel(
     ratings.reduce((s, r) => s + r.stars, 0) / Math.max(ratings.length, 1);
 
   if (w.sour > w.bitter && w.sour >= threshold) {
-    grind = clamp(grind - step, 8, 20);
+    grind = clamp(grind - step, 1, 45);
     temp = clamp(temp + step, 88, 96);
     yieldG = Math.round(yieldG + yieldStep);
-    piOn = true;
-    piBar = 4;
-    piSec = clamp(piSec + piStep, 5, 15);
     timeMin = clamp(timeMin + (hard ? 2 : 0), 18, 40);
     timeMax = clamp(timeMax + (hard ? 3 : 0), 22, 45);
     rationale.push(
       hard
-        ? "Your sour tags → stronger push: finer grind, hotter, longer yield, 4 bar PI."
-        : "Recent shots rated sour → finer grind, +1°C, longer yield, 4 bar pre-infusion.",
+        ? "Your sour tags → stronger push: finer grind, hotter, longer yield."
+        : "Recent shots rated sour → finer grind, +1°C, longer yield.",
     );
   } else if (w.bitter > w.sour && w.bitter >= threshold) {
-    grind = clamp(grind + step, 8, 20);
+    grind = clamp(grind + step, 1, 45);
     temp = clamp(temp - step, 88, 96);
     yieldG = Math.round(Math.max(next.doseGrams * 1.7, yieldG - yieldStep));
-    piSec = clamp(piSec - (hard ? 4 : 2), 5, 15);
     timeMin = clamp(timeMin - (hard ? 2 : 0), 18, 40);
     timeMax = clamp(timeMax - (hard ? 2 : 0), 22, 45);
-    if (next.roastLevel === "dark" || next.roastLevel === "medium-dark") {
-      piOn = false;
-      rationale.push(
-        hard
-          ? "Bitter + darker roast → aggressive: coarser, cooler, shorter, PI off."
-          : "Bitter + darker roast → coarser, cooler, shorter yield, pre-infusion off.",
-      );
-    } else {
-      piBar = 3;
-      rationale.push(
-        hard
-          ? "Your bitter tags → stronger push: coarser, cooler, shorter yield, gentler PI."
-          : "Recent shots rated bitter → coarser grind, −1°C, shorter yield, gentler PI.",
-      );
-    }
+    rationale.push(
+      hard
+        ? "Your bitter tags → stronger push: coarser grind, cooler, shorter yield."
+        : "Recent shots rated bitter → coarser grind, −1°C, shorter yield.",
+    );
   }
 
   if (w.weak >= threshold) {
-    grind = clamp(grind - step, 8, 20);
+    grind = clamp(grind - step, 1, 45);
     yieldG = Math.round(Math.max(next.doseGrams * 1.8, yieldG - yieldStep));
     rationale.push(
       hard
@@ -160,7 +146,7 @@ export function applyDialModel(
   if (w.harsh >= threshold) {
     piOn = true;
     piBar = 3;
-    piSec = clamp(Math.max(piSec, hard ? 10 : 8), 5, 15);
+    piSec = clamp(piSec + piStep, 5, 15);
     temp = clamp(temp - step, 88, 96);
     rationale.push(
       hard
@@ -302,20 +288,66 @@ export function buildSuggestedRecipe(
 
   const pool = relevantRatings(ratings, { ...base, drink });
   const advice = applyDialModel(base, pool, "aggressive");
-  const learned = drinkRatings.length > 0;
   const hints = beanDialHints(coffee, personal);
   const beanName =
     personal?.name ||
     (coffee ? `${coffee.name} · ${coffee.country}` : null);
+  const latest = drinkRatings[0];
+
+  // After a rating, the Suggested slot is the next shot to try — not a repeat
+  // of the dial that was just rated.
+  if (latest) {
+    const ratedKey = shotKey(latest.snapshot);
+    const candidates = chooseNextStyle(forDrink, latest);
+    let chosen = candidates[0] ?? best ?? classic;
+    let nextRecipe = chosen
+      ? recipeFromStyle(chosen, drink, ratings, coffee, personal)
+      : advice.recipe;
+    for (const style of candidates) {
+      const built = recipeFromStyle(style, drink, ratings, coffee, personal);
+      if (shotKey(built) !== ratedKey) {
+        chosen = style;
+        nextRecipe = built;
+        break;
+      }
+    }
+    if (shotKey(nextRecipe) === ratedKey) {
+      nextRecipe = {
+        ...nextRecipe,
+        grindSize: clamp(
+          nextRecipe.grindSize + (latest.stars <= 3 ? -1 : 1),
+          1,
+          45,
+        ),
+      };
+    }
+    const styleName = chosen?.beanLabel ?? "next dial";
+    const notes = [
+      `Next shot from your ${ratingPhrase(latest)} rating`,
+      styleName,
+    ].join(" · ");
+    return {
+      ...nextRecipe,
+      id: `suggested-${drink}`,
+      starterId: `suggested-${drink}`,
+      suggestedStyleId: chosen?.starterId ?? chosen?.id,
+      drink,
+      beanLabel: `Suggested · ${styleName}`,
+      roastLevel: nextRecipe.roastLevel,
+      tastingNotes: notes,
+      doseGrams: roundDose(nextRecipe.doseGrams),
+      yieldGrams: Math.round(nextRecipe.yieldGrams),
+      ratio: round1(nextRecipe.yieldGrams / Math.max(nextRecipe.doseGrams, 0.1)),
+      avgRating: averageStars(ratings, `suggested-${drink}`).avg,
+      ratingCount: averageStars(ratings, `suggested-${drink}`).count,
+    };
+  }
 
   const notes = [
     ...(hints.length ? hints.slice(0, 2) : []),
-    learned
-      ? advice.rationale[0] ??
-        `Tuned from ${drinkRatings.length} of your ${drink} ratings`
-      : hasBag
-        ? "Bag dial first — rate shots to personalize further"
-        : "Rate a few shots — this slot will evolve from your taste tags",
+    hasBag
+      ? "Bag dial first — rate shots to personalize further"
+      : "Rate a few shots — this slot will evolve from your taste tags",
   ].join(" · ");
 
   return {
@@ -329,6 +361,120 @@ export function buildSuggestedRecipe(
     avgRating: averageStars(ratings, `suggested-${drink}`).avg,
     ratingCount: averageStars(ratings, `suggested-${drink}`).count,
   };
+}
+
+function shotKey(shot: {
+  doseGrams: number;
+  grindSize: number;
+  yieldGrams: number;
+  brewTempC: number;
+  preInfusion: boolean;
+  preInfusionBar: number;
+  preInfusionSec: number;
+}): string {
+  return [
+    shot.doseGrams,
+    shot.grindSize,
+    shot.yieldGrams,
+    shot.brewTempC,
+    shot.preInfusion ? 1 : 0,
+    shot.preInfusionBar,
+    shot.preInfusionSec,
+  ].join("|");
+}
+
+function styleText(recipe: MerakiRecipe): string {
+  return `${recipe.beanLabel} ${recipe.starterId ?? recipe.id}`.toLowerCase();
+}
+
+/** Style the next suggestion should try, from the shot just rated. */
+function styleMatchers(latest: RecipeRating): ((recipe: MerakiRecipe) => boolean)[] {
+  const tags = latest.tags;
+  const wantsMoreExtraction =
+    tags.includes("sour") || tags.includes("muted");
+  const wantsShorter =
+    tags.includes("bitter") || tags.includes("weak");
+  if (wantsMoreExtraction) {
+    return [
+      (s) => /bright|lungo|long shot|light cup|long ratio|longer yield|longer flat|longer americano/.test(styleText(s)),
+      (s) => /long-pi|long-shot|hot-pi|velvety|soft milk|hot shot|foam cappuccino/.test(styleText(s)),
+    ];
+  }
+  if (wantsShorter) {
+    return [
+      (s) => /short|ristretto|strong|dry foam|cortado/.test(styleText(s)),
+    ];
+  }
+  if (tags.includes("harsh")) {
+    return [
+      (s) => /long-pi|hot-pi|velvety|soft milk|hot shot|foam cappuccino/.test(styleText(s)),
+    ];
+  }
+  return [];
+}
+
+function rotateStyle(
+  forDrink: MerakiRecipe[],
+  latest: RecipeRating,
+): MerakiRecipe[] {
+  if (!forDrink.length) return [];
+    const ratedId = latest.styleId ?? latest.starterId ?? latest.recipeId;
+    const idx = forDrink.findIndex((s) => (s.starterId ?? s.id) === ratedId);
+  // A suggested slot has no starter index — start after the first style so the
+  // next card is not the same classic dial that suggestion was built from.
+  const start = idx >= 0 ? idx : 0;
+  const ordered: MerakiRecipe[] = [];
+  for (let step = 1; step <= forDrink.length; step++) {
+    ordered.push(forDrink[(start + step) % forDrink.length]);
+  }
+  return ordered;
+}
+
+function chooseNextStyle(
+  forDrink: MerakiRecipe[],
+  latest: RecipeRating,
+): MerakiRecipe[] {
+  const preferred: MerakiRecipe[] = [];
+  const seen = new Set<string>();
+  const add = (recipe: MerakiRecipe | undefined) => {
+    if (!recipe) return;
+    const id = recipe.starterId ?? recipe.id;
+    if (seen.has(id)) return;
+    seen.add(id);
+    preferred.push(recipe);
+  };
+  for (const match of styleMatchers(latest)) {
+    for (const starter of forDrink) {
+      const ratedStyle = latest.styleId ?? latest.starterId ?? latest.recipeId;
+      if ((starter.starterId ?? starter.id) === ratedStyle) {
+        continue;
+      }
+      if (match(starter)) add(starter);
+    }
+  }
+  for (const starter of rotateStyle(forDrink, latest)) add(starter);
+  return preferred;
+}
+
+function ratingPhrase(latest: RecipeRating): string {
+  const taste = latest.tags.length ? ` ${latest.tags.join(", ")}` : "";
+  return `${latest.stars}★${taste}`;
+}
+
+function recipeFromStyle(
+  style: MerakiRecipe,
+  drink: MerakiRecipe["drink"],
+  ratings: RecipeRating[],
+  coffee: CatalogCoffee | null,
+  personal: PersonalBean | null,
+): MerakiRecipe {
+  const hasBag = !!(coffee || personal);
+  let base: MerakiRecipe = hasBag
+    ? adaptRecipeForBean(style, coffee, personal)
+    : { ...style };
+  const pool = relevantRatings(ratings, { ...base, drink });
+  const advice = applyDialModel(base, pool, "aggressive");
+  return advice.recipe;
 }
 
 export function averageStars(ratings: RecipeRating[], recipeId: string): {

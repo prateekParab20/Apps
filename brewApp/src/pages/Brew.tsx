@@ -70,7 +70,6 @@ export function Brew() {
   const [rateStars, setRateStars] = useState(0);
   const [rateTags, setRateTags] = useState<TasteTag[]>([]);
   const [rateNote, setRateNote] = useState("");
-  const [rateSaved, setRateSaved] = useState(false);
   const [showRate, setShowRate] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
   const ratePanelRef = useRef<HTMLDivElement>(null);
@@ -166,11 +165,11 @@ export function Brew() {
   async function submitRating() {
     if (rateStars < 1) return;
     await rateDraft(rateStars, rateTags, rateNote);
-    setRateSaved(true);
     setRateStars(0);
     setRateTags([]);
     setRateNote("");
-    window.setTimeout(() => setRateSaved(false), 2000);
+    setShowRate(false);
+    setSheetOpen(true);
   }
 
   async function saveCurrent() {
@@ -185,6 +184,9 @@ export function Brew() {
     return (
       <div className="selected-recipe" ref={ratePanelRef} key={draft.starterId}>
         <div className="rc-title selected-recipe-name">{draft.beanLabel}</div>
+        {isSuggested(draft) && draft.tastingNotes ? (
+          <p className="dial-note suggestion-why">{draft.tastingNotes}</p>
+        ) : null}
         <RecipeDialGrid r={draft} />
 
         {!showRate ? (
@@ -241,7 +243,7 @@ export function Brew() {
                 disabled={rateStars < 1}
                 onClick={() => void submitRating()}
               >
-                {rateSaved ? "Saved" : "Save rating"}
+                Save rating
               </button>
               <button
                 type="button"

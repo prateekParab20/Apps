@@ -49,13 +49,14 @@ export function RecipeDialGrid({ r }: { r: MerakiRecipe }) {
         <DialCell label="Water" value={`${r.hotWaterGrams ?? 120}g`} />
       )}
       <p className="dial-note">
-        Shot time is the pour, not a setting. Aim for {r.targetTimeSecMin}–
-        {r.targetTimeSecMax}s. A faster shot usually wants a finer grind.
+        Shot time is the pour, not a setting. About {r.targetTimeSecMin}–
+        {r.targetTimeSecMax}s is a guide. If it runs fast, grind one step finer.
+        Gen 2 grind is 1–45, and lower is finer. A new bag starts at 13.
       </p>
       <p className="dial-note">
-        Group is the group head, where the portafilter locks. Its heater holds
-        the brew temperature at the puck. There is no separate group temperature
-        to set.
+        Pre-infusion is in Settings. A new bag starts at 3 bar for 5 seconds.
+        Group-head temperature is a separate setting — leave it while you dial
+        the shot, and change brew temperature on the extraction screen.
       </p>
     </div>
   );
