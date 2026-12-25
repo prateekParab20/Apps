@@ -103,6 +103,22 @@ export interface MerakiRecipe {
   ratingCount?: number;
 }
 
+/** Dial the user actually set on the machine, kept per bag and drink. */
+export interface UsedDial {
+  doseGrams: number;
+  grindSize: number;
+  yieldGrams: number;
+  brewTempC: number;
+  preInfusion: boolean;
+  preInfusionBar: PreInfusionBar;
+  preInfusionSec: number;
+  milkGrams?: number;
+  milkTempC?: number;
+  steamLevel?: SteamLevel;
+  hotWaterGrams?: number;
+  updatedAt: string;
+}
+
 export type TasteTag =
   | "balanced"
   | "sour"
@@ -123,6 +139,8 @@ export interface RecipeRating {
   note: string;
   drink: DrinkKind;
   roastLevel: string;
+  /** Bag that was active when the shot was rated. */
+  bagId?: string | null;
   snapshot: {
     doseGrams: number;
     grindSize: number;

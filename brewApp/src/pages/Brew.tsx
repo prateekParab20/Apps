@@ -65,7 +65,11 @@ export function Brew() {
     rateDraft,
     saveDialIn,
     openTagWriter,
+    draftEdited,
+    updateDraftDial,
+    restoreSuggestedDial,
   } = useStore();
+  const [adjusting, setAdjusting] = useState(false);
 
   const [rateStars, setRateStars] = useState(0);
   const [rateTags, setRateTags] = useState<TasteTag[]>([]);
@@ -109,11 +113,14 @@ export function Brew() {
     }
     // Keep Suggested dials in sync after bag/ratings catch up, only if that slot is selected.
     if (
+      !draftEdited &&
       suggested &&
       (draft.starterId ?? "").startsWith("suggested-") &&
       (draft.grindSize !== suggested.grindSize ||
         draft.brewTempC !== suggested.brewTempC ||
         draft.yieldGrams !== suggested.yieldGrams ||
+        draft.doseGrams !== suggested.doseGrams ||
+        draft.preInfusionSec !== suggested.preInfusionSec ||
         draft.beanLabel !== suggested.beanLabel)
     ) {
       applyStarter(suggested);
@@ -124,10 +131,13 @@ export function Brew() {
     suggested,
     readyList,
     applyStarter,
+    draftEdited,
     draft.starterId,
     draft.grindSize,
     draft.brewTempC,
     draft.yieldGrams,
+    draft.doseGrams,
+    draft.preInfusionSec,
     draft.beanLabel,
   ]);
 
@@ -143,6 +153,7 @@ export function Brew() {
     setActiveDrink(d);
     setSheetOpen(true);
     setShowRate(false);
+    setAdjusting(false);
   }
 
   function brewRecipe(r: MerakiRecipe) {
@@ -154,6 +165,7 @@ export function Brew() {
     applyStarter(r);
     setSheetOpen(true);
     setShowRate(false);
+    setAdjusting(false);
   }
 
   function toggleTag(tag: TasteTag) {
@@ -187,17 +199,43 @@ export function Brew() {
         {isSuggested(draft) && draft.tastingNotes ? (
           <p className="dial-note suggestion-why">{draft.tastingNotes}</p>
         ) : null}
-        <RecipeDialGrid r={draft} />
+        <RecipeDialGrid
+          r={draft}
+          editing={adjusting}
+          onChange={updateDraftDial}
+        />
 
         {!showRate ? (
           <div className="btn-row cols-2 brew-actions">
             <button
               type="button"
               className="cta"
-              onClick={() => setShowRate(true)}
+              onClick={() => {
+                setAdjusting(false);
+                setShowRate(true);
+              }}
             >
               Rate
             </button>
+            <button
+              type="button"
+              className="cta ghost"
+              onClick={() => setAdjusting((open) => !open)}
+            >
+              {adjusting ? "Done" : "Adjust"}
+            </button>
+            {draftEdited && (
+              <button
+                type="button"
+                className="cta ghost"
+                onClick={() => {
+                  restoreSuggestedDial();
+                  setAdjusting(false);
+                }}
+              >
+                Use suggestion
+              </button>
+            )}
             <button
               type="button"
               className="cta ghost"
