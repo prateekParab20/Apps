@@ -1,7 +1,7 @@
 /**
  * Brewsense dial model — local, open heuristic (no cloud AI).
- * Learns from your star ratings + taste tags to tweak Meraki recipes.
- * When a bag is selected, bean dials (roast / process / decaf) seed the base.
+ * A rating of 4★ or higher keeps the dial and milk that were liked.
+ * Under 4★, miss tags move the next shot. Bag dials seed the first cup.
  */
 import type {
   CatalogCoffee,
@@ -14,7 +14,6 @@ import type {
 } from "./types";
 import {
   adaptRecipeForBean,
-  beanDialHints,
   roundDose,
   suggestRecipe,
 } from "./recipeEngine";
@@ -46,11 +45,17 @@ function tagWeight(ratings: RecipeRating[]): Record<TasteTag, number> {
     muted: 0,
   };
   for (const r of ratings) {
-    // Taste tags are explicit feedback — count fully even on high stars.
-    // Low stars amplify the correction.
-    const starBias = r.stars <= 2.5 ? 1.6 : r.stars <= 3.5 ? 1.2 : 1.0;
-    for (const t of r.tags) w[t] += starBias;
-    if (r.stars >= 4 && r.tags.length === 0) w.balanced += 1;
+    // 4★ and up means the shot was liked. Miss tags only steer the next dial
+    // when the cup was rated under 4.
+    if (r.stars >= 4) {
+      w.balanced += 1;
+      continue;
+    }
+    const starBias = r.stars <= 2.5 ? 1.6 : 1.2;
+    for (const t of r.tags) {
+      if (t === "balanced" || t === "sweet") continue;
+      w[t] += starBias;
+    }
   }
   return w;
 }
@@ -160,11 +165,9 @@ export function applyDialModel(
     );
   }
 
-  if (w.sweet >= 1 || (avgStars >= 4.2 && w.balanced >= 1)) {
+  if (w.balanced >= 1) {
     rationale.push(
-      hard
-        ? "Anchored on your high-rated winners, then pushed for taste tags."
-        : "High ratings on similar recipes — keeping this dial-in close to your winners.",
+      "Shots you rated 4★ or higher are the preference. The next cup stays close to those settings.",
     );
   }
 
@@ -305,41 +308,42 @@ export function buildSuggestedRecipe(
 
   const pool = relevantRatings(ratings, { ...base, drink });
   const advice = applyDialModel(base, pool, "aggressive");
-  const hints = beanDialHints(coffee, personal);
   const beanName =
     personal?.name ||
     (coffee ? `${coffee.name} · ${coffee.country}` : null);
   const latest = drinkRatings[0];
 
-  // After a rating, the Suggested slot is the next shot to try — not a repeat
-  // of the dial that was just rated.
+  // After a rating, the Suggested slot is the next shot.
+  // 4★ and up keeps the dial and milk you liked. Under 4, move from what was off.
   if (latest) {
-    const ratedKey = shotKey(latest.snapshot);
+    const liked = latest.stars >= 4;
+    const ratedStyleId = latest.styleId ?? latest.starterId ?? latest.recipeId;
+    const keptStyle = forDrink.find(
+      (s) => (s.starterId ?? s.id) === ratedStyleId,
+    );
     const candidates = chooseNextStyle(forDrink, latest);
-    const chosen = candidates[0] ?? best ?? classic;
-    let nextRecipe = nextShotFromUsed(latest, chosen);
-    if (shotKey(nextRecipe) === ratedKey) {
-      nextRecipe = {
-        ...nextRecipe,
-        yieldGrams: Math.round(nextRecipe.yieldGrams + 2),
-      };
-      nextRecipe.ratio = round1(
-        nextRecipe.yieldGrams / Math.max(nextRecipe.doseGrams, 0.1),
-      );
-    }
+    const chosen =
+      liked || latest.tags.length === 0
+        ? (keptStyle ?? best ?? classic)
+        : (candidates[0] ?? best ?? classic);
+    const nextRecipe = nextShotFromUsed(latest, chosen);
     const styleName = chosen?.beanLabel ?? "next dial";
+    const bagNotes = personal?.tastingNotes?.trim();
     const notes = [
-      `Next shot from the settings you used`,
-      ratingPhrase(latest),
-      styleName,
-    ].join(" · ");
+      bagNotes ? `Bag notes: ${bagNotes}` : null,
+      liked
+        ? `Keeping the shot you liked · ${latest.stars}★`
+        : `Next shot from the settings you used · ${ratingPhrase(latest)}`,
+    ]
+      .filter(Boolean)
+      .join(" · ");
     return {
       ...nextRecipe,
       id: `suggested-${drink}`,
       starterId: `suggested-${drink}`,
       suggestedStyleId: chosen?.starterId ?? chosen?.id,
       drink,
-      beanLabel: `Suggested · ${styleName}`,
+      beanLabel: liked ? `Suggested · ${latest.stars}★` : `Suggested · ${styleName}`,
       roastLevel: nextRecipe.roastLevel,
       tastingNotes: notes,
       doseGrams: roundDose(nextRecipe.doseGrams),
@@ -350,17 +354,15 @@ export function buildSuggestedRecipe(
     };
   }
 
-  const hintLines = (hints.length ? hints.slice(0, 2) : []).filter(
-    (hint) => grindSeed == null || !hint.startsWith("Gen 2 grind start"),
-  );
+  const bagNotes = personal?.tastingNotes?.trim();
   const notes = [
-    ...hintLines,
+    bagNotes ? `Bag notes: ${bagNotes}` : null,
     grindSeed != null
       ? `Grind ${grindSeed} from the last shot you set`
       : null,
     hasBag
-      ? "Bag dial first — rate shots to personalize further"
-      : "Rate a few shots — this slot will evolve from your taste tags",
+      ? "Dial this bag, then rate. 4★ or higher keeps the shot you liked."
+      : "Rate a shot. 4★ or higher keeps the settings you liked.",
   ]
     .filter(Boolean)
     .join(" · ");
@@ -421,8 +423,9 @@ export function usedDialFromRecipe(recipe: MerakiRecipe, updatedAt: string): Use
 }
 
 /**
- * Next shot starts from the dial that was just pulled, then moves one step
- * from that rating. Grind stays on the user's number unless taste asks for a change.
+ * Next shot starts from the dial that was just pulled.
+ * A liked shot (4★ or higher) is kept as-is, including milk.
+ * A lower rating moves one step only when a miss tag says what was off.
  */
 function nextShotFromUsed(
   latest: RecipeRating,
@@ -457,8 +460,14 @@ function nextShotFromUsed(
     preInfusion: snap.preInfusion,
     preInfusionBar: snap.preInfusionBar,
     preInfusionSec: clamp(Math.round(snap.preInfusionSec), 5, 15),
+    milkGrams: snap.milkGrams ?? style?.milkGrams,
+    milkTempC: snap.milkTempC ?? style?.milkTempC,
+    steamLevel: snap.steamLevel ?? style?.steamLevel,
+    hotWaterGrams: snap.hotWaterGrams ?? style?.hotWaterGrams,
   };
   base.ratio = round1(base.yieldGrams / Math.max(base.doseGrams, 0.1));
+
+  if (latest.stars >= 4) return base;
 
   const tags = latest.tags;
   const wantsMore = tags.includes("sour") || tags.includes("muted");
@@ -483,8 +492,6 @@ function nextShotFromUsed(
     piBar = 3;
     piSec = clamp(piSec + 3, 5, 15);
     temp = clamp(temp - 1, 85, 96);
-  } else if (latest.stars <= 3) {
-    grind = clamp(grind - 1, 1, 45);
   }
 
   return {
@@ -497,26 +504,6 @@ function nextShotFromUsed(
     preInfusionSec: piSec,
     ratio: round1(yieldG / Math.max(base.doseGrams, 0.1)),
   };
-}
-
-function shotKey(shot: {
-  doseGrams: number;
-  grindSize: number;
-  yieldGrams: number;
-  brewTempC: number;
-  preInfusion: boolean;
-  preInfusionBar: number;
-  preInfusionSec: number;
-}): string {
-  return [
-    shot.doseGrams,
-    shot.grindSize,
-    shot.yieldGrams,
-    shot.brewTempC,
-    shot.preInfusion ? 1 : 0,
-    shot.preInfusionBar,
-    shot.preInfusionSec,
-  ].join("|");
 }
 
 function styleText(recipe: MerakiRecipe): string {
@@ -593,7 +580,7 @@ function chooseNextStyle(
 }
 
 function ratingPhrase(latest: RecipeRating): string {
-  const taste = latest.tags.length ? ` ${latest.tags.join(", ")}` : "";
+  const taste = latest.tags.length ? ` · ${latest.tags.join(", ")}` : "";
   return `${latest.stars}★${taste}`;
 }
 

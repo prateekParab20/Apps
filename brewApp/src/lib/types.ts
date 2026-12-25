@@ -149,6 +149,10 @@ export interface RecipeRating {
     preInfusion: boolean;
     preInfusionBar: PreInfusionBar;
     preInfusionSec: number;
+    milkGrams?: number;
+    milkTempC?: number;
+    steamLevel?: SteamLevel;
+    hotWaterGrams?: number;
   };
   createdAt: string;
 }

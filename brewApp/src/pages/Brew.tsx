@@ -12,13 +12,11 @@ const DRINKS: DrinkKind[] = [
   "americano",
 ];
 
-const TASTE_TAGS: { id: TasteTag; label: string }[] = [
-  { id: "balanced", label: "Balanced" },
+const MISS_TAGS: { id: TasteTag; label: string }[] = [
   { id: "sour", label: "Sour" },
   { id: "bitter", label: "Bitter" },
   { id: "weak", label: "Weak" },
   { id: "harsh", label: "Harsh" },
-  { id: "sweet", label: "Sweet" },
   { id: "muted", label: "Muted" },
 ];
 
@@ -269,19 +267,30 @@ export function Brew() {
         ) : (
           <div className="rate-panel">
             <h2 className="section-title">How was it?</h2>
-            <Stars value={rateStars} onChange={setRateStars} />
-            <div className="tag-row">
-              {TASTE_TAGS.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
-                  onClick={() => toggleTag(t.id)}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
+            <Stars
+              value={rateStars}
+              onChange={(n) => {
+                setRateStars(n);
+                if (n >= 4) setRateTags([]);
+              }}
+            />
+            {rateStars > 0 && rateStars < 4 ? (
+              <>
+                <p className="dial-note">What was off?</p>
+                <div className="tag-row">
+                  {MISS_TAGS.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
+                      onClick={() => toggleTag(t.id)}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : null}
             <input
               className="search"
               style={{ marginTop: 10 }}
