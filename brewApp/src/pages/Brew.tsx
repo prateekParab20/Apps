@@ -38,17 +38,32 @@ function Stars({
 }) {
   return (
     <div className="stars" role="group" aria-label="Rating">
-      {[1, 2, 3, 4, 5].map((n) => (
-        <button
-          key={n}
-          type="button"
-          className={n <= value ? "star on" : "star"}
-          aria-label={`${n} stars`}
-          onClick={() => onChange(n)}
-        >
-          ★
-        </button>
-      ))}
+      {[1, 2, 3, 4, 5].map((n) => {
+        const fill = value >= n ? 100 : value >= n - 0.5 ? 50 : 0;
+        return (
+          <span key={n} className="star">
+            <span className="star-base" aria-hidden="true">
+              ★
+            </span>
+            <span className="star-fill" style={{ width: `${fill}%` }} aria-hidden="true">
+              ★
+            </span>
+            <button
+              type="button"
+              className="star-hit left"
+              aria-label={`${n - 0.5} stars`}
+              onClick={() => onChange(n - 0.5)}
+            />
+            <button
+              type="button"
+              className="star-hit right"
+              aria-label={`${n} stars`}
+              onClick={() => onChange(n)}
+            />
+          </span>
+        );
+      })}
+      <span className="star-value">{value ? `${value}★` : "Tap a star, or the left half for a half star"}</span>
     </div>
   );
 }
@@ -175,7 +190,7 @@ export function Brew() {
   }
 
   async function submitRating() {
-    if (rateStars < 1) return;
+    if (rateStars < 0.5) return;
     await rateDraft(rateStars, rateTags, rateNote);
     setRateStars(0);
     setRateTags([]);
@@ -278,7 +293,7 @@ export function Brew() {
               <button
                 type="button"
                 className="cta"
-                disabled={rateStars < 1}
+                disabled={rateStars < 0.5}
                 onClick={() => void submitRating()}
               >
                 Save rating

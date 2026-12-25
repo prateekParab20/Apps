@@ -48,7 +48,7 @@ function tagWeight(ratings: RecipeRating[]): Record<TasteTag, number> {
   for (const r of ratings) {
     // Taste tags are explicit feedback — count fully even on high stars.
     // Low stars amplify the correction.
-    const starBias = r.stars <= 2 ? 1.6 : r.stars === 3 ? 1.2 : 1.0;
+    const starBias = r.stars <= 2.5 ? 1.6 : r.stars <= 3.5 ? 1.2 : 1.0;
     for (const t of r.tags) w[t] += starBias;
     if (r.stars >= 4 && r.tags.length === 0) w.balanced += 1;
   }

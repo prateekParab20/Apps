@@ -1654,22 +1654,64 @@ html.dark .cta.ghost {
 
 .stars {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   gap: 4px;
   margin: 8px 0 12px;
 }
 
 .star {
+  position: relative;
+  display: inline-block;
+  width: 1.7rem;
+  height: 1.7rem;
   font-size: 1.6rem;
-  line-height: 1;
+  line-height: 1.7rem;
+}
+
+.star-base,
+.star-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 1.7rem;
+}
+
+.star-base {
   color: transparent;
   -webkit-text-fill-color: transparent;
   -webkit-text-stroke: 1.5px var(--ink-muted);
 }
 
-.star.on {
+.star-fill {
+  overflow: hidden;
   color: var(--accent);
   -webkit-text-fill-color: var(--accent);
-  -webkit-text-stroke: 0;
+  white-space: nowrap;
+}
+
+.star-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.star-hit.left {
+  left: 0;
+}
+
+.star-hit.right {
+  right: 0;
+}
+
+.star-value {
+  margin-left: 6px;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
 }
 
 .tag-row {

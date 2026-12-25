@@ -447,12 +447,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const rateDraft = useCallback(
     async (stars: number, tags: TasteTag[], note = "") => {
+      const score = Math.min(5, Math.max(0.5, Math.round(stars * 2) / 2));
       const rating: RecipeRating = {
         id: `rating-${Date.now()}`,
         recipeId: draft.starterId ?? draft.id,
         starterId: draft.starterId,
         styleId: draft.suggestedStyleId ?? draft.starterId,
-        stars,
+        stars: score,
         tags,
         note,
         drink: draft.drink,
@@ -497,7 +498,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         yieldGrams: Math.round(next.yieldGrams),
       });
       setDialRationale([
-        `Saved ${stars}★ rating.`,
+        `Saved ${score}★ rating.`,
         next.tastingNotes || "Next suggestion is ready — brew it, then rate.",
       ]);
     },
