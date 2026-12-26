@@ -12,13 +12,11 @@ const DRINKS: DrinkKind[] = [
   "americano",
 ];
 
-const TASTE_TAGS: { id: TasteTag; label: string }[] = [
-  { id: "balanced", label: "Balanced" },
+const MISS_TAGS: { id: TasteTag; label: string }[] = [
   { id: "sour", label: "Sour" },
   { id: "bitter", label: "Bitter" },
   { id: "weak", label: "Weak" },
   { id: "harsh", label: "Harsh" },
-  { id: "sweet", label: "Sweet" },
   { id: "muted", label: "Muted" },
 ];
 
@@ -38,17 +36,32 @@ function Stars({
 }) {
   return (
     <div className="stars" role="group" aria-label="Rating">
-      {[1, 2, 3, 4, 5].map((n) => (
-        <button
-          key={n}
-          type="button"
-          className={n <= value ? "star on" : "star"}
-          aria-label={`${n} stars`}
-          onClick={() => onChange(n)}
-        >
-          ★
-        </button>
-      ))}
+      {[1, 2, 3, 4, 5].map((n) => {
+        const fill = value >= n ? 100 : value >= n - 0.5 ? 50 : 0;
+        return (
+          <span key={n} className="star">
+            <span className="star-base" aria-hidden="true">
+              ★
+            </span>
+            <span className="star-fill" style={{ width: `${fill}%` }} aria-hidden="true">
+              ★
+            </span>
+            <button
+              type="button"
+              className="star-hit left"
+              aria-label={`${n - 0.5} stars`}
+              onClick={() => onChange(n - 0.5)}
+            />
+            <button
+              type="button"
+              className="star-hit right"
+              aria-label={`${n} stars`}
+              onClick={() => onChange(n)}
+            />
+          </span>
+        );
+      })}
+      <span className="star-value">{value ? `${value}★` : "Tap a star, or the left half for a half star"}</span>
     </div>
   );
 }
@@ -65,7 +78,11 @@ export function Brew() {
     rateDraft,
     saveDialIn,
     openTagWriter,
+    draftEdited,
+    updateDraftDial,
+    restoreSuggestedDial,
   } = useStore();
+  const [adjusting, setAdjusting] = useState(false);
 
   const [rateStars, setRateStars] = useState(0);
   const [rateTags, setRateTags] = useState<TasteTag[]>([]);
@@ -109,11 +126,14 @@ export function Brew() {
     }
     // Keep Suggested dials in sync after bag/ratings catch up, only if that slot is selected.
     if (
+      !draftEdited &&
       suggested &&
       (draft.starterId ?? "").startsWith("suggested-") &&
       (draft.grindSize !== suggested.grindSize ||
         draft.brewTempC !== suggested.brewTempC ||
         draft.yieldGrams !== suggested.yieldGrams ||
+        draft.doseGrams !== suggested.doseGrams ||
+        draft.preInfusionSec !== suggested.preInfusionSec ||
         draft.beanLabel !== suggested.beanLabel)
     ) {
       applyStarter(suggested);
@@ -124,10 +144,13 @@ export function Brew() {
     suggested,
     readyList,
     applyStarter,
+    draftEdited,
     draft.starterId,
     draft.grindSize,
     draft.brewTempC,
     draft.yieldGrams,
+    draft.doseGrams,
+    draft.preInfusionSec,
     draft.beanLabel,
   ]);
 
@@ -143,6 +166,7 @@ export function Brew() {
     setActiveDrink(d);
     setSheetOpen(true);
     setShowRate(false);
+    setAdjusting(false);
   }
 
   function brewRecipe(r: MerakiRecipe) {
@@ -154,6 +178,7 @@ export function Brew() {
     applyStarter(r);
     setSheetOpen(true);
     setShowRate(false);
+    setAdjusting(false);
   }
 
   function toggleTag(tag: TasteTag) {
@@ -163,7 +188,7 @@ export function Brew() {
   }
 
   async function submitRating() {
-    if (rateStars < 1) return;
+    if (rateStars < 0.5) return;
     await rateDraft(rateStars, rateTags, rateNote);
     setRateStars(0);
     setRateTags([]);
@@ -187,17 +212,43 @@ export function Brew() {
         {isSuggested(draft) && draft.tastingNotes ? (
           <p className="dial-note suggestion-why">{draft.tastingNotes}</p>
         ) : null}
-        <RecipeDialGrid r={draft} />
+        <RecipeDialGrid
+          r={draft}
+          editing={adjusting}
+          onChange={updateDraftDial}
+        />
 
         {!showRate ? (
           <div className="btn-row cols-2 brew-actions">
             <button
               type="button"
               className="cta"
-              onClick={() => setShowRate(true)}
+              onClick={() => {
+                setAdjusting(false);
+                setShowRate(true);
+              }}
             >
               Rate
             </button>
+            <button
+              type="button"
+              className="cta ghost"
+              onClick={() => setAdjusting((open) => !open)}
+            >
+              {adjusting ? "Done" : "Adjust"}
+            </button>
+            {draftEdited && (
+              <button
+                type="button"
+                className="cta ghost"
+                onClick={() => {
+                  restoreSuggestedDial();
+                  setAdjusting(false);
+                }}
+              >
+                Use suggestion
+              </button>
+            )}
             <button
               type="button"
               className="cta ghost"
@@ -216,19 +267,30 @@ export function Brew() {
         ) : (
           <div className="rate-panel">
             <h2 className="section-title">How was it?</h2>
-            <Stars value={rateStars} onChange={setRateStars} />
-            <div className="tag-row">
-              {TASTE_TAGS.map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
-                  onClick={() => toggleTag(t.id)}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
+            <Stars
+              value={rateStars}
+              onChange={(n) => {
+                setRateStars(n);
+                if (n >= 4) setRateTags([]);
+              }}
+            />
+            {rateStars > 0 && rateStars < 4 ? (
+              <>
+                <p className="dial-note">What was off?</p>
+                <div className="tag-row">
+                  {MISS_TAGS.map((t) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      className={`drink-chip${rateTags.includes(t.id) ? " active" : ""}`}
+                      onClick={() => toggleTag(t.id)}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : null}
             <input
               className="search"
               style={{ marginTop: 10 }}
@@ -240,7 +302,7 @@ export function Brew() {
               <button
                 type="button"
                 className="cta"
-                disabled={rateStars < 1}
+                disabled={rateStars < 0.5}
                 onClick={() => void submitRating()}
               >
                 Save rating

@@ -14,6 +14,7 @@ import {
   averageStars,
   buildSuggestedRecipe,
   relevantRatings,
+  usedDialFromRecipe,
 } from "./dialModel";
 import type { CaffeineFilter } from "./offSearch";
 import {
@@ -35,6 +36,7 @@ import type {
   RoastLevel,
   TabId,
   TasteTag,
+  UsedDial,
 } from "./types";
 
 const ALL_DRINKS: DrinkKind[] = [
@@ -46,6 +48,11 @@ const ALL_DRINKS: DrinkKind[] = [
 ];
 
 const PREF_ACTIVE_BAG = "activePersonalId";
+const PREF_USED_DIALS = "usedDials";
+
+function usedDialKey(bagId: string | null, drink: DrinkKind) {
+  return `${bagId || "none"}|${drink}`;
+}
 
 interface Store {
   tab: TabId;
@@ -68,6 +75,9 @@ interface Store {
   setActiveDrink: (d: DrinkKind) => void;
   draft: MerakiRecipe;
   setDraft: (r: MerakiRecipe) => void;
+  draftEdited: boolean;
+  updateDraftDial: (recipe: MerakiRecipe) => void;
+  restoreSuggestedDial: () => void;
   regenerateDraft: () => void;
   applyStarter: (recipe: MerakiRecipe) => void;
   tweakWithModel: () => void;
@@ -147,6 +157,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     useState<CaffeineFilter>("all");
   const [selectedBeanId, setSelectedBeanId] = useState<string | null>(null);
   const [lockAutoSuggest, setLockAutoSuggest] = useState(false);
+  const [draftEdited, setDraftEdited] = useState(false);
+  const [usedDials, setUsedDials] = useState<Record<string, UsedDial>>({});
+  const usedDialsRef = useRef(usedDials);
+  usedDialsRef.current = usedDials;
   const ratingsRef = useRef(ratings);
   ratingsRef.current = ratings;
 
@@ -219,6 +233,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       await refreshLibrary();
       const saved = await db.getPref(PREF_ACTIVE_BAG);
       if (saved) setActivePersonalId(saved);
+      const dials = await db.getPref(PREF_USED_DIALS);
+      if (dials) {
+        try {
+          setUsedDials(JSON.parse(dials) as Record<string, UsedDial>);
+        } catch {
+          setUsedDials({});
+        }
+      }
     })();
   }, [refreshLibrary]);
 
@@ -257,7 +279,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     );
     const advice = applyDialModel(
       base,
-      relevantRatings(ratingsRef.current, base),
+      relevantRatings(
+        ratingsRef.current.filter((r) => (r.bagId ?? null) === activePersonalId),
+        base,
+      ),
     );
     setDraft(advice.recipe);
     const bagName =
@@ -270,7 +295,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             ...advice.rationale,
           ],
     );
-  }, [activeDrink, activeCoffee, activePersonal, lockAutoSuggest]);
+  }, [activeDrink, activeCoffee, activePersonal, activePersonalId, lockAutoSuggest]);
 
   useEffect(() => {
     if (lockAutoSuggest) return;
@@ -325,9 +350,38 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [beans, persistActiveBag, refreshLibrary],
   );
 
+  const persistUsedDial = useCallback(
+    async (recipe: MerakiRecipe, updatedAt: string) => {
+      const key = usedDialKey(activePersonalId, recipe.drink);
+      const next = {
+        ...usedDialsRef.current,
+        [key]: usedDialFromRecipe(recipe, updatedAt),
+      };
+      usedDialsRef.current = next;
+      setUsedDials(next);
+      await db.setPref(PREF_USED_DIALS, JSON.stringify(next));
+    },
+    [activePersonalId],
+  );
+
+  const updateDraftDial = useCallback(
+    (recipe: MerakiRecipe) => {
+      setLockAutoSuggest(true);
+      setDraftEdited(true);
+      setDraft({
+        ...recipe,
+        doseGrams: roundDose(recipe.doseGrams),
+        yieldGrams: Math.round(recipe.yieldGrams),
+      });
+      void persistUsedDial(recipe, new Date().toISOString());
+    },
+    [persistUsedDial],
+  );
+
   const applyStarter = useCallback(
     (recipe: MerakiRecipe) => {
       setLockAutoSuggest(true);
+      setDraftEdited(false);
       setActiveDrink(recipe.drink);
       const starterId = recipe.starterId ?? recipe.id;
       const isSuggested = starterId.startsWith("suggested-");
@@ -349,7 +403,13 @@ export function StoreProvider({ children }: { children: ReactNode }) {
                 "Dialed from your bag + ratings for this drink.",
             ],
           }
-        : applyDialModel(onBag, relevantRatings(ratings, onBag));
+        : applyDialModel(
+            onBag,
+            relevantRatings(
+              ratings.filter((r) => (r.bagId ?? null) === activePersonalId),
+              onBag,
+            ),
+          );
       const hints = beanDialHints(coffee, activePersonal);
       setDraft({
         ...advice.recipe,
@@ -370,27 +430,35 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         ...advice.rationale,
       ]);
     },
-    [ratings, activePersonal, activeCoffee],
+    [ratings, activePersonal, activeCoffee, activePersonalId],
   );
 
   const tweakWithModel = useCallback(() => {
-    const advice = applyDialModel(draft, relevantRatings(ratings, draft));
+    const advice = applyDialModel(
+      draft,
+      relevantRatings(
+        ratings.filter((r) => (r.bagId ?? null) === activePersonalId),
+        draft,
+      ),
+    );
     setDraft(advice.recipe);
     setDialRationale(advice.rationale);
-  }, [draft, ratings]);
+  }, [draft, ratings, activePersonalId]);
 
   const rateDraft = useCallback(
     async (stars: number, tags: TasteTag[], note = "") => {
+      const score = Math.min(5, Math.max(0.5, Math.round(stars * 2) / 2));
       const rating: RecipeRating = {
         id: `rating-${Date.now()}`,
         recipeId: draft.starterId ?? draft.id,
         starterId: draft.starterId,
         styleId: draft.suggestedStyleId ?? draft.starterId,
-        stars,
-        tags,
+        stars: score,
+        tags: score >= 4 ? [] : tags,
         note,
         drink: draft.drink,
         roastLevel: draft.roastLevel,
+        bagId: activePersonalId,
         snapshot: {
           doseGrams: draft.doseGrams,
           grindSize: draft.grindSize,
@@ -399,21 +467,31 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           preInfusion: draft.preInfusion,
           preInfusionBar: draft.preInfusionBar,
           preInfusionSec: draft.preInfusionSec,
+          milkGrams: draft.milkGrams,
+          milkTempC: draft.milkTempC,
+          steamLevel: draft.steamLevel,
+          hotWaterGrams: draft.hotWaterGrams,
         },
         createdAt: new Date().toISOString(),
       };
       await db.saveRating(rating);
+      await persistUsedDial(draft, rating.createdAt);
       await refreshLibrary();
       const nextRatings = await db.listRatings();
       const coffee = activePersonal ? null : activeCoffee;
+      const used = usedDialFromRecipe(draft, rating.createdAt);
       const next = buildSuggestedRecipe(
         draft.drink,
         STARTER_RECIPES,
         nextRatings,
         coffee,
         activePersonal,
+        used,
+        null,
+        activePersonalId,
       );
       setLockAutoSuggest(true);
+      setDraftEdited(false);
       setActiveDrink(draft.drink);
       setDraft({
         ...next,
@@ -424,11 +502,11 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         yieldGrams: Math.round(next.yieldGrams),
       });
       setDialRationale([
-        `Saved ${stars}★ rating.`,
+        `Saved ${score}★ rating.`,
         next.tastingNotes || "Next suggestion is ready — brew it, then rate.",
       ]);
     },
-    [draft, activePersonal, activeCoffee, refreshLibrary],
+    [draft, activePersonal, activeCoffee, activePersonalId, refreshLibrary, persistUsedDial],
   );
 
   const saveDialIn = useCallback(
@@ -548,11 +626,31 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
 
     // Suggested = bag dials + ratings (rebuilds when bag or ratings change).
+    const bagId = activePersonal?.id ?? null;
+    const bagPrefix = `${bagId || "none"}|`;
+    const usedEntries = Object.entries(usedDials)
+      .map(([, dial]) => dial)
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    const latestUsed =
+      Object.entries(usedDials)
+        .filter(([key]) => key.startsWith(bagPrefix))
+        .map(([, dial]) => dial)
+        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0] ??
+      usedEntries[0];
     const suggested = ALL_DRINKS.map((d) =>
-      buildSuggestedRecipe(d, STARTER_RECIPES, ratings, coffee, activePersonal),
+      buildSuggestedRecipe(
+        d,
+        STARTER_RECIPES,
+        ratings,
+        coffee,
+        activePersonal,
+        usedDials[usedDialKey(bagId, d)] ?? null,
+        usedDials[usedDialKey(bagId, d)] ? null : (latestUsed?.grindSize ?? null),
+        bagId,
+      ),
     );
     return [...suggested, ...staticCards];
-  }, [ratings, activeCoffee, activePersonal]);
+  }, [ratings, activeCoffee, activePersonal, usedDials]);
 
   const value: Store = {
     tab,
@@ -590,6 +688,28 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     },
     draft,
     setDraft,
+    draftEdited,
+    updateDraftDial,
+    restoreSuggestedDial: () => {
+      const key = usedDialKey(activePersonalId, activeDrink);
+      const next = { ...usedDialsRef.current };
+      delete next[key];
+      usedDialsRef.current = next;
+      setUsedDials(next);
+      void db.setPref(PREF_USED_DIALS, JSON.stringify(next));
+      const coffee = activePersonal ? null : activeCoffee;
+      const suggested = buildSuggestedRecipe(
+        activeDrink,
+        STARTER_RECIPES,
+        ratings,
+        coffee,
+        activePersonal,
+        null,
+        null,
+        activePersonalId,
+      );
+      applyStarter(suggested);
+    },
     regenerateDraft,
     applyStarter,
     tweakWithModel,

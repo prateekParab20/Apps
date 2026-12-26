@@ -39,11 +39,11 @@ Avoid: a brown page wash, low-contrast type on glass, forest green, neon, purple
 
 - Chips: pill; active = solid accent
 - Drink chips: light track; the selected drink is solid espresso or honey
-- Current dial lives once, on the card above the selected recipe: Dose is shown to one decimal gram, Yield is a whole gram, plus ratio, grind, brew temp, pre-infusion, and milk when the drink needs it. Shot time is a target to watch, not a setting. Group head is named in a note: it holds the brew temperature, and it is not a separate control
+- Current dial lives once, on the card above the selected recipe: Dose is shown to one decimal gram, Yield is a whole gram, plus ratio, grind, brew temp, pre-infusion, and milk when the drink needs it. Adjust turns those cells into steppers so the shot can match the machine. Shot time is a target to watch, not a setting. Group head is named in a note: it holds the brew temperature, and it is not a separate control
 - Theme toggle: Light / Dark / Auto, compact in the header
 - Recipe list is a name picker. Tapping a recipe opens that dial in a card that rises from below and sits directly above the selected recipe. The list does not repeat the measurements. Tapping the selected recipe again closes the card
 - Library saved dial-ins expand in place, because Library has no dial card of its own. Brew never repeats that dial on the recipe row.
 - App shell: header, scrolling main, and tab bar share the viewport so content never sits under the nav
 - Drink chips wrap; Library tools sit in a compact toolbar
-- Brew stays on the drink, the current dial, and one recipe list. Bags are picked on Beans. Suggested appears once. After a rating, Suggested becomes the next shot, chosen from that rating.
+- Brew stays on the drink, the current dial, and one recipe list. Bags are picked on Beans. Suggested appears once. Stars can be whole or half, such as 4.5. A rating of 4 or higher keeps the dial and milk that were liked. Under 4, the same rate panel asks what was off, and the next shot moves from that miss.
 - Beans shows one catalog at a time: Mine, Roasters, Cupped, Retail. Search looks across all of them.
